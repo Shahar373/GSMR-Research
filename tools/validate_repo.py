@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).parent))
+import build_cr_table  # noqa: E402
 import build_traceability  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -112,6 +113,46 @@ def check_requirements(catalog, questions, problems):
     return set(ids)
 
 
+CR_LISTING = {"LISTED", "LISTED_OPTIONAL", "NOT_LISTED"}
+CR_VERIFICATION = {"COVER_READ", "HISTORY_ONLY"}
+MAP_RELATION = {"IDENTICAL_FILE", "DIFFERENT_EDITION", "ONLY_S1", "ONLY_S3", "OBTAINED_AFTER_S3", "OBTAINED_BY_S1", "WEB_PAGE"}
+
+
+def check_change_requests(catalog, problems):
+    before = len(problems)
+    crs = build_cr_table.load()["change_requests"]
+    ids = [r["id"] for r in crs]
+    problems += [f"change requests: duplicate id {i}" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    for r in crs:
+        w = f"change request {r['id']}"
+        problems += [f"{w}: {f} is empty" for f in ("baseline_edition", "release", "title", "approval", "normative", "source") if not r[f]]
+        if r["listing"] not in CR_LISTING or r["baseline_status"] not in {"IN_BASELINE", "NOT_IN_BASELINE"} or r["verification"] not in CR_VERIFICATION:
+            problems.append(f"{w}: unknown state")
+        if (r["listing"] == "LISTED_OPTIONAL") != bool(r["option"]):
+            problems.append(f"{w}: option does not match listing")
+        if r["listing"] != "NOT_LISTED" and not r["clauses"]:
+            problems.append(f"{w}: listed without affected clauses")
+        if r["clauses_absent_from_baseline"] and not set(r["clauses_absent_from_baseline"]) <= set(r["clauses"]):
+            problems.append(f"{w}: absent clause that is not affected")
+        if r["source"].split(",")[0] not in catalog:
+            problems.append(f"{w}: source not in catalogue")
+        problems += [f"{w}: superseded by unknown {s}" for s in r["superseded_by"] if s not in ids or s == r["id"]]
+    if len(problems) == before and build_cr_table.OUT.read_text(encoding="utf-8") != build_cr_table.render():
+        problems.append("change-request-table.md is stale: run tools/build_cr_table.py")
+
+
+def check_source_map(catalog, problems):
+    rows = list(csv.DictReader((ROOT / "standards/cross-session-source-map.csv").open(encoding="utf-8")))
+    seen = [i for r in rows for i in r["s1_id"].split()]  # one row may name two editions
+    problems += [f"source map: {i} is not in the catalogue" for i in sorted(set(seen) - set(catalog))]
+    problems += [f"source map: {i} is missing" for i in sorted(set(catalog) - set(seen))]
+    for r in rows:
+        if r["relation"] not in MAP_RELATION:
+            problems.append(f"source map: {r['document']}: unknown relation {r['relation']}")
+        if r["relation"] == "IDENTICAL_FILE" and r["sha256_match"] != "YES":
+            problems.append(f"source map: {r['document']}: called identical without equal hashes")
+
+
 def defined_ids(path, prefix):
     """IDs defined as the first cell of a table row or as a heading, once each."""
     found = re.findall(rf"^(?:\| *|#+ +)({prefix}-[A-Z0-9]+-?\d*)\b", path.read_text(encoding="utf-8"), re.M)
@@ -121,9 +162,13 @@ def defined_ids(path, prefix):
 def check_references(md, reqs, catalog, questions, problems):
     disc = set(defined_ids(ROOT / "docs/00-foundation/discrepancies.md", "DISC"))
     hyp = set(defined_ids(ROOT / "research/hypotheses/hypotheses.md", "HYP"))
+    cor = defined_ids(ROOT / "docs/00-foundation/correction-log.md", "COR")
+    conf = defined_ids(ROOT / "research/questions/cross-session-conflicts.md", "CONF")
+    problems += [f"duplicate id {i}" for i in sorted({i for i in cor + conf if (cor + conf).count(i) > 1})]
     for f in md:
         text = f.read_text(encoding="utf-8")
-        for pat, known in ((r"\bREQ-[A-Z]{3}-\d{3}\b", reqs), (r"\bRQ-[A-Z0-9]+-\d+\b", questions), (r"\bDISC-\d+\b", disc), (r"\bHYP-\d+\b", hyp)):
+        for pat, known in ((r"\bCOR-\d+\b", set(cor)), (r"\bCONF-\d+\b", set(conf)),
+                           (r"\bREQ-[A-Z]{3}-\d{3}\b", reqs), (r"\bRQ-[A-Z0-9]+-\d+\b", questions), (r"\bDISC-\d+\b", disc), (r"\bHYP-\d+\b", hyp)):
             problems += [f"{f.relative_to(ROOT)}: undefined {i}" for i in sorted(set(re.findall(pat, text)) - known)]
         # citations are written [CATALOG-ID] or [CATALOG-ID, clause]
         for cid in set(re.findall(r"\[([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)(?:,[^\]]*)?\](?!\()", strip_code(text))):
@@ -161,6 +206,8 @@ def main():
     problems += [f"questions: duplicate id {q}" for q in sorted({q for q in qs if qs.count(q) > 1})]
     catalog = check_catalog(problems)
     reqs = check_requirements(catalog, set(qs), problems)
+    check_change_requests(catalog, problems)
+    check_source_map(catalog, problems)
     check_links(md, problems)
     check_references(md, reqs, catalog, set(qs), problems)
     check_diagrams(md, problems)

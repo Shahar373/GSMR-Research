@@ -1,0 +1,12 @@
+flowchart LR
+    N["Network: new or running<br/>group call in the cell"]
+    N --> NCH["NCH<br/>list of calls, repeated"]
+    N --> F["FACCH of other calls<br/>in the cell"]
+    N --> P["PCH: list number<br/>in paging messages"]
+    N --> S["SACCH: list number<br/>in system information 6"]
+    NCH --> I["Mobile in idle mode"]
+    P --> I
+    F --> G["Mobile in a group call<br/>or in its own call"]
+    S --> G
+    P -. "number changed:<br/>read the NCH" .-> NCH
+    S -. "number changed:<br/>read the NCH" .-> NCH

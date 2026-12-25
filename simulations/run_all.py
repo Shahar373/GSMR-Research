@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from gsmr_lab import channel, coding, constants as k, gmsk, rf_math as r  # noqa: E402
+from gsmr_lab import channel, coding, constants as k, gmsk, logical_channels as lc, rf_math as r  # noqa: E402
 
 OUT = Path(__file__).parent / "results" / "results.json"
 F_DL = 925e6  # upper edge of the UIC downlink band, worst case for Doppler
@@ -141,6 +141,19 @@ def sim_link_budget():
     return out
 
 
+def sim_logical_channels():
+    idle = {}
+    for name, (_, slots) in lc.COMBINATIONS.items():
+        idle[name] = {d: "{}/{}".format(*lc.idle_share(name, d, slots[0])) for d in (lc.DOWN, lc.UP)}
+    return {
+        "idle_frames": idle,
+        "nch_positions": len(lc.NCH_POSITIONS),
+        "nch_positions_combined": [list(p) for v in range(32) if (p := lc.nch_position(v, combined=True))],
+        "calls_per_notification": {d: lc.calls_per_notification(d) for d in ("none", "not hopping", "frequency short list")},
+        "paging_blocks_left_by_nch": {str(n): lc.paging_blocks(n) for n in range(8)},
+    }
+
+
 def rounded(x):
     if isinstance(x, dict):
         return {a: rounded(b) for a, b in x.items()}
@@ -167,6 +180,7 @@ def main():
         "note": "Synthetic inputs only; link-budget parameters are fictional.",
         "timing": sim_timing(), "gmsk": sim_gmsk(), "coding": sim_coding(), "mobility": sim_mobility(),
         "fading": sim_fading(), "interleaver_toy": sim_interleaver(), "link_budget": sim_link_budget(),
+        "logical_channels": sim_logical_channels(),
     })
     if a.check:
         ok = close(res, json.loads(OUT.read_text()))

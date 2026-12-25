@@ -125,3 +125,14 @@ def held_estimate_error_db(fd):
     ts = float(k.SYMBOL_PERIOD)
     e = [2 * (1 - bessel_j0(2 * math.pi * fd * (n + 0.5) * ts, 400)) for n in range(13, 71)]
     return 10 * math.log10(sum(e) / len(e))
+
+
+# --- ETCS movement authority statistics (SUBSET-093-V4, UIC-O-2475-V4) ------
+def ma_violations_per_hour(probability_in_time, ma_interval_s=20):
+    """Expected late movement authorities per hour, one authority sent per interval."""
+    return (1 - probability_in_time) * 3600 / ma_interval_s
+
+
+def shortest_cell_m(speed_kmh, disturbance_s=1.5, recovery_s=7.0):
+    """Cell length at which handover disturbances leave no clean recovery time (SUBSET-093-V4, 10.6)."""
+    return kmh(speed_kmh) * (disturbance_s + recovery_s)

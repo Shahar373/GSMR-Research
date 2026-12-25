@@ -66,7 +66,7 @@ One symbol is 3.69 µs, so RA is a nearly flat channel and HT spans more than fi
 
 ## Railway environments
 
-Specifications require service in tunnels, cuttings, on viaducts, gradients, bridges and in stations [SUBSET-093-V2, 6.3.1.4], but give no propagation model for them. What follows combines measurements from the literature and engineering reasoning.
+The superseded SUBSET-093 v2.3.0 required service in tunnels, cuttings, on viaducts, gradients, bridges and in stations [SUBSET-093-V2, 6.3.1.4]. Version 4.0.0 has no such list; it speaks of operational conditions and allows announced radio holes [SUBSET-093-V4, 6.5.1.7]. Neither version gives a propagation model. What follows combines measurements from the literature and engineering reasoning.
 
 | Environment | Behaviour | Evidence |
 |---|---|---|

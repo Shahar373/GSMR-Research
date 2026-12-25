@@ -36,25 +36,42 @@ Only the peer protocol between the two sides must match for interoperability; in
 
 ## Circuit-switched data
 
-The EDOR sets up a data call to the RBC and keeps it while it is under control of that RBC. The bearer is **transparent**: no retransmission by the network, constant delay, residual errors passed on. Correction happens end to end instead: the EuroRadio communication layer uses HDLC with selective retransmission [SUBSET-037-1, 6.3.2]. This explains the requirement for error-free periods below, which SUBSET-093 defines as the time to repeat damaged data [SUBSET-093-V2, 6.3.6.4].
+The EDOR sets up a data call to the RBC and keeps it while it is under control of that RBC. The bearer is **transparent**: no retransmission by the network, constant delay, residual errors passed on. Correction happens end to end instead: the EuroRadio communication layer uses HDLC with selective retransmission [SUBSET-037-1, 6.3.2]. This is why the quality figures below care about the length of a disturbance and the clean time after it, not about single bit errors: a movement authority still arrives in time when a disturbance of up to 5 s is followed by 7 s without errors [SUBSET-093-V4, 10.6.1.5].
 
-Which rates are mandatory is not consistent between documents ([DISC-07](../00-foundation/discrepancies.md)): the EIRENE table marks only asynchronous transparent **4.8 kbit/s** as MI [EIRENE-SRS, Table 2-2], while the older SUBSET-093 v2.3.0 requires 4.8 and 9.6.
+The one bearer that must be available is asynchronous transparent **4.8 kbit/s** (BS25). EIRENE marks only this rate as MI [EIRENE-SRS, Table 2-2], and SUBSET-093 v4.0.0 says "The BS25 transparent bearer service shall be used" [SUBSET-093-V4, 6.2.1.1]. The older v2.3.0 also required 9.6 kbit/s; that requirement is gone ([DISC-07](../00-foundation/discrepancies.md)).
 
 Cost: one time slot per train for the whole session. At a large station with many trains, capacity becomes the limit. This was the reason to add packet mode.
 
 ### Quality of service
 
-From SUBSET-093 **v2.3.0**. Version 4.0.0 has replaced it and was not obtained; confirm the figures there before any use.
+From SUBSET-093 **v4.0.0** of 4 March 2022. ERA lists it in the Application Guide of the technical specification for interoperability and not among the mandatory specifications: the figures are informative in law, although the document itself says "shall". They apply to dedicated high-speed lines, high-capacity lines and urban railways; low-capacity lines may use less strict values [SUBSET-093-V4, 5.1.1.5].
 
-| Parameter | Limit | Clause |
+| Parameter, circuit mode | v4.0.0 | Clause | v2.3.0, superseded |
+|---|---|---|---|
+| Connection establishment delay | ≤ 10 s (99 %) | 6.6.1.3 | < 8.5 s (95 %), ≤ 10 s (100 %) |
+| Establishment error ratio | Deleted; late set-ups count in the row above | 6.6.2 | < 10⁻² |
+| Transfer delay of one block | ≤ 0.5 s (99 %), 28 octets ([DISC-25](../00-foundation/discrepancies.md)) | 6.6.4.2 | ≤ 0.5 s (99 %), 30 octets |
+| Connection loss rate | ≤ 10⁻² per hour | 6.6.3.2 | < 10⁻² per hour |
+| Movement authority transmission violation rate | ≤ 10⁻² per hour | 6.6.5.4 | Did not exist |
+| Transmission interference and error-free period | Replaced by the row above | | < 0.8 s (95 %), < 1 s (99 %); > 20 s (95 %), > 7 s (99 %) |
+| Network registration delay | ≤ 35 s (99 %) | 6.6.6.2 | ≤ 30 s (95 %), ≤ 35 s (99 %) |
+
+A **violation** is a 250-octet movement authority that does not arrive within 12 s, when one is sent every 20 s [SUBSET-093-V4, 6.6.5.1, 6.6.5.2]. The limit assumes that the trackside allows these 12 s [SUBSET-093-V4, 6.6.5.4].
+
+| Parameter, packet mode | v4.0.0 (99 %) | Clause |
 |---|---|---|
-| Establishment delay | < 8.5 s (95 %), ≤ 10 s (100 %) | 6.3.2.3 |
-| Establishment error ratio | < 10⁻² | 6.3.3.6 |
-| End-to-end delay, 30-byte block | ≤ 0.5 s (99 %) | 6.3.4.3 |
-| Connection loss rate | < 10⁻² per hour | 6.3.5.4 |
-| Transmission interference | < 0.8 s (95 %), < 1 s (99 %) | 6.3.6.3 |
-| Error-free period | > 20 s (95 %), > 7 s (99 %) | 6.3.6.5 |
-| Network registration | ≤ 30 s (95 %), ≤ 35 s (99 %) | 6.3.7.2 |
+| Service set-up: registration, attach and context activation together | ≤ 35 s | 6.7.2.3 |
+| GPRS attach | ≤ 5 s | 6.7.3.3 |
+| PDP context activation | ≤ 3 s | 6.7.4.3 |
+| Transaction from the train, 100 octets | ≤ 2.6 s | 6.7.5.2 |
+| Transaction from the RBC, 320 / 560 octets | ≤ 3.0 s / ≤ 3.5 s | 6.7.5.3, 6.7.5.4 |
+| Name lookup of the RBC | ≤ 3 s | 6.7.6.3 |
+
+Each transaction includes the 40-octet acknowledgement. Packet mode is optional on the network side, by a note in the same document [SUBSET-093-V4, 5.2.1.2].
+
+### Requirement and acceptance test are not equally strict
+
+The violation limit follows from a probability of 99.995 % that a movement authority arrives in time [SUBSET-093-V4, 10.6.1.7]. The test specification accepts a line at 99.9 %: at most 54 violations in 15 h of one-second samples, for a section of 100 km [UIC-O-2475-V4, 4.3, 6.4.4.2]. ERA set this value because there was not yet enough evidence, and it may be raised [UIC-O-2475-V4, 6.4.2.3]. Converted to one movement authority every 20 s, that is 0.18 violations per hour, **20 times the probability and about 18 times the hourly limit** of the requirement. `DERIVED`, `simulations/gsmr_lab/rf_math.py`. A line that passed acceptance has therefore not been shown to meet the requirement.
 
 These are end-to-end values at the service interface, not radio values. [Radio chapter 8](../02-rf-physical-layer/08-handover-and-mobility-performance.md) connects them to handover.
 

@@ -68,7 +68,7 @@ The catalogue holds 192 documents. "Reviewed" means that named clauses were read
 | Supplementary services | 23.067, 22.087, 24.030 and others | Retrieved; Phase 6 |
 | Advanced speech call items | 02.68, 02.69, 03.68, 03.69, 04.68, 04.69 | 03.68 stage 2 reviewed; the others retrieved |
 | Railway functional and system requirements | EIRENE FRS and SRS | Reviewed in the clauses that Phases 1 and 2 need |
-| Railway data, ETCS communication | TS 103 328, SUBSET-037, SUBSET-093 | Reviewed; SUBSET-093 only in an old version |
+| Railway data, ETCS communication | TS 103 328, SUBSET-037, SUBSET-093 | Reviewed; SUBSET-093 in v4.0.0 |
 | Railway security architecture | SUBSET-146, SUBSET-037-2, 03.20, 33.102 | Overview only; Phase 8 |
 | FRMCS | TS 103 764, 103 792, 103 793, 22.289, UIC V1 set | Reviewed at architecture level |
 | Spectrum | ECC/DEC/(20)02, CEPT Reports 74 and 90, ECC Reports 162, 294, 318, ITU-R M.2418 and M.2442-1 | Reviewed |
@@ -79,4 +79,4 @@ What could not be obtained is in [inaccessible-specs.md](inaccessible-specs.md).
 
 As listed by ERA when read on 2026-12-25 [ERA-CCS-APPENDIX-A]: EIRENE FRS 8.1.0 (index 32) and SRS 16.1.0 (index 33), of which only the MI requirements are mandated; EN 301 515 V3.0.0 (64); TS 102 281 V3.1.1 (65); TS 103 169 (66); SUBSET-037 parts and SUBSET-146 at v4.0.0 (10); FRMCS documents at v1.0.0 (92 to 95). The ERA page states that the FRMCS v1 set is not complete for tendering.
 
-One document stayed out of reach and matters: **SUBSET-093 v4.0.0**. All quality-of-service figures here come from v2.3.0.
+SUBSET-093 v4.0.0 and UIC O-2475 v4.0.0 are **not** in that mandatory list. ERA publishes them as informative documents of the Application Guide, under indexes 37 and 5.

@@ -153,3 +153,12 @@ def test_data_block_spans_102_to_106_ms_on_air():
     frames = {traffic[b + 21] - traffic[b] for b in range(0, 24, 4)}
     spans = sorted(float(k.FRAME) * 1e3 * n for n in frames)
     assert [round(x) for x in spans] == [102, 106]
+
+
+def test_etcs_movement_authority_limits():
+    # requirement: 99.995 % (SUBSET-093-V4 10.6.1.7); acceptance: 99.9 % (UIC-O-2475-V4 6.4.4.2)
+    required, accepted = r.ma_violations_per_hour(0.99995), r.ma_violations_per_hour(0.999)
+    assert required == pytest.approx(0.009) and required <= 1e-2
+    assert accepted == pytest.approx(0.18) and accepted / 1e-2 == pytest.approx(18)
+    assert 54 / (15 * 3600) == pytest.approx(1 - 0.999)  # 54 violations in 15 h of one-second samples
+    assert r.shortest_cell_m(350) == pytest.approx(826, abs=1)

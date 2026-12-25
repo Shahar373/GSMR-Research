@@ -44,7 +44,7 @@ The arguments below are the usual ones. The first is documented; the others are 
 | Reach "the driver of train X", not a phone number | Functional addressing [EIRENE-SRS, 11.3] | Registration of functional numbers, translation in the network |
 | Reach "the controller for this place" | Location dependent addressing [EIRENE-SRS, 11.7] | Short codes routed by the cell of the caller |
 | Work at speed | Mobiles work from 0 to 500 km/h [EIRENE-FRS, 4.1.4] | Fast handover, overlapping cells, equaliser margin |
-| Never lose train control silently | QoS limits for the ETCS bearer [SUBSET-093-V2, 6.3] | Higher field strength, redundancy, supervision in the ETCS application |
+| Never lose train control silently | QoS limits for the ETCS bearer [SUBSET-093-V4, 6.6] | Higher field strength, redundancy, supervision in the ETCS application |
 | Work abroad | Interconnection, roaming and border crossing [EIRENE-SRS, 17] | Common numbering plan, common band, mandatory options |
 
 Continue with the [network architecture](02-network-architecture.md).

@@ -37,7 +37,7 @@ Three results deserve special attention.
 
 **The specified test range ends at 250 km/h, the requirement at 500 km/h.** No document reviewed closes this gap at 900 MHz. With a strong direct ray the effect is mainly a frequency offset, which a receiver can follow. Without one, a simple receiver runs into an error floor that no transmit power removes.
 
-**Cell size is a compromise with three sides.** Long cells mean few handovers and long error-free periods for ETCS. Short cells mean field strength and capacity. With 2 km cells at 350 km/h the handover rate alone reaches the limit for error-free periods in SUBSET-093 v2.3.0.
+**Cell size is a compromise with three sides.** Long cells mean few handovers. Short cells mean field strength and capacity. Under SUBSET-093 v4.0.0 the handover rate alone is not the limit: 2 km cells at 350 km/h leave about 19 clean seconds between handovers, and 7 are enough. The first edition said the opposite, from superseded figures.
 
 **A propagation model can be off by more than any margin.** For viaducts on one Chinese line, errors of 15 dB (Hata) and 20 dB (Winner) are reported at second hand [HE-2013-TAP, I]. In our fictional example, a 15 dB error in the unfavourable direction reduces a 23.8 km range to 8.9 km.
 
@@ -49,7 +49,7 @@ GSM-R is spectrally less efficient than TETRA or DMR for speech (25 kHz instead 
 
 - The catalogue lists 192 documents. Of these, 54 were reviewed in selected clauses, 117 only retrieved, 21 not obtained.
 - 81 requirements are recorded, all but one with a checked clause; mathematical ones are recalculated by tests.
-- **Weakest point:** all ETCS quality figures come from a superseded version, since SUBSET-093 v4.0.0 was not obtained.
+- The ETCS quality figures now come from SUBSET-093 v4.0.0. That document is informative in law, and its acceptance test is less strict than its requirement.
 - Nothing was measured, on equipment or in a network.
 - 17 disagreements or gaps between sources are recorded in the [register](discrepancies.md); two more were withdrawn after review.
 

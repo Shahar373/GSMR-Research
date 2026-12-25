@@ -54,12 +54,13 @@ These phases are planned, **not started**. The limits of [CLAUDE.md](../../CLAUD
 
 | ID | Question |
 |---|---|
-| RQ-7-01 | Which data rates are mandatory in SUBSET-093 v4.0.0? |
-| RQ-7-02 | What are the current QoS limits for circuit and packet mode? |
+| RQ-7-01 | Which data rates are mandatory in SUBSET-093 v4.0.0? **Answered:** only BS25, transparent 4.8 kbit/s [SUBSET-093-V4, 6.2.1.1] |
+| RQ-7-02 | What are the current QoS limits for circuit and packet mode? **Answered** in the [data chapter](../../docs/01-architecture/04-data-and-etcs-architecture.md). Remaining: how strict must acceptance be ([DISC-28](../../docs/00-foundation/discrepancies.md))? |
 | RQ-7-03 | How large are cell-change gaps in packet mode with and without NACC, by the standard's timers? |
 | RQ-7-04 | How does an RBC handover use two connections? |
 | RQ-7-05 | How do the EuroRadio layers divide connection supervision, and which timer reacts first? |
-| RQ-7-06 | How can a train move between GSM-R and FRMCS areas, and which document will define it? |
+| RQ-7-06 | How can a train move between GSM-R and FRMCS areas, and which document will define it? *Partly answered:* on-board procedure in TS 103 765-3, 7.1.4.1; network side open |
+| RQ-7-07 | Will the acceptance limit for late movement authorities be raised from 99.9 % towards the required 99.995 %, and what measurement time would that need? |
 
 **Accepted when** the ETCS session is described at service level for both modes; every QoS figure comes from the current version or is marked; and the FRMCS chapter is re-checked against the first edition.
 
