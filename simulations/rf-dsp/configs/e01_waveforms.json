@@ -1,0 +1,2 @@
+{"seed": 20260101, "sps": 32, "symbol_rate_hz": 100000.0, "bt_values": [0.2, 0.3, 0.5], "pulse_span_symbols": 6,
+ "display_symbols": 28, "iq_symbols": 400, "rrc_rolloff": 0.35, "phase_symbols": 5}

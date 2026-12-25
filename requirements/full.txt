@@ -1,0 +1,4 @@
+# Everything needed to run all tests and validators of all sessions.
+-r foundation.txt
+-r rf-dsp/requirements.txt
+-r dev.txt
