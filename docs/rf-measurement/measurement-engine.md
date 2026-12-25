@@ -62,6 +62,25 @@ Largest errors in 21 positions of a tone between two bins, at 50 dB above the to
 
 The tests also cover the transform against its definition, the noise floor (within 0.6 dB, 1 dB with more than half of the band occupied), occupied bandwidth (within 2 % and 1 kHz), and the complete path through the binding: enumeration, failures at each step of the start, changes of every control, lost samples, full buffer, overload, disconnect, reconnect, a killed engine, a window that stands still for three seconds, memory and shutdown.
 
+## Software performance
+
+Measured on 2026-12-25 with `apps/rf/tools/soak.py`, FFT size 4096, overlap 50 %, 25 frames per second. The samples come from the stand-in library, which runs inside the engine process, so its own work is included in the processor load. **USB, the real driver and the owner's computer are not part of these numbers.**
+
+| | Windows Server 2025, 2 MS/s | Windows Server 2025, 10 MS/s | Linux, 10 MS/s |
+|---|---|---|---|
+| Duration | 10 min | 10 min | 20 min |
+| Samples received | 1.20 billion | 5.99 billion | 12.0 billion |
+| Lost | 0 | 0 | 0 |
+| Left out of the analysis | 0.03 % | 0.004 % | 0 |
+| Highest use of the buffer | 1.6 % | 9.1 % | 14.8 % |
+| Callback, mean and highest | 23 µs, 8.5 ms | 7 µs, 3.8 ms | 6 µs, 5.4 ms |
+| Work per frame, mean and highest 95 % value | 8.3, 12.7 ms | 21.0, 28.1 ms | 13.1, 21.5 ms |
+| Latency from the last sample to the finished frame, mean and highest | 11.7, 42.6 ms | 11.0, 33.9 ms | 3.9, 62.2 ms |
+| Engine, share of one logical processor | 36 % | 92 % | 62 % |
+| Highest engine memory | 56 MB | 66 MB | 72 MB |
+
+The Windows machines are shared virtual machines of GitHub. The Linux machine ran tests and builds at the same time.
+
 What only the hardware can show is in the [checklist](hardware-checklist-he.md). The assumptions behind it:
 
 1. how the API numbers samples when it decimates (the adapter learns the unit from the stream);
