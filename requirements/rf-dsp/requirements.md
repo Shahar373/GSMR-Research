@@ -32,6 +32,15 @@ Requirements for the research and the laboratory, taken from the assignment. IDs
 | S2-LAB-14 | Deterministic seeds everywhere | `test_no_unseeded_randomness` |
 | S2-LAB-15 | Speeds 0, 30, 80, 120, 160, 200, 250, 300, 350, 400 km/h | `test_speed_table_matches_results` |
 
+## Dependencies
+
+| ID | Requirement | Check |
+|---|---|---|
+| S2-DEP-01 | No code outside the laboratory imports it, SciPy or Matplotlib | `test_code_outside_the_laboratory_does_not_import_it_or_its_packages` |
+| S2-DEP-02 | The foundation runtime needs NumPy only | `test_foundation_runtime_needs_numpy_only` |
+| S2-DEP-03 | The laboratory needs only its pinned manifest | `test_laboratory_needs_only_its_manifest` |
+| S2-DEP-04 | The three environments pin the same versions | `test_manifests_agree` |
+
 ## Validation
 
 | ID | Requirement | Check |
@@ -44,6 +53,8 @@ Requirements for the research and the laboratory, taken from the assignment. IDs
 | S2-VAL-06 | Every figure in SVG and PNG with title, assumptions, caption and status | `test_every_figure_is_complete` |
 | S2-VAL-07 | Printed numbers are reproducible | `test_number` |
 | S2-VAL-08 | Correct interval coverage | `test_exact_coverage_of_intervals` |
+| S2-VAL-09 | Hata formula agrees with values printed by 3GPP | `test_hata_matches_results_printed_by_3gpp` |
+| S2-VAL-10 | Disputed MSK bandwidth is explained by a reproducible calculation | `test_sm328_msk_row_is_reproduced_by_undersampling` |
 
 ## Research content
 

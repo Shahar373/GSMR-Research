@@ -1,6 +1,6 @@
 # S2 research status
 
-As of 2026-12-25. Branch `research/rf-dsp-laboratory`.
+As of 2026-12-25. Original branch `research/rf-dsp-laboratory` (`20ba19e`, unchanged); integration branch `integration/s2-rf-dsp-laboratory`.
 
 | Deliverable | State | Where |
 |---|---|---|
@@ -15,16 +15,18 @@ As of 2026-12-25. Branch `research/rf-dsp-laboratory`.
 | Source catalog | Done; some sources not opened | [source-catalog.md](source-catalog.md) |
 | Hebrew executive summary | Done | [executive-summary-he.md](../../docs/rf-dsp/executive-summary-he.md) |
 | Limitations, future experiments | Done | [10](../../docs/rf-dsp/10-limitations-and-future-work.md) |
+| Scientific quality review | Done | [11](../../docs/rf-dsp/11-scientific-quality-review.md) |
 | Handoff | Done | [09](../../docs/rf-dsp/09-handoff.md) |
 
 ## Open questions
 
 | ID | Question | Why it is open |
 |---|---|---|
-| S2-Q-01 | Do Hata's published coefficients equal those used here? | Original paper not accessible |
+| S2-Q-01 | What frequency range did Hata state? | Coefficients are settled through TR 43.030 and P.1546-6. The upper limit is 1000, 1500 or 2000 MHz depending on the document |
 | S2-Q-02 | Which break distance suits railway tunnels at 900 MHz? | Published formulas differ; no measurement opened |
 | S2-Q-03 | How much loss does a train in the bore add at 900 MHz? | Only abstracts seen |
 | S2-Q-04 | What is the noise at a roof antenna under electric traction at 900 MHz? | P.372 stops at 250 MHz |
-| S2-Q-05 | Is the MSK row in SM.328-12, Table 10 an error or another definition? | The Recommendation gives no derivation |
+| S2-Q-05 | Does the MSK row in SM.328-12, Table 10 come from undersampling? | Reproduced here with 4 samples per symbol; only ITU-R could confirm |
 | S2-Q-06 | What angular spread does a train roof antenna see? | Needed to replace the Clarke assumption |
-| S2-Q-07 | What are the ranges and reference distances of the published 930 MHz railway fits? | Known only through a survey table |
+| S2-Q-07 | What are the ranges and reference distances of the published 930 MHz railway fits? | Known only through a survey table; 100 m is inferred for two rows |
+| S2-Q-08 | Does the P.2040-4 waveguide formula hold in a real railway tunnel, empty and occupied? | Its only published check is a pedestrian corridor |

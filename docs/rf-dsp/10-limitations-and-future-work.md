@@ -5,9 +5,9 @@
 | ID | Limitation | Consequence |
 |---|---|---|
 | L-01 | No hardware and no measured signal were used | No statement about real equipment is possible |
-| L-02 | Hata's paper, the COST 231 and COST 207 reports, Emslie et al. and several measurement papers could not be opened | Coefficients or findings from them are second-hand and marked |
+| L-02 | Hata's paper, the COST 231 and COST 207 reports, Emslie et al. and several measurement papers could not be opened | Findings from them are second-hand and marked. Hata's formula was checked against 3GPP and ITU-R reprints |
 | L-03 | The implemented mean path loss models are not railway models; published railway fits are quoted from a survey only and not implemented | Absolute coverage distances must not be derived from this work |
-| L-04 | The tunnel is straight, empty and uniform | A train in the bore, curves and portals are missing, and these may dominate |
+| L-04 | The tunnel is straight, empty and uniform, and the formula was checked by its source only in a pedestrian corridor | A train in the bore, curves and portals are missing, and these may dominate |
 | L-05 | Clarke scattering is assumed for most mobility results | Pessimistic with a strong direct path; roof antennas see a directional field |
 | L-06 | Fading is stationary within each run | Real stationarity distances are metres [P.1411-13, Table 35]: 3.4 to 5 m on a viaduct at 2.65 GHz, 0.51 m in a cutting at 2.35 GHz |
 | L-07 | Detectors know timing, phase and channel | Results are upper bounds on performance |
@@ -17,7 +17,7 @@
 | L-11 | Phase noise is a free-running oscillator | Overstates slow drift of a locked synthesiser |
 | L-12 | Man-made and traction noise at 900 MHz has no opened source with usable statistics | Noise figures assume thermal noise only |
 | L-13 | Cell-change model has two cells, one direction and no failure | Trends only |
-| L-14 | SciPy and Matplotlib are used | Another branch of this repository limits itself to NumPy; see the [handoff](09-handoff.md) |
+| L-14 | The laboratory needs SciPy and Matplotlib | It is an optional part of the repository with its own environment ([ADR-0005](../decisions/ADR-0005-optional-scientific-dependencies.md)) |
 
 ## 10.2 Recommended future experiments
 

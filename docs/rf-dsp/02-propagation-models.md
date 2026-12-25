@@ -112,11 +112,21 @@ $$a(h_m)=(1.1\log f-0.7)h_m-(1.56\log f-0.8)$$
 
 Suburban: L − 2[log(f/28)]² − 5.4. Open: L − 4.78(log f)² + 18.33 log f − 40.94. All logarithms base 10.
 
-The coefficients are taken from secondary sources; Hata's paper was not opened. `NOT_VALIDATED` against the original.
+Hata's paper was not opened. The formula, every coefficient above and the ranges of h_b, h_m and d are printed in [TR 43.030, Annex B.1]. [P.1546-6, Annex 8, eq. (49)] gives the urban case as field strength; converting it with 139.3 + 20 log f reproduces the constant within 0.1 dB **(derived)**. `REFERENCE_VERIFIED` against these two, not against the original.
+
+**The upper frequency limit is not settled.**
+
+| Source | Upper limit |
+|---|---|
+| [TR 43.030, Annex B.1] | 1000 MHz |
+| [TR 43.030, clause 3.4.1], on the fit to Okumura's curves | 1500 MHz |
+| [P.529-3, after eq. (1)] (superseded) | 2 GHz, for ranges up to 20 km |
+
+The laboratory accepts 150 to 1500 MHz. Its experiments use 1 GHz, which all three allow. All agree that 900 MHz is inside.
 
 | Variable | Meaning | Unit | Range |
 |---|---|---|---|
-| f | frequency | MHz | 150–1500 |
+| f | frequency | MHz | 150–1000 or 150–1500, see above |
 | h_b | effective base antenna height | m | 30–200 |
 | h_m | mobile antenna height | m | 1–10 |
 | d | distance | km | 1–20 |
@@ -125,14 +135,14 @@ The coefficients are taken from secondary sources; Hata's paper was not opened. 
 |---|---|
 | **Measurements needed** | Local calibration of at least the constant term |
 | **Assumptions** | Quasi-smooth terrain; base antenna above roof level; land use in one of a few classes |
-| **Limitations** | An empirical fit to measurements around Tokyo in the 1960s. No terrain profile, no line of sight, not valid below 1 km, which is where many railway handover and near-mast effects occur |
+| **Limitations** | An empirical fit to measurements around Tokyo in the 1960s. No terrain profile, no line of sight, no use below 1 km [TR 43.030, clause 3.4.2], which is where many railway handover and near-mast effects occur |
 | **Railway applicability** | Frequency range fits. Environment does not: a railway has a cleared corridor, directional antennas along the track, cuttings and viaducts. In a 930 MHz cutting study the errors reached 15 to 20 dB [He et al., TAP 2013] |
 
 **Example.** At 5 km: urban 145.7 dB, suburban 135.5 dB, open 116.7 dB. The choice of *category* moves the answer by 29 dB, which is far more than any refinement within a category.
 
 ### COST 231-Hata
 
-An extension for **1500–2000 MHz** (secondary source, not opened). It is often used at 900 MHz in railway literature; that is outside its range. It is deliberately not implemented here.
+An extension for **1500–2000 MHz** [TR 43.030, Annex B.2]; the COST report itself was not opened. It is often used at 900 MHz in railway literature; that is outside its range. It is deliberately not implemented here.
 
 ## 2.6 3GPP rural macro (TR 38.901 RMa)
 
@@ -346,10 +356,10 @@ $$L_{rough}=K\pi^2\lambda h^2\left(\frac1{a^4}+\frac1{b^4}\right),\qquad L_{tilt
 
 | | |
 |---|---|
-| **Valid range** | λ much smaller than the limits of eq. (47); good agreement reported from 200 MHz to 12 GHz in an *empty* corridor |
+| **Valid range** | λ much smaller than πa√(ε_r1−1)/ε_r1 and πb√(ε_r2−1) [eq. (47)]. The Recommendation reports agreement with measurement from 200 MHz to 12 GHz in **one empty underground pedestrian corridor**, 6.4 × 3.0 m [clause 2.2.3.2, Table 2]. It cites no railway tunnel |
 | **Measurements needed** | Cross-section, wall material, level against distance with and without a train |
-| **Assumptions** | Straight, empty, uniform; far enough in for only the fundamental mode to survive |
-| **Limitations** | No train, no curve, no niches, no junctions; coupling loss at the entrance is separate |
+| **Assumptions** | Straight, empty, uniform; one material for the side walls and one for floor and roof; far enough in for only the fundamental mode to survive; Gaussian roughness and tilt terms, given for the rectangular section only |
+| **Limitations** | No train, no curve, no niches, no junctions; coupling loss at the entrance is separate. By day, with **pedestrians** in the corridor, the same source calls the theory "not applicable" [clause 2.2.3.2]. A train obstructs far more |
 | **Railway applicability** | Correct physics for the *trend* and for the choice of band and polarization. A train fills much of the section, and curves add loss; figures of several dB per 100 m appear in abstracts that could not be opened |
 
 **Example.** 9 × 6 m, ε_r = 5.24, σ = 0.046 S/m, horizontal polarization, 5 cm roughness, 0.3° tilt:
@@ -360,6 +370,8 @@ $$L_{rough}=K\pi^2\lambda h^2\left(\frac1{a^4}+\frac1{b^4}\right),\qquad L_{tilt
 | 900 MHz | 0.27 | 0.003 | 0.35 | 0.63 |
 | 1 GHz | 0.22 | 0.003 | 0.39 | 0.62 |
 | 2 GHz | 0.06 | 0.002 | 0.78 | 0.84 |
+
+The wall constants are those of concrete in [P.2040-4, Table 3], which covers 1 to 100 GHz. The rows at 400 and 900 MHz therefore extrapolate the material data and hold σ constant.
 
 Three consequences **(derived)**:
 

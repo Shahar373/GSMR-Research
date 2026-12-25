@@ -24,6 +24,8 @@ An offline Python package (`rfdsplab`), ten experiments with JSON configurations
 
 ## 8.2 Running it
 
+The laboratory needs Python 3.12 or later. For a clean environment follow [requirements](../../requirements/README.md).
+
 ```bash
 python -m pip install -r requirements/rf-dsp/requirements.txt
 ```
@@ -92,12 +94,24 @@ Bits simulated per curve, 95 % Clopper-Pearson intervals:
 | Doppler floor | 19 | 18.2 M | 325 | 19 |
 | Equalisers | 24 | 6.7 M | 0 | no closed form |
 
-77 points have an exact theoretical value and 75 intervals contain it; 95 % intervals would miss about four on average. The interval method itself was tested: over 2000 repetitions it contained the true value 95.1 % of the time.
+77 points have an exact theoretical value and 75 intervals contain it. If all is correct, about four misses are expected on average, and anything from one to eight is ordinary. Two misses neither prove the code nor cast doubt on it.
+
+**How to read an interval.** "95 %" describes the method: over many repetitions, about 95 % of such intervals contain the true value *of the simulated model*. It is not a 95 % probability that this one does, and it says nothing about a real radio. Errors in the model, its assumptions or its parameters are outside every interval in this work.
+
+The method was tested in two ways. In E10, 95.1 % of 2000 intervals contained the true value; that figure itself is known only to within 94.1–96.0 %. A separate calculation for the [quality review](11-scientific-quality-review.md) covers cases where the assumptions fail:
+
+| Situation | Intervals containing the true value |
+|---|---|
+| Fixed number of bits, about 400 errors | 95.3 % |
+| Fixed number of bits, about 10 errors | 97.6 % (the method is cautious for small counts) |
+| Stop after 400 errors, as the laboratory does | 95.3 % |
+| Errors always in pairs | **83 %** |
+| Errors always in runs of four | **66 %** |
 
 **Caveats.**
 
-- Intervals assume independent errors. Sequence detectors and differential detection produce errors in pairs or bursts, so their real uncertainty is larger, up to about √2 for pairs.
-- Stopping at a fixed error count biases the estimate by about 1/errors, 0.25 % at 400.
+- Intervals assume independent errors. Sequence detectors and differential detection produce errors in pairs or bursts, so their intervals are too narrow. This concerns the MSK, GMSK, π/4-DQPSK, Doppler-floor and equaliser curves.
+- Stopping at a fixed error count biases the estimate by about 1/errors, 0.25 % at 400. The interval is hardly affected.
 - The equaliser curve has a point with zero errors. It is an upper limit, not a rate.
 
 ### What each label rests on
@@ -106,8 +120,8 @@ Bits simulated per curve, 95 % Clopper-Pearson intervals:
 |---|---|
 | `ANALYTICALLY_VERIFIED` | Modulation structure, exact spectra, two-ray, coherence time, noise relations, budget arithmetic |
 | `SIMULATION_VERIFIED` | Error rates, fading statistics, diversity, estimation, offsets, gain control |
-| `REFERENCE_VERIFIED` | P.525, P.526, P.530, P.2040, TR 38.901 formulas; GMSK bandwidth |
-| `NOT_VALIDATED` | Hata coefficients against the original paper; tunnel break distance; cell-change model with shadowing; carriage scenarios; all invented profiles |
+| `REFERENCE_VERIFIED` | P.525, P.526, P.530, P.2040, TR 38.901 formulas; Hata formula as printed in TR 43.030; GMSK bandwidth |
+| `NOT_VALIDATED` | Tunnel break distance; cell-change model with shadowing; carriage scenarios; all invented profiles |
 | `HARDWARE_NOT_TESTED` | Everything |
 
 **A simulation that matches its theory proves consistent implementation of that theory. It does not establish the performance of any real radio, train or line.**

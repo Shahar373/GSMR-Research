@@ -10,11 +10,12 @@
 | P.372-18 (09/2026) | ITU-R, Radio noise | Reference temperature; man-made noise and its frequency range | Noise |
 | P.525-5 (11/2024) | ITU-R, Calculation of free-space attenuation | Eq. (6) | Free space |
 | P.526-16 (11/2025) | ITU-R, Propagation by diffraction | Eqs. (26), (30), (31); clearance | Knife edge |
+| P.529-3 (10/1999, superseded) | ITU-R, Prediction methods for the terrestrial land mobile service | Eq. (1) and its ranges | Hata frequency limit |
 | P.530-19 (09/2025) | ITU-R, Terrestrial line-of-sight systems | Fresnel radius, clearance | Fresnel zones |
 | P.1057-7 (08/2022) | ITU-R, Probability distributions | Rayleigh, Nakagami-Rice, Nakagami-m, log-normal | Fading |
 | P.1407-8 (09/2021) | ITU-R, Multipath propagation and its characteristics | Delay spread, correlation bandwidth and time, crossings | Multipath |
 | P.1411-13 (09/2025) | ITU-R, Short-range outdoor propagation | §9.1, Tables 35 and 36 | High-speed-train statistics |
-| P.1546-6 (08/2019) | ITU-R, Point-to-area predictions | Scope and range | Comparison |
+| P.1546-6 (08/2019) | ITU-R, Point-to-area predictions | Scope and range; Annex 8, eq. (49) | Comparison; Hata formula |
 | P.2040-4 (09/2025) | ITU-R, Building materials and structures | §2.2.3, eqs. (45)–(50), Table 1, Table 3 | Tunnel, wall constants |
 | P.2109-2 (08/2023) | ITU-R, Building entry loss | Scope | Why it does not apply to trains |
 | SM.328-12 (09/2025) | ITU-R, Spectra and bandwidth of emissions | Occupied bandwidth; Table 10 | Bandwidth check |
@@ -22,6 +23,7 @@
 | TS 45.005 v17.0.0 | 3GPP / ETSI TS 145 005, Radio transmission and reception | Annex C; reference interference ratios | Profiles, context |
 | TS 36.104 v17.6.0 | 3GPP / ETSI TS 136 104, LTE base station | Annex B.3 | High-speed Doppler profile |
 | TR 25.943 v17.0.0 | 3GPP / ETSI TR 125 943, Deployment aspects | Channel models | Profile families |
+| TR 43.030 v17.0.0 | 3GPP / ETSI TR 143 030, Radio network planning aspects | Clauses 3.4.1, 3.4.2; Annex B.1, B.2 | Hata and COST 231-Hata formulas and ranges |
 | TR 38.901 v17.0.0 | 3GPP / ETSI TR 138 901, Channel model 0.5–100 GHz | Table 7.4.1-1, 7.4.2, 7.5 (RMa) | Rural macro |
 
 ITU texts: `https://www.itu.int/rec/`. ETSI texts: `https://www.etsi.org/deliver/`.
@@ -45,8 +47,8 @@ ITU texts: `https://www.itu.int/rec/`. ETSI texts: `https://www.etsi.org/deliver
 
 | Reference | Why it matters | How it is used |
 |---|---|---|
-| M. Hata 1980, IEEE Trans. Veh. Technol. VT-29(3), 317–325 | Original formula | Coefficients from secondary sources, `NOT_VALIDATED` |
-| COST 231 final report | Extension to 1500–2000 MHz | Range only; not implemented |
+| M. Hata 1980, IEEE Trans. Veh. Technol. VT-29(3), 317–325 | Original formula | Formula checked against the reprints in TR 43.030 and P.1546-6 |
+| COST 231 final report | Extension to 1500–2000 MHz | Range taken from TR 43.030; not implemented |
 | COST 207 final report | Origin of the GSM profiles | Named only |
 | A. Emslie, R. Lagace, P. Strong 1975, IEEE Trans. Antennas Propag. 23(2), 192–205 | Origin of the waveguide theory | Replaced by P.2040-4 and Zhou et al. |
 | R. He et al. 2011, IEEE AWPL 10, 808–812 | Viaduct K-factor and path-loss fit, 930 MHz | Two values from the abstract, marked |

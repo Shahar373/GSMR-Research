@@ -185,3 +185,21 @@ def test_cpm_distance_references():
 def test_invalid_inputs(call):
     with pytest.raises(ValueError):
         call()
+
+
+def occupied_bandwidth_of_sampled_msk(samples_per_symbol, symbols=2**16, segment=4096):
+    """Occupied bandwidth times T at 90, 95, 99 and 99.8 %, from a plain periodogram without library code."""
+    data = np.random.default_rng(328).choice([-1, 1], symbols)
+    start = np.concatenate([[0], np.cumsum(data)[:-1]])
+    phase = np.pi / 2 * (start[:, None] + data[:, None] * np.arange(samples_per_symbol) / samples_per_symbol).ravel()
+    x = np.exp(1j * phase)
+    power = (np.abs(np.fft.fft(x[: x.size // segment * segment].reshape(-1, segment) * np.hanning(segment))) ** 2).mean(0)
+    f = np.abs(np.fft.fftfreq(segment, 1 / samples_per_symbol))
+    order = np.argsort(f)
+    return 2 * np.interp([0.9, 0.95, 0.99, 0.998], np.cumsum(power[order]) / power.sum(), f[order])
+
+
+def test_sm328_msk_row_is_reproduced_by_undersampling():
+    """Four samples per symbol give the MSK row of SM.328-12, Table 10; dense sampling gives the closed form."""
+    assert occupied_bandwidth_of_sampled_msk(4) == pytest.approx([0.80, 0.94, 1.28, 2.81], abs=0.03)
+    assert occupied_bandwidth_of_sampled_msk(64) == pytest.approx([0.777, 0.911, 1.182, 2.067], abs=0.03)

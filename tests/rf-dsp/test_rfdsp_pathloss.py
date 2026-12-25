@@ -94,6 +94,23 @@ def test_hata_hand_calculation():
     assert u > s > o
 
 
+@pytest.mark.parametrize("h_base,environment,at_1km,per_decade", [(100, "open", 90.7, 31.8), (50, "urban", 123.3, 33.7)])
+def test_hata_matches_results_printed_by_3gpp(h_base, environment, at_1km, per_decade):
+    """TR 43.030, table for GSM 900 in clause 3.4.1; the second slope is printed truncated (33.77)."""
+    one, ten = (pl.okumura_hata_db(d, 900, h_base, 1.5, environment) for d in (1, 10))
+    assert one == pytest.approx(at_1km, abs=0.05)
+    assert ten - one == pytest.approx(per_decade, abs=0.08)
+
+
+def test_hata_matches_the_itu_field_strength_form():
+    """P.1546-6, eq. (49), converted to loss with eq. (40); its constants are rounded to 0.1 dB."""
+    d, f, hb, hm = np.meshgrid([1, 5, 20], [150, 900, 1500], [30, 200], [1, 10])
+    lf = np.log10(f)
+    e = (69.82 - 6.16 * lf + 13.82 * np.log10(hb) + (1.1 * lf - 0.7) * hm - (1.56 * lf - 0.8)
+         - (44.9 - 6.55 * np.log10(hb)) * np.log10(d))
+    assert pl.okumura_hata_db(d, f, hb, hm) == pytest.approx(139.3 - e + 20 * lf, abs=0.1)
+
+
 @pytest.mark.parametrize("args", [(0.5, 900, 30, 1.5), (25, 900, 30, 1.5), (5, 1800, 30, 1.5),
                                   (5, 900, 20, 1.5), (5, 900, 30, 0.5)])
 def test_hata_refuses_extrapolation(args):

@@ -17,6 +17,7 @@ Theory, models and a reproducible synthetic laboratory for railway mobile radio.
 | [08 Laboratory and validation](08-laboratory-and-validation.md) | How to run it, what was tested, sample counts and confidence intervals |
 | [09 Handoff](09-handoff.md) | For the integration session |
 | [10 Limitations and future experiments](10-limitations-and-future-work.md) | What this work does not show, and what to do next |
+| [11 Scientific quality review](11-scientific-quality-review.md) | Seven critical points rechecked, with what is still unresolved |
 
 Related: [source catalog](../../research/rf-dsp/source-catalog.md), [discrepancies](../../research/rf-dsp/discrepancies.md), [research status](../../research/rf-dsp/research-status.md), [requirements](../../requirements/rf-dsp/requirements.md), [laboratory code](../../simulations/rf-dsp/README.md).
 
@@ -38,4 +39,4 @@ Laboratory results also carry one of `ANALYTICALLY_VERIFIED`, `SIMULATION_VERIFI
 3. **"Coherence time" is not one number.** Common definitions differ by a factor of 5.6, almost as much as the difference between 80 and 400 km/h. State the definition. [04](04-high-speed-mobility.md)
 4. **Speed hurts slow signalling more than fast signalling.** The irreducible error floor from Doppler falls roughly with the square of the symbol rate: at 400 km/h and 1 GHz it is 11 % at 2.4 ksym/s and 0.007 % at 100 ksym/s. [04](04-high-speed-mobility.md)
 5. **Deep fades, not average level, set the margin.** In Rayleigh fading 0.1 % error rate needs 24 dB mean Eb/N0 against 6.8 dB without fading. A second antenna recovers more than half of that gap. [05](05-receiver-performance.md)
-6. **Published numbers deserve checking.** Two widely cited values did not survive it: the MSK row of a current ITU-R table, and the constant 0.68 in the standard GMSK error formula. [Discrepancies](../../research/rf-dsp/discrepancies.md)
+6. **Published numbers deserve checking.** The MSK row of a current ITU-R table is too high, most likely because of undersampling. The constant 0.68 in the common GMSK error formula is a fit to one piece of hardware, not theory. [Discrepancies](../../research/rf-dsp/discrepancies.md)

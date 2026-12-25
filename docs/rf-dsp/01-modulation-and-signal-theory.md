@@ -30,8 +30,8 @@ $$x(t) = \sum_k a_k\,p(t-kT)$$
 with complex symbols a_k from a constellation and a transmit pulse p. Three facts matter for mobile use:
 
 - **Spectrum follows the pulse.** With independent, zero-mean symbols the PSD is \|P(f)\|²·E\|a\|²/T. **(textbook)** The constellation does not change the shape.
-- **Pulse shaping creates envelope variation.** A root-raised-cosine pulse with roll-off α confines the signal to (1+α)/T, but the overlapping pulses make the envelope swing. For QPSK with α = 0.35 the laboratory measured 3.70 dB peak-to-average power ratio over 400 symbols, and the envelope passes within 0.4 % of zero.
-- **π/4-DQPSK avoids the origin.** Consecutive symbols differ by ±45° or ±135°, never 180°. The measured peak-to-average ratio is 3.01 dB and the envelope stays above 16 % of its rms value. It can also be detected from phase differences without a carrier reference. The cost is 2.4 dB at an error rate of 10⁻³.
+- **Pulse shaping creates envelope variation.** A root-raised-cosine pulse with roll-off α confines the signal to (1+α)/T, but the overlapping pulses make the envelope swing. For QPSK with α = 0.35 a simulation of 400 symbols gave 3.70 dB peak-to-average power ratio, and the envelope passes within 0.4 % of zero.
+- **π/4-DQPSK avoids the origin.** Consecutive symbols differ by ±45° or ±135°, never 180°. The simulated peak-to-average ratio is 3.01 dB and the envelope stays above 16 % of its rms value. It can also be detected from phase differences without a carrier reference. The cost is 2.4 dB at an error rate of 10⁻³.
 
 Finite records understate the true peak of filtered signals; treat both ratios as sample values.
 
@@ -92,7 +92,7 @@ $$g(t)=\frac{1}{2T}\left[Q\!\left(k\frac{t-T/2}{T}\right)-Q\!\left(k\frac{t+T/2}
 | 0.2 | 0.787 | −74.4 dB | 1.16 dB |
 | 0.15 | 0.698 | −90.1 dB | 1.88 dB |
 
-Bandwidth and leakage come from the exact spectrum, without simulation noise; the distance loss is −10 log₁₀(d²min/2) under ideal maximum-likelihood sequence detection. The bandwidths agree with [Murota & Hirade 1981, Table I] within 0.01 and with the GMSK rows of [SM.328-12, Table 10] within 0.01.
+Bandwidth and leakage come from the exact spectrum, without simulation noise; the distance loss is −10 log₁₀(d²min/2) under ideal maximum-likelihood sequence detection. The bandwidths agree with [Murota & Hirade 1981, Table I] within 0.01 and with the GMSK rows of [SM.328-12, Table 10] within 0.01. The MSK row of that table is higher than theory; the likely cause is explained in the [quality review](11-scientific-quality-review.md#1-msk-occupied-bandwidth).
 
 ![Spectra](../../simulations/rf-dsp/figures/png/fig05_spectral_comparison.png)
 
@@ -108,7 +108,7 @@ $$P_b \approx Q\!\left(\sqrt{d^2_{min}\,E_b/N_0}\right),\qquad d^2_{min}=1.787 \
 
 where d² is squared Euclidean distance divided by 2Eb and antipodal signalling has 2. **(derived, [06.4](06-derivations.md#64-cpm-distance-and-union-bound))** The simulated Viterbi detector reaches 4.84·10⁻⁴ at 8 dB against a union bound of 4.74·10⁻⁴.
 
-> **A common misquotation.** Many texts give P_b = Q(√(2·0.68·Eb/N0)) as "the" GMSK error rate. In [Murota & Hirade 1981] 0.68 is a fit to *measured* error rates of their coherent hardware at BT = 0.25, with 0.85 for the same hardware sending MSK. It contains implementation loss. The ideal factor at BT = 0.25 is d²/2 = 0.84. The two differ by 0.9 dB.
+> **A common misquotation.** Many texts give P_b = Q(√(2·0.68·Eb/N0)) as "the" GMSK error rate. In [Murota & Hirade 1981] 0.68 is a fit to *measured* error rates of their coherent hardware at BT = 0.25 (16 kbit/s, Gaussian receive filter with B_iT ≈ 0.63), with 0.85 for the same hardware sending MSK. It contains implementation loss. The ideal factor at BT = 0.25 is d²/2 = 0.84. The two differ by 0.9 dB. The paper gives no measured factor for BT = 0.3.
 
 ## 1.6 Occupied bandwidth and spectral efficiency
 

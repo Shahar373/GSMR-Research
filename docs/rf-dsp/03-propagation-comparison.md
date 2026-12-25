@@ -11,12 +11,12 @@
 | Free space [P.525-5] | any | far field | f, d | yes | reference only | everything else | implemented, `REFERENCE_VERIFIED` |
 | Two-ray | roughness ≪ λ | below radio horizon | heights, ground | yes | no | other echoes, uneven deck | implemented, `ANALYTICALLY_VERIFIED` |
 | Log-distance | as fitted | as fitted | n, L(d₀) | if fitted there | fits for viaduct and cutting exist, see [3.2](#railway-fits-at-930-mhz) | n and L(d₀) moved to another line | implemented, `ANALYTICALLY_VERIFIED` |
-| Okumura-Hata | 150–1500 MHz | 1–20 km | f, d, heights, class | yes | **no** | choice of class: 29 dB | implemented, `NOT_VALIDATED` against original |
+| Okumura-Hata | 150 MHz to 1000–2000 MHz, [sources differ](02-propagation-models.md#25-okumura-hata) | 1–20 km | f, d, heights, class | yes | **no** | choice of class: 29 dB | implemented, `REFERENCE_VERIFIED` against [TR 43.030] |
 | COST 231-Hata | 1500–2000 MHz | 1–20 km | as Hata | **no** | no | frequency range | not implemented on purpose |
 | 38.901 RMa LOS | 0.5–30 GHz | 10 m–10 km | f, d, heights | yes | no | LOS state | implemented, `REFERENCE_VERIFIED` |
 | P.1546-6 | 30–4000 MHz | 1–1000 km | f, d, height, % time, % location | yes | no | terrain | described only |
 | P.1411-13 | 300 MHz–300 GHz | below 1 km | street geometry | yes | §9.1 gives train *statistics* from 1.89 GHz up | geometry | statistics cited |
-| Tunnel waveguide [P.2040-4] | 200 MHz–12 GHz checked | beyond the near zone | section, wall, roughness, tilt | yes | empty corridor only | train, curves | implemented, `REFERENCE_VERIFIED` |
+| Tunnel waveguide [P.2040-4] | 200 MHz–12 GHz checked | beyond the near zone | section, wall, roughness, tilt | yes | no: checked in one empty pedestrian corridor | train, curves | implemented, `REFERENCE_VERIFIED` |
 | Knife-edge [P.526-16] | any | d ≫ λ | profile | yes | generic | rounded or multiple edges | implemented, `REFERENCE_VERIFIED` |
 
 ### Fluctuation
@@ -68,7 +68,18 @@ The table has no 930 MHz row for open flat line, station or tunnel.
 | A taken at d₀ = 100 m | 119.5 dB |
 | Free space | 97.8 dB |
 
-Only the second reading is physically plausible. The 73 dB difference shows why an exponent is useless without its reference distance. Obtain the original papers before using any row.
+Only the second reading is physically plausible. The 73 dB difference shows why an exponent is useless without its reference distance.
+
+How sure is the reference distance? It was inferred here; no original paper that states it could be opened.
+
+| Rows | Intercept | Implied reference at 930 MHz | Confidence |
+|---|---|---|---|
+| [56], [73] | 71.83 dB | 100 m | Strong inference: free space at 100 m is 71.82 dB |
+| [60], [62], [74] | 85.5 dB | 483 m | Weak: not a round distance. Free space at 500 m is 85.8 dB. It may be a fitted constant |
+| [61] | 20 log(4πd₀/λ) | d₀ is explicit, 200 m or more | The distance term must then be d/d₀ |
+| [69] | function of viaduct height | none needed | Metres are self-consistent: both branches meet near 410 m. Loss falls with distance before that point, so antenna effects are probably included |
+
+Obtain the original papers before using any row.
 
 ## 3.3 Railway environments
 
