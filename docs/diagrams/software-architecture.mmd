@@ -1,0 +1,16 @@
+flowchart TB
+    STD["Standards data<br/>catalog, requirements"] --> CORE
+    subgraph LIB["Library, no user interface"]
+        GEN["Scenario generator<br/>fictional trains, cells, groups"]
+        CORE["Protocol model<br/>message definitions, state machines"]
+        PHY["Radio theory models<br/>timing, GMSK, coding, fading"]
+        NET["Synthetic network<br/>discrete-event simulation"]
+        TRACE["Event trace<br/>documented JSON format"]
+        GEN --> NET
+        CORE --> NET
+        PHY --> NET
+        NET --> TRACE
+    end
+    TRACE --> CHECK["Conformance checks<br/>by requirement ID"]
+    TRACE --> VIEW["Viewer<br/>timelines, sequence charts, layers"]
+    CHECK --> REPORT["Validation report"]

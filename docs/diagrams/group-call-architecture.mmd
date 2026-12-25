@@ -1,0 +1,13 @@
+flowchart LR
+    T["Talker<br/>uplink granted"] --> C1["Cell 1<br/>one shared channel"]
+    C1 --> B1["BSC 1"] --> A["Anchor MSC<br/>conference bridge<br/>uplink control"]
+    G["GCR"] --- A
+    D["Dispatcher<br/>own duplex link"] <--> A
+    A --> B1
+    A --> R["Relay MSC"]
+    R --> B2["BSC 2"]
+    B2 --> C2["Cell 2<br/>shared channel"]
+    B2 --> C3["Cell 3<br/>shared channel"]
+    C1 --> L1["Listeners"]
+    C2 --> L2["Listeners"]
+    C3 --> L3["Listeners"]

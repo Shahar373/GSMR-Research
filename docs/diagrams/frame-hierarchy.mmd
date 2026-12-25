@@ -1,0 +1,8 @@
+flowchart TB
+    H["Hyperframe<br/>2048 superframes, 3 h 28 min 53.76 s"] --> S["Superframe<br/>1326 frames, 6.12 s"]
+    S --> M26["26-multiframe<br/>120 ms, traffic and SACCH"]
+    S --> M51["51-multiframe<br/>235.4 ms, control channels"]
+    M26 --> F["TDMA frame<br/>8 slots, 4.615 ms"]
+    M51 --> F
+    F --> T["Time slot<br/>156.25 symbols, 576.9 µs"]
+    T --> B["Burst<br/>normal, access, synchronisation,<br/>frequency correction, dummy"]

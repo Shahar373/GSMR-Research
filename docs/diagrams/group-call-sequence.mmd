@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant O as Originator
+    participant N as BSS
+    participant A as Anchor MSC and GCR
+    participant L as Listeners
+    participant D as Dispatcher
+    O->>N: Request channel, call set-up with group ID
+    N->>A: Set-up
+    A->>A: Look up area, cells, priority, dispatchers
+    A->>N: Set up one channel in each cell
+    N-->>L: Notification with channel description, repeated
+    A->>D: Call dispatcher on a normal line
+    L->>L: Tune to the group channel, receive only
+    O->>N: Release uplink
+    N-->>L: Uplink free
+    L->>N: Uplink request on the group channel
+    N->>A: Uplink request
+    A-->>N: Uplink granted to one talker
+    Note over A,L: Ends by originator, entitled dispatcher or inactivity

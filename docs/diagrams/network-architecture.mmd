@@ -1,0 +1,47 @@
+flowchart LR
+    subgraph ONB["On board and in the field"]
+        CAB["Cab radio"]
+        EDOR["EDOR"]
+        EVC["ETCS on-board"]
+        HH["Handhelds: GPR, OPR, shunting"]
+        EVC --- EDOR
+    end
+    subgraph RAN["Base station subsystem"]
+        BTS["BTS"]
+        BSC["BSC"]
+        PCU["PCU"]
+        BTS -->|Abis| BSC
+        BSC --- PCU
+    end
+    subgraph CORE["Core network"]
+        MSC["MSC / VLR<br/>or MSC server + CS-MGW"]
+        GCR["GCR"]
+        HLR["HLR / AuC"]
+        EIR["EIR"]
+        IN["Addressing functions<br/>functional and location dependent"]
+        SGSN["SGSN"]
+        GGSN["GGSN"]
+        DNS["DNS"]
+        MSC --- GCR
+        MSC --- HLR
+        MSC --- EIR
+        MSC --- IN
+        SGSN --- HLR
+        SGSN --- GGSN
+        GGSN --- DNS
+    end
+    subgraph FIXED["Railway fixed side"]
+        DISP["Dispatcher terminals"]
+        RBC["RBC"]
+        REC["Voice recorder"]
+    end
+    CAB -->|Um| BTS
+    EDOR -->|Um| BTS
+    HH -->|Um| BTS
+    BSC -->|A| MSC
+    PCU -->|Gb| SGSN
+    MSC -->|ISDN or SIP| DISP
+    MSC -->|circuit data| RBC
+    GGSN -->|IP| RBC
+    DISP --- REC
+    MSC --- OTHER["Other GSM-R networks,<br/>public networks"]

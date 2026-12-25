@@ -1,0 +1,8 @@
+flowchart LR
+    U["User or signalling bits"] --> P["Parity<br/>error detection"]
+    P --> T["Tail bits"]
+    T --> C["Convolutional code<br/>error correction"]
+    C --> X["Puncturing<br/>where needed"]
+    X --> I["Interleaving<br/>4, 8 or 22 bursts"]
+    I --> B["Burst formatting<br/>stealing flags"]
+    B --> M["GMSK"]

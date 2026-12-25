@@ -1,0 +1,13 @@
+flowchart LR
+    P0["0 Foundation"] --> P1["1 Architecture"]
+    P0 --> P2["2 Radio"]
+    P2 --> P3["3 Logical channels"] --> P4["4 Data link"] --> P5["5 Layer 3"]
+    P1 --> P6["6 Railway services"]
+    P5 --> P6
+    P1 --> P7["7 Data and ETCS"]
+    P2 --> P7
+    P6 --> P8["8 Security architecture"]
+    P7 --> P8
+    P5 --> P9["9 Synthetic laboratory"]
+    P6 --> P9
+    P9 --> P10["10 Validation"] --> P11["11 Application"]

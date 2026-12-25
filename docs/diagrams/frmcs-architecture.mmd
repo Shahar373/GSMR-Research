@@ -1,0 +1,21 @@
+flowchart TB
+    subgraph ONB["On board"]
+        A1["Applications<br/>ETCS, voice, ATO"] -->|OBAPP| GW1["FRMCS on-board gateway"]
+    end
+    subgraph SVC["Service stratum"]
+        MCX["Mission critical services<br/>voice, data, group management"]
+    end
+    subgraph TRN["Transport stratum"]
+        G5["5G system<br/>bands n100 and n101"]
+        OTHER["Other access networks"]
+    end
+    subgraph TS["Trackside"]
+        GW2["FRMCS trackside gateway"] -->|TSAPP| A2["Applications<br/>RBC, dispatcher"]
+    end
+    GW1 --> G5
+    GW1 --> OTHER
+    G5 --> GW2
+    OTHER --> GW2
+    GW1 -.-> MCX
+    GW2 -.-> MCX
+    MCX -.->|IWF| GSMR["GSM-R network"]

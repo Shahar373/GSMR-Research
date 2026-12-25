@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph TRAIN["Train"]
+        APP1["ETCS on-board<br/>application"] --- SFM1["EuroRadio<br/>safety layer"] --- CFM1["EuroRadio<br/>communication layer"] --- MT["EDOR<br/>mobile terminations"]
+    end
+    subgraph NET["GSM-R: not trusted for safety"]
+        CS["Circuit mode<br/>BTS, BSC, MSC"]
+        PS["Packet mode<br/>BTS, PCU, SGSN, GGSN"]
+    end
+    subgraph TRACK["Trackside"]
+        CFM2["EuroRadio<br/>communication layer"] --- SFM2["EuroRadio<br/>safety layer"] --- APP2["RBC<br/>application"]
+    end
+    MT --> CS --> CFM2
+    MT --> PS --> CFM2
+    SFM1 -. "end-to-end safety protection" .- SFM2
