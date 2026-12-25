@@ -8,7 +8,7 @@ import threading
 import time
 
 import pytest
-from conftest import wait_for
+from rf_bench import wait_for
 
 from gsmr_rf.api import AnalysisConfig, ReceiverConfig, RfError, Severity, Source, State
 from gsmr_rf.sources import sdrplay, sdrplay_api

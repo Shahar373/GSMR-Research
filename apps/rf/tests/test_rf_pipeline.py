@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from conftest import APP
+from rf_bench import APP
 
 from gsmr_rf import api, texts
 from gsmr_rf.api import AnalysisConfig, Notification, ReceiverConfig, RfError, Severity, Source, State
