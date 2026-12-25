@@ -14,6 +14,7 @@ OpenBLAS (in NumPy)     BSD-3-Clause                             https://github.
 PyQtGraph               MIT                                      https://github.com/pyqtgraph/pyqtgraph
 colorama                BSD-3-Clause                             https://github.com/tartley/colorama
 SQLite (in Python)      Public domain                            https://www.sqlite.org/
+OpenSSL (in Python)     Apache-2.0, used for checksums only      https://github.com/openssl/openssl
 PyInstaller bootloader  GPL-2.0-or-later with an exception that  https://github.com/pyinstaller/pyinstaller
                         allows applications under any licence
 Microsoft Visual C++    Microsoft redistributable terms          Files supplied with Python and Qt

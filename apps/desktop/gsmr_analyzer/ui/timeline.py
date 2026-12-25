@@ -11,7 +11,7 @@ from ..core.catalogue import LAYERS
 from ..core.events import format_time, parse_time
 from . import theme
 from .lang import tr
-from .session import LIVE, REPLAY, RUNNING, SPEEDS, Session
+from .session import RUNNING, SPEEDS, Session
 
 LIVE_WINDOW_MS = 60_000
 
@@ -65,7 +65,7 @@ class Lanes(QWidget):
         self._size -= n
 
     def window(self) -> tuple[float, float]:
-        if self.session.mode == REPLAY:
+        if not self.session.live:
             first, last = self.session.span
             return first, max(last, first + 1000)
         end = max(self.session.t_ms, LIVE_WINDOW_MS)
@@ -104,7 +104,7 @@ class Lanes(QWidget):
                     painter.fillRect(QRectF(self.MARGIN + k * width / bins, y + height - 2 - h, max(1.0, width / bins - 1), h), QColor(colour))
         painter.setPen(QColor(theme.STATUS["WARNING"]))
         x = self._x(self.session.t_ms)
-        if self.session.mode == REPLAY:
+        if not self.session.live:
             painter.drawLine(round(x), 0, round(x), self.height() - self.RULER)
         event = self.session.current
         if event is not None and start <= event.t_ms <= end:
@@ -136,7 +136,7 @@ class Lanes(QWidget):
 
     def _go(self, x):
         t = self.time_at(x)
-        if self.session.mode == REPLAY:
+        if not self.session.live:
             self.session.seek(t)
         elif self._size:
             i = int(np.clip(np.searchsorted(self._t[: self._size], t), 0, self._size - 1))
@@ -206,7 +206,7 @@ class ReplayBar(QWidget):
         self._time(self.session.t_ms)
 
     def _time(self, t):
-        if self.session.mode != REPLAY:
+        if self.session.live:
             return
         self._quiet = True
         self.slider.setValue(int(t))
@@ -241,5 +241,5 @@ class TimelinePanel(QWidget):
         self._mode()
 
     def _mode(self):
-        self.bar.setVisible(self.session.mode != LIVE)
+        self.bar.setVisible(not self.session.live)
         self.bar.load()

@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from gsmr_analyzer import i18n
+from gsmr_analyzer.sources.base import Link, Mode, Origin
 from gsmr_analyzer.core import wire
 from gsmr_analyzer.core.catalogue import CODES, LAYERS, MESSAGES, STATUSES
 from gsmr_analyzer.core.engine import Simulation
@@ -247,6 +248,10 @@ def test_every_key_used_in_the_code_exists():
             assert key in known, f"{path.name}: {key}"
     for m in MESSAGES:
         assert {f"msg.{m}.d", f"msg.{m}.e", f"msg.{m}.p"} <= known
+    reasons = {m for path in PACKAGE.rglob("*.py") for m in re.findall(r"Source(?:Lost|Unavailable|Ended)\(\"([A-Z_]+)\"", path.read_text("utf-8"))}
+    assert len(reasons) >= 9 and {f"link.reason.{r}" for r in reasons | {"ERROR", "LAB_CHANGED"}} <= known
+    assert {f"link.{k}" for k in Link} | {f"origin.{k}" for k in Origin} | {f"mode.{k}" for k in Mode} <= known
+    assert {f"mode.{k}.d" for k in Mode} | {f"badge.{o}" for o in set(Origin) - {"IMPORTED"}} <= known
     assert {f"scenario.{s}" for s in SCENARIOS} | {f"status.{s}" for s in STATUSES} <= known
     assert LAYERS
 
@@ -283,7 +288,8 @@ def test_application_has_no_network_radio_or_process_code():
 
 def test_core_and_storage_model_do_not_need_qt():
     code = ("import sys; import gsmr_analyzer.core.engine, gsmr_analyzer.core.export, gsmr_analyzer.core.stats, gsmr_analyzer.i18n,"
-            " gsmr_analyzer.storage.store; sys.exit(any(m.startswith('PySide6') for m in sys.modules))")  # fmt: skip
+            " gsmr_analyzer.storage.store, gsmr_analyzer.sources.runner, gsmr_analyzer.sources.replay, gsmr_analyzer.sources.producer,"
+            " gsmr_analyzer.sources.rf, gsmr_analyzer.sources.simulation; sys.exit(any(m.startswith('PySide6') for m in sys.modules))")  # fmt: skip
     assert subprocess.run([sys.executable, "-c", code], cwd=APP).returncode == 0
 
 

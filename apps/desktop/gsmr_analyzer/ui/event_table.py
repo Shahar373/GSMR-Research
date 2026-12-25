@@ -17,15 +17,18 @@ from . import theme
 from .lang import tr
 from .session import Session
 
-COLUMNS = ("mark", "time", "id", "direction", "layer", "category", "message", "endpoint", "status", "description")
-WIDTHS = (28, 94, 88, 54, 66, 98, 154, 114, 78, 60)
-TECHNICAL = {"time", "id", "direction", "layer", "message", "endpoint"}  # always left to right
+COLUMNS = ("mark", "time", "origin", "id", "direction", "layer", "category", "message", "endpoint", "status", "description")
+WIDTHS = (28, 96, 104, 90, 50, 62, 92, 146, 98, 78, 60)
+TECHNICAL = {"time", "origin", "id", "direction", "layer", "message", "endpoint"}  # always left to right
 SLICE_S = 0.008
 LEFT = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignAbsolute | Qt.AlignmentFlag.AlignVCenter
 START = Qt.AlignmentFlag.AlignLeading | Qt.AlignmentFlag.AlignVCenter
 
 
-def cell_text(event: Event, column: str, marks: dict) -> str:
+def cell_text(event: Event, column: str, marks: dict, provenance: str = "") -> str:
+    """``provenance`` replaces the origin of the event, for a replay."""
+    if column == "origin":
+        return provenance or event.origin
     if column == "time":
         return format_time(event.t_ms)
     if column == "id":
@@ -60,8 +63,8 @@ class Filter:
     def active(self) -> bool:
         return bool(self.search or self.direction or self.layer or self.status or self.marked or self.columns)
 
-    def predicate(self, marks: dict) -> Callable[[Event], bool]:
-        search, key = self.search.casefold(), f"search-{tr.code}"
+    def predicate(self, marks: dict, provenance: str = "") -> Callable[[Event], bool]:
+        search, key = self.search.casefold(), f"search-{tr.code}-{provenance}"
         columns = [(c, t.casefold()) for c, t in self.columns.items() if t]
 
         def accept(e: Event) -> bool:
@@ -72,10 +75,10 @@ class Filter:
             if search:
                 text = e.cache.get(key)
                 if text is None:
-                    text = e.cache[key] = "\n".join(cell_text(e, c, {}) for c in COLUMNS[1:]).casefold()
+                    text = e.cache[key] = "\n".join(cell_text(e, c, {}, provenance) for c in COLUMNS[1:]).casefold()
                 if search not in text and search not in marks.get(e.no, (False, ""))[1].casefold():
                     return False
-            return all(t in cell_text(e, c, marks).casefold() for c, t in columns)
+            return all(t in cell_text(e, c, marks, provenance).casefold() for c, t in columns)
 
         return accept
 
@@ -100,7 +103,7 @@ class EventModel(QAbstractTableModel):
         self._timer.timeout.connect(self._scan_slice)
         self._sorter = QTimer(self, interval=400, singleShot=True)
         self._sorter.timeout.connect(self._sort_rows)
-        self._brush = {k: QBrush(QColor(c)) for k, c in {**theme.DIRECTION, **theme.STATUS}.items()}
+        self._brush = {k: QBrush(QColor(c)) for k, c in {**theme.DIRECTION, **theme.STATUS, **theme.ORIGIN}.items()}
         self._mono = theme.mono_font()
         self._strong = QFont(theme.ui_font())
         self._strong.setBold(True)
@@ -109,6 +112,10 @@ class EventModel(QAbstractTableModel):
         session.trimmed.connect(self._trim)
         session.marks_changed.connect(self._mark)
         tr.changed.connect(self.refresh)
+
+    @property
+    def provenance(self) -> str:
+        return "" if self.session.live else self.session.origin
 
     # ---- Qt model interface
     def rowCount(self, parent=QModelIndex()):  # noqa: B008
@@ -128,13 +135,15 @@ class EventModel(QAbstractTableModel):
             return None
         event = self.rows[row]
         if role == Qt.ItemDataRole.DisplayRole:
-            text = cell_text(event, column, self.session.marks)
+            text = cell_text(event, column, self.session.marks, self.provenance)
             return tr.ltr(text) if column in TECHNICAL else text
         if role == Qt.ItemDataRole.ForegroundRole:
             if column == "direction":
                 return self._brush[event.direction]
             if column == "status":
                 return self._brush[event.status]
+            if column == "origin":
+                return self._brush[self.provenance or event.origin]
         elif role == Qt.ItemDataRole.FontRole:
             return self._mono if column in TECHNICAL else self._strong if column == "status" else None
         elif role == Qt.ItemDataRole.TextAlignmentRole:
@@ -146,7 +155,7 @@ class EventModel(QAbstractTableModel):
 
     def sort(self, column, order=Qt.SortOrder.AscendingOrder):
         self._sort = (column, order == Qt.SortOrder.DescendingOrder)
-        if column in (1, 2) and not self._sort[1]:
+        if COLUMNS[column] in ("time", "id") and not self._sort[1]:
             self._sort = (-1, False)
         self._sort_rows()
 
@@ -159,7 +168,7 @@ class EventModel(QAbstractTableModel):
             return tr.describe
         if column == "status":
             return lambda e: STATUSES.index(e.status)
-        return lambda e: cell_text(e, column, marks)
+        return lambda e: cell_text(e, column, marks, self.provenance)
 
     def _sort_rows(self):
         if self._scan is not None:
@@ -183,7 +192,7 @@ class EventModel(QAbstractTableModel):
         """Apply the filter to all events, in slices. The old rows stay visible until the result is complete."""
         self.headerDataChanged.emit(Qt.Orientation.Horizontal, 0, len(COLUMNS) - 1)
         last = self.frozen_at if self.frozen else 1 << 62
-        self._scan = (iter(list(self.session.events)), [], self.filter.predicate(self.session.marks), self.cleared_at, last)
+        self._scan = (iter(list(self.session.events)), [], self.filter.predicate(self.session.marks, self.provenance), self.cleared_at, last)
         self.busy_changed.emit(True)
         self._timer.start()
         self._scan_slice()
@@ -237,7 +246,7 @@ class EventModel(QAbstractTableModel):
         if self.frozen:
             self.count_changed.emit()
             return
-        accept = self.filter.predicate(self.session.marks)
+        accept = self.filter.predicate(self.session.marks, self.provenance)
         new = [e for e in batch if accept(e)] if self.filter.active() else batch
         if self._scan is not None:  # the scan works on a copy that ends before this batch
             self._scan = (_chain(self._scan[0], batch), *self._scan[1:])
@@ -491,7 +500,7 @@ class EventPanel(QWidget):
 
     # ---- scrolling and selection
     def _scroll(self, *_):
-        if self.buttons["scroll"].isChecked() and self.session.mode == "LIVE":
+        if self.buttons["scroll"].isChecked() and self.session.live:
             self.view.scrollToBottom()
 
     def _after_reset(self):
@@ -509,7 +518,7 @@ class EventPanel(QWidget):
     def _current(self, index, _previous):
         if index.isValid() and not self._following and not self.model.trimming:
             event = self.model.rows[index.row()]
-            if self.session.mode == "REPLAY" and self.session.state != "RUNNING":
+            if not self.session.live and self.session.state != "RUNNING":
                 self.session.select(event)
                 self.session.seek_to(event)
             else:
@@ -530,7 +539,7 @@ class EventPanel(QWidget):
         target = self.model.index(row, 1)
         flags = QItemSelectionModel.SelectionFlag.ClearAndSelect | QItemSelectionModel.SelectionFlag.Rows
         self.view.selectionModel().setCurrentIndex(target, flags)
-        if self.session.mode == "REPLAY" or not self.buttons["scroll"].isChecked():
+        if not self.session.live or not self.buttons["scroll"].isChecked():
             self.view.scrollTo(target)
         self._following = False
 
@@ -562,7 +571,7 @@ class EventPanel(QWidget):
     # ---- actions
     def copy(self):
         lines = ["\t".join(tr(f"column.{c}") for c in COLUMNS[1:])]
-        lines += ["\t".join(cell_text(e, c, self.session.marks) for c in COLUMNS[1:]) for e in self.selected_events()]
+        lines += ["\t".join(cell_text(e, c, self.session.marks, self.model.provenance) for c in COLUMNS[1:]) for e in self.selected_events()]
         QGuiApplication.clipboard().setText("\n".join(lines))
 
     def toggle_bookmark(self):

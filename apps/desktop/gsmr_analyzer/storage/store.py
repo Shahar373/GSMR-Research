@@ -59,8 +59,20 @@ CREATE TABLE marks (
 ) WITHOUT ROWID;
 """
 
+# Provenance. Measurements have no table: spectra of radio hardware are never stored.
+SCHEMA_V2 = """
+ALTER TABLE experiments ADD COLUMN origin TEXT NOT NULL DEFAULT 'SIMULATED' CHECK (origin IN ('SIMULATED', 'LAB_GENERATED'));
+ALTER TABLE experiments ADD COLUMN declaration TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE events ADD COLUMN origin TEXT NOT NULL DEFAULT 'SIMULATED' CHECK (origin IN ('SIMULATED', 'LAB_GENERATED'));
+ALTER TABLE events ADD COLUMN source TEXT NOT NULL DEFAULT 'simulation';
+ALTER TABLE events ADD COLUMN utc_us INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE events ADD COLUMN container TEXT NOT NULL DEFAULT 'DEMO-TLV';
+"""
+
 # Migration n (counted from 1) brings the schema from version n - 1 to n. Never change a released entry; append.
-MIGRATIONS: list[str] = [SCHEMA_V1]
+MIGRATIONS: list[str] = [SCHEMA_V1, SCHEMA_V2]
+COLUMNS = ("no, t_ms, direction, layer, category, msg, endpoint, status, channel, level_db, txn, raw, args, origin, source, utc_us,"
+           " container")  # fmt: skip
 
 
 class NewerDatabase(Exception):
@@ -156,27 +168,28 @@ class Store:
         self.db.close()
 
     # ---- experiments
-    def create(self, name: str, scenario: str, seed: int, adapter: str, app_version: str, params_log: list, notes: str = "") -> int:
+    def create(self, name: str, scenario: str, seed: int, adapter: str, app_version: str, params_log: list,
+               origin: str = "SIMULATED", declaration: list | None = None) -> int:  # fmt: skip
         with self.transaction():
             cur = self.db.execute(
-                "INSERT INTO experiments (name, notes, created_utc, state, scenario, seed, adapter, app_version, params_log)"
-                " VALUES (?, ?, ?, 'RECORDING', ?, ?, ?, ?, ?)",
-                (_name(name), notes, datetime.now(UTC).isoformat(timespec="seconds"), scenario, seed, adapter, app_version,
-                 json.dumps(params_log)),
+                "INSERT INTO experiments (name, created_utc, state, scenario, seed, adapter, app_version, params_log, origin, declaration)"
+                " VALUES (?, ?, 'RECORDING', ?, ?, ?, ?, ?, ?, ?)",
+                (_name(name), datetime.now(UTC).isoformat(timespec="seconds"), scenario, seed, adapter, app_version,
+                 json.dumps(params_log), origin, json.dumps(declaration or [])),
             )  # fmt: skip
         return cur.lastrowid
 
     def append(self, experiment: int, events: Iterable[Event]) -> int:
         rows = [(experiment, e.no, e.t_ms, e.direction, e.layer, e.category, e.msg, e.endpoint, e.status, e.channel, e.level_db,
-                 e.txn, e.raw, json.dumps(e.args, ensure_ascii=False)) for e in events]  # fmt: skip
+                 e.txn, e.raw, json.dumps(e.args, ensure_ascii=False), e.origin, e.source, e.utc_us, e.container) for e in events]  # fmt: skip
         with self.transaction():
-            self.db.executemany("INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows)
+            self.db.executemany(f"INSERT INTO events (experiment_id, {COLUMNS}) VALUES ({','.join('?' * 18)})", rows)
         return len(rows)
 
-    def finish(self, experiment: int, params_log: list | None = None) -> None:
-        if params_log is not None:
-            with self.transaction():
-                self.db.execute("UPDATE experiments SET params_log = ? WHERE id = ?", (json.dumps(params_log), experiment))
+    def finish(self, experiment: int, params_log: list | None = None, declaration: list | None = None) -> None:
+        for column, value in (("params_log", params_log), ("declaration", declaration)):
+            if value is not None:
+                self._update(experiment, column, json.dumps(value))
         self._close_experiment(experiment, "COMPLETE")
 
     def _close_experiment(self, experiment: int, state: str) -> None:
@@ -222,7 +235,7 @@ class Store:
     def _meta(row: sqlite3.Row) -> dict:
         meta = dict(row)
         meta["synthetic"] = bool(meta["synthetic"])
-        meta["params_log"] = json.loads(meta["params_log"])
+        meta["params_log"], meta["declaration"] = json.loads(meta["params_log"]), json.loads(meta["declaration"])
         return meta
 
     def load(self, experiment: int) -> tuple[dict, list[Event], dict[int, tuple[bool, str]]]:
@@ -230,11 +243,10 @@ class Store:
         meta = self.experiment(experiment)
         events = []
         cur = self.db.execute(
-            "SELECT no, t_ms, direction, layer, category, msg, endpoint, status, channel, level_db, txn, raw, args"
-            " FROM events WHERE experiment_id = ? ORDER BY no", (experiment,))  # fmt: skip
+            f"SELECT {COLUMNS} FROM events WHERE experiment_id = ? ORDER BY no", (experiment,))  # fmt: skip
         while rows := cur.fetchmany(2000):
             for row in rows:
-                event = Event(*tuple(row)[:12], json.loads(row["args"]))
+                event = Event(*tuple(row)[:12], json.loads(row["args"]), *tuple(row)[13:])
                 event.check()
                 events.append(event)
         return meta, events, self.marks(experiment)

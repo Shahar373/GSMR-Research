@@ -162,7 +162,7 @@ jobs:
             # The ordinary start, without the self-test: a window appears and closes in the normal way.
             $p = Start-Process -FilePath $exe -PassThru
             $end = (Get-Date).AddSeconds(60)
-            while (-not $p.MainWindowHandle -and (Get-Date) -lt $end) { Start-Sleep -Milliseconds 300; $p.Refresh() }
+            while (-not $p.MainWindowTitle -and (Get-Date) -lt $end) { Start-Sleep -Milliseconds 300; $p.Refresh() }
             "window: '$($p.MainWindowTitle)'"
             if ($p.MainWindowTitle -notlike "*GSMR Analyzer*") { throw "no main window" }
             Start-Sleep 3
@@ -194,6 +194,9 @@ jobs:
           Test-Application $exe "portable-125" "1.25"
           Test-Application $exe "portable-150" "1.5"
           Test-Window $exe "$(Split-Path $exe)\data"
+          # The test producer for LAB LIVE as its own process.
+          $p = Start-Process $exe "--lab-producer 3 --data-dir `"$PWD\results\lab`"" -PassThru -Wait
+          if ($p.ExitCode -ne 0 -or (Get-Content "$PWD\results\lab\lab-feed\current.jsonl").Count -lt 5) { throw "no test feed" }
           if (Test-Path "$env:LOCALAPPDATA\GSMRAnalyzer") { throw "the portable version wrote outside its folder" }
 
           $setup = (Get-Item files/*Setup*.exe).FullName

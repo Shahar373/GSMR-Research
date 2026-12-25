@@ -1,6 +1,6 @@
 # GSMR Analyzer: source
 
-A desktop application on synthetic data. The overview is in [docs/desktop](../../docs/desktop/README.md).
+A desktop application with four modes: LIVE RF (no driver in this version), LAB LIVE, REPLAY and SIMULATION. The overview is in [docs/desktop](../../docs/desktop/README.md).
 
 ## Run from source
 
@@ -14,7 +14,7 @@ python -m pip install -r apps/desktop/requirements/dev.txt
 cd apps/desktop && python -m gsmr_analyzer
 ```
 
-Options: `--lang en|he`, `--data-dir FOLDER`, `--self-test FOLDER`, `--version`.
+Options: `--lang en|he`, `--data-dir FOLDER`, `--self-test FOLDER`, `--lab-producer SECONDS`, `--version`.
 
 ## Test and measure
 
@@ -46,7 +46,8 @@ Package versions are fixed and time stamps come from the commit. Two builds of o
 
 ## Rules
 
-- No radio, network, import or process code. A test checks the imports.
+- No radio driver, network, import or process code. Tests check the imports and that the list of radio devices is empty.
+- A new source implements `DataSource`, declares its origin and never stands in for another source.
 - Every text exists in English and Hebrew. A test compares the keys and placeholders.
 - After a change to `standards/requirements.json` or the open questions, run `python apps/desktop/tools/sync_references.py`.
 - Never change a released entry of `MIGRATIONS`; add a new one.

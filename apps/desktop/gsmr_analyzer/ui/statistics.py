@@ -11,7 +11,7 @@ from ..core.catalogue import DIRECTIONS, LAYERS, STATUSES
 from ..core.stats import Stats
 from . import theme
 from .lang import tr
-from .session import LIVE, Session
+from .session import Session
 
 KPIS = ("total", "rate", "problems", "duration")
 
@@ -116,7 +116,7 @@ class StatisticsPanel(QWidget):
         if state == self._seen or not self.isVisible() and self._seen is not None:
             return
         self._seen = state
-        live = self.session.mode == LIVE
+        live = self.session.live
         self.values["total"].setText(f"{s.total:,}")
         self.values["rate"].setText(f"{s.mean_rate:.1f}")
         self.values["problems"].setText(f"{100 * s.problem_share:.1f}%")

@@ -49,7 +49,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data-dir", help="folder for history, settings and log")
     parser.add_argument("--lang", choices=("en", "he"), help="language for this start")
     parser.add_argument("--self-test", metavar="FOLDER", help="run a scripted tour, write a report and screenshots, and exit")
+    parser.add_argument("--lab-producer", metavar="SECONDS", type=float, help="write a test feed for LAB LIVE and exit; no window")
     args = parser.parse_args(argv)
+    if args.lab_producer:
+        import threading
+
+        from .sources.lab import FEED_NAME
+        from .sources.producer import produce
+
+        produce(data_folder(args.data_dir) / "lab-feed" / FEED_NAME, threading.Event(), args.lab_producer)
+        return 0
 
     if sys.platform == "win32":
         import ctypes

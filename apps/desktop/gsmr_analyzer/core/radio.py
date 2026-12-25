@@ -47,11 +47,27 @@ class LinkState:
         return self.levels[cell] - self.noise_db
 
 
+@dataclass(frozen=True, slots=True)
+class Quality:
+    """Figures of a measured spectrum as a whole."""
+
+    peak_db: float
+    peak_offset_hz: float
+    noise_db: float
+    peak_to_noise_db: float
+    occupied_hz: float  # 99 % of the power above the noise
+
+
 @dataclass(slots=True)
 class SpectrumFrame:
     t_ms: int
     power_db: np.ndarray
     noise_db: float
+    origin: str = "SIMULATED"
+    span_khz: float = 2 * SPAN_KHZ
+    centre_hz: float | None = None  # None: an arbitrary centre
+    unit: str = "dB (sim)"
+    quality: Quality | None = None
 
 
 class RadioAdapter(Protocol):

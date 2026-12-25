@@ -15,6 +15,7 @@ import os
 import platform
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -27,6 +28,8 @@ from gsmr_analyzer.core.engine import Simulation  # noqa: E402
 from gsmr_analyzer.core.export import export_csv  # noqa: E402
 from gsmr_analyzer.core.scenarios import SCENARIOS  # noqa: E402
 from gsmr_analyzer.i18n import describe  # noqa: E402
+from gsmr_analyzer.sources.base import Mode  # noqa: E402
+from gsmr_analyzer.sources.lab import LabFeedWriter  # noqa: E402
 from gsmr_analyzer.storage.store import SettingsStore  # noqa: E402
 from gsmr_analyzer.ui import theme  # noqa: E402
 from gsmr_analyzer.ui.event_table import COLUMNS  # noqa: E402
@@ -161,7 +164,48 @@ def live(folder: Path, seconds: float) -> dict:
     result = {
         "seconds": wall, "events_per_s": (len(window.session.events) - n) / wall, "speed_reached": (window.session.t_ms - t) / 1000 / wall,
         "longest_stall_ms": pulse.worst * 1000, "cpu_share": (time.process_time() - cpu) / wall,
+        "queue_median_ms": window.session.status.latency_ms, "queue_max_ms": window.session.status.latency_max_ms,
+        "dropped": window.session.status.counters.dropped,
     }  # fmt: skip
+    pulse.timer.stop()
+    window.close()
+    window.deleteLater()
+    return {k: round(v, 3) for k, v in result.items()}
+
+
+def lab(folder: Path, seconds: float) -> dict:
+    """LAB LIVE with 1000 events per second from another thread. The delay runs from the producer's time stamp to the display."""
+    folder.mkdir()
+    window = MainWindow(folder, SettingsStore(folder / "settings.sqlite3"))
+    window.showNormal()
+    window.resize(1600, 900)
+    spin(lambda: window.history_ready)
+    session, delays, frames = window.session, [], [e.raw for e in Simulation(SCENARIOS["MIXED_UL_DL"]).generate(2000)]
+    session.added.connect(lambda batch: delays.extend((time.time_ns() // 1000 - e.utc_us) / 1000 for e in batch))
+    window.set_mode(Mode.LAB_LIVE)
+    writer = LabFeedWriter(session.feed_path, "benchmark", "own demo frames", "benchmark")
+
+    def produce():
+        begin, sent = time.perf_counter(), 0
+        while time.perf_counter() - begin < seconds:
+            due = int((time.perf_counter() - begin) * 1000)
+            for i in range(sent, due):
+                writer.send(frames[i % len(frames)])
+            sent = due
+            time.sleep(0.005)
+        writer.end()
+
+    window.start()
+    spin(lambda: session.status.link == "CONNECTED")
+    pulse, thread = Pulse(), threading.Thread(target=produce)
+    thread.start()
+    spin(lambda: session.state == "STOPPED")
+    thread.join()
+    delays.sort()
+    c = session.status.counters
+    result = {"events": len(delays), "events_per_s": len(delays) / seconds, "delay_median_ms": delays[len(delays) // 2],
+              "delay_99_percent_ms": delays[int(len(delays) * 0.99)], "delay_max_ms": delays[-1], "missing": c.missing,
+              "dropped": c.dropped, "rejected": c.rejected, "longest_stall_ms": pulse.worst * 1000}  # fmt: skip
     pulse.timer.stop()
     window.close()
     window.deleteLater()
@@ -181,6 +225,7 @@ def main() -> int:
             "application": __version__, "platform": platform.platform(), "python": platform.python_version(), "qt": qVersion(),
             "qt_platform": app.platformName(), "processors": os.cpu_count(), "processor": platform.processor(),
             "live": live(Path(name) / "live", args.seconds),
+            "lab": lab(Path(name) / "lab", args.seconds),
             "sets": [measure(n, Path(name) / str(n)) for n in args.counts],
         }  # fmt: skip
     text = json.dumps(report, indent=1)

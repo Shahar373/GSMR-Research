@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (QButtonGroup, QHBoxLayout, QHeaderView, QLabel, Q
 from ..core import references
 from ..core.catalogue import MESSAGES
 from ..core.events import format_time
+from ..core.export import utc_text
 from ..core.wire import Field
 from . import theme
 from .byteview import ByteSelection, ByteView
@@ -182,6 +183,7 @@ class Inspector(QWidget):
         self.title.setText(
             f'<div dir="{"rtl" if tr.rtl else "ltr"}"><b>{tr.ltr(escape(e.name))}</b><br><span style="color:{colour}">{tr.ltr(theme.DIRECTION_MARK[e.direction])}</span>'
             f' &nbsp;<span style="color:{state}">{theme.STATUS_MARK[e.status]} {tr(f"status.{e.status}")}</span>'
+            f' &nbsp;<span style="color:{theme.ORIGIN[self.session.provenance(e)]}">{tr.ltr(self.session.provenance(e))}</span>'
             f' &nbsp;<span style="color:{theme.INK_2}">{tr.ltr(format_time(e.t_ms))} &nbsp;{tr.ltr(e.uid)}</span></div>'
         )
         self.simple.setHtml(self._page(self._simple(e)))
@@ -207,8 +209,17 @@ class Inspector(QWidget):
             f"<p><a href='event:{r.no}'>{tr.ltr(r.uid)}</a> {tr.ltr(theme.DIRECTION_MARK[r.direction])} {tr.ltr(r.name)}"
             f"<br><span style='color:{theme.INK_2}'>{escape(tr.describe(r))}</span></p>" for r in related)  # fmt: skip
         parts.append(f"<h4>{tr('inspector.related')}</h4>{rows or '<p>' + tr('inspector.unrelated') + '</p>'}")
-        parts.append(f"<p style='color:{theme.INK_2}'>{tr('synthetic.event')}</p>")
+        parts.append(f"<h4>{tr('column.origin')}</h4>{self._origin(e)}<p style='color:{theme.INK_2}'>{tr('synthetic.event')}</p>")
         return "".join(parts)
+
+    def _origin(self, e) -> str:
+        shown = self.session.provenance(e)
+        words = f"<b><span style='color:{theme.ORIGIN[shown]}'>{tr.ltr(shown)}</span></b> {tr(f'origin.{shown}')}"
+        if shown != e.origin:
+            words += f"<br>{tr('origin.first')}: <span style='color:{theme.ORIGIN[e.origin]}'>{tr.ltr(e.origin)}</span> {tr(f'origin.{e.origin}')}"
+        if e.utc_us:
+            words += f"<br>{tr('origin.source')}: {tr.ltr(escape(e.source))} · {tr.ltr(utc_text(e.utc_us).replace('T', ' ')[:23])} UTC"
+        return f"<p>{words}</p>"
 
     def _references(self, e) -> str:
         m = MESSAGES[e.msg]

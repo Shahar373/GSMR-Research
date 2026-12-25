@@ -56,7 +56,7 @@ def test_clean_shutdown_while_recording(make_window, qtbot, tmp_path):
     window.record()
     qtbot.waitUntil(lambda: len(window.session.events) > 50, timeout=15_000)
     window.close()
-    assert not window.session.sim.thread.isRunning()
+    assert not window.session.runner.alive
     shown = len(window.session.events)
     store = Store(tmp_path / "history.sqlite3")
     rows = store.experiments()
@@ -115,7 +115,7 @@ def test_hebrew_rows_keep_technical_values_left_to_right(window, make_events, fi
     wait_for_filter(window.events)
     model = window.events.model
     for row in range(0, 200, 7):
-        for name in ("time", "id", "message", "endpoint"):
+        for name in ("time", "origin", "id", "message", "endpoint"):
             text = model.index(row, COLUMNS.index(name)).data()
             assert text[0] == "\u2066" and text[-1] == "\u2069"
         text = model.index(row, COLUMNS.index("description")).data()
@@ -374,7 +374,7 @@ def test_replay_controls(window, make_events, fill, qtbot):
     s.seek(10**9)
     assert s.t_ms == events[-1].t_ms and s.current is s.events[-1]
     s.leave_replay()
-    assert s.mode == "LIVE" and s.events == []
+    assert s.mode == "SIMULATION" and s.events == []
 
 
 def test_marks_made_in_a_replay_are_stored(window, make_events, fill, qtbot):

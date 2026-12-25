@@ -1,4 +1,4 @@
-"""Left side: simulated channels, scenario status, laboratory controls."""
+"""Left side: channels, source status, simulation controls."""
 
 from __future__ import annotations
 
@@ -10,9 +10,10 @@ from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QFormLayout, QHBoxL
 from ..core.events import format_time
 from ..core.radio import ACTIVITY_MS, CHANNELS
 from ..core.scenarios import CELLS, MOBILITY_MODELS, SCENARIOS, LabParams
+from ..sources.base import Mode
 from . import theme
 from .lang import tr
-from .session import LIVE, RUNNING, SPEEDS, STOPPED, Session
+from .session import RUNNING, SPEEDS, STOPPED, Session
 
 CHANNEL_COLUMNS = ("channel", "user", "level", "events", "last")
 
@@ -34,10 +35,15 @@ class ChannelModel(QAbstractTableModel):
         return None
 
     def user(self, channel: int) -> str:
+        if not self.session.shown_scenario:
+            return "–"
         if channel <= len(CELLS):
             return CELLS[channel - 1]
         terminal = channel - len(CELLS)
-        return f"SIM-TRAIN-{terminal:02d}" if terminal <= SCENARIOS[self.session.scenario].terminals else "–"
+        if self.session.shown_scenario not in SCENARIOS:
+            last = self.session.channel_last.get(channel)
+            return last.endpoint if last else "–"
+        return f"SIM-TRAIN-{terminal:02d}" if terminal <= SCENARIOS[self.session.shown_scenario].terminals else "–"
 
     def activity(self, channel: int) -> tuple[float, bool]:
         """Last level, and whether the channel was used just now."""
@@ -123,10 +129,10 @@ class ChannelPanel(QWidget):
         return QSize(290, 300)
 
 
-class ScenarioPanel(QScrollArea):
-    """What is being simulated, and the state of the fictional terminals."""
+class SourcePanel(QScrollArea):
+    """Where the data comes from, how the delivery works, and the state of the fictional terminals."""
 
-    ROWS = ("scenario", "source", "seed", "time", "state", "calibration")
+    ROWS = ("mode", "origin", "source", "link", "seed", "time", "latency", "delay", "received", "lost", "levels")
 
     def __init__(self, session: Session):
         super().__init__()
@@ -143,15 +149,15 @@ class ScenarioPanel(QScrollArea):
         self.description.setWordWrap(True)
         self.description.setMinimumWidth(80)
         layout.addWidget(self.description)
-        form = QFormLayout()
-        form.setSpacing(3)
+        self.form = QFormLayout()
+        self.form.setSpacing(3)
         self.names, self.values = {}, {}
         for row in self.ROWS:
             self.names[row], self.values[row] = QLabel(), QLabel()
             self.names[row].setProperty("role", "muted")
             self.values[row].setWordWrap(True)
-            form.addRow(self.names[row], self.values[row])
-        layout.addLayout(form)
+            self.form.addRow(self.names[row], self.values[row])
+        layout.addLayout(self.form)
         self.heading = QLabel()
         self.heading.setWordWrap(True)
         self.heading.setProperty("role", "muted")
@@ -163,9 +169,11 @@ class ScenarioPanel(QScrollArea):
         self.terminals.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignAbsolute)
         layout.addWidget(self.terminals)
         layout.addStretch(1)
-        session.state_changed.connect(self.update_state)
-        session.reset.connect(self.update_state)
-        session.time_changed.connect(lambda t: self.values["time"].setText(tr.ltr(format_time(t))))
+        self._timer = QTimer(self, interval=400)
+        self._timer.timeout.connect(lambda: self.isVisible() and self.update_state())
+        self._timer.start()
+        for signal in (session.state_changed, session.link_changed, session.reset):
+            signal.connect(self.update_state)
         session.terminals.connect(self.show_terminals)
         tr.changed.connect(self.retranslate)
         self._shown = []
@@ -174,25 +182,59 @@ class ScenarioPanel(QScrollArea):
     def retranslate(self):
         side = Qt.AlignmentFlag.AlignRight if tr.rtl else Qt.AlignmentFlag.AlignLeft
         for row in self.ROWS:
-            self.names[row].setText(tr(f"scenario.{row}"))
+            self.names[row].setText(tr(f"source.{row}"))
             self.values[row].setAlignment(side | Qt.AlignmentFlag.AlignAbsolute | Qt.AlignmentFlag.AlignVCenter)
         self.heading.setText(tr("scenario.terminals"))
-        self.values["calibration"].setText(tr("scenario.uncalibrated"))
         self.update_state()
         self.show_terminals(self._shown)
 
+    def _texts(self) -> dict[str, str]:
+        """Rows without an entry are hidden."""
+        s, status = self.session, self.session.status
+        c = status.counters
+        texts = {"mode": tr(f"mode.{s.mode}"), "origin": tr.ltr(s.origin), "time": tr.ltr(format_time(s.t_ms))}
+        if s.replay:
+            meta = s.replay.meta
+            texts |= {"origin": tr.ltr(f"{s.origin} ({meta['origin']})"), "source": meta["name"]}
+            if meta["declaration"]:
+                texts["source"] += "\n" + "\n".join(tr.ltr(f"{d['producer']} · {d['session']}") for d in meta["declaration"][:3])
+        elif s.mode == Mode.SIMULATION:
+            texts["source"] = tr(f"scenario.{s.scenario}")
+        else:
+            header = getattr(s.source, "header", None)
+            label = f"{header['producer']} · {header['session']}" if header else s.source.info.label if s.source else ""
+            texts["source"] = tr.ltr(label) if label else "–"
+        if s.shown_scenario in SCENARIOS:
+            texts |= {"seed": tr.ltr(s.seed), "levels": tr("scenario.uncalibrated")}
+        if s.live:
+            texts["link"] = tr(f"link.{status.link}")
+            if status.reason:
+                texts["link"] += f": {tr(f'link.reason.{status.reason}')}"
+            texts["latency"] = tr("source.latency.v", median=f"{status.latency_ms:.0f}", worst=f"{status.latency_max_ms:.0f}",
+                                  read=f"{status.read_ms:.0f}", display=f"{s.display_ms:.0f}")  # fmt: skip
+            texts["received"] = tr.ltr(f"{c.received:,}")
+            texts["lost"] = tr("source.lost.v", dropped=f"{c.dropped:,}", missing=f"{c.missing:,}", rejected=f"{c.rejected:,}",
+                               losses=status.losses)  # fmt: skip
+            if status.delay_ms is not None:
+                texts["delay"] = tr.ltr(f"{status.delay_ms:.0f} ms")
+        return texts
+
     def update_state(self):
-        s = self.session
-        self.description.setText(tr(f"scenario.{s.scenario}.d"))
-        self.values["scenario"].setText(tr(f"scenario.{s.scenario}"))
-        self.values["seed"].setText(tr.ltr(s.seed))
-        self.values["state"].setText(tr(f"state.{s.state}"))
-        self.values["time"].setText(tr.ltr(format_time(s.t_ms)))
-        source = tr("scenario.live") if s.mode == LIVE else tr("scenario.replay", name=(s.experiment or {}).get("name", ""))
-        self.values["source"].setText(source)
+        s, texts = self.session, self._texts()
+        key = f"scenario.{s.shown_scenario}.d" if s.shown_scenario else "scenario.LIVE_RF.d"
+        self.description.setText(tr(key))
+        for row in self.ROWS:
+            shown = texts.get(row, "")
+            if self.values[row].text() != shown:
+                self.values[row].setText(shown)
+            if self.form.isRowVisible(self.values[row]) != bool(shown):
+                self.form.setRowVisible(self.values[row], bool(shown))
+        self.values["origin"].setStyleSheet(f"color: {theme.ORIGIN[s.origin]};")
+        self.heading.setVisible(bool(self._shown))
 
     def show_terminals(self, views):
         self._shown = views
+        self.heading.setVisible(bool(views))
         rows = []
         for v in views:
             colour = theme.STATUS["OK" if v.linked and v.snr_db > 10 else "WARNING" if v.linked else "ERROR"]
@@ -295,9 +337,10 @@ class ControlPanel(QScrollArea):
         self.mobility.setCurrentIndex(MOBILITY_MODELS.index(p.mobility))
         self.seed.setValue(s.seed)
         self.speed.setCurrentIndex(SPEEDS.index(s.speed))
-        live = s.mode == LIVE
+        live = s.mode == Mode.SIMULATION
         for w in (*self.sliders.values(), self.mobility, self.defaults):
             w.setEnabled(live)
+        self.speed.setEnabled(live or not s.live)
         self.seed.setEnabled(live and s.state == STOPPED)  # a new seed needs a new run
         self._quiet = False
         self._read()

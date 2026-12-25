@@ -12,7 +12,9 @@ from ..i18n import LANGUAGES
 from . import theme
 from .lang import tr
 
-DEFAULTS = {"language": "en", "buffer": 100_000, "palette": "blue", "restore_layout": True, "autoscroll": True, "autostart": True}
+DEFAULTS = {"language": "en", "buffer": 100_000, "palette": "blue", "restore_layout": True, "autoscroll": True, "autostart": True,
+            "refresh_events": 30, "refresh_pictures": 25}  # fmt: skip
+REFRESH_HZ = (5, 10, 15, 20, 25, 30, 60)
 
 
 class Dialog(QDialog):
@@ -92,6 +94,14 @@ class SettingsDialog(Dialog):
         form.addRow(tr("settings.language"), self.language)
         form.addRow(tr("settings.palette"), self.palette_box)
         form.addRow(tr("settings.buffer"), self.buffer)
+        self.rates = {}
+        for key in ("refresh_events", "refresh_pictures"):
+            box = self.rates[key] = QComboBox()
+            box.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
+            for hz in REFRESH_HZ:
+                box.addItem(f"{hz} Hz", hz)
+            box.setCurrentIndex(max(0, box.findData(values[key])))
+            form.addRow(tr(f"settings.{key}"), box)
         self.checks = {}
         for key in ("restore_layout", "autoscroll", "autostart"):
             self.checks[key] = QCheckBox(tr(f"settings.{key}"))
@@ -118,7 +128,7 @@ class SettingsDialog(Dialog):
     def values(self) -> dict:
         return {
             "language": self.language.currentData(), "palette": self.palette_box.currentData(), "buffer": self.buffer.value(),
-            **{k: c.isChecked() for k, c in self.checks.items()},
+            **{k: b.currentData() for k, b in self.rates.items()}, **{k: c.isChecked() for k, c in self.checks.items()},
         }  # fmt: skip
 
 

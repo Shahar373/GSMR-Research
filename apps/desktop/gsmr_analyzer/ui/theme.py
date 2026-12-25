@@ -17,6 +17,8 @@ SELECTION = "#1f4a7d"
 DIRECTION = {"UL": "#e76624", "DL": "#338ced", "SYS": "#00a888"}  # checked for colour vision deficiency on PANEL
 DIRECTION_MARK = {"UL": "▲ UL", "DL": "▼ DL", "SYS": "◆ SYS"}
 STATUS = {"OK": "#0aac23", "WARNING": "#fbb315", "ERROR": "#ea5a5b", "LOST": "#f18a59"}
+ORIGIN = {"SIMULATED": "#ffd978", "REPLAYED": "#8fbcf7", "LAB_GENERATED": "#7fd6bd", "MEASURED": "#ee9be0",
+          "IMPORTED": "#c3c9d1"}  # always beside the word
 STATUS_MARK = {"OK": "✓", "WARNING": "!", "ERROR": "✕", "LOST": "∅"}
 PALETTES = {  # one hue each, dark for low levels
     "blue": ("#0e1216", "#0e3d7e", "#1b64be", "#519ced", "#cce3fd"),
@@ -33,8 +35,8 @@ QMainWindow::separator:hover {{ background: {ACCENT}; }}
 QLabel, QCheckBox, QRadioButton {{ background: transparent; }}
 QLabel[role="muted"] {{ color: {INK_2}; }}
 QLabel[role="kpi"] {{ font-size: 15pt; font-weight: 600; }}
-QLabel[role="badge"] {{ background: #4a3500; color: #ffd978; border: 1px solid #8a6a12; border-radius: 3px; padding: 2px 8px;
-    font-weight: 600; }}
+QLabel[role="badge"] {{ background: {BG}; border: 1px solid {LINE_STRONG}; border-radius: 3px; padding: 2px 8px; font-weight: 600; }}
+QFrame[role="notice"] {{ background: {RAISED}; border: none; border-bottom: 1px solid {LINE}; }}
 QDockWidget {{ color: {INK_2}; font-weight: 600; }}
 QDockWidget::title {{ background: {RAISED}; padding: 4px 8px; border-bottom: 1px solid {LINE}; text-align: left; }}
 QDockWidget > QWidget {{ background: {PANEL}; border: 1px solid {LINE}; border-top: none; }}

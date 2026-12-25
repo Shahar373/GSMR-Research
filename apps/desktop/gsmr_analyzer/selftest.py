@@ -19,6 +19,7 @@ from PySide6.QtWidgets import QApplication
 from . import __version__
 from .core.engine import Simulation
 from .core.scenarios import SCENARIOS
+from .sources.base import Link, Mode, Origin
 from .ui.dialogs import SettingsDialog
 from .ui.lang import tr
 
@@ -159,6 +160,34 @@ class Tour:
         view.close()
         history.close()
 
+    def lab_live(self):
+        """The feed is missing at first, then a producer appears, then it ends. Nothing else may appear in between."""
+        w, s = self.w, self.s
+        w.set_mode(Mode.LAB_LIVE)
+        w.default_layout()
+        w.start()
+        self.wait(until=lambda: s.status.reason == "LAB_MISSING")
+        self.wait(0.5)
+        assert not s.events and not w.waterfall.times and w.notice.isVisible(), "data without a source"
+        w.notice.toggle_producer()
+        self.wait(until=lambda: len(s.events) > 60)
+        assert {e.origin for e in s.events} == {Origin.LAB_GENERATED} and s.status.link == Link.CONNECTED
+        s.select(s.events[-20])
+        w.docks["scenario"].raise_()
+        self.picture("14-lab-live")
+        w.notice.toggle_producer()
+        self.wait(until=lambda: s.state == "STOPPED")
+        assert s.status.link == Link.ENDED and not s.status.counters.dropped
+
+    def live_rf(self):
+        w, s = self.w, self.s
+        w.set_mode(Mode.LIVE_RF)
+        w.start()
+        self.wait(until=lambda: s.status.link == Link.UNAVAILABLE)
+        self.wait(0.5)
+        assert not s.events and w.spectrum.last is None and not w.waterfall.times, "data without a device"
+        self.picture("15-live-rf")
+
     def hebrew(self):
         self.w.set_language("he")
         self.w.choose("VALIDATION_ERRORS")
@@ -207,7 +236,8 @@ def run(window, folder: Path) -> int:
     window.default_layout()
     tour = Tour(window, folder, size)
     tour.wait(0.3)
-    for name in ("dashboard", "filters", "inspector", "statistics", "record_and_replay", "compare", "hebrew", "layouts", "small_window"):
+    for name in ("dashboard", "filters", "inspector", "statistics", "record_and_replay", "compare", "lab_live", "live_rf",
+                 "hebrew", "layouts", "small_window"):
         tour.step(name, getattr(tour, name))
     screen = window.screen()
     report = {

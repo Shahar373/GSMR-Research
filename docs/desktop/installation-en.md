@@ -46,6 +46,14 @@ The value must be the same as in the file. If it differs, delete the download an
 3. Choose another scenario from the list in the toolbar, for example **Temporary coverage loss**.
 4. Press **Record**, wait a little, and press it again to finish. **Experiments** opens the history, where you can replay an experiment or compare two.
 5. Panels can be dragged, detached and closed. **View > Restore default layout** brings the original arrangement back.
+6. The first list in the toolbar selects the operating mode. The badge at the other end always says where the data comes from.
+
+| Mode | What to do |
+|---|---|
+| SIMULATION | Choose a scenario and press **Start** |
+| LAB LIVE | Press **Connect**, then **Start test producer** above the table. Fictional frames arrive through a file, as they would from a laboratory program. |
+| REPLAY | Choose an experiment and open it |
+| LIVE RF | Empty in this version. It has no driver for radio hardware and shows nothing else instead. |
 
 ## Where the data is
 

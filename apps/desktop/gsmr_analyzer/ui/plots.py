@@ -1,4 +1,4 @@
-"""Synthetic spectrum and waterfall."""
+"""Spectrum and waterfall. They draw what a source delivers and stay empty when there is nothing."""
 
 from __future__ import annotations
 
@@ -11,29 +11,40 @@ from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 from ..core.events import format_time
 from ..core.radio import BINS, CHANNELS, FRAME_MS, SPAN_KHZ, channel_offset_khz
 from ..core.scenarios import CELLS
+from ..sources.base import Mode, Origin
 from . import theme
 from .lang import tr
 from .session import Session
 
 pg.setConfigOptions(background=theme.FIELD, foreground=theme.INK_2, antialias=False, imageAxisOrder="row-major")
 DB_RANGE = (-110.0, 15.0)
+MEASURED_RANGE = (-150.0, 5.0)
 ROWS = 240
 LEVELS = (-85.0, 0.0)
 
 
-class SyntheticMark(QLabel):
-    """Always visible on plots, so that a screenshot of one panel still says what it shows."""
+class OriginMark(QLabel):
+    """Provenance on the plot itself, so that a screenshot of one panel still says what it shows."""
 
-    def __init__(self, parent: QWidget):
+    def __init__(self, parent: QWidget, session: Session):
         super().__init__(parent)
-        self.setStyleSheet("background: rgba(74, 53, 0, 210); color: #ffd978; padding: 1px 6px; border-radius: 2px;")
+        self.session, self.frame = session, None
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        tr.changed.connect(self.retranslate)
+        for signal in (tr.changed, session.state_changed, session.link_changed, session.reset):
+            signal.connect(self.retranslate)
         self.retranslate()
 
     def retranslate(self):
-        self.setText(tr("synthetic.plot"))
+        s, origin = self.session, self.session.origin
+        if s.mode == Mode.SIMULATION or self.frame is not None and self.frame.origin == origin:
+            text = f"{tr.ltr(origin)} · {tr(f'plot.mark.{origin}')}"
+        else:
+            text = tr("plot.none" if s.mode == Mode.LIVE_RF else "plot.no_spectrum")
+        self.setStyleSheet(f"background: rgba(18, 22, 27, 225); color: {theme.ORIGIN[origin]}; border: 1px solid {theme.LINE_STRONG};"
+                           " padding: 1px 6px; border-radius: 2px;")  # fmt: skip
+        self.setText(text)
         self.adjustSize()
+        self.place(self.parentWidget().width())
 
     def place(self, width: int):
         self.move(max(0, width - self.width() - 8), 5)
@@ -61,12 +72,47 @@ class PlotPanel(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addWidget(self.plot)
-        self.mark = SyntheticMark(self)
+        self.mark = OriginMark(self, session)
+        self.span_khz, self.bins, self.measured, self.centre_hz, self.unit = SPAN_KHZ, BINS, False, None, "dB (sim)"
         self.plot.setXRange(-SPAN_KHZ, SPAN_KHZ, padding=0)
         self.plot.setLimits(xMin=-SPAN_KHZ, xMax=SPAN_KHZ, minXRange=100)
-        session.frame.connect(self.show_frame)
-        session.reset.connect(self.clear)
+        session.frame.connect(self._frame)
+        session.reset.connect(self._reset)
+        session.state_changed.connect(self.retranslate)
         tr.changed.connect(self.retranslate)
+
+    def _reset(self):
+        self.mark.frame = None
+        self.mark.retranslate()
+        self.clear()
+
+    def _frame(self, frame):
+        form = (frame.span_khz / 2, len(frame.power_db), frame.origin == Origin.MEASURED, frame.centre_hz, frame.unit)
+        if form != (self.span_khz, self.bins, self.measured, self.centre_hz, self.unit):
+            self.span_khz, self.bins, self.measured, self.centre_hz, self.unit = form
+            self.plot.setLimits(xMin=-self.span_khz, xMax=self.span_khz, minXRange=self.span_khz / 20)
+            self.plot.setXRange(-self.span_khz, self.span_khz, padding=0)
+            self.clear()
+            self.adapt(frame)
+            self.retranslate()
+        if self.mark.frame is None:
+            self.mark.frame = frame
+            self.mark.retranslate()
+            self.retranslate()
+        self.show_frame(frame)
+
+    def adapt(self, frame):
+        """The frames have a new form: another span, number of bins or unit."""
+
+    @property
+    def in_use(self) -> bool:
+        """Without data, the axes of a source other than the simulation have no meaning, so they stay without labels."""
+        return self.session.mode == Mode.SIMULATION or self.mark.frame is not None
+
+    def offset_label(self) -> str:
+        if not self.in_use:
+            return ""
+        return tr("plot.offset") if self.centre_hz is None else tr("plot.offset_measured", centre=f"{self.centre_hz / 1e6:.3f}")
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
@@ -97,6 +143,10 @@ class SpectrumPanel(PlotPanel):
         self.readout = pg.TextItem("", color=theme.INK, anchor=(0, 0), fill=(35, 42, 51, 230))
         self.readout.setFont(theme.mono_font(8))
         self.readout.hide()
+        self.figures = pg.TextItem("", color=theme.INK, anchor=(0, 0), fill=(35, 42, 51, 230))
+        self.figures.setFont(theme.mono_font(8))
+        self.figures.hide()
+        self.plot.addItem(self.figures, ignoreBounds=True)
         self.plot.addItem(self.cursor, ignoreBounds=True)
         self.plot.addItem(self.readout, ignoreBounds=True)
         self.plot.scene().sigMouseMoved.connect(self._hover)
@@ -109,9 +159,17 @@ class SpectrumPanel(PlotPanel):
         (_, _), (low, high) = self.plot.viewRange()
         for c, label in enumerate(self.labels, 1):
             label.setPos(channel_offset_khz(c), high - (high - low) * 0.12)
+        self.figures.setPos(self.plot.viewRange()[0][0], high)
+
+    def adapt(self, frame):
+        self.offsets = np.linspace(-self.span_khz, self.span_khz, self.bins)
+        self.plot.setLimits(yMin=-220 if self.measured else -140)
+        self.plot.setYRange(*(MEASURED_RANGE if self.measured else DB_RANGE), padding=0)
+        self._top_labels()
 
     def clear(self):
         self.last = self._peak = None
+        self.figures.hide()
         self.curve.setData([], [])
         self.hold.setData([], [])
 
@@ -122,6 +180,11 @@ class SpectrumPanel(PlotPanel):
             self.curve.setData(self.offsets, frame.power_db)
             self.hold.setData(self.offsets, self._peak)
             self.noise.setValue(frame.noise_db)
+            if q := frame.quality:
+                self.figures.setText(f"{tr('quality.peak')} {q.peak_db:.1f} {frame.unit} @ {q.peak_offset_hz / 1000:+.1f} kHz\n"
+                                     f"{tr('quality.noise')} {q.noise_db:.1f}  {tr('quality.ratio')} {q.peak_to_noise_db:.1f} dB\n"
+                                     f"{tr('quality.width')} {q.occupied_hz / 1000:.1f} kHz")  # fmt: skip
+                self.figures.show()
 
     def _hover(self, point):
         box = self.plot.getPlotItem().vb
@@ -130,18 +193,21 @@ class SpectrumPanel(PlotPanel):
             self.readout.hide()
             return
         x = box.mapSceneToView(point).x()
-        i = int(np.clip(round((x + SPAN_KHZ) / (2 * SPAN_KHZ) * (BINS - 1)), 0, BINS - 1))
+        i = int(np.clip(round((x + self.span_khz) / (2 * self.span_khz) * (self.bins - 1)), 0, self.bins - 1))
         (left, right), (low, high) = self.plot.viewRange()
         self.cursor.setValue(self.offsets[i])
-        self.readout.setText(f"{self.offsets[i]:+.0f} kHz  {self.last.power_db[i]:.1f} dB (sim)")
+        self.readout.setText(f"{self.offsets[i]:+.0f} kHz  {self.last.power_db[i]:.1f} {self.unit}")
         self.readout.setAnchor((1 if x > (left + right) / 2 else 0, 0))
         self.readout.setPos(self.offsets[i], high - (high - low) * 0.22)
         self.cursor.show()
         self.readout.show()
 
     def retranslate(self):
-        self.plot.setLabel("left", tr("plot.level"))
-        self.plot.setLabel("bottom", tr("plot.offset"))
+        self.plot.setLabel("left", tr.ltr(self.unit) if self.in_use else "")
+        self.noise.setVisible(self.in_use)
+        for label in self.labels:
+            label.setVisible(self.in_use and not self.measured)
+        self.plot.setLabel("bottom", self.offset_label())
         self.noise.label.setFormat(tr("plot.noise"))
 
 
@@ -161,8 +227,15 @@ class WaterfallPanel(PlotPanel):
         self.image.setRect(-SPAN_KHZ, 0, 2 * SPAN_KHZ, ROWS)  # after the first picture, because it scales by its size
         axis.setStyle(maxTickLevel=0)
         axis.setWidth(74)
+        self.levels = LEVELS
         self.set_palette("blue")
         self.retranslate()
+
+    def adapt(self, frame):
+        self.data = np.full((ROWS, self.bins), -300.0, np.float32)
+        self.levels = (frame.noise_db - 5, frame.noise_db + 50) if self.measured else LEVELS
+        self.image.setImage(self.data, autoLevels=False, levels=self.levels)
+        self.image.setRect(-self.span_khz, 0, 2 * self.span_khz, ROWS)
 
     def set_palette(self, name: str) -> None:
         colours = theme.PALETTES[name]
@@ -174,15 +247,15 @@ class WaterfallPanel(PlotPanel):
         return [format_time(self.times[-1 - int(v)])[3:-2] if 0 <= v < len(self.times) else "" for v in values]
 
     def clear(self):
-        self.data[:] = DB_RANGE[0]
+        self.data[:] = -300.0
         self.times = []
         self._draw()
 
     def show_frame(self, frame):
         if self.times and frame.t_ms < self.times[-1]:  # a replay was moved back
-            self.data[:] = DB_RANGE[0]
+            self.data[:] = -300.0
             self.times = []
-        elif self.times and frame.t_ms - self.times[-1] < FRAME_MS:
+        elif not self.measured and self.times and frame.t_ms - self.times[-1] < FRAME_MS:
             return
         self.data[1:] = self.data[:-1].copy()
         self.data[0] = frame.power_db
@@ -195,12 +268,12 @@ class WaterfallPanel(PlotPanel):
         self._draw()
 
     def _draw(self):
-        self.image.setImage(self.data, autoLevels=False, levels=LEVELS)
+        self.image.setImage(self.data, autoLevels=False, levels=self.levels)
         axis = self.plot.getPlotItem().getAxis("left")
         axis.picture = None
         axis.update()
 
     def retranslate(self):
         self.plot.setLabel("left", tr("plot.time"))
-        self.plot.setLabel("bottom", tr("plot.offset"))
+        self.plot.setLabel("bottom", self.offset_label())
 

@@ -1,27 +1,37 @@
-"""State shared by all panels: the running simulation or the opened experiment, the selection, and the recording."""
+"""State shared by all panels: the running source or the opened experiment, the selection, and the recording.
+
+The session knows sources only through ``SourceRunner`` and ``ReplaySource``. It never starts a source that the user did not
+choose; when a source fails, the panels stay empty and show why.
+"""
 
 from __future__ import annotations
 
 import bisect
 import time
 from collections import Counter
+from pathlib import Path
 
-import numpy as np
 from PySide6.QtCore import QObject, QTimer, Signal
 
 from .. import __version__
 from ..core.events import Event
-from ..core.radio import ADAPTERS, activity_at
-from ..core.scenarios import CELLS, SCENARIOS, LabParams
-from ..core.stats import Stats, stats_of
+from ..core.scenarios import SCENARIOS, LabParams
+from ..core.stats import Stats
+from ..sources.base import FINAL, Mode, Origin
+from ..sources.lab import FEED_NAME, LAB_SCENARIO, LabFeedSource
+from ..sources.replay import ReplaySource
+from ..sources.rf import DEVICES, LiveRfSource
+from ..sources.runner import SourceRunner, Status
+from ..sources.simulation import SimulationSource
 from ..storage.service import StorageService
-from .worker import SimulationThread, TerminalView
 
-LIVE, REPLAY = "LIVE", "REPLAY"
 STOPPED, RUNNING, PAUSED = "STOPPED", "RUNNING", "PAUSED"
 SPEEDS = (0.25, 0.5, 1.0, 2.0, 5.0, 10.0)
 DEFAULT_LIMIT = 100_000
 WRITE_EVERY_MS = 500
+MAX_PICTURES = 32  # spectra kept for a slow picture rate
+ORIGIN_OF_MODE = {Mode.SIMULATION: Origin.SIMULATED, Mode.LAB_LIVE: Origin.LAB_GENERATED, Mode.LIVE_RF: Origin.MEASURED,
+                  Mode.REPLAY: Origin.REPLAYED}  # fmt: skip
 
 
 class Session(QObject):
@@ -29,6 +39,7 @@ class Session(QObject):
     added = Signal(list)
     trimmed = Signal(int)  # the oldest n events left the buffer
     state_changed = Signal()
+    link_changed = Signal()  # connection state of the source, or its reason
     time_changed = Signal(float)
     frame = Signal(object)  # SpectrumFrame
     terminals = Signal(list)
@@ -38,13 +49,23 @@ class Session(QObject):
     saved = Signal(str)
     failed = Signal(str)
 
-    def __init__(self, storage: StorageService, limit: int = DEFAULT_LIMIT):
+    def __init__(self, storage: StorageService, limit: int = DEFAULT_LIMIT, folder: Path | None = None):
         super().__init__()
         self.storage, self.limit = storage, limit
-        self.sim = SimulationThread()
-        self.mode, self.state = LIVE, STOPPED
+        self.feed_path = (folder or Path()) / "lab-feed" / FEED_NAME
+        self.factories = {
+            Mode.SIMULATION: lambda: SimulationSource(self.scenario, self.seed, self.params, self.speed),
+            Mode.LAB_LIVE: lambda: LabFeedSource(self.feed_path),
+            Mode.LIVE_RF: lambda: LiveRfSource(next(iter(DEVICES.values()))() if DEVICES else None),
+        }
+        self.mode, self.state = Mode.SIMULATION, STOPPED
+        self._mode_before = Mode.SIMULATION
+        self.runner: SourceRunner | None = None
+        self.replay: ReplaySource | None = None
+        self.status = Status()
+        self.display_ms = 0.0  # time the panels needed for the slowest recent delivery
         self.events: list[Event] = []
-        self.dropped = 0
+        self.dropped = 0  # events that left the memory because of its limit, not lost by a source
         self.stats = Stats()
         self.channel_counts: Counter = Counter()
         self.channel_last: dict[int, Event] = {}
@@ -54,23 +75,64 @@ class Session(QObject):
         self.params = SCENARIOS["NORMAL"].params
         self.speed = 1.0
         self.t_ms = 0.0
-        self.waiting = False
         self.current: Event | None = None
         self.experiment: dict | None = None  # the stored experiment that marks are written to
         self.recording: dict | None = None
         self._unwritten: list[Event] = []
         self._last_write = 0.0
-        self._radio = None
-        self._times = np.zeros(0, np.int64)
-        self._channels = np.zeros(0, np.int64)
         self.position = 0  # number of events already played in a replay
-        self._clock = QTimer(self)
-        self._clock.setInterval(33)
+        self._clock, self._picture_clock = QTimer(self), QTimer(self)
         self._clock.timeout.connect(self._tick)
+        self._picture_clock.timeout.connect(self._show_pictures)
+        self.set_refresh(30, 25)
+        self._pictures: list = []
         self._last_tick = 0.0
         self._last_follow = 0.0
 
-    # ---- live simulation
+    # ---- mode, source, provenance
+    @property
+    def live(self) -> bool:
+        """Data arrives from a running source, in contrast to a stored experiment."""
+        return self.mode != Mode.REPLAY
+
+    @property
+    def source(self):
+        return self.runner.source if self.runner else None
+
+    @property
+    def origin(self) -> Origin:
+        """Provenance of what is on screen."""
+        return ORIGIN_OF_MODE[self.mode]
+
+    def provenance(self, event: Event) -> str:
+        return event.origin if self.live else Origin.REPLAYED
+
+    @property
+    def shown_scenario(self) -> str:
+        """Scenario of the events on screen; empty for a measurement."""
+        if self.replay:
+            return self.replay.meta["scenario"]
+        return {Mode.SIMULATION: self.scenario, Mode.LAB_LIVE: LAB_SCENARIO}.get(self.mode, "")
+
+    @property
+    def can_record(self) -> bool:
+        """Measurements are never stored, see ADR-0007."""
+        return self.mode in (Mode.SIMULATION, Mode.LAB_LIVE)
+
+    def set_mode(self, mode: Mode) -> None:
+        """Change to another live source. It starts only with ``start``. A replay begins with ``open_experiment``."""
+        if mode == Mode.REPLAY:
+            raise ValueError("open an experiment instead")
+        if mode != self.mode:
+            self._clear(mode)
+            self.state_changed.emit()
+
+    def set_refresh(self, events_hz: int, pictures_hz: int) -> None:
+        """How often the panels are updated. It does not change how often a source is read."""
+        self._clock.setInterval(round(1000 / events_hz))
+        self._picture_clock.setInterval(round(1000 / pictures_hz))
+
+    # ---- running
     def choose(self, scenario: str) -> None:
         """Select a scenario and load its default controls. Does not touch a running simulation."""
         s = SCENARIOS[scenario]
@@ -80,13 +142,15 @@ class Session(QObject):
     def start(self) -> None:
         if self.state == PAUSED:
             self.state = RUNNING
-            if self.mode == LIVE:
-                self.sim.worker.set_running(True)
+            if self.live:
+                self.runner.pause(False)
             self._run_clock()
         elif self.state == STOPPED:
-            if self.mode == REPLAY and self.events:
+            if not self.live:
+                if not self.events:
+                    return
                 if self.position >= len(self.events):
-                    self._place(self._times[0])
+                    self._place(self.span[0])
                 self.state = RUNNING
                 self._run_clock()
             else:
@@ -94,86 +158,132 @@ class Session(QObject):
         self.state_changed.emit()
 
     def start_live(self) -> None:
-        self._clear(LIVE)
+        self._clear(self.mode)
         self.state = RUNNING
-        self.sim.worker.start(self.scenario, self.seed, self.params, self.speed)
+        self.runner = SourceRunner(self.factories[self.mode]())
+        self.runner.start()
+        self._set_status(self.runner.status())
         self._run_clock()
         self.state_changed.emit()
 
     def pause(self) -> None:
-        if self.state != RUNNING:
+        if self.state != RUNNING or not self.can_pause:
             return
-        if self.mode == LIVE:
-            self.sim.worker.set_running(False)
-            self._collect()
-        self._clock.stop()
         self.state = PAUSED
+        if self.live:
+            self.runner.pause(True)
+            self._collect()
+        self._stop_clock()
         self.state_changed.emit()
+
+    @property
+    def can_pause(self) -> bool:
+        return not self.live or bool(self.runner and self.runner.source.info.can_pause)
 
     def stop(self) -> None:
         if self.state == STOPPED:
             return
-        if self.mode == LIVE:
-            self.sim.worker.halt()
-            self._collect()
-        self._clock.stop()
+        self._end_runner()
+        self._stop_clock()
         self.state = STOPPED
         self.stop_recording()
-        if self.mode == REPLAY and len(self._times):
-            self._place(self._times[0])
+        if not self.live and self.events:
+            self._place(self.span[0])
         self.state_changed.emit()
+
+    def _end_runner(self) -> None:
+        if self.runner and self.state != STOPPED:
+            self.runner.stop(2.0)
+            self._collect()
 
     def set_speed(self, speed: float) -> None:
         self.speed = speed
-        self.sim.worker.set_speed(speed)
+        if isinstance(self.source, SimulationSource):
+            self.source.speed = speed
         self.state_changed.emit()
 
     def set_params(self, params: LabParams) -> None:
         self.params = params
-        if self.mode == LIVE:
-            self.sim.worker.set_params(params)
+        if isinstance(self.source, SimulationSource):
+            self.source.params = params
 
     def leave_replay(self) -> None:
-        if self.mode == REPLAY:
-            self._clear(LIVE)
+        if not self.live:
+            self._clear(self._mode_before)
             self.state_changed.emit()
 
-    def _clear(self, mode: str) -> None:
+    def _clear(self, mode: Mode) -> None:
+        self._end_runner()
         self._clock.stop()
-        self.sim.worker.halt()
+        self._picture_clock.stop()
         self.stop_recording()
+        if self.live:
+            self._mode_before = self.mode
         self.mode, self.state = mode, STOPPED
+        self.runner, self.replay, self._pictures, self.display_ms = None, None, [], 0.0
         self.events, self.dropped, self.stats, self.marks = [], 0, Stats(), {}
         self.channel_counts, self.channel_last = Counter(), {}
-        self.experiment, self._radio, self.position, self.t_ms = None, None, 0, 0.0
+        self.experiment, self.position, self.t_ms = None, 0, 0.0
         self.select(None)
         self.reset.emit()
+        self.terminals.emit([])
         self.time_changed.emit(0.0)
+        self._set_status(Status())
 
     def _run_clock(self) -> None:
         self._last_tick = time.perf_counter()
         self._clock.start()
+        self._picture_clock.start()
+
+    def _stop_clock(self) -> None:
+        self._clock.stop()
+        self._picture_clock.stop()
+        self._show_pictures()
 
     def _tick(self) -> None:
         now = time.perf_counter()
         elapsed, self._last_tick = (now - self._last_tick) * 1000, now
-        if self.mode == LIVE:
+        if self.live:
             self._collect()
         else:
             self._play(min(elapsed, 500) * self.speed)
 
     def _collect(self) -> None:
-        packet = self.sim.worker.collect()
-        self.waiting = packet.waiting
-        if packet.events:
-            self._take(packet.events)
-        for frame in packet.frames:
-            self.frame.emit(frame)
-        if packet.frames:
-            self.t_ms = packet.t_ms
-            self.terminals.emit(packet.terminals)
+        begin = time.perf_counter()
+        ended = self.runner.status().link in FINAL  # asked before the last events are taken
+        delivery = self.runner.collect()
+        if delivery.events:
+            self._take(delivery.events)
+        self._pictures = (self._pictures + delivery.frames)[-MAX_PICTURES:]
+        if delivery.terminals is not None:
+            self.terminals.emit(delivery.terminals)
+        if delivery.t_ms > self.t_ms:
+            self.t_ms = delivery.t_ms
             self.time_changed.emit(self.t_ms)
         self._write()
+        self.display_ms = max(self.display_ms * 0.98, (time.perf_counter() - begin) * 1000)
+        self._set_status(self.runner.status())
+        if ended and self.state == RUNNING:
+            self._stop_clock()
+            self.state = STOPPED
+            self.stop_recording()
+            self.state_changed.emit()
+
+    def _set_status(self, status: Status) -> None:
+        old, self.status = self.status, status
+        if (old.link, old.reason, old.detail) != (status.link, status.reason, status.detail):
+            self.link_changed.emit()
+
+    def _show_pictures(self) -> None:
+        if self.replay:
+            frame = self.replay.frame(self.t_ms, self.position)
+            if frame is not None:
+                self.frame.emit(frame)
+                self.terminals.emit(self.replay.terminals(self.t_ms))
+            return
+        pictures, self._pictures = self._pictures, []
+        for frame in pictures:
+            self.frame.emit(frame)
 
     def _take(self, batch: list[Event]) -> None:
         self.events += batch
@@ -225,21 +335,32 @@ class Session(QObject):
         self.marks_changed.emit(no)
 
     # ---- recording and saving
+    def _description(self) -> dict:
+        """What a stored experiment says about its source."""
+        if self.mode == Mode.LAB_LIVE:
+            sessions = self.source.sessions if self.source else []
+            return {"scenario": LAB_SCENARIO, "seed": 0, "adapter": "none", "log": [(0.0, {})], "origin": Origin.LAB_GENERATED,
+                    "declaration": list(sessions)}  # fmt: skip
+        log = (self.source.params_log() if self.source else None) or [(0.0, self.params.as_dict())]
+        return {"scenario": self.scenario, "seed": self.seed, "adapter": "illustrative", "log": log, "origin": Origin.SIMULATED,
+                "declaration": []}  # fmt: skip
+
+    @staticmethod
+    def _create(store, name: str, d: dict) -> int:
+        return store.create(name, d["scenario"], d["seed"], d["adapter"], __version__, d["log"], d["origin"], d["declaration"])
+
     def start_recording(self, name: str) -> None:
-        if self.recording is not None or self.mode != LIVE:
+        if self.recording is not None or not self.can_record:
             return
-        record = {"id": None, "name": name}
-        scenario, seed, log = self.scenario, self.seed, self.sim.worker.params_log() or [(0.0, self.params.as_dict())]
-        if self.state == STOPPED:
-            log = [(0.0, self.params.as_dict())]
-
-        def create(store):
-            record["id"] = store.create(name, scenario, seed, "illustrative", __version__, log)
-
         if self.state == STOPPED:
             self.start_live()
         elif self.state == RUNNING:
             self._collect()  # events that already exist belong to the time before the recording
+        record, description = {"id": None, "name": name}, self._description()
+
+        def create(store):
+            record["id"] = self._create(store, name, description)
+
         self.storage.run(create, on_error=self._recording_failed)
         self.recording, self._unwritten, self._last_write = record, [], time.perf_counter()
         self.recording_changed.emit()
@@ -249,19 +370,21 @@ class Session(QObject):
             return
         self._write(force=True)
         record, self.recording = self.recording, None
-        log = self.sim.worker.params_log() or None
-        self.storage.run(lambda store: store.finish(record["id"], log), lambda _: self.saved.emit(record["name"]), self._storage_error)
-        if self.mode == LIVE:
+        d = self._description()
+        self.storage.run(lambda store: store.finish(record["id"], d["log"], d["declaration"]), lambda _: self.saved.emit(record["name"]), self._storage_error)
+        if self.live:
             self.experiment = record
         self.recording_changed.emit()
 
     def save(self, name: str) -> None:
         """Store the events that are in the buffer now."""
-        events, marks, log = list(self.events), dict(self.marks), self._params_log()
-        scenario, seed, record = self.scenario, self.seed, {"id": None, "name": name}
+        if not self.can_record:
+            return
+        events, marks, description = list(self.events), dict(self.marks), self._description()
+        record = {"id": None, "name": name}
 
         def work(store):
-            record["id"] = store.create(name, scenario, seed, "illustrative", __version__, log)
+            record["id"] = self._create(store, name, description)
             for i in range(0, len(events), 5000):
                 store.append(record["id"], events[i : i + 5000])
             store.set_marks(record["id"], marks)
@@ -273,10 +396,6 @@ class Session(QObject):
             self.saved.emit(name)
 
         self.storage.run(work, done, self._storage_error)
-
-    def _params_log(self) -> list:
-        log = self._radio.log if self._radio is not None else self.sim.worker.params_log()
-        return log or [(0.0, self.params.as_dict())]
 
     def _write(self, force: bool = False) -> None:
         if self.recording is None or not self._unwritten:
@@ -296,58 +415,45 @@ class Session(QObject):
 
     # ---- replay
     def open_experiment(self, experiment: int) -> None:
-        def work(store):
-            meta, events, marks = store.load(experiment)
-            if meta["scenario"] not in SCENARIOS or meta["adapter"] not in ADAPTERS or not meta["synthetic"]:
-                raise ValueError(f"unknown scenario or model: {meta['scenario']}, {meta['adapter']}")
-            radio = ADAPTERS[meta["adapter"]](SCENARIOS[meta["scenario"]], meta["seed"])
-            first = LabParams.from_dict(meta["params_log"][0][1])
-            radio.set_params(0.0, first)
-            radio.load_log(meta["params_log"][1:])
-            return meta, events, marks, radio, stats_of(events)
+        self.storage.run(lambda store: ReplaySource.load(store, experiment), self._opened, self._storage_error)
 
-        self.storage.run(work, self._opened, self._storage_error)
-
-    def _opened(self, result) -> None:
-        meta, events, marks, radio, stats = result
-        self._clear(REPLAY)
-        self.events, self.marks, self.stats, self._radio = events, marks, stats, radio
-        self.experiment, self.scenario, self.seed = meta, meta["scenario"], meta["seed"]
-        self.params = radio.params_at(events[0].t_ms if events else 0)
-        self._times = np.fromiter((e.t_ms for e in events), np.int64, len(events))
-        self._channels = np.fromiter((e.channel for e in events), np.int64, len(events))
-        self._terminal_count = SCENARIOS[self.scenario].terminals
+    def _opened(self, replay: ReplaySource) -> None:
+        self._clear(Mode.REPLAY)
+        self.replay = replay
+        self.events, self.marks, self.stats, self.experiment = replay.events, replay.marks, replay.stats, replay.meta
+        if replay.meta["scenario"] in SCENARIOS:
+            self.scenario, self.seed = replay.meta["scenario"], replay.meta["seed"]
         self.reset.emit()
-        if events:
-            self._place(self._times[0])
+        if self.events:
+            self._place(self.span[0])
         self.state_changed.emit()
 
     @property
     def span(self) -> tuple[int, int]:
         """First and last time of the opened experiment."""
-        return (int(self._times[0]), int(self._times[-1])) if self.mode == REPLAY and len(self._times) else (0, 0)
+        return self.replay.span if self.replay else (0, 0)
 
     def _play(self, step_ms: float) -> None:
         end = self.span[1]
         self._place(min(self.t_ms + step_ms, end))
         if self.t_ms >= end:
-            self._clock.stop()
+            self._stop_clock()
             self.state = STOPPED
             self.state_changed.emit()
 
     def seek(self, t_ms: float) -> None:
-        if self.mode == REPLAY and len(self._times):
+        if self.replay and self.events:
             first, last = self.span
             self._place(min(max(t_ms, first), last), follow=True)
 
     def seek_to(self, event: Event) -> None:
         """Move the replay position to an event of the opened experiment."""
-        if self.mode == REPLAY and self.events:
+        if self.replay and self.events:
             self._place(event.t_ms, index=event.no - self.events[0].no)
 
     def step(self, by: int) -> None:
         """Go to the previous or next event. Playback is paused."""
-        if self.mode != REPLAY or not self.events:
+        if not self.replay or not self.events:
             return
         if self.state == RUNNING:
             self.pause()
@@ -366,35 +472,19 @@ class Session(QObject):
 
     def _place(self, t_ms: float, index: int | None = None, follow: bool | None = None) -> None:
         self.t_ms = float(t_ms)
-        self.position = int(np.searchsorted(self._times, self.t_ms, side="right"))
-        self.channel_counts = Counter(dict(enumerate(np.bincount(self._channels[: self.position], minlength=16).tolist())))
-        activity = activity_at(self.events, self.t_ms, max(0, self.position - 400), self.position)
-        self.channel_last = {}
-        for e in self.events[max(0, self.position - 400) : self.position]:
-            if e.channel:
-                self.channel_last[e.channel] = e
-        self.params = self._radio.params_at(self.t_ms)
+        self.position = self.replay.position(self.t_ms)
+        self.channel_counts, self.channel_last = self.replay.channels(self.position)
+        self.params = self.replay.params_at(self.t_ms) or self.params
         now = time.perf_counter()
         if index is not None or follow or self.state != RUNNING or now - self._last_follow > 0.1:
             self._last_follow = now
             self.select(self.events[self.position - 1 if index is None else index] if self.position else None)
-        self.frame.emit(self._radio.frame(self.t_ms, activity))
-        self.terminals.emit(self._replay_terminals())
+        if self.state != RUNNING:
+            self._show_pictures()
         self.time_changed.emit(self.t_ms)
 
-    def _replay_terminals(self) -> list[TerminalView]:
-        views = []
-        for i in range(self._terminal_count):
-            link = self._radio.link(i, self.t_ms)
-            snr = link.snr(link.cell)
-            views.append(TerminalView(f"SIM-TRAIN-{i + 1:02d}", CELLS[link.cell] if snr > 0 else "", snr, snr > 0))
-        return views
-
     def close(self) -> None:
+        self._end_runner()
         self._clock.stop()
-        if self.state != STOPPED and self.mode == LIVE:
-            self.sim.worker.halt()
-            self._collect()
+        self._picture_clock.stop()
         self.stop_recording()
-        self.sim.close()
-

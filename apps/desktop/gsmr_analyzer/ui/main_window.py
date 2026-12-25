@@ -3,20 +3,23 @@
 from __future__ import annotations
 
 import sys
+from dataclasses import asdict
 from datetime import datetime
 from importlib import resources
 from pathlib import Path
 
 from PySide6.QtCore import QByteArray, QSize, Qt, QTimer
 from PySide6.QtGui import QAction, QActionGroup, QKeySequence
-from PySide6.QtWidgets import (QApplication, QComboBox, QDockWidget, QFileDialog, QLabel, QMainWindow, QMenu, QMessageBox, QSizePolicy,
-                               QTabBar, QToolBar, QToolButton, QWidget)  # fmt: skip
+from PySide6.QtWidgets import (QApplication, QComboBox, QDockWidget, QFileDialog, QFrame, QHBoxLayout, QLabel, QMainWindow, QMenu,
+                               QMessageBox, QPushButton, QSizePolicy, QTabBar, QToolBar, QToolButton, QVBoxLayout, QWidget)  # fmt: skip
 
 from .. import APP_NAME, __version__
 from ..core.events import format_time
 from ..core.export import export_csv, export_json
 from ..core.scenarios import SCENARIOS
 from ..i18n import LANGUAGES, describe
+from ..sources.base import Link, Mode
+from ..sources.producer import TestProducer
 from ..storage.service import StorageService
 from ..storage.store import NewerDatabase, SettingsStore
 from . import theme
@@ -26,13 +29,13 @@ from .event_table import EventPanel
 from .history import HistoryWindow
 from .inspector import Inspector
 from .lang import tr
-from .panels import ChannelPanel, ControlPanel, ScenarioPanel
+from .panels import ChannelPanel, ControlPanel, SourcePanel
 from .plots import SpectrumPanel, WaterfallPanel
-from .session import LIVE, PAUSED, REPLAY, RUNNING, STOPPED, Session
+from .session import PAUSED, RUNNING, STOPPED, Session
 from .statistics import StatisticsPanel
 from .timeline import TimelinePanel
 
-LAYOUT_VERSION = 1
+LAYOUT_VERSION = 2
 AREA = Qt.DockWidgetArea
 
 
@@ -58,13 +61,76 @@ def memory_mb() -> float | None:
         return None
 
 
+class NoticeBar(QFrame):
+    """State of a live source in words, above the events. It says why there is no data; nothing takes the place of the data."""
+
+    def __init__(self, session: Session):
+        super().__init__()
+        self.session = session
+        self.producer: TestProducer | None = None
+        self.setProperty("role", "notice")
+        self.text = QLabel()
+        self.text.setWordWrap(True)
+        self.text.setMinimumWidth(80)
+        self.test = QPushButton()
+        self.test.clicked.connect(self.toggle_producer)
+        row = QHBoxLayout(self)
+        row.setContentsMargins(8, 4, 8, 4)
+        row.addWidget(self.text, 1)
+        row.addWidget(self.test)
+        for signal in (session.state_changed, session.link_changed, session.reset, tr.changed):
+            signal.connect(self.update_state)
+        self._timer = QTimer(self, interval=500)
+        self._timer.timeout.connect(self.update_state)
+        self._timer.start()
+        self.update_state()
+
+    def toggle_producer(self):
+        if self.producer and self.producer.running:
+            self.producer.stop()
+        else:
+            self.producer = TestProducer(self.session.feed_path)
+        self.update_state()
+
+    def stop_producer(self):
+        if self.producer:
+            self.producer.stop()
+
+    def words(self) -> str:
+        s, status = self.session, self.session.status
+        if s.mode == Mode.SIMULATION or not s.live:
+            return f"{tr(f'link.{status.link}')}: {status.detail}" if status.link == Link.FAILED else ""
+        parts = [tr(f"link.{status.link}")]
+        if status.link == Link.IDLE:
+            parts.append(tr(f"notice.{s.mode}"))
+        if status.reason:
+            parts.append(tr(f"link.reason.{status.reason}"))
+            if status.detail:
+                parts.append(tr.ltr(status.detail))
+        if status.attempts:
+            parts.append(tr("notice.attempts", count=status.attempts))
+        text = ". ".join(p.rstrip(".") for p in parts) + "."
+        return text if status.link in (Link.IDLE, Link.CONNECTED, Link.ENDED) else f"{text} {tr('notice.nothing')}"
+
+    def update_state(self):
+        text, lab = self.words(), self.session.mode == Mode.LAB_LIVE
+        if self.text.text() != text:
+            self.text.setText(text)
+            bad = self.session.status.link in (Link.UNAVAILABLE, Link.FAILED, Link.RECONNECTING)
+            self.text.setStyleSheet(f"color: {theme.STATUS['WARNING'] if bad else theme.INK};")
+        self.test.setVisible(lab)
+        self.test.setText(tr("lab.stop_test" if self.producer and self.producer.running else "lab.start_test"))
+        self.test.setToolTip(tr("lab.test.d"))
+        self.setVisible(bool(text))
+
+
 class MainWindow(QMainWindow):
     def __init__(self, folder: Path, settings: SettingsStore):
         super().__init__()
         self.folder, self.settings = folder, settings
         self.config = {**DEFAULTS, **{k: v for k, v in (settings.get("config") or {}).items() if k in DEFAULTS}}
         self.storage = StorageService(folder / "history.sqlite3")
-        self.session = Session(self.storage, self.config["buffer"])
+        self.session = Session(self.storage, self.config["buffer"], folder)
         self.selection = ByteSelection()
         self.history: HistoryWindow | None = None
         self.history_ready = False
@@ -75,7 +141,14 @@ class MainWindow(QMainWindow):
         self.setTabPosition(AREA.AllDockWidgetAreas, self.tabPosition(AREA.TopDockWidgetArea).North)
 
         self.events = EventPanel(self.session)
-        self.setCentralWidget(self.events)
+        self.notice = NoticeBar(self.session)
+        centre = QWidget()
+        column = QVBoxLayout(centre)
+        column.setContentsMargins(0, 0, 0, 0)
+        column.setSpacing(0)
+        column.addWidget(self.notice)
+        column.addWidget(self.events, 1)
+        self.setCentralWidget(centre)
         self.inspector = Inspector(self.session, self.selection)
         self.spectrum, self.waterfall = SpectrumPanel(self.session), WaterfallPanel(self.session)
         self.timeline, self.statistics = TimelinePanel(self.session), StatisticsPanel(self.session)
@@ -83,7 +156,7 @@ class MainWindow(QMainWindow):
         self.docks: dict[str, QDockWidget] = {}
         for name, widget in (
             ("spectrum", self.spectrum), ("waterfall", self.waterfall), ("channels", ChannelPanel(self.session)),
-            ("scenario", ScenarioPanel(self.session)), ("controls", self.controls), ("inspector", self.inspector),
+            ("scenario", SourcePanel(self.session)), ("controls", self.controls), ("inspector", self.inspector),
             ("hex", ByteView("hex", self.selection)), ("binary", ByteView("bin", self.selection)),
             ("ascii", ByteView("ascii", self.selection)), ("timeline", self.timeline), ("statistics", self.statistics),
         ):  # fmt: skip
@@ -142,12 +215,18 @@ class MainWindow(QMainWindow):
         bar.setMovable(False)
         bar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         self.addToolBar(bar)
+        self.modes = QComboBox()
+        for mode in Mode:
+            self.modes.addItem("", mode)
+        self.modes.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
+        self.modes.activated.connect(lambda _: self.set_mode(Mode(self.modes.currentData())))
+        bar.addWidget(self.modes)
         self.scenarios = QComboBox()
         for key in SCENARIOS:
             self.scenarios.addItem("", key)
         self.scenarios.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
         self.scenarios.activated.connect(lambda _: self.choose(self.scenarios.currentData()))
-        bar.addWidget(self.scenarios)
+        self.scenario_item = bar.addWidget(self.scenarios)
         for name in ("start", "pause", "stop", "record"):
             bar.addAction(self.actions_[name])
         bar.addSeparator()
@@ -179,7 +258,17 @@ class MainWindow(QMainWindow):
             return m
 
         menu("file", "save", "replay", None, "export_csv", "export_json", None, "settings", "exit")
-        menu("simulation", "start", "pause", "stop", "record", None)
+        menu("simulation")
+        self.mode_group = QActionGroup(self)
+        for mode in Mode:
+            action = self.menus["simulation"].addAction("", lambda m=mode: self.set_mode(m))
+            action.setCheckable(True)
+            action.setData(mode)
+            self.mode_group.addAction(action)
+        self.menus["simulation"].addSeparator()
+        for name in ("start", "pause", "stop", "record"):
+            self.menus["simulation"].addAction(a[name])
+        self.menus["simulation"].addSeparator()
         self.scenario_group = QActionGroup(self)
         for key in SCENARIOS:
             action = self.menus["simulation"].addAction("", lambda k=key: self.choose(k))
@@ -209,7 +298,7 @@ class MainWindow(QMainWindow):
         self.cells: dict[str, QLabel] = {}
         bar = self.statusBar()
         bar.setSizeGripEnabled(True)
-        for name in ("state", "scenario", "time", "rate", "total", "processing", "memory", "synthetic"):
+        for name in ("state", "scenario", "time", "rate", "total", "latency", "lost", "processing", "memory", "synthetic"):
             label = QLabel()
             label.setContentsMargins(7, 1, 7, 1)
             label.setMinimumWidth(1)
@@ -225,6 +314,7 @@ class MainWindow(QMainWindow):
         self.events.note_requested.connect(self.edit_note)
         self.inspector.event_requested.connect(self.show_event)
         s.state_changed.connect(self.update_state)
+        s.link_changed.connect(self.update_state)
         s.recording_changed.connect(self.update_state)
         s.failed.connect(lambda text: self.warn(tr("error.storage", text=text)))
         s.saved.connect(lambda name: self.say(tr("history.saved", name=name)))
@@ -262,7 +352,7 @@ class MainWindow(QMainWindow):
     def _proportions(self):
         """Sizes for the present window, so that the default fits a small display as well."""
         d, w, h = self.docks, max(self.width(), 900), max(self.height(), 480)
-        side, info = min(300, round(w * 0.18)), min(420, round(w * 0.24))
+        side, info = min(300, round(w * 0.17)), min(420, round(w * 0.22))
         self.resizeDocks([d["channels"], d["inspector"]], [side, info], Qt.Orientation.Horizontal)
         self.resizeDocks([d["channels"], d["scenario"]], [round(h * 0.45), round(h * 0.45)], Qt.Orientation.Vertical)
         self.resizeDocks([d["spectrum"], d["timeline"]], [round(h * 0.27), round(h * 0.2)], Qt.Orientation.Vertical)
@@ -335,8 +425,6 @@ class MainWindow(QMainWindow):
     def retranslate(self):
         QApplication.instance().setLayoutDirection(tr.direction)
         self.setLayoutDirection(tr.direction)
-        self.badge.setText(tr("synthetic.badge"))
-        self.badge.setToolTip(tr("synthetic.tip"))
         for name, action in self.actions_.items():
             action.setText(tr(f"action.{name}"))
             key = action.shortcut().toString()
@@ -348,6 +436,12 @@ class MainWindow(QMainWindow):
         self.toolbar.setWindowTitle(tr("menu.toolbar"))
         for name, dock in self.docks.items():
             dock.setWindowTitle(tr(f"dock.{name}"))
+        for i, mode in enumerate(Mode):
+            self.modes.setItemText(i, tr(f"mode.{mode}"))
+            self.modes.setItemData(i, tr(f"mode.{mode}.d"), Qt.ItemDataRole.ToolTipRole)
+            self.mode_group.actions()[i].setText(tr(f"mode.{mode}"))
+        self.modes.setToolTip(tr("mode.choose"))
+        self.modes.setMinimumWidth(self.modes.sizeHint().width())
         for i, key in enumerate(SCENARIOS):
             self.scenarios.setItemText(i, tr(f"scenario.{key}"))
             self.scenario_group.actions()[i].setText(tr(f"scenario.{key}"))
@@ -358,13 +452,12 @@ class MainWindow(QMainWindow):
         codes = list(LANGUAGES)
         self.language_button.setText(tr(f"language.{codes[(codes.index(tr.code) + 1) % len(codes)]}"))
         self.language_button.setToolTip(tr("menu.language"))
-        self.cells["synthetic"].setText(tr("synthetic.badge"))
-        self.cells["synthetic"].setStyleSheet("color: #ffd978;")
         self.update_state()
 
     def apply_config(self, config: dict, first: bool = False):
         self.config = config
         self.session.limit = config["buffer"]
+        self.session.set_refresh(config["refresh_events"], config["refresh_pictures"])
         self.waterfall.set_palette(config["palette"])
         if first:
             self.events.buttons["scroll"].setChecked(config["autoscroll"])
@@ -381,16 +474,28 @@ class MainWindow(QMainWindow):
         text = resources.files("gsmr_analyzer").joinpath("data/THIRD-PARTY-NOTICES.txt").read_text(encoding="utf-8")
         AboutDialog(self, text).exec()
 
-    # ---- simulation
+    # ---- mode and simulation
+    def _may_leave(self) -> bool:
+        return self.session.recording is None or message(self, QMessageBox.Icon.Question, APP_NAME, tr("scenario.confirm"), "button.yes", "button.no")
+
+    def set_mode(self, mode: Mode):
+        """Change the operating mode. A live source starts only when the user presses Start; a replay needs an experiment."""
+        if mode == Mode.REPLAY:
+            if self.session.live:
+                self.show_history()
+        elif mode != self.session.mode and self._may_leave():
+            self.session.set_mode(mode)
+            self.notice.stop_producer()
+        self.update_state()
+
     def choose(self, scenario: str):
         """Selecting a scenario while one is running starts the new one."""
         s = self.session
-        if s.recording is not None and not message(self, QMessageBox.Icon.Question, APP_NAME, tr("scenario.confirm"), "button.yes", "button.no"):
+        if not self._may_leave():
             self.update_state()
             return
-        running = s.state == RUNNING and s.mode == LIVE
-        if s.mode == REPLAY:
-            s.leave_replay()
+        running = s.state == RUNNING and s.mode == Mode.SIMULATION
+        s.set_mode(Mode.SIMULATION)
         if s.state != STOPPED:
             s.stop()
         s.choose(scenario)
@@ -405,13 +510,12 @@ class MainWindow(QMainWindow):
         if s.recording is not None:
             s.stop_recording()
         elif self.history_ready:
-            if s.mode == REPLAY:
-                s.leave_replay()
+            s.leave_replay()
             s.start_recording(self._new_name())
         self.update_state()
 
     def _new_name(self) -> str:
-        return f"{tr(f'scenario.{self.session.scenario}')} {datetime.now():%Y-%m-%d %H:%M:%S}"
+        return f"{tr(f'scenario.{self.session.shown_scenario}')} {datetime.now():%Y-%m-%d %H:%M:%S}"
 
     def save(self):
         if self.session.events and self.history_ready:
@@ -458,7 +562,7 @@ class MainWindow(QMainWindow):
     def show_event(self, no: int):
         event = self.session.find(no)
         if event is not None:
-            if self.session.mode == REPLAY and self.session.state != RUNNING:
+            if not self.session.live and self.session.state != RUNNING:
                 self.session.seek_to(event)
             self.session.select(event)
             row = self.events.row_of(event)
@@ -478,13 +582,19 @@ class MainWindow(QMainWindow):
             if not path:
                 return
         s, marks, lang = self.session, dict(self.session.marks), tr.code
-        meta = {"name": (s.experiment or {}).get("name", ""), "scenario": s.scenario, "seed": s.seed, "parameters": s.params.as_dict(),
+        meta = {"name": (s.experiment or {}).get("name", ""), "mode": s.mode, "scenario": s.shown_scenario,
+                "seed": s.seed if s.shown_scenario in SCENARIOS else None,
+                "parameters": s.params.as_dict() if s.shown_scenario in SCENARIOS else None,
+                "declaration": s.replay.meta["declaration"] if s.replay else getattr(s.source, "sessions", []),
+                "source_counters": asdict(s.status.counters) if s.live else None,
                 "filtered": self.events.model.filter.active(), "events_in_buffer": len(s.events)}  # fmt: skip
+
+        shown_as = "" if s.live else s.origin
 
         def work():
             if kind == "csv":
-                return export_csv(Path(path), events, lambda e: describe(lang, e), marks)
-            return export_json(Path(path), events, lambda e: describe(lang, e), marks, meta)
+                return export_csv(Path(path), events, lambda e: describe(lang, e), marks, shown_as)
+            return export_json(Path(path), events, lambda e: describe(lang, e), marks, meta, shown_as)
 
         self.storage.compute(work, lambda n: self.say(tr("export.done", count=f"{n:,}", path=path)),
                              lambda e: self.warn(tr("error.export", text=f"{type(e).__name__}: {e}")))  # fmt: skip
@@ -505,38 +615,55 @@ class MainWindow(QMainWindow):
     def update_state(self):
         s, a = self.session, self.actions_
         a["start"].setEnabled(s.state != RUNNING)
-        a["start"].setText(tr("action.resume" if s.state == PAUSED else "action.play" if s.mode == REPLAY else "action.start"))
-        a["pause"].setEnabled(s.state == RUNNING)
+        a["start"].setText(tr("action.resume" if s.state == PAUSED else "action.play" if not s.live
+                               else "action.start" if s.mode == Mode.SIMULATION else "action.connect"))  # fmt: skip
+        a["pause"].setEnabled(s.state == RUNNING and s.can_pause)
         a["stop"].setEnabled(s.state != STOPPED)
-        a["record"].setEnabled(self.history_ready)
+        a["record"].setEnabled(self.history_ready and (s.can_record or not s.live))
         a["record"].setChecked(s.recording is not None)
         a["record"].setText(tr("action.record_stop" if s.recording is not None else "action.record"))
         a["replay"].setEnabled(self.history_ready)
-        a["save"].setEnabled(self.history_ready and s.mode == LIVE and bool(s.events or s.state == RUNNING))
+        a["save"].setEnabled(self.history_ready and s.can_record and bool(s.events or s.state == RUNNING))
         for name in ("previous", "next", "leave_replay"):
-            a[name].setEnabled(s.mode == REPLAY)
+            a[name].setEnabled(not s.live)
+        self.modes.setCurrentIndex(self.modes.findData(s.mode))
+        for action in self.mode_group.actions():
+            action.setChecked(action.data() == s.mode)
+        self.scenario_item.setVisible(s.mode == Mode.SIMULATION)
         self.scenarios.setCurrentIndex(self.scenarios.findData(s.scenario))
         for action in self.scenario_group.actions():
-            action.setChecked(action.data() == s.scenario)
-        name = (s.experiment or {}).get("name") if s.mode == REPLAY else None
+            action.setChecked(s.mode == Mode.SIMULATION and action.data() == s.scenario)
+        name = (s.experiment or {}).get("name") if not s.live else None
+        provenance = tr(f"badge.{s.origin}")
+        if s.mode == Mode.LIVE_RF and s.status.link != Link.CONNECTED:
+            provenance = tr("badge.none")
+        for label in (self.badge, self.cells["synthetic"]):
+            label.setText(provenance)
+            label.setToolTip(tr(f"origin.{s.origin}"))
+            label.setStyleSheet(f"color: {theme.ORIGIN[s.origin]};")
         self.setWindowTitle(f"{name} – {APP_NAME}" if name else f"{APP_NAME} {__version__}")
         self.update_status()
 
     def update_status(self):
         s, c = self.session, self.cells
-        state = tr(f"state.{s.state}")
-        if s.mode == REPLAY:
-            state = f"{tr('state.replay')} · {state}"
+        state = f"{tr(f'mode.{s.mode}')} · {tr(f'state.{s.state}')}"
+        if s.live and s.mode != Mode.SIMULATION:
+            state += f" · {tr(f'link.{s.status.link}')}"
         if s.recording is not None:
             state = f"● {tr('state.recording')} · {state}"
         c["state"].setText(state)
-        c["scenario"].setText(tr(f"scenario.{s.scenario}"))
+        c["scenario"].setText(tr(f"scenario.{s.shown_scenario}") if s.shown_scenario else "")
         c["time"].setText(tr.ltr(format_time(s.t_ms)))
         second = int(s.t_ms // 1000) - 1
         rate = sum(s.stats.per_second[second - i] for i in range(3)) / 3 if s.state != STOPPED and second >= 2 else 0
         c["rate"].setText(tr("statusbar.rate", rate=f"{rate:.1f}"))
         c["total"].setText(tr("statusbar.total", total=f"{s.stats.total:,}"))
-        if s.waiting:
+        lost = s.status.counters.dropped + s.status.counters.missing
+        c["latency"].setText(tr("statusbar.latency", ms=f"{s.status.latency_ms:.0f}") if s.live and s.state == RUNNING else "")
+        c["latency"].setToolTip(tr("source.latency.d"))
+        c["lost"].setText(tr("statusbar.lost", count=f"{lost:,}") if s.live else "")
+        c["lost"].setStyleSheet(f"color: {theme.STATUS['WARNING']};" if lost else "")
+        if s.status.waiting:
             work = tr("statusbar.waiting")
         elif self.events.model.busy:
             work = tr("statusbar.filtering")
@@ -556,6 +683,7 @@ class MainWindow(QMainWindow):
             self.settings.update({"layout": self.layout_state(), "config": self.config,
                                   "geometry": bytes(self.saveGeometry().toBase64()).decode()})  # fmt: skip
             self.session.close()
+            self.notice.stop_producer()
             self.storage.close()
             self.settings.close()
         super().closeEvent(event)
