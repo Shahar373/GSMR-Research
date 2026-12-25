@@ -20,7 +20,14 @@ The integration session can combine them once a base has been chosen:
 git merge --allow-unrelated-histories origin/research/rf-dsp-laboratory
 ```
 
-@@MERGE@@
+**Tried on 2026-12-25 in a disposable copy, not pushed.**
+
+| Merged onto | Conflicts | Tests | `tools/validate_repo.py` |
+|---|---|---|---|
+| `research/phase-0-2-foundation` (`a29468d`) | None | 29 there and 320 here pass | No problems |
+| `integration/s4-israel-railways` (`1b3e8de`) plus `research/protocol-data-architecture` (`8dd6a33`) | None | 439 pass, 1 skipped (not from this branch) | No problems |
+
+The second row means that all four sessions can live in one tree. The merged environment needs SciPy and Matplotlib in addition to NumPy and Pytest.
 
 ## 9.3 Interfaces for other sessions
 
@@ -39,7 +46,7 @@ For the protocol session: a block-error or outage process can be generated from 
 
 ## 9.4 Cross-check with `research/phase-0-2-foundation`
 
-The other session worked independently, so agreement is meaningful. Its documents were read at commit `e5ec43d`; nothing was changed.
+The other session worked independently, so agreement is meaningful. Its documents were read at commit `a29468d`; nothing was changed.
 
 | Quantity | There | Here | Verdict |
 |---|---|---|---|
@@ -48,7 +55,7 @@ The other session worked independently, so agreement is meaningful. Its document
 | Distance loss, BT 0.3 | 0.49 dB | 0.49 dB | Agree |
 | 95 % margin, σ = 6 dB | 9.9 dB | 9.87 dB | Agree |
 | Shadowing beside and beyond the mast, 930 MHz | 6.3 / 3.5 dB | 6.28 / 3.48 dB | Agree |
-| Cutting, 930 MHz | "shadowing about 4.7 dB" | 4.67 dB is the standard deviation of the **K-factor** | **Conflict.** The paper's text ties the value to K. Suggest correcting `docs/02-rf-physical-layer/06-channel-and-mobility.md` |
+| Cutting, 930 MHz | K-factor mean 1.52 dB, standard deviation 4.67 dB | Same | Agree. An earlier commit there read 4.67 dB as shadowing; it has been corrected |
 | Coherence time | 9/(16πf_d) | 50 % correlation, 0.242/f_d | Different definitions, ratio 1.35. State the definition or unify |
 | Tunnel model at 900 MHz | Open question RQ-2-07 | P.2040-4 §2.2.3 gives a waveguide model checked from 200 MHz to 12 GHz in an *empty* corridor | Partial answer |
 | Speed-related proposals SIM-01, SIM-04, SIM-08 | Proposed | E06 (mast passage, two-cell change) and E07 (tunnel) cover SIM-01 and SIM-08 and part of SIM-04 | Avoid duplicating |
