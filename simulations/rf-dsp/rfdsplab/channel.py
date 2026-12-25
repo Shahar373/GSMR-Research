@@ -108,21 +108,31 @@ def frequency_correlation(delays_s, powers_lin, df_hz):
 def coherence_bandwidth(delays_s, powers_lin, level=0.5):
     """First separation where |frequency correlation| falls to ``level``.
 
-    Returns ``inf`` when it never does, as for one tap or a dominant tap.
+    The search runs up to 5 / (rms delay spread). Returns ``inf`` if the level is
+    never reached there, as for a single tap or a dominant one.
     """
     if not 0 < level < 1:
         raise ValueError("level must lie in (0, 1)")
     _, rms = delay_statistics(delays_s, powers_lin)
     if rms == 0:
         return float("inf")
-    f = np.linspace(0, 5 / rms, 200_001)
-    c = np.abs(frequency_correlation(delays_s, powers_lin, f)) - level
-    idx = np.nonzero(c <= 0)[0]
-    if idx.size == 0:
+    # |C(f)| cannot change faster than 2 pi * (delay span), so this step cannot
+    # jump over a dip of any consequence. Blocks keep memory use flat.
+    t = np.asarray(delays_s, float)
+    step = 1 / (200 * (t.max() - t.min()))
+    block = max(1, 2_000_000 // t.size)
+    start, stop = 0, int(np.ceil(5 / rms / step))
+    while start < stop:
+        f = step * np.arange(start, min(start + block, stop) + 1)
+        idx = np.nonzero(np.abs(frequency_correlation(t, powers_lin, f)) <= level)[0]
+        if idx.size:
+            break
+        start += block
+    else:
         return float("inf")
     i = idx[0]
     g = lambda v: float(np.abs(frequency_correlation(delays_s, powers_lin, [v]))[0] - level)
-    return float(brentq(g, f[i - 1], f[i]))
+    return float(brentq(g, f[i] - step, f[i]))
 
 
 def exponential_profile(rms_delay_s, spacing_s, span=8.0):
