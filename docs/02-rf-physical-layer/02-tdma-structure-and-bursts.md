@@ -47,7 +47,7 @@ Lengths in symbols; each row sums to 156.25 [TS-100908, 5.2].
 | Normal | 3 tail, 58 data, 26 training, 58 data, 3 tail, 8.25 guard | Traffic and most control information |
 | Frequency correction | 3, 142 fixed zeros, 3, 8.25 | A pure tone for frequency acquisition |
 | Synchronisation | 3, 39 data, 64 training, 39 data, 3, 8.25 | Frame number and cell colour code |
-| Dummy | Same as a normal burst, fixed content | Keeps the BCCH carrier at constant power |
+| Dummy | 3, 142 fixed mixed bits, 3, 8.25 | Keeps the BCCH carrier at constant power |
 | Access | 8 tail, 41 training, 36 data, 3 tail, 68.25 guard | First contact, when the distance is unknown |
 
 Of the 58 data symbols per half, 57 carry coded data and one is a **stealing flag**, which says whether signalling has replaced traffic.

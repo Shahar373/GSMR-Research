@@ -117,6 +117,49 @@ def test_parity_remainder_is_all_ones():
     assert coding.poly_mod(d + coding.systematic_parity(d, coding.FIRE), coding.FIRE) == [1] * 40
 
 
+def _spec_encoder(u, taps):
+    """The sums as TS-100909 writes them: c(nk+i) = sum of u(k-d), with u(k) = 0 for k < 0."""
+    return [sum(u[j - d] for d in t if j >= d) % 2 for j in range(len(u)) for t in taps]
+
+
+def _divide(bits, poly):
+    """Remainder with integers as polynomials over GF(2), most significant bit first."""
+    r = int("".join(map(str, bits)), 2)
+    while r.bit_length() >= poly.bit_length():
+        r ^= poly << (r.bit_length() - poly.bit_length())
+    return r
+
+
+HALF, THIRD = ((0, 3, 4), (0, 1, 3, 4)), ((0, 1, 3, 4), (0, 2, 4), (0, 1, 2, 3, 4))
+
+
+def test_encoders_follow_the_equations_of_the_standard():
+    # A second implementation, typed from TS-100909 clauses 3.1.2, 3.3, 3.4 and 4.1
+    rng = np.random.default_rng(17)
+    for _ in range(3):
+        d = [int(x) for x in rng.integers(0, 2, 260)]
+        # speech: parity p leaves remainder 1 + D + D2 under D3 + D + 1
+        p = next(p for p in range(8) if _divide(d[:50] + [int(c) for c in f"{p:03b}"], 0b1011) == 0b111)
+        u = [0] * 189
+        for j in range(91):
+            u[j], u[184 - j] = d[2 * j], d[2 * j + 1]
+        u[91:94] = [int(c) for c in f"{p:03b}"]
+        assert list(coding.encode_tch_fs(d)) == _spec_encoder(u, HALF) + d[182:]
+        # 9.6 kbit/s: 4 tail bits, bits 11 + 15 j are not sent
+        full = _spec_encoder(d[:240] + [0] * 4, HALF)
+        gone = {11 + 15 * j for j in range(32)}
+        assert list(coding.encode_f96(d[:240])) == [c for j, c in enumerate(full) if j not in gone]
+        # 4.8 kbit/s: 4 zeros after every 15 bits, rate 1/3
+        u = [d[15 * (j // 19) + j % 19] if j % 19 < 15 else 0 for j in range(152)]
+        assert list(coding.encode_f48(d[:120])) == _spec_encoder(u, THIRD)
+        # control: Fire code (D23 + 1)(D17 + D3 + 1) = D40 + D26 + D23 + D17 + D3 + 1
+        fire = sum(1 << e for e in (40, 26, 23, 17, 3, 0))
+        c = [int(x) for x in coding.encode_control_block(d[:184])]
+        parity = coding.systematic_parity(d[:184], coding.FIRE)
+        assert _divide(d[:184] + parity, fire) == (1 << 40) - 1
+        assert c == _spec_encoder(d[:184] + parity + [0] * 4, HALF)
+
+
 def test_free_distance():
     assert coding.free_distance(coding.G_HALF) == 7
     assert coding.free_distance(coding.G_THIRD) == 12
@@ -147,9 +190,58 @@ def test_fading_statistics():
     assert channel.level_crossing_rate(env, fs, 0.3) == pytest.approx(channel.clarke_lcr(fd, 0.3), rel=0.12)
 
 
-def test_data_block_spans_102_to_106_ms_on_air():
+@pytest.mark.parametrize("bursts, name, want", [(8, "speech", [32, 37]), (22, "data", [102, 106])])
+def test_block_spans_on_air(bursts, name, want):
     # traffic frames of the 26-multiframe; frame 12 is SACCH and frame 25 is idle for a full-rate channel
     traffic = [26 * m + f for m in range(4) for f in range(26) if f not in (12, 25)]
-    frames = {traffic[b + 21] - traffic[b] for b in range(0, 24, 4)}
-    spans = sorted(float(k.FRAME) * 1e3 * n for n in frames)
-    assert [round(x) for x in spans] == [102, 106]
+    frames = [traffic[b + bursts - 1] - traffic[b] for b in range(0, 24, 4)]
+    assert [round(float(k.FRAME) * 1e3 * n) for n in sorted(set(frames))] == want
+    f = channel.block_frames(name, 6)
+    assert list(f[:, -1] - f[:, 0]) == frames
+    assert name != "speech" or sorted(frames) == [7, 7, 7, 7, 8, 8]
+
+
+def test_rice_channel():
+    # mean power 1; for a strong direct ray the phase advances with the direct-ray Doppler shift
+    rng = np.random.default_rng(2)
+    fd, fs = 100.0, 8000.0
+    h = channel.rice(fd, fs, 80_000, rng, k_factor=4.0, los_angle_cos=0.5)
+    assert np.mean(np.abs(h) ** 2) == pytest.approx(1, rel=0.05)
+    spectrum = np.abs(np.fft.fft(h))
+    peak = int(np.argmax(spectrum))
+    assert peak * fs / len(h) == pytest.approx(50.0, abs=0.2)
+    assert (spectrum[peak] / len(h)) ** 2 == pytest.approx(4 / 5, rel=0.1)  # share of the direct ray, K/(K+1)
+
+
+def test_channel_variation_inside_a_burst():
+    # small-angle limit of 2(1 - J0(x)) is x^2/2; the data symbols lie 13 to 71 symbols from the centre
+    fd = 10.0
+    offsets = [n + 0.5 for n in range(13, 71)]  # 58 symbols: 3 tail + 58 data + 26 training + 58 data + 3 tail
+    assert len(offsets) == k.BURSTS["normal"]["data1"] and offsets[0] == 26 / 2 + 0.5
+    x2 = np.mean([(2 * math.pi * fd * n * float(k.SYMBOL_PERIOD)) ** 2 for n in offsets])
+    assert r.held_estimate_error_db(fd) == pytest.approx(10 * math.log10(x2 / 2), abs=0.01)
+    assert r.held_estimate_error_db(r.doppler_hz(500, 925e6)) == pytest.approx(-10.04, abs=0.03)  # second calculation, series for J0
+
+
+def test_coherence_time_definition():
+    # 9/(16 pi fd) is the lag at which the squared Bessel function is one half
+    assert r.bessel_j0(2 * math.pi * 100 * r.coherence_time_s(100)) ** 2 == pytest.approx(0.5, abs=0.01)
+
+
+def test_margin_for_the_average_does_not_hold_for_each_interval():
+    rng = np.random.default_rng(3)
+    m = r.shadow_margin_db(6, 0.95)
+    # fully correlated: a whole interval is good or bad, so 5 % fail
+    assert r.interval_shortfall(6, m, 1e7, rng) == pytest.approx(0.05, abs=0.005)
+    # uncorrelated: binomial, P(more than 5 of 100 below) with p = 0.05
+    binomial = 1 - sum(math.comb(100, i) * 0.05**i * 0.95 ** (100 - i) for i in range(6))
+    assert r.interval_shortfall(6, m, 1e-2, rng) == pytest.approx(binomial, abs=0.01)
+
+
+def test_etcs_movement_authority_limits():
+    # requirement: 99.995 % (SUBSET-093-V4 10.6.1.7); acceptance: 99.9 % (UIC-O-2475-V4 6.4.4.2)
+    required, accepted = r.ma_violations_per_hour(0.99995), r.ma_violations_per_hour(0.999)
+    assert required == pytest.approx(0.009) and required <= 1e-2
+    assert accepted == pytest.approx(0.18) and accepted / 1e-2 == pytest.approx(18)
+    assert 54 / (15 * 3600) == pytest.approx(1 - 0.999)  # 54 violations in 15 h of one-second samples
+    assert r.shortest_cell_m(350) == pytest.approx(826, abs=1)

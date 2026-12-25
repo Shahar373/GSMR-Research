@@ -1,5 +1,7 @@
 # Technical report: Phases 0 to 2
 
+Phase 3 has [its own report](../03-logical-channels/technical-report.md).
+
 A summary of the results. Details, clauses and evidence are in the linked chapters.
 
 ## 1. What GSM-R is
@@ -18,7 +20,7 @@ Standard GSM elements (BTS, BSC, MSC, HLR, VLR, AuC, EIR, SGSN, GGSN) keep their
 
 A group call has a single owner, the anchor MSC. That makes the call simple and creates a central point of failure. The ETSI redundancy scheme provides a replacement for new calls and accepts that current ones drop [TS-103147].
 
-For ETCS the network is a **channel that is not trusted**. EuroRadio protects messages between train and RBC. Loss of radio leads to a safe state, at the cost of delay. Quality of GSM-R is thus a matter of punctuality and capacity rather than safety.
+For ETCS the network is a **channel that is not trusted**. Above it, EuroRadio detects corrupted or forged messages, and the ETCS application has to detect delay, loss, reordering and replay [SUBSET-037-2, Annex A]. For the ETCS bearer, quality of GSM-R is thus mainly a matter of punctuality and capacity. **This does not hold for voice:** the railway emergency call has no such layer above it.
 
 ## 3. Radio
 
@@ -37,24 +39,26 @@ Three results deserve special attention.
 
 **The specified test range ends at 250 km/h, the requirement at 500 km/h.** No document reviewed closes this gap at 900 MHz. With a strong direct ray the effect is mainly a frequency offset, which a receiver can follow. Without one, a simple receiver runs into an error floor that no transmit power removes.
 
-**Cell size is a compromise with three sides.** Long cells mean few handovers and long error-free periods for ETCS. Short cells mean field strength and capacity. With 2 km cells at 350 km/h the handover rate alone reaches the limit for error-free periods in SUBSET-093 v2.3.0.
+**Cell size is a compromise with three sides.** Long cells mean few handovers. Short cells mean field strength and capacity. Under SUBSET-093 v4.0.0 the handover rate alone is not the limit: 2 km cells at 350 km/h leave about 19 clean seconds between handovers, and 7 are enough. The first edition said the opposite, from superseded figures.
 
 **A propagation model can be off by more than any margin.** For viaducts on one Chinese line, errors of 15 dB (Hata) and 20 dB (Winner) are reported at second hand [HE-2013-TAP, I]. In our fictional example, a 15 dB error in the unfavourable direction reduces a 23.8 km range to 8.9 km.
 
 ## 4. Comparison
 
-GSM-R is spectrally less efficient than TETRA or DMR for speech (25 kHz instead of 6.25 kHz per channel). In return it has short symbols and an equaliser, network-controlled handover and a constant-rate data channel. FRMCS separates services from the radio, which removes the main weakness of GSM-R: that a railway function cannot outlive its radio technology. [Matrix](../01-architecture/07-comparison-matrix.md).
+GSM-R is spectrally less efficient than TETRA or DMR for speech (25 kHz instead of 6.25 kHz per channel). In return it has short symbols and an equaliser. FRMCS separates services from the radio, which removes the main weakness of GSM-R: that a railway function cannot outlive its radio technology. [Matrix](../01-architecture/07-comparison-matrix.md).
 
 ## 5. Reliability of these results
 
-- The catalogue lists 192 documents. Of these, 54 were reviewed in selected clauses, 117 only retrieved, 21 not obtained.
-- 81 requirements are recorded, all but one with a checked clause; mathematical ones are recalculated by tests.
-- **Weakest point:** all ETCS quality figures come from a superseded version, since SUBSET-093 v4.0.0 was not obtained.
+- The catalogue lists 222 documents. Of these, 78 were reviewed in selected clauses, 126 only retrieved, 18 not obtained.
+- 106 requirements are recorded (17 of them from Phase 3), all but one with a checked clause; mathematical ones are recalculated by tests.
+- The ETCS quality figures now come from SUBSET-093 v4.0.0. That document is informative in law, and its acceptance test is less strict than its requirement.
 - Nothing was measured, on equipment or in a network.
-- 17 disagreements or gaps between sources are recorded in the [register](discrepancies.md); two more were withdrawn after review.
+- 48 disagreements or gaps between sources are recorded in the [register](discrepancies.md); two more were withdrawn after review.
+
+- A [second review](independent-review-2.md) checked about 460 further statements: 12 were wrong and 21 misleading. All are [corrected](correction-log.md).
 
 The [critical review](critical-review.md) lists the conclusions most likely to be wrong.
 
 ## 6. Next
 
-Obtain the missing QoS documents, build the change request table and begin Phase 3. See the [roadmap](../../ROADMAP.md).
+The QoS documents, the change request table and Phase 3 are done. Open points and next steps are in the [roadmap](../../ROADMAP.md).

@@ -1,0 +1,143 @@
+{
+ "config": {
+  "carriage": {
+   "coated_glass_db": 27.0,
+   "panel_db": 50.0,
+   "plain_glass_db": 2.0
+  },
+  "carrier_hz": 1000000000.0,
+  "fresnel_carriers_hz": [
+   400000000.0,
+   1000000000.0,
+   2000000000.0
+  ],
+  "fresnel_path_m": 4000.0,
+  "h_base_m": 30.0,
+  "h_mobile_m": 4.0,
+  "log_distance": {
+   "decorrelation_m": 50.0,
+   "exponent": 3.0,
+   "ref_m": 100.0,
+   "sigma_db": 6.0,
+   "start_m": 200,
+   "step_m": 5,
+   "stop_m": 5000,
+   "trials": 500
+  },
+  "seed": 20260107,
+  "tunnel": {
+   "eps_r": 5.24,
+   "height_m": 6.0,
+   "length_m": 2000.0,
+   "profile_carriers_hz": [
+    400000000.0,
+    1000000000.0,
+    2000000000.0
+   ],
+   "roughness_m": 0.05,
+   "sigma_s_m": 0.0462,
+   "tilt_deg": 0.3,
+   "width_m": 9.0
+  }
+ },
+ "experiment": "e07_path_loss",
+ "figures": [
+  {
+   "assumptions": "Carrier 1 GHz, base height 30 m, train antenna 4 m, isotropic antennas, vertical polarization, ground \u03b5r = 15, \u03c3 = 0.005 S/m. No model shown was fitted to railway data.",
+   "experiment": "e07_path_loss",
+   "shows": "Basic transmission loss from five models for one fictional geometry. Curves are drawn only inside each model's stated range. At 5 km they span 39 dB, more than most link margins.",
+   "slug": "fig23_path_loss_vs_distance",
+   "status": "REFERENCE_VERIFIED",
+   "title": "Model choice alone moves the predicted loss by tens of decibels"
+  },
+  {
+   "assumptions": "Exponent 3.0, \u03c3 = 6.0 dB, decorrelation 50.0 m, one sample per 5 m, 500 runs; exponential correlation.",
+   "experiment": "e07_path_loss",
+   "shows": "A log-distance channel with spatially correlated shadowing, and the exponent recovered by regression from repeated runs. The true spread is 5 times what ordinary least squares reports when neighbouring samples are treated as independent.",
+   "slug": "fig24_log_distance_shadowing",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Correlated shadowing makes one drive test look more certain than it is"
+  },
+  {
+   "assumptions": "Flat, smooth, infinite ground; heights 30 m and 4 m; 1 GHz; isotropic antennas. Real track beds and rails are neither flat nor uniform.",
+   "experiment": "e07_path_loss",
+   "shows": "Interference between the direct and ground-reflected paths. Vertical polarization shows shallower nulls because the ground reflects it weakly near the Brewster angle.",
+   "slug": "fig25_two_ray",
+   "status": "ANALYTICALLY_VERIFIED",
+   "title": "Ground reflection: nulls near the mast, fourth-power decay far away"
+  },
+  {
+   "assumptions": "Single thin absorbing edge, no ground reflection, small angles.",
+   "experiment": "e07_path_loss",
+   "shows": "Left: loss over one knife edge; a clearance of about 0.6 zone radii (\u03bd \u2248 -0.85) gives roughly free-space level. Right: how much clearance that means. Cutting shoulders and over-bridges commonly intrude into this zone.",
+   "slug": "fig26_diffraction_fresnel",
+   "status": "REFERENCE_VERIFIED",
+   "title": "An obstacle at grazing height already costs 6 dB"
+  },
+  {
+   "assumptions": "Fictional empty rectangular tunnel 9 \u00d7 6 m, \u03b5r = 5.24, \u03c3 = 0.0462 S/m, rms roughness 0.05 m, tilt 0.3\u00b0. Right panel assumes free space up to w\u00b2/\u03bb, then the fundamental mode only (NOT_VALIDATED); trains and curves are ignored.",
+   "experiment": "e07_path_loss",
+   "shows": "Left: smooth-wall attenuation falls with the square of frequency; the exact mode solution (markers) confirms the ITU-R closed form. Wall roughness adds loss proportional to wavelength, wall tilt adds loss proportional to frequency, so the total has a minimum. Right: guided loss compared with free space.",
+   "slug": "fig27_tunnel",
+   "status": "REFERENCE_VERIFIED",
+   "title": "A tunnel guides higher frequencies better, until wall irregularity takes over"
+  },
+  {
+   "assumptions": "Normal incidence, power averaging over area, fictional 2/27/50 dB for plain glass, coated glass and panel. Ignores aperture resonance, angle, doors and seals.",
+   "experiment": "e07_path_loss",
+   "shows": "Left: a transparent conductive coating of a few ohms per square costs 25-35 dB by itself, independent of frequency. Right: since the metal body is opaque, windows dominate, so their coating controls the total.",
+   "slug": "fig28_penetration",
+   "status": "ANALYTICALLY_VERIFIED",
+   "title": "Coated glass removes the main route into a metal carriage"
+  }
+ ],
+ "results": {
+  "knife_edge_max_approx_error_db": 0.1231821360635621,
+  "log_distance_fit": {
+   "mean_fit": 3.0007934432949908,
+   "std_fit": 0.2707495569260457,
+   "std_if_independent": 0.0599719663185939,
+   "trials": 500,
+   "true_exponent": 3.0
+  },
+  "loss_at_5km_db": {
+   "free_space": 106.42718330860376,
+   "hata_open": 116.7473018581652,
+   "hata_suburban": 135.49466549891528,
+   "hata_urban": 145.71730185816523,
+   "rma_los": 116.83323232877964,
+   "two_ray": 106.96904117060956
+  },
+  "thin_film_db": {
+   "100": 9.198855664325285,
+   "15": 22.643705732944067,
+   "3": 36.094832213101064,
+   "5": 31.74816430164161
+  },
+  "tunnel": [
+   {
+    "assumed_break_m": 108.07476684420126,
+    "attenuation_db_per_100m": 1.5127339263733592,
+    "free_space_at_end_db": 90.50958296172224,
+    "freq_hz": 400000000.0,
+    "loss_at_end_db": 93.78326405758236
+   },
+   {
+    "assumed_break_m": 270.18691711050315,
+    "attenuation_db_per_100m": 0.6170493230984456,
+    "free_space_at_end_db": 98.468383135163,
+    "freq_hz": 1000000000.0,
+    "loss_at_end_db": 91.7548694597358
+   },
+   {
+    "assumed_break_m": 540.3738342210063,
+    "attenuation_db_per_100m": 0.8407754852383995,
+    "free_space_at_end_db": 104.48898304844262,
+    "freq_hz": 2000000000.0,
+    "loss_at_end_db": 105.39444834545203
+   }
+  ],
+  "tunnel_minimum_total_attenuation_hz": 1040781828.6489764,
+  "two_ray_break_m": 1601.10765695113
+ }
+}

@@ -1,0 +1,29 @@
+GSMR RF Measurement: third-party software
+=========================================
+
+NOT INCLUDED: the SDRplay API. It is proprietary software of SDRplay Limited under its own licence. Install it from
+https://www.sdrplay.com/api/. This program calls it through its public interface and contains none of its files.
+"SDRplay" and "RSP1B" belong to SDRplay Limited. This project is not connected with SDRplay and not endorsed by it.
+
+The program contains the components below. The full licence texts are in the folder "licenses" beside GSMR-RF.exe.
+
+Component               Licence                                  Source
+---------               -------                                  ------
+Qt 6                    LGPL-3.0-only (also GPL and commercial)  https://download.qt.io/official_releases/qt/
+PySide6, Shiboken6      LGPL-3.0-only (also GPL and commercial)  https://download.qt.io/official_releases/QtForPython/
+Python                  PSF-2.0                                  https://www.python.org/downloads/source/
+NumPy                   BSD-3-Clause, with bundled components    https://github.com/numpy/numpy
+OpenBLAS (in NumPy)     BSD-3-Clause                             https://github.com/OpenMathLib/OpenBLAS
+PyQtGraph               MIT                                      https://github.com/pyqtgraph/pyqtgraph
+colorama                BSD-3-Clause                             https://github.com/tartley/colorama
+PyInstaller bootloader  GPL-2.0-or-later with an exception that  https://github.com/pyinstaller/pyinstaller
+                        allows applications under any licence
+Microsoft Visual C++    Microsoft redistributable terms          Files supplied with Python and Qt
+runtime
+
+Qt and PySide6 are used unmodified and are linked dynamically. Their libraries are separate files in "_internal\PySide6"
+and "_internal\shiboken6". You may replace them with your own compatible builds. You may also modify these libraries and
+reverse engineer the program to debug such modifications. The exact versions are in "licenses\VERSIONS.txt".
+
+The installer was made with Inno Setup (https://jrsoftware.org/), under the Inno Setup License.
+Qt is a trademark of The Qt Company. Other names belong to their owners.

@@ -1,0 +1,613 @@
+{
+ "config": {
+  "branch_power_correlation": 0.5,
+  "carrier_hz": 1000000000.0,
+  "diversity_samples": 2000000,
+  "ebn0_db": [
+   0,
+   5,
+   10,
+   15,
+   20,
+   25
+  ],
+  "max_bits": 6000000,
+  "min_errors": 400,
+  "min_floor": 5e-05,
+  "rician_k_db": [
+   6,
+   10
+  ],
+  "seed": 20260105,
+  "speeds_kmh": [
+   0,
+   30,
+   80,
+   120,
+   160,
+   200,
+   250,
+   300,
+   350,
+   400
+  ],
+  "symbol_rates_hz": [
+   2400.0,
+   10000.0,
+   100000.0
+  ]
+ },
+ "experiment": "e05_fading_ber",
+ "figures": [
+  {
+   "assumptions": "Coherent BPSK with perfect channel knowledge, one independent fade per bit, independent equal branches. 95 % Clopper-Pearson bars; 26 of 27 contain theory. Per-branch SNR includes array gain.",
+   "experiment": "e05_fading_ber",
+   "shows": "Rayleigh fading makes the error rate fall only as 1/SNR. A direct path or independent antenna branches restore steep curves: the slope equals the number of branches.",
+   "slug": "fig16_ber_fading_diversity",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Fading turns an exponential error curve into a straight line; diversity bends it back"
+  },
+  {
+   "assumptions": "Rayleigh branches with equal mean and noise; 2,000,000 samples; correlated case uses complex correlation 0.71.",
+   "experiment": "e05_fading_ber",
+   "shows": "Outage probability for three combining rules. The rules differ by only 1-3 dB from each other; having a second branch at all matters far more. Correlation shifts the curve but keeps its slope.",
+   "slug": "fig17_diversity_outage",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Two branches cut deep fades by orders of magnitude, even when partly correlated"
+  },
+  {
+   "assumptions": "Flat Rayleigh fading, isotropic scattering, carrier 1 GHz, fictional symbol rates, infinite SNR, no coding.",
+   "experiment": "e05_fading_ber",
+   "shows": "Error rate of differential BPSK with no thermal noise at all. The channel rotates between consecutive symbols, so errors persist at any power. The floor scales as (f_d\u00b7T)\u00b2, which favours short symbols on fast vehicles.",
+   "slug": "fig18_doppler_error_floor",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Movement sets an error floor that power cannot remove; higher symbol rates lower it"
+  }
+ ],
+ "results": {
+  "doppler_floor": [
+   {
+    "ci_high": 0.000742277661957268,
+    "ci_low": 0.0006092869238762532,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 404,
+    "rate": 0.0006733333333333333,
+    "speed_kmh": 30.0,
+    "symbol_rate_hz": 2400.0,
+    "theory": 0.0006617586382653418,
+    "trials": 600000
+   },
+   {
+    "ci_high": 0.005009545707121625,
+    "ci_low": 0.004404947626148285,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 940,
+    "rate": 0.0047,
+    "speed_kmh": 80.0,
+    "symbol_rate_hz": 2400.0,
+    "theory": 0.004696328862256904,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.011405541315278371,
+    "ci_low": 0.010488716185172737,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 2188,
+    "rate": 0.01094,
+    "speed_kmh": 120.0,
+    "symbol_rate_hz": 2400.0,
+    "theory": 0.010535683805161566,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.019140713414470982,
+    "ci_low": 0.01795329943851965,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 3708,
+    "rate": 0.01854,
+    "speed_kmh": 160.0,
+    "symbol_rate_hz": 2400.0,
+    "theory": 0.018653051636310813,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.0299523053680807,
+    "ci_low": 0.028471381935859255,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 5841,
+    "rate": 0.029205,
+    "speed_kmh": 200.0,
+    "symbol_rate_hz": 2400.0,
+    "theory": 0.028991246579526897,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.045680390500919016,
+    "ci_low": 0.04386283346531188,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 8953,
+    "rate": 0.044765,
+    "speed_kmh": 250.0,
+    "symbol_rate_hz": 2400.0,
+    "theory": 0.0449247557141097,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.0651016467132874,
+    "ci_low": 0.06295101076916787,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 12804,
+    "rate": 0.06402,
+    "speed_kmh": 300.0,
+    "symbol_rate_hz": 2400.0,
+    "theory": 0.06403866558539562,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.08834430824880679,
+    "ci_low": 0.08586767430573468,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 17420,
+    "rate": 0.0871,
+    "speed_kmh": 350.0,
+    "symbol_rate_hz": 2400.0,
+    "theory": 0.08612365812393741,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.11140456689093403,
+    "ci_low": 0.10865674737920929,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 22005,
+    "rate": 0.110025,
+    "speed_kmh": 400.0,
+    "symbol_rate_hz": 2400.0,
+    "theory": 0.11093851727634296,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.0002940798954281396,
+    "ci_low": 0.00024275746020469458,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 428,
+    "rate": 0.0002675,
+    "speed_kmh": 80.0,
+    "symbol_rate_hz": 10000.0,
+    "theory": 0.0002711093134793452,
+    "trials": 1600000
+   },
+   {
+    "ci_high": 0.0006600544171649606,
+    "ci_low": 0.0005511144070451427,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 483,
+    "rate": 0.00060375,
+    "speed_kmh": 120.0,
+    "symbol_rate_hz": 10000.0,
+    "theory": 0.0006098925878030292,
+    "trials": 800000
+   },
+   {
+    "ci_high": 0.0012730516937798917,
+    "ci_low": 0.0010592798664073161,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 465,
+    "rate": 0.0011625,
+    "speed_kmh": 160.0,
+    "symbol_rate_hz": 10000.0,
+    "theory": 0.0010839962656445379,
+    "trials": 400000
+   },
+   {
+    "ci_high": 0.0018170343657083147,
+    "ci_low": 0.0015602705914134671,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 674,
+    "rate": 0.001685,
+    "speed_kmh": 200.0,
+    "symbol_rate_hz": 10000.0,
+    "theory": 0.0016932275454017987,
+    "trials": 400000
+   },
+   {
+    "ci_high": 0.002963333343349327,
+    "ci_low": 0.0025012669335168726,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 545,
+    "rate": 0.002725,
+    "speed_kmh": 250.0,
+    "symbol_rate_hz": 10000.0,
+    "theory": 0.002644407199353549,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.004079472448054273,
+    "ci_low": 0.003535064786917988,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 760,
+    "rate": 0.0038,
+    "speed_kmh": 300.0,
+    "symbol_rate_hz": 10000.0,
+    "theory": 0.0038057283326282665,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.005494088861566737,
+    "ci_low": 0.004860383445322468,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 1034,
+    "rate": 0.00517,
+    "speed_kmh": 350.0,
+    "symbol_rate_hz": 10000.0,
+    "theory": 0.005176453235995526,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.006918412723180011,
+    "ci_low": 0.006206002442066521,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 1311,
+    "rate": 0.006555,
+    "speed_kmh": 400.0,
+    "symbol_rate_hz": 10000.0,
+    "theory": 0.006755711303571721,
+    "trials": 200000
+   },
+   {
+    "ci_high": 6.0387394944850264e-05,
+    "ci_low": 4.843725519236596e-05,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 325,
+    "rate": 5.4166666666666664e-05,
+    "speed_kmh": 350.0,
+    "symbol_rate_hz": 100000.0,
+    "theory": 5.189770598107435e-05,
+    "trials": 6000000
+   },
+   {
+    "ci_high": 6.82813772690246e-05,
+    "ci_low": 5.55427060734494e-05,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "errors": 370,
+    "rate": 6.166666666666667e-05,
+    "speed_kmh": 400.0,
+    "symbol_rate_hz": 100000.0,
+    "theory": 6.778422036873843e-05,
+    "trials": 6000000
+   }
+  ],
+  "mrc2_outage_at_-10db": {
+   "simulated": 0.004699,
+   "theory": 0.004678840160444397
+  },
+  "mrc_1": [
+   {
+    "ci_high": 0.14752000401049176,
+    "ci_low": 0.14442026472537672,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 0,
+    "errors": 29193,
+    "rate": 0.145965,
+    "theory": 0.14644660940672624,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.06561561034609151,
+    "ci_low": 0.06345703218651709,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 5,
+    "errors": 12906,
+    "rate": 0.06453,
+    "theory": 0.06418268544952294,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.0235041904098106,
+    "ci_low": 0.022189689802788327,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 10,
+    "errors": 4568,
+    "rate": 0.02284,
+    "theory": 0.02326870537720384,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.007785338403589025,
+    "ci_low": 0.007029044322592416,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 15,
+    "errors": 1480,
+    "rate": 0.0074,
+    "theory": 0.007723002272022541,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.0027235154709440703,
+    "ci_low": 0.0022811008368699578,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 20,
+    "errors": 499,
+    "rate": 0.002495,
+    "theory": 0.002481404895005432,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.0008155991175882629,
+    "ci_low": 0.0006759609254086597,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 25,
+    "errors": 446,
+    "rate": 0.0007433333333333334,
+    "theory": 0.0007886993424678621,
+    "trials": 600000
+   }
+  ],
+  "mrc_2": [
+   {
+    "ci_high": 0.05912911521913581,
+    "ci_low": 0.057073716112029285,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 0,
+    "errors": 11619,
+    "rate": 0.058095,
+    "theory": 0.058058261758407795,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.012349184136633837,
+    "ci_low": 0.011395042378527414,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 5,
+    "errors": 2373,
+    "rate": 0.011865,
+    "theory": 0.011829460829130042,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.0016222715170392753,
+    "ci_low": 0.0013800418332316619,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 10,
+    "errors": 599,
+    "rate": 0.0014975,
+    "theory": 0.0015991010761676533,
+    "trials": 400000
+   },
+   {
+    "ci_high": 0.00018661048930584967,
+    "ci_low": 0.0001545201246157364,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 15,
+    "errors": 442,
+    "rate": 0.00017,
+    "theory": 0.00017801301898377677,
+    "trials": 2600000
+   }
+  ],
+  "mrc_4": [
+   {
+    "ci_high": 0.011839204359565949,
+    "ci_low": 0.010905038841424157,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 0,
+    "errors": 2273,
+    "rate": 0.011365,
+    "theory": 0.011101952070238626,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.0005763672209835928,
+    "ci_low": 0.00047480623294843813,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 5,
+    "errors": 419,
+    "rate": 0.00052375,
+    "theory": 0.0005072505491399207,
+    "trials": 800000
+   }
+  ],
+  "points_inside_95ci": "26/27",
+  "rayleigh": [
+   {
+    "ci_high": 0.14782131688351424,
+    "ci_low": 0.14471894313225603,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 0,
+    "errors": 29253,
+    "rate": 0.146265,
+    "theory": 0.14644660940672624,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.06413413288166334,
+    "ci_low": 0.06199855274744721,
+    "confidence": 0.95,
+    "contains_theory": false,
+    "ebn0_db": 5,
+    "errors": 12612,
+    "rate": 0.06306,
+    "theory": 0.06418268544952294,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.02394524181779656,
+    "ci_low": 0.022618625102616866,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 10,
+    "errors": 4655,
+    "rate": 0.023275,
+    "theory": 0.02326870537720384,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.008097935364471075,
+    "ci_low": 0.007326435977733593,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 15,
+    "errors": 1541,
+    "rate": 0.007705,
+    "theory": 0.007723002272022541,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.00276525467561296,
+    "ci_low": 0.0023193587536769924,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 20,
+    "errors": 507,
+    "rate": 0.002535,
+    "theory": 0.002481404895005432,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.0008400045303318943,
+    "ci_low": 0.0006982207836401725,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 25,
+    "errors": 460,
+    "rate": 0.0007666666666666667,
+    "theory": 0.0007886993424678621,
+    "trials": 600000
+   }
+  ],
+  "rician_10dB": [
+   {
+    "ci_high": 0.09435168723892595,
+    "ci_low": 0.09180012113491483,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 0,
+    "errors": 18614,
+    "rate": 0.09307,
+    "theory": 0.09255130694140856,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.014997868711864513,
+    "ci_low": 0.013946272928440332,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 5,
+    "errors": 2893,
+    "rate": 0.014465,
+    "theory": 0.014847147604285155,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.000751015184977494,
+    "ci_low": 0.0006172154958550399,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 10,
+    "errors": 409,
+    "rate": 0.0006816666666666667,
+    "theory": 0.0007014439902347634,
+    "trials": 600000
+   }
+  ],
+  "rician_6dB": [
+   {
+    "ci_high": 0.1086495060294161,
+    "ci_low": 0.1059318880413932,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 0,
+    "errors": 21457,
+    "rate": 0.107285,
+    "theory": 0.10799116909686217,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.02890957603099599,
+    "ci_low": 0.027454142292906006,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 5,
+    "errors": 5635,
+    "rate": 0.028175,
+    "theory": 0.02812952523131535,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.00540135763739442,
+    "ci_low": 0.004773118616329596,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 10,
+    "errors": 1016,
+    "rate": 0.00508,
+    "theory": 0.004976886724244515,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.0010659353649836922,
+    "ci_low": 0.000905612386317062,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 15,
+    "errors": 590,
+    "rate": 0.0009833333333333332,
+    "theory": 0.0010014688709642655,
+    "trials": 600000
+   },
+   {
+    "ci_high": 0.000301278043448974,
+    "ci_low": 0.0002493089192909837,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 20,
+    "errors": 439,
+    "rate": 0.000274375,
+    "theory": 0.0002586340970856981,
+    "trials": 1600000
+   },
+   {
+    "ci_high": 8.685986796378608e-05,
+    "ci_low": 7.139818772696571e-05,
+    "confidence": 0.95,
+    "contains_theory": true,
+    "ebn0_db": 25,
+    "errors": 410,
+    "rate": 7.884615384615384e-05,
+    "theory": 7.610223326723796e-05,
+    "trials": 5200000
+   }
+  ]
+ }
+}

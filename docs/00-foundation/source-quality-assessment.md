@@ -18,7 +18,7 @@
 | ETSI TC RT documents | A | Settle GSM-R options | Mix of requirements and tutorial text |
 | EIRENE FRS and SRS | A | The authority on railway functions; clause-by-clause classification | Many MI, M, O, I classes that change meaning; parts are national choices |
 | MORANE documents | A | Railway interface detail | Old, revised unevenly; mostly only retrieved so far |
-| UNISIG SUBSETs | A | The authority on ETCS communication | SUBSET-093 reviewed only in the superseded v2.3.0 |
+| UNISIG SUBSETs | A | The authority on ETCS communication | SUBSET-093 v4.0.0 gives the transfer delay block as 28 octets in one clause and 30 in another |
 | CEPT/ECC decisions and reports | A | The authority on European spectrum designation | National implementation varies |
 | ITU-R M.2418, M.2442-1 | B | World overview from administrations | Descriptive; quality of country entries varies |
 | 3GPP TR 45.050, GSM 03.30 | B | Explain why the numbers are what they are | Informative; models with stated limits |

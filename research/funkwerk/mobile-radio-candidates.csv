@@ -1,0 +1,9 @@
+candidate_id,manufacturer,model,documented_radio_type,display,rotary_knob,front_keys,keypad_on_front,other_visible_features,evidence_ids
+MR-01,Motorola,GM340,analogue PMR,none,knob,"6 oval keys (P1, P2, 1-4)",no,"rounded housing, speaker slots right",OT-V001
+MR-02,Motorola,GM360,analogue PMR,"1 line, green",knob,10 oval keys in two rows of five,no,"rounded housing, model name under the display",OT-V002
+MR-03,Motorola,GM380,analogue PMR,"4 lines, green",knob,10 oval keys and a 15-key pad,yes,keypad replaces the speaker slots,OT-V003
+MR-04,Motorola,MOTOTRBO DM4600e type (colour display),DMR and analogue,colour,knob,P1-P4 in a row; up/OK/down column; back key,no,"rectangular housing, round power key",OT-V004
+MR-05,Motorola,TLK 150,push-to-talk over cellular,2 lines,none (Vol and CH rockers),"row of keys below the display, orange key",no,model name under the power key,OT-V005
+MR-06,Motorola,MTM5400,TETRA,large colour,knob,"round navigation key, 12-key pad, orange key",yes,,OT-V006
+MR-07,Hytera,MD785,DMR and analogue,colour,knob,"4 keys below the display, round navigation key, orange key",no,maker's name at the upper right,OT-V007
+MR-08,Tait,TM8200,analogue PMR,graphic,volume control,"4 function keys, 2 scroll keys, 2 selection keys",no,controls taken from the user's guide; photograph not compared,OT-E001
