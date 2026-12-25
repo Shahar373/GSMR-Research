@@ -44,6 +44,7 @@ Terms are used in this sense throughout the repository. The Hebrew column gives 
 | MORANE | Mobile Radio for Railway Networks in Europe: project and interface specifications | MORANE |
 | MSC | Mobile Switching Centre | מרכזיית מיתוג |
 | NCH | Notification Channel for group and broadcast calls | ערוץ הודעות |
+| Packet (ETCS) | Group of variables with an identifier inside a telegram or message | מנת נתונים |
 | PCU | Packet Control Unit | יחידת בקרת מנות |
 | R-GSM 900 | 876-915/921-960 MHz; not the 4 MHz railway band | R-GSM |
 | RACH | Random Access Channel | ערוץ גישה אקראית |
@@ -55,6 +56,7 @@ Terms are used in this sense throughout the repository. The Hebrew column gives 
 | SACCH | Slow Associated Control Channel | ערוץ בקרה צמוד איטי |
 | SGSN | Serving GPRS Support Node | צומת שירות GPRS |
 | TA | Timing advance | קידום תזמון |
+| Telegram | Data of one balise or loop, ended by packet 255 | טלגרמה |
 | Teleservice | Complete service including the terminal function, such as telephony | שירות קצה |
 | Transmission interference | Period in which data units do not arrive correctly | הפרעת תמסורת |
 | UIC band | 876-880/921-925 MHz | תחום UIC |
