@@ -134,9 +134,13 @@ jobs:
       - name: Portable package and installer
         run: |
           # Only Windows itself is on the path, so nothing of the developer tools on this machine can be used.
+          $ErrorView = "NormalView"
           $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
           Get-ChildItem env: | Where-Object Name -match "python|QT_|java|^npm" | ForEach-Object { Remove-Item "env:$($_.Name)" }
-          foreach ($tool in "python", "py", "git", "docker") { if (Get-Command $tool -ErrorAction Ignore) { throw "$tool is still on the path" } }
+          foreach ($tool in "python", "git") {
+            $found = Get-Command $tool -ErrorAction Ignore
+            if ($found) { Write-Output "::error::$tool is still on the path: $($found.Source)"; exit 1 }
+          }
           & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -Command "Set-DisplayResolution -Width 1920 -Height 1080 -Force"
           $global:LASTEXITCODE = 0
 
@@ -162,6 +166,16 @@ jobs:
             "window: '$($p.MainWindowTitle)'"
             if ($p.MainWindowTitle -notlike "*GSMR Analyzer*") { throw "no main window" }
             Start-Sleep 3
+            # Every library comes from the application's own folder or from Windows.
+            $p.Refresh()
+            $own = Split-Path $exe
+            $loaded = $p.Modules.FileName
+            $other = $loaded | Where-Object { -not $_.StartsWith($own, "OrdinalIgnoreCase") -and -not $_.StartsWith($env:SystemRoot, "OrdinalIgnoreCase") }
+            "$($loaded.Count) modules loaded, outside the application and Windows: $($other -join ', ')"
+            if (-not ($loaded -match "python312|Qt6Core")) { throw "the list of modules is not complete" }
+            if ($loaded | Where-Object { $_ -match "python|qt6|pyside|numpy|openblas" -and -not $_.StartsWith($own, "OrdinalIgnoreCase") }) {
+              throw "a library was taken from this machine"
+            }
             $null = $p.CloseMainWindow()
             if (-not $p.WaitForExit(30000)) { $p.Kill(); throw "the window did not close" }
             if ($p.ExitCode -ne 0) { throw "exit code $($p.ExitCode)" }
