@@ -1904,6 +1904,151 @@
    "remaining_questions": []
   },
   {
+   "id": "PDA-L2-015",
+   "description": "BCCH, PCH and AGCH support only unacknowledged operation; SDCCH, SACCH and FACCH support both types.",
+   "protocol_family": "layer-2",
+   "statement_type": "specification_fact",
+   "subject_level": "standards_capability",
+   "sources": [
+    {
+     "source_id": "ETSI-TS-144005-19.0.0",
+     "specification_version": "19.0.0",
+     "section": "3.1",
+     "section_verified": true,
+     "anchor": "The BCCH and the (PCH + AGCH) will only support unacknowledged operation",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "Rel-19"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-L2-016",
+   "description": "Recovery from errors that the data link layer reports is the responsibility of layer 3.",
+   "protocol_family": "layer-2",
+   "statement_type": "specification_fact",
+   "subject_level": "standards_capability",
+   "sources": [
+    {
+     "source_id": "ETSI-TS-144005-19.0.0",
+     "specification_version": "19.0.0",
+     "section": "3.1",
+     "section_verified": true,
+     "anchor": "It is in the responsibility of layer 3 entity to recover from these errors",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "Rel-19"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-L2-017",
+   "description": "If establishment is not answered after N200 retransmissions, the data link layer reports a release to layer 3.",
+   "protocol_family": "layer-2",
+   "statement_type": "specification_fact",
+   "subject_level": "standards_capability",
+   "sources": [
+    {
+     "source_id": "ETSI-TS-144006-19.0.0",
+     "specification_version": "19.0.0",
+     "section": "8.4.1.3",
+     "section_verified": true,
+     "anchor": "After retransmission of the SABM command N200 times",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "Rel-19"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-L2-018",
+   "description": "Data links have priorities; SAPI 0 has the highest priority on the SDCCH.",
+   "protocol_family": "layer-2",
+   "statement_type": "specification_fact",
+   "subject_level": "standards_capability",
+   "sources": [
+    {
+     "source_id": "ETSI-TS-144005-19.0.0",
+     "specification_version": "19.0.0",
+     "section": "4.2.2",
+     "section_verified": true,
+     "anchor": "Highest priority: SAPI = 0",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "Rel-19"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-LCH-015",
+   "description": "System information type 10 on the SACCH of a group call downlink addresses all mobiles that receive that downlink, with information about neighbour cells.",
+   "protocol_family": "logical-channels",
+   "statement_type": "specification_fact",
+   "subject_level": "standards_capability",
+   "sources": [
+    {
+     "source_id": "ETSI-TS-144018-4.23.0",
+     "specification_version": "4.23.0",
+     "section": "9.1.50",
+     "section_verified": true,
+     "anchor": "INFORMATION TYPE 10 messages address all mobile stations receiving that downlink within the cell",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "Rel-4"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
    "id": "PDA-ASC-001",
    "description": "The generic VGCS stage 1 specification mentions railways only as an example of an application.",
    "protocol_family": "asci",
@@ -4054,6 +4199,124 @@
    "remaining_questions": []
   },
   {
+   "id": "PDA-RWY-025",
+   "description": "A network that supports enhanced railway emergency calls must serve mobiles with and without that capability at the same time.",
+   "protocol_family": "railway-services",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "requirement_category": "MI",
+   "sources": [
+    {
+     "source_id": "UIC-EIRENE-SRS-16.1.0",
+     "specification_version": "16.1.0",
+     "section": "13A.2.1",
+     "section_verified": true,
+     "anchor": "shall be able to simultaneously provide service to eREC",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-ETC-012",
+   "description": "The guaranteed-bitrate QoS profile for ETCS may be assigned only to the APN used for ETCS.",
+   "protocol_family": "etcs",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "requirement_category": "M",
+   "sources": [
+    {
+     "source_id": "UIC-EIRENE-SRS-16.1.0",
+     "specification_version": "16.1.0",
+     "section": "10.8.5.2",
+     "section_verified": true,
+     "anchor": "Guaranteed Bitrate shall be assigned only to the APN used for ETCS",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-015",
+   "description": "Movement authority transmission violation rate in circuit-switched mode: at most 0.01 per hour.",
+   "protocol_family": "railway-data",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.6.7.1",
+     "section_verified": true,
+     "anchor": "MA Transmission Violation Rate (MATVR)",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-016",
+   "description": "Network registration delay in circuit-switched mode: at most 35 s in 99 % of cases.",
+   "protocol_family": "railway-data",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.6.7.1",
+     "section_verified": true,
+     "anchor": "Network Registration Delay (NRD)",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
    "id": "PDA-FRM-001",
    "description": "FRMCS is structured in a transport stratum and a service stratum; railway applications form a third stratum outside the FRMCS system.",
    "protocol_family": "frmcs",
@@ -5204,6 +5467,94 @@
    "validation": {
     "status": "SUPPORTED",
     "method": "synthetic_test"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-FRM-009",
+   "description": "The FRMCS system architecture does not specify procedures for moving between GSM-R and FRMCS.",
+   "protocol_family": "frmcs",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "ETSI-TS-103764-1.1.1",
+     "specification_version": "1.1.1",
+     "section": "6.4.2",
+     "section_verified": true,
+     "anchor": "does not specify the procedures for transitions from GSM-R to an FRMCS Domain",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "FRMCS"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-SEC-022",
+   "description": "EIRENE allows closed user groups as an additional security measure, particularly where public network access to the radio system is provided.",
+   "protocol_family": "security",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "requirement_category": "I",
+   "sources": [
+    {
+     "source_id": "UIC-EIRENE-SRS-16.1.0",
+     "specification_version": "16.1.0",
+     "section": "10.4.1",
+     "section_verified": true,
+     "anchor": "Closed User Groups (CUGs) may be employed by railways as an additional security",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-SEC-023",
+   "description": "FRMCS cybersecurity is layered: measures in the transport and service strata, with applications free to add their own.",
+   "protocol_family": "security",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "ETSI-TS-103764-1.1.1",
+     "specification_version": "1.1.1",
+     "section": "4.2.5",
+     "section_verified": true,
+     "anchor": "the approach to cybersecurity in FRMCS is multi-layered",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "FRMCS"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
    },
    "remaining_questions": []
   }
