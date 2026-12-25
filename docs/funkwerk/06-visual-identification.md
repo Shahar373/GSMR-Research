@@ -1,21 +1,8 @@
-# Visual identification
+# Visual identification: reference features
 
-## Status: PENDING
+The method, the decision tree and the current conclusions are in the [visual identification guide](../israel-railways/visual-identification-guide.md). The comparison of the two look-alike panels is in [mmic-vs-mmis.md](../israel-railways/mmic-vs-mmis.md). Data: [visual-evidence.csv](../../research/funkwerk/visual-evidence.csv).
 
-No video, frame or photograph was supplied to this session. No visual comparison with the Israeli panel was made. This page provides the method and the reference features. Data: [visual-evidence.csv](../../research/funkwerk/visual-evidence.csv).
-
-## Current conclusions
-
-| Hypothesis from the owner | Conclusion | Confidence | Reason |
-|---|---|---|---|
-| The panel is an MMIC | `POSSIBLE_MATCH` | Low | Owner statement only (FW-V005); the MMIS is almost identical |
-| The panel belongs to a MESA family | `POSSIBLE_MATCH` | Low | Follows from the first; supported slightly by Funkwerk's country listing (FW-E001) |
-| The system is MESA 26 | `INSUFFICIENT_EVIDENCE` | Low | The MMIC is documented for MESA 23 as well (FW-E005) |
-| The radio unit model | `INSUFFICIENT_EVIDENCE` | None | The unit is not visible on the desk |
-| The installed configuration | `INSUFFICIENT_EVIDENCE` | None | No document found |
-| GSM-R capability | Plausible | Medium | GSM-R exists at ISR (ISR-E036), but ISR cabs also had VHF and PTT radios (ISR-E055) |
-
-The owner's earlier rating, "relatively high confidence" for the MMIC, could not be reproduced. It is lowered until an image is available.
+**Status:** the owner reported a photograph on 25 December 2026, but the image did not reach this session (FW-V007). No comparison with an Israeli cab was made. The rating stays `POSSIBLE_MATCH` for the MMIC family.
 
 ## Reference features from official photographs
 
@@ -28,21 +15,6 @@ The owner's earlier rating, "relatively high confidence" for the MMIC, could not
 | **Printed text** | **"MMIC" top right, Funkwerk logo bottom right** | **"gsm-R mmi" bottom left** | "MMIT", logo | Logo |
 | Display | Taller, about 5:3 | Wide and flat | Touch | Tall 10" touch |
 
-## Decision steps
-
-```mermaid
-flowchart TD
-    A["Clear, near-frontal image"] --> B{"Numbered softkeys<br/>on the frame?"}
-    B -- no --> C["Not MMIC or MMIS.<br/>Check MMIT, MMIL, MMIIB, other makers, ETCS display"]
-    B -- yes --> D{"M key beside R?"}
-    D -- yes --> E{"'MMIC' label readable?"}
-    D -- no --> F["MMIS more likely.<br/>MMIC hypothesis contradicted"]
-    E -- yes --> G["Panel: CONFIRMED_MODEL (MMIC)<br/>Family: still MESA 23 or 26"]
-    E -- no --> H["Panel: PROBABLE_MODEL (MMIC)"]
-```
-
-Even the best result identifies the **panel**. It does not identify the radio unit, the family or the active functions. MMIC-1 and MMIC-3 cannot be told apart, because Funkwerk publishes no difference.
-
 ## Alternative explanations to rule out
 
 1. MMIS of MESA 23.
@@ -50,15 +22,6 @@ Even the best result identifies the **panel**. It does not identify the radio un
 3. The ETCS display or another driver display.
 4. A VHF or push-to-talk radio panel (ISR-E055).
 5. A customer-specific front with different labels.
-
-## What the owner should supply
-
-- One or two still frames, as frontal and sharp as possible, showing the whole panel.
-- Crop or blur everything on the screen: train numbers, names, identifiers and messages. They are not needed.
-- Blur people and any serial numbers.
-- Vehicle type, if it is already public knowledge. No location is needed.
-
-Do not commit the images to this public repository. Do not enter a cab or touch equipment to obtain them.
 
 ## Official photographs
 

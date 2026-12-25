@@ -45,6 +45,8 @@ Because these features follow a common standard, **a red key and a column of sym
 
 The mapping is DERIVED from the key names and the clause titles.
 
+ISR's TRAXX parts list contains the MMIC, a CR26 and a handset (ISR-E065) (ISR-E066) (ISR-E067). It does not say which functions are enabled.
+
 ## Voice panel and ETCS display
 
 The radio panel serves conversation. The ETCS display serves train control. They may sit next to each other, and some designs show radio functions on a second ETCS display (FW-E021).

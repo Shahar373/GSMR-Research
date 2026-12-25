@@ -20,7 +20,7 @@ These are labels of keys as published by the maker. This document does not expla
 
 ## MMIC, MMIC-1 and MMIC-3
 
-The current booklet is titled "Operating device MMIC-1 and MMIC-3" and gives one specification for both. It does not say how they differ. No MMIC-2 was found. A picture that matches "an MMIC" therefore cannot tell MMIC-1 from MMIC-3.
+The current booklet is titled "Operating device MMIC-1 and MMIC-3" and gives one specification for both. It does not say how they differ. No MMIC-2 was found. Funkwerk's article list shows two separate articles: 1428.101-00013 is the MMIC-1 (FW-E023) and 1428.101-00014 is the "MMIC-3/MICM" (FW-E024). A picture that matches "an MMIC" cannot tell them apart; an article number can.
 
 ## The name does not fix the radio family
 
@@ -29,6 +29,8 @@ In 2009 Funkwerk wrote of "Our new MESA 23 MMI with colour display (MMIC)" (FW-E
 - MMIC seen → the panel model is known.
 - MMIC seen → the radio may be MESA 23 or MESA 26.
 - MMIC seen → the central unit (CR26, CR26S, CR26P, MTRS1) is unknown.
+
+The current booklet names the CR26 as the central unit for the panel (FW-E031). For the comparison with the MMIS see [mmic-vs-mmis.md](../israel-railways/mmic-vs-mmis.md).
 
 ## Inconsistencies in the published material
 

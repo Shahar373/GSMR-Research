@@ -19,6 +19,6 @@ EIRENE marks each requirement as (MI) mandatory for interoperability, (M) mandat
 | ETCS data bearer | Yes (STD-E007) | Yes, other products (FW-E014) | Separate equipment | **Function confirmed** (ISR-E042); make not established |
 | 4G/5G or FRMCS upgrade | Outside EIRENE | Yes (FW-E020) | Optional | Not established (ISR-E052) |
 
-Only one row is confirmed for Israel, and only at the level of function. All other Israeli entries are "not established" because no public document that was read describes the features of ISR's cab radios (ISR-E054). "Not established" does not mean "absent".
+Only one row is confirmed for Israel, and only at the level of function. All other Israeli entries are "not established". A Funkwerk cab radio is listed as a spare part for the TRAXX fleet (ISR-E065) (ISR-E066), but no public document that was read says which functions are enabled. A product that supports a function does not prove that ISR uses it. "Not established" does not mean "absent".
 
 The logic behind these columns is explained in [standards versus products](../../requirements/israel-railways/README.md).

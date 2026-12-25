@@ -15,9 +15,10 @@ Machine-readable version: [suppliers.csv](../../research/israel-railways/supplie
 | Electric locomotives with ETCS | Bombardier, now Alstom | Confirmed | ISR-E027 |
 | Electric multiple units with ETCS | Siemens Mobility | Confirmed | ISR-E027 |
 | Push-to-talk over public cellular (not GSM-R) | Motorola Solutions | Confirmed | ISR-E053 |
-| **GSM-R voice cab radio and driver panel** | **not identified** | **Not established** | ISR-E054 |
+| **Voice cab radio and driver panel, TRAXX fleet** | **Funkwerk (listed as HOERMANN)** | **Probable: listed as spare parts; no delivery record** | ISR-E065, ISR-E066, ISR-E067 |
+| Voice cab radio, other fleets | not identified | Not established | ISR-E054 |
 | **ETCS data radio (EDOR)** | **not identified** | **Not established** | ISR-E054 |
-| Funkwerk, any role | Funkwerk lists Israel as a reference country | Manufacturer claim only | FW-E001, FW-E002, FW-E003 |
+| Funkwerk as a direct contractor of ISR | No contract found; Funkwerk lists Israel as a reference country | Insufficient evidence | FW-E001, FW-E002, FW-E003 |
 
 ISR says that each of the three ERTMS layers is carried out by a different supplier (ISR-E011).
 
@@ -31,7 +32,7 @@ flowchart TB
         RS["Rolling stock<br/>Bombardier/Alstom, Siemens"]
     end
     subgraph Q["Not established"]
-        CAB["GSM-R voice cab radio<br/>and driver panel"]
+        CAB["Contract for the voice cab radio<br/>TRAXX parts list: Funkwerk"]
         ED["ETCS data radio make"]
     end
     ISR --> NET & TS & OB & RS
@@ -46,7 +47,7 @@ The dotted lines are possibilities, not findings.
 
 ## How a Funkwerk radio could have reached Israel
 
-All of these are HYPOTHESIS:
+The separation between "Funkwerk products in Israel" and "supplier of ISR's cab radios" is explained in [procurement-evidence.md](procurement-evidence.md). The routes below are HYPOTHESIS. The second is the most plausible, because the parts are listed for the TRAXX fleet:
 
 1. **Through the network contract.** Globes says the project includes communications hardware for ISR employees (ISR-E059). The make and type are not given.
 2. **Through a vehicle builder.** Funkwerk's references name vehicle platforms from Siemens and Bombardier (source S-FW-REF26). ISR operates vehicles from both builders, but equipment differs by customer.

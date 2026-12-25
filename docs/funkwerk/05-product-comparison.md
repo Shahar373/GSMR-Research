@@ -1,5 +1,7 @@
 # Product comparison
 
+The extended matrix with article numbers, older panels and documented compatibility is in [funkwerk-product-comparison.md](../israel-railways/funkwerk-product-comparison.md).
+
 Source of figures: official data sheets, listed per product in [product-catalog.csv](../../research/funkwerk/product-catalog.csv).
 
 ## Control panels

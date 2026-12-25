@@ -14,7 +14,7 @@ Contract table: [contracts.csv](../../research/israel-railways/contracts.csv).
 | Value | NIS 350 million (Globes; Büker and Dubov) or more than NIS 300 million (TheMarker) | ISR-E015, ISR-E017, ISR-E057 |
 | Term | 20 years | ISR-E015, ISR-E017, ISR-E057 |
 | Challenge | Petition by Binat and Kapsch CarrierCom, dismissed on 28 January 2018 | ISR-E016 |
-| Rollout | Described as complete in November 2022 | ISR-E036 |
+| Rollout | Described as complete in November 2022; acceptance tests were still affected by staff sanctions in 2022 | ISR-E036, ISR-E071 |
 
 The tender documents could not be read: the ISR tender page refuses automated access. They would probably settle the cab radio question.
 
@@ -29,9 +29,13 @@ The tender documents could not be read: the ISR tender page refuses automated ac
 
 Tender 42246 (2026) covers spare parts for the TRAXX locomotives. One basket lists a GSM-R antenna and a "MOUDULE GSM-R" [sic] under Alstom part numbers (ISR-E028).
 
-- **It shows** that GSM-R components belong to this fleet's spare parts.
-- **It does not show** who made the module, whether it carries voice or ETCS data, or whether it is in use.
-- **It does not mention** Funkwerk.
+The same page lists four parts of "HOERMANN", the former name of Funkwerk's cab radio business: a colour MMIC panel, a CR26 control unit, a second control unit and a handset (ISR-E065) (ISR-E066) (ISR-E067). Funkwerk's own article list identifies the panel as an MMIC-1 (FW-E023).
+
+- **It shows** that a Funkwerk voice cab radio belongs to this fleet's spare parts.
+- **It does not show** installed numbers, the original contract, or whether voice over GSM-R is in service.
+- **Not stated:** who made the "MOUDULE GSM-R" and what it carries.
+
+**Correction.** The first version of this page said that the tender does not mention Funkwerk. That was wrong. The details are in [procurement-evidence.md](procurement-evidence.md).
 
 ## Spectrum clearance
 

@@ -40,5 +40,6 @@ Think of two separate subscriber units on one network. One is a mobile with a co
 
 - Data use of GSM-R for ERTMS is confirmed (ISR-E042).
 - Use of GSM-R for voice was planned, with VHF as backup (ISR-E017).
-- Makes and models are not established for either kind of radio (ISR-E054).
+- Voice: a Funkwerk panel, CR26 and handset are listed as TRAXX spare parts (ISR-E065) (ISR-E066) (ISR-E067). Whether they are used for voice over GSM-R is unknown.
+- ETCS data: the make of the radio is not established (ISR-E054).
 - The GSM-R module in the TRAXX spare-parts tender could belong to either kind (ISR-E028).

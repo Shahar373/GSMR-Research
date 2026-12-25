@@ -50,7 +50,7 @@ Evidence for the Israeli part: ISR-E003, ISR-E016, ISR-E051, ISR-E053, ISR-E056.
 | Dedicated railway network | Yes | Yes, described by ISR as an independent cellular network (ISR-E046) |
 | Carries ETCS data | Yes | Yes (ISR-E042) |
 | Carries operational voice | Yes | Intended: VHF is described as the backup for voice (ISR-E017). Present use is not established. |
-| Voice cab radios | Yes | Not established (ISR-E054) |
+| Voice cab radios | Yes | Probable for TRAXX: panel, control unit and handset are listed spare parts (ISR-E065) (ISR-E066). Use for voice is not established. |
 | Functional and location-dependent addressing | Yes | Not established |
 | Emergency call function | Yes | Not established |
 

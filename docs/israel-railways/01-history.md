@@ -51,8 +51,8 @@ ISR held a public launch on 28 November 2026 (ISR-E048). From 29 November, peak 
 ## 7. What the public record does not show
 
 - The signing date of the GSM-R contract.
-- A GSM-R acceptance or commissioning document.
-- The supplier of the voice cab radio and its panel (ISR-E054).
+- The acceptance date of the GSM-R network. The report for 2022 says that staff sanctions affected the acceptance tests in that year (ISR-E071).
+- A contract for voice cab radios, or proof of what is fitted in a given vehicle (ISR-E054). A Funkwerk MMIC-1 and CR26 are listed as TRAXX spare parts (ISR-E065) (ISR-E066).
 - Whether VHF is still in use at the end of 2026.
 
 The full list is in [open-questions.md](../../research/israel-railways/open-questions.md).
