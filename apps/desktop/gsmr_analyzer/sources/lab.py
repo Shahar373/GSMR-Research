@@ -42,7 +42,6 @@ class LabFeedSource:
         self.delay_ms: float | None = None
         self._silence = silence_s
         self._file = None
-        self._session = None
         self._position = 0  # end of the last complete line that was handled
         self._joined = False  # false until the first look at the file
         self._expected = None  # next number of the producer
@@ -63,12 +62,13 @@ class LabFeedSource:
         first = self._file.readline(MAX_LINE)
         self._joined |= not first.endswith(b"\n")  # the producer is only starting
         header = self._parse_header(first)
+        new, joining = first != self._first, not self._first
         self._first, self._ending = first, False
         size = os.fstat(self._file.fileno()).st_size
-        if header["session"] != self._session:
-            if self._session is None:
+        if new:  # the whole line counts, because a producer may use the name of its session again
+            if joining:
                 self._start_us = header["start_utc_us"]
-            self.header, self._session, self._expected = header, header["session"], None
+            self.header, self._expected = header, None
             self.sessions.append({k: header[k][:500] for k in TEXT_FIELDS})
             # Old lines of a feed that ran before are not live, so join at the present end.
             self._position = len(first) if self._joined else self._last_line_end(size)

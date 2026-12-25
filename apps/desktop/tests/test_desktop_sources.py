@@ -258,6 +258,27 @@ def test_lab_feed_survives_silence_and_a_restart_of_the_producer(run, feed, make
     assert [e.raw for e in runner.collect().events] == raw[:5] and runner.status().losses >= 2
 
 
+def test_a_restart_under_the_same_session_name_is_read_from_its_first_line(feed, make_events):
+    raw = [e.raw for e in make_events(20, "NORMAL")]
+    source = LabFeedSource(feed.path)
+    with pytest.raises(SourceLost):
+        source.open()
+    writer = feed("S1")
+    for r in raw[:5]:
+        writer.send(r)
+    source.open()
+    assert [e.raw for e in source.read(0).events] == raw[:5]
+    source.close()
+    writer.close()
+    writer = feed("S1")
+    for r in raw[5:]:  # longer than the old file, so its length does not show the change
+        writer.send(r)
+    source.open()
+    batch = source.read(0)
+    source.close()
+    assert [e.raw for e in batch.events] == raw[5:] and batch.missing == batch.rejected == 0
+
+
 def test_lines_written_before_the_connection_are_not_live(run, feed, make_events):
     raw = [e.raw for e in make_events(10, "NORMAL")]
     writer = feed()

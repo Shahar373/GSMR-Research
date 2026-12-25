@@ -25,7 +25,7 @@ Developers start with [apps/desktop/README.md](../../apps/desktop/README.md).
 
 ## Screenshots
 
-Taken by the self-test of the application (`--self-test`). They are not mock-ups. The [validation report](validation-report.md) says on which system.
+Taken by the self-test of the application (`--self-test`). They are not mock-ups. Only the data folder in the settings picture is an example path. The [validation report](validation-report.md) says on which system.
 
 | | |
 |---|---|
