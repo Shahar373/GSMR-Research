@@ -9,6 +9,6 @@
 | S2-D-05 | COST 231-Hata for GSM-R | Used at 900 MHz in some railway literature | Range 1500–2000 MHz | Not used |
 | S2-D-06 | Two-ray break distance | Classical 4h_t h_r/λ | TR 38.901 RMa: 2πh_BS h_UT f/c, a factor 1.57 longer | Both, each in its own model |
 | S2-D-07 | Tunnel constant K for a rectangle | P.2040-4: 4.34 | Exact 10/ln 10 = 4.3429 | Published value in code; 0.07 % difference documented |
-| S2-D-08 | Value 4.67 dB in He et al., TAP 2013 | Read elsewhere in this repository as shadowing | The paper gives it as standard deviation of the K-factor | K-factor |
+| S2-D-08 | Value 4.67 dB in He et al., TAP 2013 | Can be misread as shadowing, as an early commit on another branch did (since corrected) | The paper gives it as standard deviation of the K-factor | K-factor |
 | S2-D-09 | Free-space constant | P.525-5: 32.4 | Exact 32.448 | Exact in code, rounded form available |
 | S2-D-10 | Railway fits in Wang et al. 2016, Table III | Eq. (1): intercept A with distance in metres | A = 71.83 dB equals free-space loss at 100 m, so the literal formula gives 193 dB at 2 km | A belongs to a 100 m reference distance. Inferred from the number; the original papers were not opened |
