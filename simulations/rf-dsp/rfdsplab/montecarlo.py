@@ -38,7 +38,9 @@ def wilson_interval(errors, trials, confidence=0.95):
     den = 1 + z**2 / n
     mid = (p + z**2 / (2 * n)) / den
     half = z / den * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2))
-    return float(max(0.0, mid - half)), float(min(1.0, mid + half))
+    lo = 0.0 if errors == 0 else max(0.0, mid - half)
+    hi = 1.0 if errors == n else min(1.0, mid + half)
+    return float(lo), float(hi)
 
 
 def clopper_pearson_interval(errors, trials, confidence=0.95):

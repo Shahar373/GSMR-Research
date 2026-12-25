@@ -53,9 +53,9 @@ def cpm_psd_exact(pulse, sps, h=0.5, n_fft=4096):
         return q[np.clip(n, 0, g.size)]
 
     ratio = abs(np.cos(np.pi * h))
-    extra = 0 if ratio < 1e-9 else int(np.ceil(np.log(1e-9) / np.log(ratio)))
-    if extra > 400:
+    if ratio > 0.95:
         raise ValueError("modulation index too close to an integer (spectral lines)")
+    extra = 0 if ratio < 1e-9 else int(np.ceil(np.log(1e-9) / np.log(ratio)))
     max_lag = (length + 1 + extra) * sps
     lags = np.arange(max_lag + 1)
     t = np.arange(sps)
