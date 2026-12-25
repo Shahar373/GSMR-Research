@@ -2,6 +2,8 @@
 
 **Status:** accepted, 2026-12-25. Changing it needs the owner's separate review.
 
+**Proposed amendment:** [ADR-0006](ADR-0006-offline-application-decoder.md), not accepted yet.
+
 **Context.** The project is limited to education and standards research. Railway radio is safety-relevant infrastructure.
 
 **Decision.**

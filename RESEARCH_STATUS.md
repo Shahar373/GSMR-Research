@@ -16,7 +16,7 @@ As of 2026-12-25. Assessments: COMPLETE, PARTIAL, BLOCKED, NOT STARTED.
 | Criterion | Result |
 |---|---|
 | Governing documents and versions identified | Met |
-| Machine-readable catalogue with review level per document | Met: 192 entries (54 reviewed in part, 117 retrieved, 21 not obtained) |
+| Machine-readable catalogue with review level per document | Met: 192 entries at the end of Phase 0 (54 reviewed in part, 117 retrieved, 21 not obtained); 199 with those of session S7 |
 | All applicable key documents obtained | **Not met**: SUBSET-093 v4.0.0, UIC O-8350, O-8300, O-8664, O-2875 |
 | Change requests applied to the baseline text | **Not met**: listed, not applied (RQ-F-02) |
 | Source quality and disagreements recorded | Met |
