@@ -1,0 +1,68 @@
+{
+ "config": {
+  "bt_values": [
+   0.2,
+   0.3,
+   0.5
+  ],
+  "display_symbols": 28,
+  "iq_symbols": 400,
+  "phase_symbols": 5,
+  "pulse_span_symbols": 6,
+  "rrc_rolloff": 0.35,
+  "seed": 20260101,
+  "sps": 32,
+  "symbol_rate_hz": 100000.0
+ },
+ "experiment": "e01_waveforms",
+ "figures": [
+  {
+   "assumptions": "Generic CPM pulses; Gaussian pulse truncated to 6 symbols and renormalised to area 1/2; no noise.",
+   "experiment": "e01_waveforms",
+   "shows": "A lower BT product widens the frequency pulse beyond one symbol. Its area stays 1/2, so each symbol still contributes the same total phase, but the contribution is spread over several symbols. This is controlled intersymbol interference (partial response).",
+   "slug": "fig01_cpm_pulses",
+   "status": "ANALYTICALLY_VERIFIED",
+   "title": "Gaussian filtering spreads each symbol's frequency pulse over its neighbours"
+  },
+  {
+   "assumptions": "Random bits; fictional rate 100 ksym/s; 32 samples/symbol; GMSK trace advanced by its pulse delay; no noise.",
+   "experiment": "e01_waveforms",
+   "shows": "The I and Q waveforms are smooth in both cases because phase is continuous. The instantaneous frequency shows the difference: MSK jumps between +R/4 and -R/4, while GMSK moves gradually and often does not reach the limit for alternating data.",
+   "slug": "fig02_time_domain",
+   "status": "SIMULATION_VERIFIED",
+   "title": "MSK switches frequency abruptly; GMSK glides between the same limits"
+  },
+  {
+   "assumptions": "400 random symbols; RRC roll-off 0.35, transmit filter only; each trace scaled to unit mean power; PAPR is the observed value for this record.",
+   "experiment": "e01_waveforms",
+   "shows": "Filtered QPSK passes through the origin, \u03c0/4-DQPSK avoids it but still varies, and MSK/GMSK keep constant magnitude. A constant envelope lets a transmitter use a saturated power amplifier.",
+   "slug": "fig03_iq_trajectories",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Only the continuous-phase signals stay on a circle"
+  },
+  {
+   "assumptions": "h = 0.5; random or enumerated data; traces aligned by removing filter delay; no noise.",
+   "experiment": "e01_waveforms",
+   "shows": "Left: every MSK path moves by exactly \u00b1\u03c0/2 per symbol, giving straight segments with corners. Right: Gaussian filtering removes the corners, which lowers side lobes, but the trajectory no longer reaches the \u00b1\u03c0/2 grid when the data alternate.",
+   "slug": "fig04_phase_trajectories",
+   "status": "ANALYTICALLY_VERIFIED",
+   "title": "Phase is continuous in every case; filtering rounds the corners"
+  }
+ ],
+ "results": {
+  "min_envelope": {
+   "GMSK, BT = 0.3": 0.9999999999999998,
+   "MSK": 0.9999999999999998,
+   "QPSK, RRC": 0.003940028859065276,
+   "\u03c0/4-DQPSK, RRC": 0.16328566910435402
+  },
+  "msk_expected_deviation_hz": 25000.0,
+  "msk_peak_deviation_hz": 25000.000000000873,
+  "papr_db": {
+   "GMSK, BT = 0.3": 1.928654933106574e-15,
+   "MSK": 1.928654933106574e-15,
+   "QPSK, RRC": 3.699711703466961,
+   "\u03c0/4-DQPSK, RRC": 3.0109479357112754
+  }
+ }
+}
