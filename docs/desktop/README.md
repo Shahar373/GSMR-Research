@@ -1,6 +1,6 @@
 # GSMR Analyzer: desktop application
 
-Version 0.2.0, **Laboratory Preview**. Use Laboratory → ETCS fixture inspector to inspect the bundled examples, select fields or click bits. Use Laboratory → RF measurements for the RSP1B (vendor API 3.15 required). The LIVE RF selector opens the same separate measurement window. The main event table continues to show its original data source. No signal is passed into the offline decoder.
+Version 0.3.0, **Laboratory Preview**. Use Laboratory → ETCS fixture inspector to inspect the bundled examples, select fields or click bits. Use Laboratory → RF measurements for the RSP1B (vendor API 3.15 required). The LIVE RF selector opens the same separate measurement window. The main event table continues to show its original data source. No signal is passed into the offline decoder.
 
 **עברית** — בתפריט מעבדה פותחים את מפענח דוגמאות ETCS או את חלון מדידות הרדיו. בחירת שדה מדגישה את הביטים שלו. המדידות אינן מפוענחות כהודעות רכבת. נדרש אימות עם מקלט פיזי.
 
@@ -38,3 +38,13 @@ Taken by the self-test of the application (`--self-test`). They are not mock-ups
 | Statistics ![Statistics](screenshots/05-statistics.png) | Comparison ![Comparison of two experiments](screenshots/08-compare.png) |
 | LAB LIVE ![Laboratory feed](screenshots/14-lab-live.png) | LIVE RF without a device ![LIVE RF without a device](screenshots/15-live-rf.png) |
 | Settings ![Settings in English](screenshots/11-settings-english.png) | Settings in Hebrew ![Settings in Hebrew](screenshots/12-settings-hebrew.png) |
+
+## 0.3 lab walkthrough
+
+1. Laboratory → RF experiments opens ten saved S2 results and forty figures. The wavelength and maximum Doppler estimate changes independently. This view does not rerun simulations.
+2. Optionally start a measurement in the RF window. Keep that window open.
+3. In ETCS fixture inspector choose RADIO, BALISE, LOOP or ALL. Step once or play at 1–10 examples per second. Select a row to pause and inspect bits. Changing filters resets the table. Export CSV before resetting or closing.
+4. The first example is at scenario second zero. Host UTC is sampled on each tick. Parse time excludes rendering. Timer cadence depends on GUI load. UL/DL comes from the example message type. Examples are independent and do not represent a train journey.
+5. RF columns describe only the most recent displayed streaming frame from the selected source within one second. CSV includes age, incomplete, clipping and overload flags. Blank RF columns indicate no eligible frame. Coincidence does not establish a relationship between a signal and a message.
+
+**עברית** — במעבדה פתח את מפענח ETCS, בחר RADIO ולחץ על הרצה. בחירת שורה עוצרת את הנגן ומציגה את הביטים. ייצא CSV לפני החלפת מסנן או סגירה. הכיוון שייך לדוגמה. מדידת עוצמה נפרדת תופיע רק אם חלון המדידות מציג נתון עדכני.

@@ -286,6 +286,7 @@ def test_application_import_boundaries():
                     "__main__.py": {"multiprocessing"},
                     "ui/laboratory.py": {"gsmr_rf.ui", "gsmr_rf.ui.app", "gsmr_rf.ui.lang",
                                          "gsmr_rf.ui.session", "railproto.fixtures", "railproto.inspector"},
+                    "ui/fixture_run.py": {"railproto.records"},
                     "ui/main_window.py": {"gsmr_rf.ui.lang"},
                 }
                 if name in exceptions.get(path.relative_to(PACKAGE).as_posix(), set()):

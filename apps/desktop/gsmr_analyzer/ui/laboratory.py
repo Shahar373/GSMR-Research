@@ -39,7 +39,7 @@ def rf_window(folder):
 class FixtureWindow(QMainWindow):
     """Read only packaged fixtures. Bit zero is the first octet's MSB."""
 
-    def __init__(self):
+    def __init__(self, windows=None):
         super().__init__()
         from railproto.fixtures import load_file
         self.samples = [f for p in sorted(fixtures.glob("*.json")) for f in load_file(p)]
@@ -67,7 +67,12 @@ class FixtureWindow(QMainWindow):
             w.setStyleSheet("font-family: Consolas, monospace;")
         for w in (self.tree, self.bits, self.hex):
             self.split.addWidget(w)
-        self.split.setSizes([430, 130, 80])
+        from .fixture_run import FixtureRun
+        self.run = FixtureRun(self, windows if windows is not None else {})
+        self.split.insertWidget(0, self.run)
+        self.split.setSizes([180, 260, 95, 65])
+        self.combo.activated.connect(lambda: self.run.timer.stop())
+        self.combo.activated.connect(lambda: self.run.refresh())
         for w in (self.combo, self.summary, self.split):
             layout.addWidget(w)
         self.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
