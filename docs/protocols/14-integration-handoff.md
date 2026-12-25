@@ -16,12 +16,13 @@ No file outside these six directories was created or changed.
 ## Repository state to know before merging
 
 The remote had no commits and no `main` branch when S3 started, so this branch has its **own root commit**. While S3 was working,
-another session pushed `research/phase-0-2-foundation`, which became the default branch. There is still no `main`.
+another session pushed `research/phase-0-2-foundation`, which became the default branch, and `research/israel-railways-funkwerk`
+appeared. There is still no `main`.
 
 | Point | Consequence |
 |---|---|
-| The two branches share no history | A plain merge is refused, and GitHub cannot open a pull request between them |
-| No path exists in both branches | `git merge --allow-unrelated-histories` works without conflicts |
+| None of the branches shares history with this one | A plain merge is refused, and GitHub cannot open a pull request between them |
+| No path exists in both this branch and another | `git merge --allow-unrelated-histories` works without conflicts |
 | Tested in a scratch clone | Results in the [verification log](../../research/protocols/verification-log.md) |
 
 ## How to check

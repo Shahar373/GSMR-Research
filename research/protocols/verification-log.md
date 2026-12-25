@@ -29,7 +29,20 @@ These results concern the software and the method. They are not evidence about a
 
 ## Integration trial
 
-INTEGRATION
+Merged in a scratch clone with `research/phase-0-2-foundation` at commit `e7f3686`, using `--allow-unrelated-histories`. Nothing was
+changed on that branch.
+
+| Check | Result |
+|---|---|
+| Merge | No conflicts; no path exists in both branches |
+| All tests of both sessions together | 118 passed, 1 failed |
+| The failing test, on their branch alone | Fails there too: it reports links to `RESEARCH_STATUS.md` and `critical-review.md`, which that session had not added yet |
+| Their link checker on the S3 documents | No findings |
+
+A third branch, `research/israel-railways-funkwerk`, also has no path in common with S3 and no common history. It was not read.
+
+At this point the remote had no `main` branch, and no other branch shares history with this one. GitHub needs a base branch with common
+history, so a pull request was not possible from this branch as it stands.
 
 ## Corrections made during verification
 
