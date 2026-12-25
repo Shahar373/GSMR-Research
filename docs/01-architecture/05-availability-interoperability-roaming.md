@@ -33,8 +33,8 @@ Within the EU only the MI requirements are mandated by the interoperability rule
 |---|---|
 | Interconnection | GSM-R networks are linked, so that calls and addressing work between them, MI [EIRENE-SRS, 17.1.1] |
 | Roaming between GSM-R networks | A foreign train registers in the visited network, MI [EIRENE-SRS, 17.2.1] |
-| Border crossing | Continuity while a train moves from one network to another, MI [EIRENE-SRS, 17.3.1] |
-| Fallback to public networks | National option where coverage is missing. Railway functions are not guaranteed there |
+| Border crossing | Networks can be configured to support it, MI [EIRENE-SRS, 17.3.1]. The functions themselves are only M [EIRENE-SRS, 17.3.2] |
+| Fallback to public networks | Used by some railways where coverage is missing. No clause that regulates it was found; railway functions cannot be assumed there. `HYPOTHESIS` |
 
 Network selection order in the SIM: home EIRENE network, then foreign EIRENE networks, then others [EIRENE-SRS, 10.5.1].
 

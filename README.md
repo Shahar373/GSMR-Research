@@ -4,7 +4,7 @@ Research on GSM-R, the digital radio system of European railways, and on its suc
 
 [עברית](README_HE.md)
 
-**State:** Phases 0 to 2 are documented; see [the status page](RESEARCH_STATUS.md) for what is complete and what is not. There is no receiver or decoder here, and none is planned.
+**State:** Phases 0 to 3 are documented, and Phase 3 awaits review; see [the status page](RESEARCH_STATUS.md) for what is complete and what is not. There is no receiver or decoder here, and none is planned.
 
 ## GSM-R in one minute
 
@@ -18,8 +18,10 @@ GSM-R is GSM, frozen at Release 1999, with three additions. **Services:** group 
 | The system | [History](docs/01-architecture/01-history-and-motivation.md), [network](docs/01-architecture/02-network-architecture.md), [voice](docs/01-architecture/03-voice-services.md), [data and ETCS](docs/01-architecture/04-data-and-etcs-architecture.md), [availability and roaming](docs/01-architecture/05-availability-interoperability-roaming.md), [FRMCS](docs/01-architecture/06-migration-and-frmcs.md) |
 | GSM-R beside TETRA and DMR | [Comparison matrix](docs/01-architecture/07-comparison-matrix.md) |
 | The air interface | [Spectrum](docs/02-rf-physical-layer/01-spectrum.md), [TDMA](docs/02-rf-physical-layer/02-tdma-structure-and-bursts.md), [GMSK](docs/02-rf-physical-layer/03-gmsk.md), [synchronisation](docs/02-rf-physical-layer/04-synchronisation.md), [coding](docs/02-rf-physical-layer/05-channel-coding.md), [channel and speed](docs/02-rf-physical-layer/06-channel-and-mobility.md), [link budget and interference](docs/02-rf-physical-layer/07-link-budget-and-interference.md), [handover](docs/02-rf-physical-layer/08-handover-and-mobility-performance.md) |
+| Logical channels and group calls on the air | [Report](docs/03-logical-channels/technical-report.md), [channels](docs/03-logical-channels/01-channel-catalogue.md), [combinations](docs/03-logical-channels/02-channel-combinations.md), [services step by step](docs/03-logical-channels/03-services-step-by-step.md), [notification](docs/03-logical-channels/04-notification.md), [group channel](docs/03-logical-channels/05-group-channel.md), [classification](docs/03-logical-channels/06-classification.md) |
+| Which later corrections apply to GSM-R | [Change requests](docs/00-foundation/change-request-applicability.md) |
 | Which document says what | [Standards landscape](docs/00-foundation/standards-landscape.md), [catalogue](standards/README.md) |
-| How far to trust this | [Critical review](docs/00-foundation/critical-review.md), [discrepancies](docs/00-foundation/discrepancies.md), [source quality](docs/00-foundation/source-quality-assessment.md) |
+| How far to trust this | [Critical review](docs/00-foundation/critical-review.md), [second review](docs/00-foundation/independent-review-2.md), [corrections](docs/00-foundation/correction-log.md), [discrepancies](docs/00-foundation/discrepancies.md), [source quality](docs/00-foundation/source-quality-assessment.md) |
 | What a term means | [Glossary](docs/references/glossary.md) |
 | What comes next | [Roadmap](ROADMAP.md), [open questions](research/questions/open-questions.md) |
 

@@ -28,5 +28,6 @@ BURSTS = {
     "normal": {"tail": 3, "data1": 58, "training": 26, "data2": 58, "tail2": 3, "guard": Fraction(33, 4)},
     "frequency_correction": {"tail": 3, "fixed": 142, "tail2": 3, "guard": Fraction(33, 4)},
     "synchronisation": {"tail": 3, "data1": 39, "training": 64, "data2": 39, "tail2": 3, "guard": Fraction(33, 4)},
+    "dummy": {"tail": 3, "mixed": 142, "tail2": 3, "guard": Fraction(33, 4)},
     "access": {"tail": 8, "training": 41, "data1": 36, "tail2": 3, "guard": Fraction(273, 4)},
 }

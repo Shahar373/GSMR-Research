@@ -55,12 +55,13 @@ So $n=1$ is ARFCN 955 and $n=19$ is ARFCN 973, while $n \le 0$ falls in the ER-G
 | Country | Band (MHz) | Source |
 |---|---|---|
 | China | 885-889 / 930-934 | [ITU-R-M2442, Table 6.1.4] |
-| UAE, South Africa, Mozambique, Eswatini, Russia, Zambia, Mexico | 876-880 / 921-925 | same |
+| UAE, South Africa, Mozambique, Eswatini, Russia, Zambia | 876-880 / 921-925 | same |
+| Mexico | GSM-R was proposed; the listed 876-880 / 921-925 MHz system is named "Locomotive health/fuel management reporting", and 896-901 / 935-940 MHz is called suitable for GSM-R | [ITU-R-M2442, Table 6.1.4, Annex 7] |
 | Thailand | 885-890 / 930-935, marked as future usage | same |
 | Australia | 1710-1880 (1800 MHz band) | same |
 | India | Not in the table. Welte's "P-GSM" was not confirmed | `UNKNOWN` |
 
-This is why "GSM-R frequencies" must always be qualified by region. EIRENE itself allows other GSM bands outside the EU [EIRENE-SRS, 1.4.3.2].
+This is why "GSM-R frequencies" must always be qualified by region. EIRENE itself allows other GSM bands outside the EU [EIRENE-SRS, 1.4.3.2i, 3.5.4].
 
 ## Neighbours in the spectrum
 

@@ -1,6 +1,17 @@
 # Changelog
 
-## 2026-12-25
+## Phase 3, 2026-12-25
+
+On branch `research/phase-3-logical-channels`.
+
+- Comparison with the two other research sessions: report, source map, conflict list.
+- ETCS quality of service rewritten from SUBSET-093 v4.0.0; the first edition used the superseded v2.3.0.
+- Register of change requests to 03.68, 04.18 and 03.22, with a generated table and an index by clause.
+- Phase 3: six chapters on logical channels, technical report, Hebrew summary, offline mapping model with tests.
+- Second independent review and a [correction log](docs/00-foundation/correction-log.md).
+- Validator and tests cover the new registers.
+
+## Phases 0 to 2, 2026-12-25
 
 First version, on branch `research/phase-0-2-foundation`.
 
