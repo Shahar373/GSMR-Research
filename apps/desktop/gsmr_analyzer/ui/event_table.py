@@ -18,7 +18,7 @@ from .lang import tr
 from .session import Session
 
 COLUMNS = ("mark", "time", "id", "direction", "layer", "category", "message", "endpoint", "status", "description")
-WIDTHS = (28, 94, 88, 54, 66, 98, 158, 106, 78, 60)
+WIDTHS = (28, 94, 88, 54, 66, 98, 154, 114, 78, 60)
 TECHNICAL = {"time", "id", "direction", "layer", "message", "endpoint"}  # always left to right
 SLICE_S = 0.008
 LEFT = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignAbsolute | Qt.AlignmentFlag.AlignVCenter
@@ -382,6 +382,7 @@ class EventPanel(QWidget):
         header.setSortIndicator(1, Qt.SortOrder.AscendingOrder)
         header.setStretchLastSection(True)
         header.setDefaultAlignment(START)
+        header.setTextElideMode(Qt.TextElideMode.ElideRight)
         for i, width in enumerate(WIDTHS):
             view.setColumnWidth(i, width)
         view.setSortingEnabled(True)

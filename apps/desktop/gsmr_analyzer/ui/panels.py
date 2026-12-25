@@ -101,6 +101,8 @@ class ChannelPanel(QWidget):
         view.verticalHeader().setDefaultSectionSize(19)
         view.horizontalHeader().setStretchLastSection(True)
         view.horizontalHeader().setMinimumSectionSize(24)
+        view.horizontalHeader().setTextElideMode(Qt.TextElideMode.ElideRight)
+        view.horizontalHeader().setDefaultAlignment(Qt.AlignmentFlag.AlignLeading | Qt.AlignmentFlag.AlignVCenter)
         view.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         for i, w in enumerate((42, 86, 46, 54, 30)):
             view.setColumnWidth(i, w)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 from PySide6.QtCore import QRectF, QSize, Qt, QTimer
-from PySide6.QtGui import QColor, QPainter
+from PySide6.QtGui import QColor, QFontMetrics, QPainter
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QLineEdit, QSizePolicy, QSlider, QToolButton, QVBoxLayout, QWidget
 
 from ..core.catalogue import LAYERS
@@ -122,7 +122,7 @@ class Lanes(QWidget):
             painter.setPen(QColor(theme.LINE))
             painter.drawLine(round(x), 0, round(x), y)
             painter.setPen(QColor(theme.INK_2))
-            painter.drawText(QRectF(x - 35, y, 70, self.RULER), Qt.AlignmentFlag.AlignCenter, format_time(t)[:-4])
+            painter.drawText(QRectF(min(x - 35, self.width() - 66), y, 70, self.RULER), Qt.AlignmentFlag.AlignCenter, format_time(t)[:-4])
             t += step
 
     def mousePressEvent(self, event):
@@ -169,7 +169,7 @@ class ReplayBar(QWidget):
         row.addWidget(self.slider, 1)
         self.time = QLineEdit()
         self.time.setFont(theme.mono_font())
-        self.time.setMaximumWidth(104)
+        self.time.setFixedWidth(QFontMetrics(self.time.font()).horizontalAdvance("00:00:00.000") + 20)
         self.time.returnPressed.connect(self._jump)
         self.total = QLabel()
         self.total.setFont(theme.mono_font())
