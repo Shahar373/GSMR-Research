@@ -81,3 +81,36 @@ def test_rf_age():
     assert not rf_snapshot(tool, 9) and not rf_snapshot(tool, 12)
     status.source = "other"
     assert not rf_snapshot(tool, 10)
+
+
+def test_external_schedule(window, tmp_path, monkeypatch, qtbot):
+    from PySide6.QtWidgets import QFileDialog
+    path = tmp_path / "scenario.csv"
+    run = window.open_lab("etcs").run
+    r = run.records[1]
+    path.write_text(f"index,sample,fixture\n0,1,{r.fixture_id}", encoding="utf8")
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *args: (str(path), ""))
+    run.rate.setCurrentIndex(3)
+    run.feed.click()
+    qtbot.waitUntil(lambda: run.source.header is not None)
+    run.advance()
+    assert not run.rows
+    with path.open("a", encoding="utf8") as f:
+        f.write("\nEND\n")
+    qtbot.waitUntil(lambda: run.finished)
+    assert run.rows[0]["sample"] == 1 and not run.timer.isActive()
+    run.clear.click()
+    assert run.kind.isEnabled() and not run.source
+
+
+def test_schedule_rejects_mismatch(tmp_path):
+    import pytest
+    from gsmr_analyzer.ui.schedule import Schedule
+    from types import SimpleNamespace
+    path = tmp_path / "bad.csv"
+    for row in ("1,0,a", "0,-1,a", "0,0,b", "0,1,a", "0,0,a,b"):
+        path.write_text("index,sample,fixture\n" + row + "\n")
+        source = Schedule(path, [SimpleNamespace(fixture_id="a")])
+        source.poll()
+        with pytest.raises(ValueError):
+            source.poll()
