@@ -4,6 +4,8 @@ These tests show that the program follows the documented interface. They do not 
 the purpose of the hardware checklist."""
 
 import ctypes
+import gc
+import sys
 import threading
 import time
 
@@ -412,3 +414,22 @@ def test_a_failed_acknowledgement_does_not_stop_the_measurement(live, mock):
     assert live.status.state is State.STREAMING
     mock.fail("Update", 0)
     live.until(lambda: mock.state("flags") == sdrplay_api.UPDATE_OVERLOAD_ACK)  # it was repeated
+
+
+def test_no_object_stays_behind_for_a_frame_or_a_block_of_samples(live, mock):
+    """Counting objects finds a leak that the size of the process would hide: one per frame would be more than 500 here."""
+    mock.dll.mock_speed(4)
+    live.do("set_analysis", AnalysisConfig(fft_size=1024, frame_rate=60)).do("start")
+
+    def count(frames):
+        end = live.engine.frames + frames
+        while live.engine.frames < end:
+            live.pump()
+            for collected in (live.frames, live.rows, live.notes):
+                collected.clear()
+            time.sleep(0.002)
+        gc.collect()
+        return sys.getallocatedblocks()
+
+    before = count(1000)  # caches and queues fill first
+    assert count(600) - before < 300

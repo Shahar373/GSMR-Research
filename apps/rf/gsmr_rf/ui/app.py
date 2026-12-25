@@ -225,5 +225,6 @@ def main(arguments: list[str] | None = None) -> int:
     if a.self_test:
         return self_test(app, a.self_test, a.sdrplay_library)
     window = MainWindow(RfSession(library=a.sdrplay_library, allow_untested_api=a.allow_untested_api, log=str(folder / "engine.log")), folder)
-    window.show()
+    room = app.primaryScreen().availableSize()
+    window.show() if room.width() >= 1480 and room.height() >= 900 else window.showMaximized()
     return app.exec()

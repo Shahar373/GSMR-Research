@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import platform
+import statistics
 import sys
 import time
 from pathlib import Path
@@ -51,10 +52,11 @@ def main() -> int:
     clean = client.close()
     settled = [r for r in reports if r.running_s > 30] or reports[1:]
     last = reports[-1]
-    third = max(1, len(settled) // 3)
+    tenth = max(1, len(settled) // 10)
+    memory = [round(statistics.median(r.engine_memory_mb for r in settled[k : k + tenth]), 1) for k in range(0, tenth * 10, tenth) if settled[k : k + tenth]]
 
-    def top(name, part=settled):
-        return round(max(getattr(r, name) for r in part), 3)
+    def top(name):
+        return round(max(getattr(r, name) for r in settled), 3)
 
     def mean(name):
         return round(sum(getattr(r, name) for r in settled) / len(settled), 3)
@@ -67,12 +69,12 @@ def main() -> int:
         "frames": last.frames, "frames_taken": frames, "waterfall_lines_taken": rows, "buffer_peak_percent": round(100 * top("buffer_peak"), 2),
         "callback_mean_us": mean("callback_mean_us"), "callback_max_us": top("callback_max_us"), "processing_mean_ms": mean("processing_mean_ms"),
         "processing_p95_ms": top("processing_p95_ms"), "latency_mean_ms": mean("latency_mean_ms"), "latency_max_ms": top("latency_max_ms"),
-        "engine_cpu_percent": mean("engine_cpu_percent"), "memory_first_third_mb": top("engine_memory_mb", settled[:third]),
-        "memory_last_third_mb": top("engine_memory_mb", settled[-third:]), "notifications": sorted(set(notes)), "clean_shutdown": clean}  # fmt: skip
+        "engine_cpu_percent": mean("engine_cpu_percent"), "memory_median_per_tenth_mb": memory, "memory_highest_mb": top("engine_memory_mb"),
+        "notifications": sorted(set(notes)), "clean_shutdown": clean}  # fmt: skip
     print(json.dumps(result, indent=1))
     if a.output:
         a.output.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
-    grown = result["memory_last_third_mb"] - result["memory_first_third_mb"]
+    grown = memory[-1] - memory[0]
     return 0 if clean and not notes and last.lost == 0 and grown < 10 else 1
 
 
