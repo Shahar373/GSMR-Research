@@ -173,13 +173,15 @@ EIRENE דורש פעולה עד 500 קמ"ש, אבל פרופיל הבדיקה ה
 | [docs/00-foundation](docs/00-foundation/technical-report.md) | דוח טכני, נוף התקנים, סתירות, מסמכים חסרים |
 | [docs/01-architecture](docs/01-architecture/01-history-and-motivation.md) | פרקי הארכיטקטורה וטבלת ההשוואה |
 | [docs/02-rf-physical-layer](docs/02-rf-physical-layer/01-spectrum.md) | פרקי הרדיו והשכבה הפיזית |
+| [docs/protocol-decoder](docs/protocol-decoder/README.md) | מפענח לא מקוון לנתוני היישום של ETCS, ומעבדת קול. זה אינו מקלט |
 | [docs/references](docs/references/glossary.md) | מילון מונחים ובדיקת ההרצאה של ולטה |
 | [docs/diagrams](docs/diagrams/README.md) | מקורות התרשימים, ניתנים לעריכה |
 | [standards](standards/README.md) | קטלוג, דרישות ומטריצת עקיבות |
 | [research](research/questions/open-questions.md) | שאלות פתוחות, השערות וממצאים |
+| decoder | קוד המפענח והדוגמאות לבדיקה |
 | simulations, tests, tools | מודלים סינתטיים, בדיקות וכלי אימות |
 
-**תקצירים בעברית:** [שלב 0](docs/00-foundation/executive-summary-he.md) · [שלב 1](docs/01-architecture/executive-summary-he.md) · [שלב 2](docs/02-rf-physical-layer/executive-summary-he.md)
+**תקצירים בעברית:** [שלב 0](docs/00-foundation/executive-summary-he.md) · [שלב 1](docs/01-architecture/executive-summary-he.md) · [שלב 2](docs/02-rf-physical-layer/executive-summary-he.md) · [מפענח הפרוטוקולים](docs/protocol-decoder/executive-summary-he.md)
 
 **המשך הדרך:** [מפת הדרכים](ROADMAP.md)
 

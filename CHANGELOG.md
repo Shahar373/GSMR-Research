@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-25, session S7
+
+On branch `research/s7-standards-protocol-decoder`.
+
+- Offline decoder for ETCS application data, system versions 2.0 and 2.1, checked against the published test sequences.
+- Voice laboratory: EIRENE numbers, priorities, synthetic calls, generated audio, full rate codec checked against the ETSI sequences.
+- Inspector interface, replay records and integration contract for the desktop application.
+- Capability matrix generated from the fixtures; discrepancies DISC-40 to DISC-46.
+- Proposed ADR-0006, which amends ADR-0002 and needs the owner's decision.
+
 ## 2026-12-25
 
 First version, on branch `research/phase-0-2-foundation`.

@@ -114,6 +114,7 @@ def test_command_line(capsys):
     assert json.loads(capsys.readouterr().out)["verdict"] == "UNSUPPORTED"
     assert main(["decode", str(LAB), "--id", "nothing"]) == 2
     assert main(["octets", "--container", "BALISE", "--origin", "LAB_GENERATED", "--source", "test", one("lab-p90-other-country").data.hex()]) == 0
+    assert main(["octets", "--container", "BALISE", "--origin", "LAB_GENERATED", "--source", "test", one("lab-p90-other-country").data.hex(" ")]) == 0
     assert "Packet 90" in capsys.readouterr().out
     assert main(["replay", str(LAB)]) == 0
     assert len(capsys.readouterr().out.splitlines()) == len(load_file(LAB))

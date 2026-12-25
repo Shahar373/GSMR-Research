@@ -7,6 +7,7 @@ As of 2026-12-25. Assessments: COMPLETE, PARTIAL, BLOCKED, NOT STARTED.
 | 0 Foundation | **PARTIAL** | The document structure is clear, but key documents are missing |
 | 1 Architecture | **PARTIAL** | All topics are covered at requirement level; roaming detail and current ETCS QoS are missing |
 | 2 Radio and physical layer, theory | **COMPLETE** for the theory requested, with open questions | Physical layer verified against the baseline; high-speed performance remains open |
+| Protocol decoder (S7) | **PARTIAL** | ETCS versions 2.0 and 2.1 verified against published vectors; other versions, call signalling and other codecs are missing ([report](docs/protocol-decoder/validation-report.md)) |
 | 3 to 11 | **NOT STARTED** | Questions and acceptance criteria are ready |
 
 ## Acceptance criteria

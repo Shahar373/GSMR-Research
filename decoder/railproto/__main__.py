@@ -57,10 +57,11 @@ def main(argv=None) -> int:
     args = p.parse_args(argv)
     try:
         if args.command == "octets":
-            octets = len(args.hex) // 2
+            text = "".join(args.hex.split())
+            octets = len(text) // 2
             return show(load_fixture({"id": "command-line", "plaintext": True, "authorisation": "declared on the command line", "origin": args.origin,
                                       "source": {"document": args.source}, "kind": args.container, "system_version": args.system_version,
-                                      "bit_length": args.bit_length or octets * 8, "hex": args.hex}), args)  # fmt: skip
+                                      "bit_length": args.bit_length or octets * 8, "hex": text}), args)  # fmt: skip
         fixtures = load_file(args.file)
         if args.command == "list":
             for f in fixtures:
