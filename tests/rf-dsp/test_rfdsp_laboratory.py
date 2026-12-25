@@ -122,3 +122,34 @@ def test_no_unseeded_randomness():
     for path in sources():
         if path.name != Path(__file__).name:
             assert not pattern.search(path.read_text()), path.name
+
+
+# --- documentation -------------------------------------------------------------------
+
+DOCS = [p for d in ("docs", "research", "requirements", "simulations", "tests", "tools")
+        for p in (REPO / d / "rf-dsp").rglob("*.md")]
+
+
+def anchors(path):
+    text = re.sub(r"^```.*?^```", "", path.read_text(), flags=re.S | re.M)
+    heads = re.findall(r"^#{1,6} +(.+?) *$", text, re.M)
+    return {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in heads}
+
+
+@pytest.mark.parametrize("doc", DOCS, ids=lambda p: str(p.relative_to(REPO)))
+def test_links_resolve(doc):
+    for target in re.findall(r"\]\(([^)\s]+)\)", re.sub(r"`[^`\n]*`", "", doc.read_text())):
+        if re.match(r"[a-z]+:", target):
+            continue
+        name, _, frag = target.partition("#")
+        dest = (doc.parent / name).resolve() if name else doc
+        assert dest.exists(), target
+        assert not frag or frag in anchors(dest), target
+
+
+def test_traceability_names_existing_checks():
+    text = (REPO / "requirements/rf-dsp/requirements.md").read_text() + (REPO / "docs/rf-dsp/06-derivations.md").read_text()
+    named = set(re.findall(r"`(test_\w+)`", text))
+    code = "".join(p.read_text() for p in (REPO / "tests" / "rf-dsp").glob("*.py"))
+    assert len(named) > 40
+    assert not {n for n in named if f"def {n}(" not in code}

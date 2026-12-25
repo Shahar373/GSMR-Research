@@ -7,48 +7,46 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 | Figure | Title | Experiment | Status |
 |---|---|---|---|
-| [fig01](#fig01_cpm_pulses) | Gaussian filtering spreads each symbol's frequency pulse over its neighbours | `e01_waveforms` | `ANALYTICALLY_VERIFIED` |
-| [fig02](#fig02_time_domain) | MSK switches frequency abruptly; GMSK glides between the same limits | `e01_waveforms` | `SIMULATION_VERIFIED` |
-| [fig03](#fig03_iq_trajectories) | Only the continuous-phase signals stay on a circle | `e01_waveforms` | `SIMULATION_VERIFIED` |
-| [fig04](#fig04_phase_trajectories) | Phase is continuous in every case; filtering rounds the corners | `e01_waveforms` | `ANALYTICALLY_VERIFIED` |
-| [fig05](#fig05_spectral_comparison) | Gaussian filtering removes the slow side-lobe decay of MSK and QPSK | `e02_spectra` | `ANALYTICALLY_VERIFIED` |
-| [fig06](#fig06_occupied_bandwidth) | Computed GMSK bandwidth agrees with two published tables | `e02_spectra` | `REFERENCE_VERIFIED` |
-| [fig07](#fig07_spectral_regrowth) | A saturating amplifier widens filtered QPSK but leaves GMSK unchanged | `e02_spectra` | `SIMULATION_VERIFIED` |
-| [fig08](#fig08_adjacent_channel) | Tighter filtering buys closer channel spacing | `e02_spectra` | `ANALYTICALLY_VERIFIED` |
-| [fig09](#fig09_ber_awgn) | Simulated error rates follow theory across five modulation families | `e03_ber_awgn` | `SIMULATION_VERIFIED` |
-| [fig10](#fig10_gmsk_sequence_detection) | Narrower GMSK costs a fraction of a decibel under ideal detection | `e03_ber_awgn` | `SIMULATION_VERIFIED` |
-| [fig11](#fig11_efficiency_plane) | GMSK sits between robust FSK and spectrally efficient linear modulation | `e03_ber_awgn` | `ANALYTICALLY_VERIFIED` |
-| [fig12](#fig12_fading_distributions) | A stronger direct path narrows the envelope distribution | `e04_fading` | `SIMULATION_VERIFIED` |
-| [fig13](#fig13_fading_envelopes) | Speed compresses the same fading pattern in time | `e04_fading` | `SIMULATION_VERIFIED` |
-| [fig14](#fig14_doppler_correlation) | Two independent fading generators reproduce the classical statistics | `e04_fading` | `SIMULATION_VERIFIED` |
-| [fig15](#fig15_fade_rate_duration) | Fade rate and fade length follow the Rice formulas | `e04_fading` | `SIMULATION_VERIFIED` |
-| [fig16](#fig16_ber_fading_diversity) | Fading turns an exponential error curve into a straight line; diversity bends it back | `e05_fading_ber` | `SIMULATION_VERIFIED` |
-| [fig17](#fig17_diversity_outage) | Two branches cut deep fades by orders of magnitude, even when partly correlated | `e05_fading_ber` | `SIMULATION_VERIFIED` |
-| [fig18](#fig18_doppler_error_floor) | Movement sets an error floor that power cannot remove; higher symbol rates lower it | `e05_fading_ber` | `SIMULATION_VERIFIED` |
-| [fig19](#fig19_doppler_vs_speed) | Doppler shift grows linearly with speed and carrier frequency | `e06_mobility` | `ANALYTICALLY_VERIFIED` |
-| [fig20](#fig20_coherence_time_vs_speed) | Coherence time falls as 1/speed, and depends on its definition | `e06_mobility` | `ANALYTICALLY_VERIFIED` |
-| [fig21](#fig21_flyby_doppler) | Passing a mast reverses the Doppler shift within a few seconds or less | `e06_mobility` | `ANALYTICALLY_VERIFIED` |
-| [fig22](#fig22_cell_change) | Faster trains need longer overlap; hysteresis suppresses repeated changes | `e06_mobility` | `NOT_VALIDATED` |
-| [fig23](#fig23_path_loss_vs_distance) | Model choice alone moves the predicted loss by tens of decibels | `e07_path_loss` | `REFERENCE_VERIFIED` |
-| [fig24](#fig24_log_distance_shadowing) | Correlated shadowing makes one drive test look more certain than it is | `e07_path_loss` | `SIMULATION_VERIFIED` |
-| [fig25](#fig25_two_ray) | Ground reflection: nulls near the mast, fourth-power decay far away | `e07_path_loss` | `ANALYTICALLY_VERIFIED` |
-| [fig26](#fig26_diffraction_fresnel) | An obstacle at grazing height already costs 6 dB | `e07_path_loss` | `REFERENCE_VERIFIED` |
-| [fig27](#fig27_tunnel) | A tunnel guides higher frequencies better, until wall irregularity takes over | `e07_path_loss` | `REFERENCE_VERIFIED` |
-| [fig28](#fig28_penetration) | Coated glass removes the main route into a metal carriage | `e07_path_loss` | `ANALYTICALLY_VERIFIED` |
-| [fig29](#fig29_impulse_responses) | Terrain sets the delay spread: nearly none in the open, microseconds with distant reflectors | `e08_multipath` | `ANALYTICALLY_VERIFIED` |
-| [fig30](#fig30_frequency_selectivity) | Delay spread alone does not fix the coherence bandwidth | `e08_multipath` | `ANALYTICALLY_VERIFIED` |
-| [fig31](#fig31_equalization) | Sequence detection recovers most of the loss that linear equalisation cannot | `e08_multipath` | `SIMULATION_VERIFIED` |
-| [fig32](#fig32_channel_estimation) | Longer pilots give a proportionally smaller channel estimation error | `e08_multipath` | `SIMULATION_VERIFIED` |
-| [fig33](#fig33_frequency_offset) | Uncorrected frequency offset rotates, then cancels, the received symbols | `e09_impairments` | `SIMULATION_VERIFIED` |
-| [fig34](#fig34_sample_clock) | A small clock error accumulates into a large timing error | `e09_impairments` | `SIMULATION_VERIFIED` |
-| [fig35](#fig35_quantization_jitter) | Converter range is set by loading as well as by resolution | `e09_impairments` | `SIMULATION_VERIFIED` |
-| [fig36](#fig36_phase_noise_agc) | Loop speed decides which variations a receiver tracks | `e09_impairments` | `SIMULATION_VERIFIED` |
-| [fig37](#fig37_link_budget_waterfall) | Itemised budget: 51 dB of signal-to-noise ratio shrinks to 8 dB of margin | `e10_link_budget` | `ANALYTICALLY_VERIFIED` |
-| [fig38](#fig38_link_budget_comparison) | Penetration loss and fading margin outweigh a 3 dB power increase | `e10_link_budget` | `NOT_VALIDATED` |
-| [fig39](#fig39_coverage_probability) | Average coverage flatters a design; railways must plan for the edge | `e10_link_budget` | `SIMULATION_VERIFIED` |
-| [fig40](#fig40_monte_carlo_confidence) | About 100 errors are needed before an error rate is worth quoting | `e10_link_budget` | `SIMULATION_VERIFIED` |
-
-<a id="fig01_cpm_pulses"></a>
+| [fig01](#fig01-gaussian-filtering-spreads-each-symbols-frequency-pulse-over-its-neighbours) | Gaussian filtering spreads each symbol's frequency pulse over its neighbours | `e01_waveforms` | `ANALYTICALLY_VERIFIED` |
+| [fig02](#fig02-msk-switches-frequency-abruptly-gmsk-glides-between-the-same-limits) | MSK switches frequency abruptly; GMSK glides between the same limits | `e01_waveforms` | `SIMULATION_VERIFIED` |
+| [fig03](#fig03-only-the-continuous-phase-signals-stay-on-a-circle) | Only the continuous-phase signals stay on a circle | `e01_waveforms` | `SIMULATION_VERIFIED` |
+| [fig04](#fig04-phase-is-continuous-in-every-case-filtering-rounds-the-corners) | Phase is continuous in every case; filtering rounds the corners | `e01_waveforms` | `ANALYTICALLY_VERIFIED` |
+| [fig05](#fig05-gaussian-filtering-removes-the-slow-side-lobe-decay-of-msk-and-qpsk) | Gaussian filtering removes the slow side-lobe decay of MSK and QPSK | `e02_spectra` | `ANALYTICALLY_VERIFIED` |
+| [fig06](#fig06-computed-gmsk-bandwidth-agrees-with-two-published-tables) | Computed GMSK bandwidth agrees with two published tables | `e02_spectra` | `REFERENCE_VERIFIED` |
+| [fig07](#fig07-a-saturating-amplifier-widens-filtered-qpsk-but-leaves-gmsk-unchanged) | A saturating amplifier widens filtered QPSK but leaves GMSK unchanged | `e02_spectra` | `SIMULATION_VERIFIED` |
+| [fig08](#fig08-tighter-filtering-buys-closer-channel-spacing) | Tighter filtering buys closer channel spacing | `e02_spectra` | `ANALYTICALLY_VERIFIED` |
+| [fig09](#fig09-simulated-error-rates-follow-theory-across-five-modulation-families) | Simulated error rates follow theory across five modulation families | `e03_ber_awgn` | `SIMULATION_VERIFIED` |
+| [fig10](#fig10-narrower-gmsk-costs-a-fraction-of-a-decibel-under-ideal-detection) | Narrower GMSK costs a fraction of a decibel under ideal detection | `e03_ber_awgn` | `SIMULATION_VERIFIED` |
+| [fig11](#fig11-gmsk-sits-between-robust-fsk-and-spectrally-efficient-linear-modulation) | GMSK sits between robust FSK and spectrally efficient linear modulation | `e03_ber_awgn` | `ANALYTICALLY_VERIFIED` |
+| [fig12](#fig12-a-stronger-direct-path-narrows-the-envelope-distribution) | A stronger direct path narrows the envelope distribution | `e04_fading` | `SIMULATION_VERIFIED` |
+| [fig13](#fig13-speed-compresses-the-same-fading-pattern-in-time) | Speed compresses the same fading pattern in time | `e04_fading` | `SIMULATION_VERIFIED` |
+| [fig14](#fig14-two-independent-fading-generators-reproduce-the-classical-statistics) | Two independent fading generators reproduce the classical statistics | `e04_fading` | `SIMULATION_VERIFIED` |
+| [fig15](#fig15-fade-rate-and-fade-length-follow-the-rice-formulas) | Fade rate and fade length follow the Rice formulas | `e04_fading` | `SIMULATION_VERIFIED` |
+| [fig16](#fig16-fading-turns-an-exponential-error-curve-into-a-straight-line-diversity-bends-it-back) | Fading turns an exponential error curve into a straight line; diversity bends it back | `e05_fading_ber` | `SIMULATION_VERIFIED` |
+| [fig17](#fig17-two-branches-cut-deep-fades-by-orders-of-magnitude-even-when-partly-correlated) | Two branches cut deep fades by orders of magnitude, even when partly correlated | `e05_fading_ber` | `SIMULATION_VERIFIED` |
+| [fig18](#fig18-movement-sets-an-error-floor-that-power-cannot-remove-higher-symbol-rates-lower-it) | Movement sets an error floor that power cannot remove; higher symbol rates lower it | `e05_fading_ber` | `SIMULATION_VERIFIED` |
+| [fig19](#fig19-doppler-shift-grows-linearly-with-speed-and-carrier-frequency) | Doppler shift grows linearly with speed and carrier frequency | `e06_mobility` | `ANALYTICALLY_VERIFIED` |
+| [fig20](#fig20-coherence-time-falls-as-1speed-and-depends-on-its-definition) | Coherence time falls as 1/speed, and depends on its definition | `e06_mobility` | `ANALYTICALLY_VERIFIED` |
+| [fig21](#fig21-passing-a-mast-reverses-the-doppler-shift-within-a-few-seconds-or-less) | Passing a mast reverses the Doppler shift within a few seconds or less | `e06_mobility` | `ANALYTICALLY_VERIFIED` |
+| [fig22](#fig22-faster-trains-need-longer-overlap-hysteresis-suppresses-repeated-changes) | Faster trains need longer overlap; hysteresis suppresses repeated changes | `e06_mobility` | `NOT_VALIDATED` |
+| [fig23](#fig23-model-choice-alone-moves-the-predicted-loss-by-tens-of-decibels) | Model choice alone moves the predicted loss by tens of decibels | `e07_path_loss` | `REFERENCE_VERIFIED` |
+| [fig24](#fig24-correlated-shadowing-makes-one-drive-test-look-more-certain-than-it-is) | Correlated shadowing makes one drive test look more certain than it is | `e07_path_loss` | `SIMULATION_VERIFIED` |
+| [fig25](#fig25-ground-reflection-nulls-near-the-mast-fourth-power-decay-far-away) | Ground reflection: nulls near the mast, fourth-power decay far away | `e07_path_loss` | `ANALYTICALLY_VERIFIED` |
+| [fig26](#fig26-an-obstacle-at-grazing-height-already-costs-6-db) | An obstacle at grazing height already costs 6 dB | `e07_path_loss` | `REFERENCE_VERIFIED` |
+| [fig27](#fig27-a-tunnel-guides-higher-frequencies-better-until-wall-irregularity-takes-over) | A tunnel guides higher frequencies better, until wall irregularity takes over | `e07_path_loss` | `REFERENCE_VERIFIED` |
+| [fig28](#fig28-coated-glass-removes-the-main-route-into-a-metal-carriage) | Coated glass removes the main route into a metal carriage | `e07_path_loss` | `ANALYTICALLY_VERIFIED` |
+| [fig29](#fig29-terrain-sets-the-delay-spread-nearly-none-in-the-open-microseconds-with-distant-reflectors) | Terrain sets the delay spread: nearly none in the open, microseconds with distant reflectors | `e08_multipath` | `ANALYTICALLY_VERIFIED` |
+| [fig30](#fig30-delay-spread-alone-does-not-fix-the-coherence-bandwidth) | Delay spread alone does not fix the coherence bandwidth | `e08_multipath` | `ANALYTICALLY_VERIFIED` |
+| [fig31](#fig31-sequence-detection-recovers-most-of-the-loss-that-linear-equalisation-cannot) | Sequence detection recovers most of the loss that linear equalisation cannot | `e08_multipath` | `SIMULATION_VERIFIED` |
+| [fig32](#fig32-longer-pilots-give-a-proportionally-smaller-channel-estimation-error) | Longer pilots give a proportionally smaller channel estimation error | `e08_multipath` | `SIMULATION_VERIFIED` |
+| [fig33](#fig33-uncorrected-frequency-offset-rotates-then-cancels-the-received-symbols) | Uncorrected frequency offset rotates, then cancels, the received symbols | `e09_impairments` | `SIMULATION_VERIFIED` |
+| [fig34](#fig34-a-small-clock-error-accumulates-into-a-large-timing-error) | A small clock error accumulates into a large timing error | `e09_impairments` | `SIMULATION_VERIFIED` |
+| [fig35](#fig35-converter-range-is-set-by-loading-as-well-as-by-resolution) | Converter range is set by loading as well as by resolution | `e09_impairments` | `SIMULATION_VERIFIED` |
+| [fig36](#fig36-loop-speed-decides-which-variations-a-receiver-tracks) | Loop speed decides which variations a receiver tracks | `e09_impairments` | `SIMULATION_VERIFIED` |
+| [fig37](#fig37-itemised-budget-51-db-of-signal-to-noise-ratio-shrinks-to-8-db-of-margin) | Itemised budget: 51 dB of signal-to-noise ratio shrinks to 8 dB of margin | `e10_link_budget` | `ANALYTICALLY_VERIFIED` |
+| [fig38](#fig38-penetration-loss-and-fading-margin-outweigh-a-3-db-power-increase) | Penetration loss and fading margin outweigh a 3 dB power increase | `e10_link_budget` | `NOT_VALIDATED` |
+| [fig39](#fig39-average-coverage-flatters-a-design-railways-must-plan-for-the-edge) | Average coverage flatters a design; railways must plan for the edge | `e10_link_budget` | `SIMULATION_VERIFIED` |
+| [fig40](#fig40-about-100-errors-are-needed-before-an-error-rate-is-worth-quoting) | About 100 errors are needed before an error rate is worth quoting | `e10_link_budget` | `SIMULATION_VERIFIED` |
 
 ## fig01: Gaussian filtering spreads each symbol's frequency pulse over its neighbours
 
@@ -60,8 +58,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `ANALYTICALLY_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e01_waveforms.py`.
 
-<a id="fig02_time_domain"></a>
-
 ## fig02: MSK switches frequency abruptly; GMSK glides between the same limits
 
 ![MSK switches frequency abruptly; GMSK glides between the same limits](../../simulations/rf-dsp/figures/png/fig02_time_domain.png)
@@ -71,8 +67,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Random bits; fictional rate 100 ksym/s; 32 samples/symbol; GMSK trace advanced by its pulse delay; no noise.
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e01_waveforms.py`.
-
-<a id="fig03_iq_trajectories"></a>
 
 ## fig03: Only the continuous-phase signals stay on a circle
 
@@ -84,8 +78,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e01_waveforms.py`.
 
-<a id="fig04_phase_trajectories"></a>
-
 ## fig04: Phase is continuous in every case; filtering rounds the corners
 
 ![Phase is continuous in every case; filtering rounds the corners](../../simulations/rf-dsp/figures/png/fig04_phase_trajectories.png)
@@ -95,8 +87,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** h = 0.5; random or enumerated data; traces aligned by removing filter delay; no noise.
 
 **Status.** `ANALYTICALLY_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e01_waveforms.py`.
-
-<a id="fig05_spectral_comparison"></a>
 
 ## fig05: Gaussian filtering removes the slow side-lobe decay of MSK and QPSK
 
@@ -108,8 +98,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `ANALYTICALLY_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e02_spectra.py`.
 
-<a id="fig06_occupied_bandwidth"></a>
-
 ## fig06: Computed GMSK bandwidth agrees with two published tables
 
 ![Computed GMSK bandwidth agrees with two published tables](../../simulations/rf-dsp/figures/png/fig06_occupied_bandwidth.png)
@@ -119,8 +107,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Exact CPM spectrum, h = 0.5, independent equiprobable data; symmetric power definition of RR No. 1.153.
 
 **Status.** `REFERENCE_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e02_spectra.py`.
-
-<a id="fig07_spectral_regrowth"></a>
 
 ## fig07: A saturating amplifier widens filtered QPSK but leaves GMSK unchanged
 
@@ -132,8 +118,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e02_spectra.py`.
 
-<a id="fig08_adjacent_channel"></a>
-
 ## fig08: Tighter filtering buys closer channel spacing
 
 ![Tighter filtering buys closer channel spacing](../../simulations/rf-dsp/figures/png/fig08_adjacent_channel.png)
@@ -143,8 +127,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Ideal rectangular receive filters of width 1/T, as in Murota & Hirade Fig. 4; ideal transmitters.
 
 **Status.** `ANALYTICALLY_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e02_spectra.py`.
-
-<a id="fig09_ber_awgn"></a>
 
 ## fig09: Simulated error rates follow theory across five modulation families
 
@@ -156,8 +138,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e03_ber_awgn.py`.
 
-<a id="fig10_gmsk_sequence_detection"></a>
-
 ## fig10: Narrower GMSK costs a fraction of a decibel under ideal detection
 
 ![Narrower GMSK costs a fraction of a decibel under ideal detection](../../simulations/rf-dsp/figures/png/fig10_gmsk_sequence_detection.png)
@@ -167,8 +147,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Coherent detector with perfect timing and phase and the full trellis; 4 samples/symbol; independent bits without precoding; up to 8e+05 bits per point. Intervals treat bit errors as independent and are therefore optimistic.
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e03_ber_awgn.py`.
-
-<a id="fig11_efficiency_plane"></a>
 
 ## fig11: GMSK sits between robust FSK and spectrally efficient linear modulation
 
@@ -180,8 +158,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `ANALYTICALLY_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e03_ber_awgn.py`.
 
-<a id="fig12_fading_distributions"></a>
-
 ## fig12: A stronger direct path narrows the envelope distribution
 
 ![A stronger direct path narrows the envelope distribution](../../simulations/rf-dsp/figures/png/fig12_fading_distributions.png)
@@ -191,8 +167,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Unit mean power; 200,000 independent samples per curve; histograms are simulation, lines are closed forms.
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e04_fading.py`.
-
-<a id="fig13_fading_envelopes"></a>
 
 ## fig13: Speed compresses the same fading pattern in time
 
@@ -204,8 +178,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e04_fading.py`.
 
-<a id="fig14_doppler_correlation"></a>
-
 ## fig14: Two independent fading generators reproduce the classical statistics
 
 ![Two independent fading generators reproduce the classical statistics](../../simulations/rf-dsp/figures/png/fig14_doppler_correlation.png)
@@ -215,8 +187,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** 48 records of 65,536 samples, f_d = 100 Hz; sum-of-sinusoids result averaged over 4,000 trials (Zheng & Xiao 2003).
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e04_fading.py`.
-
-<a id="fig15_fade_rate_duration"></a>
 
 ## fig15: Fade rate and fade length follow the Rice formulas
 
@@ -228,8 +198,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e04_fading.py`.
 
-<a id="fig16_ber_fading_diversity"></a>
-
 ## fig16: Fading turns an exponential error curve into a straight line; diversity bends it back
 
 ![Fading turns an exponential error curve into a straight line; diversity bends it back](../../simulations/rf-dsp/figures/png/fig16_ber_fading_diversity.png)
@@ -239,8 +207,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Coherent BPSK with perfect channel knowledge, one independent fade per bit, independent equal branches. 95 % Clopper-Pearson bars; 26 of 27 contain theory. Per-branch SNR includes array gain.
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e05_fading_ber.py`.
-
-<a id="fig17_diversity_outage"></a>
 
 ## fig17: Two branches cut deep fades by orders of magnitude, even when partly correlated
 
@@ -252,8 +218,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e05_fading_ber.py`.
 
-<a id="fig18_doppler_error_floor"></a>
-
 ## fig18: Movement sets an error floor that power cannot remove; higher symbol rates lower it
 
 ![Movement sets an error floor that power cannot remove; higher symbol rates lower it](../../simulations/rf-dsp/figures/png/fig18_doppler_error_floor.png)
@@ -263,8 +227,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Flat Rayleigh fading, isotropic scattering, carrier 1 GHz, fictional symbol rates, infinite SNR, no coding.
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e05_fading_ber.py`.
-
-<a id="fig19_doppler_vs_speed"></a>
 
 ## fig19: Doppler shift grows linearly with speed and carrier frequency
 
@@ -276,8 +238,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `ANALYTICALLY_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e06_mobility.py`.
 
-<a id="fig20_coherence_time_vs_speed"></a>
-
 ## fig20: Coherence time falls as 1/speed, and depends on its definition
 
 ![Coherence time falls as 1/speed, and depends on its definition](../../simulations/rf-dsp/figures/png/fig20_coherence_time_vs_speed.png)
@@ -287,8 +247,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Isotropic scattering; laboratory carrier 1 GHz. A strong direct path lengthens the actual coherence time.
 
 **Status.** `ANALYTICALLY_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e06_mobility.py`.
-
-<a id="fig21_flyby_doppler"></a>
 
 ## fig21: Passing a mast reverses the Doppler shift within a few seconds or less
 
@@ -300,8 +258,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `ANALYTICALLY_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e06_mobility.py`.
 
-<a id="fig22_cell_change"></a>
-
 ## fig22: Faster trains need longer overlap; hysteresis suppresses repeated changes
 
 ![Faster trains need longer overlap; hysteresis suppresses repeated changes](../../simulations/rf-dsp/figures/png/fig22_cell_change.png)
@@ -311,8 +267,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Conceptual two-site model, not a standard procedure. Fictional timings 3.0/1.0/0.5 s; spacing 5 km, exponent 3.0, shadowing 4.0 dB with 50.0 m decorrelation; 150 trials per point; bars are 95 % intervals of the mean.
 
 **Status.** `NOT_VALIDATED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e06_mobility.py`.
-
-<a id="fig23_path_loss_vs_distance"></a>
 
 ## fig23: Model choice alone moves the predicted loss by tens of decibels
 
@@ -324,8 +278,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `REFERENCE_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e07_path_loss.py`.
 
-<a id="fig24_log_distance_shadowing"></a>
-
 ## fig24: Correlated shadowing makes one drive test look more certain than it is
 
 ![Correlated shadowing makes one drive test look more certain than it is](../../simulations/rf-dsp/figures/png/fig24_log_distance_shadowing.png)
@@ -335,8 +287,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Exponent 3.0, σ = 6.0 dB, decorrelation 50.0 m, one sample per 5 m, 500 runs; exponential correlation.
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e07_path_loss.py`.
-
-<a id="fig25_two_ray"></a>
 
 ## fig25: Ground reflection: nulls near the mast, fourth-power decay far away
 
@@ -348,8 +298,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `ANALYTICALLY_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e07_path_loss.py`.
 
-<a id="fig26_diffraction_fresnel"></a>
-
 ## fig26: An obstacle at grazing height already costs 6 dB
 
 ![An obstacle at grazing height already costs 6 dB](../../simulations/rf-dsp/figures/png/fig26_diffraction_fresnel.png)
@@ -359,8 +307,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Single thin absorbing edge, no ground reflection, small angles.
 
 **Status.** `REFERENCE_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e07_path_loss.py`.
-
-<a id="fig27_tunnel"></a>
 
 ## fig27: A tunnel guides higher frequencies better, until wall irregularity takes over
 
@@ -372,8 +318,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `REFERENCE_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e07_path_loss.py`.
 
-<a id="fig28_penetration"></a>
-
 ## fig28: Coated glass removes the main route into a metal carriage
 
 ![Coated glass removes the main route into a metal carriage](../../simulations/rf-dsp/figures/png/fig28_penetration.png)
@@ -383,8 +327,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Normal incidence, power averaging over area, fictional 2/27/50 dB for plain glass, coated glass and panel. Ignores aperture resonance, angle, doors and seals.
 
 **Status.** `ANALYTICALLY_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e07_path_loss.py`.
-
-<a id="fig29_impulse_responses"></a>
 
 ## fig29: Terrain sets the delay spread: nearly none in the open, microseconds with distant reflectors
 
@@ -396,8 +338,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `ANALYTICALLY_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e08_multipath.py`.
 
-<a id="fig30_frequency_selectivity"></a>
-
 ## fig30: Delay spread alone does not fix the coherence bandwidth
 
 ![Delay spread alone does not fix the coherence bandwidth](../../simulations/rf-dsp/figures/png/fig30_frequency_selectivity.png)
@@ -407,8 +347,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Uncorrelated scattering; Rayleigh taps, with a fixed first tap in the open profile.
 
 **Status.** `ANALYTICALLY_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e08_multipath.py`.
-
-<a id="fig31_equalization"></a>
 
 ## fig31: Sequence detection recovers most of the loss that linear equalisation cannot
 
@@ -420,8 +358,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e08_multipath.py`.
 
-<a id="fig32_channel_estimation"></a>
-
 ## fig32: Longer pilots give a proportionally smaller channel estimation error
 
 ![Longer pilots give a proportionally smaller channel estimation error](../../simulations/rf-dsp/figures/png/fig32_channel_estimation.png)
@@ -431,8 +367,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** 3-tap static channel, 10 dB SNR, independent random ±1 pilots for each of 1500 trials. No standard sequence is used.
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e08_multipath.py`.
-
-<a id="fig33_frequency_offset"></a>
 
 ## fig33: Uncorrected frequency offset rotates, then cancels, the received symbols
 
@@ -444,8 +378,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e09_impairments.py`.
 
-<a id="fig34_sample_clock"></a>
-
 ## fig34: A small clock error accumulates into a large timing error
 
 ![A small clock error accumulates into a large timing error](../../simulations/rf-dsp/figures/png/fig34_sample_clock.png)
@@ -455,8 +387,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** QPSK, matched RRC filters with roll-off 0.35, 8 samples/symbol, no noise; cubic-spline resampling.
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e09_impairments.py`.
-
-<a id="fig35_quantization_jitter"></a>
 
 ## fig35: Converter range is set by loading as well as by resolution
 
@@ -468,8 +398,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e09_impairments.py`.
 
-<a id="fig36_phase_noise_agc"></a>
-
 ## fig36: Loop speed decides which variations a receiver tracks
 
 ![Loop speed decides which variations a receiver tracks](../../simulations/rf-dsp/figures/png/fig36_phase_noise_agc.png)
@@ -479,8 +407,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Lorentzian linewidth model, 400 records; logarithmic first-order loop; Rayleigh input with f_d = 60 Hz and a 30 dB drop at mid-record.
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e09_impairments.py`.
-
-<a id="fig37_link_budget_waterfall"></a>
 
 ## fig37: Itemised budget: 51 dB of signal-to-noise ratio shrinks to 8 dB of margin
 
@@ -492,8 +418,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `ANALYTICALLY_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e10_link_budget.py`.
 
-<a id="fig38_link_budget_comparison"></a>
-
 ## fig38: Penetration loss and fading margin outweigh a 3 dB power increase
 
 ![Penetration loss and fading margin outweigh a 3 dB power increase](../../simulations/rf-dsp/figures/png/fig38_link_budget_comparison.png)
@@ -504,8 +428,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 
 **Status.** `NOT_VALIDATED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e10_link_budget.py`.
 
-<a id="fig39_coverage_probability"></a>
-
 ## fig39: Average coverage flatters a design; railways must plan for the edge
 
 ![Average coverage flatters a design; railways must plan for the edge](../../simulations/rf-dsp/figures/png/fig39_coverage_probability.png)
@@ -515,8 +437,6 @@ Every figure carries its assumptions and validation status. PNG is shown; an SVG
 **Assumptions.** Log-normal shadowing σ = 6.0 dB, exponent 3.0, single site.
 
 **Status.** `SIMULATION_VERIFIED`, `HARDWARE_NOT_TESTED`. Source `simulations/rf-dsp/experiments/e10_link_budget.py`.
-
-<a id="fig40_monte_carlo_confidence"></a>
 
 ## fig40: About 100 errors are needed before an error rate is worth quoting
 

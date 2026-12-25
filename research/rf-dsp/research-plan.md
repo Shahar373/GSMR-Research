@@ -13,6 +13,10 @@ The remote repository held no commits when this session began, so there was no
 `main` to branch from. The research branch is therefore a root branch. Nothing
 in this branch creates or edits a shared root file.
 
+Later the same day another session pushed `research/phase-0-2-foundation`. It has
+its own root commit and became the default branch. Its documents were read for
+the cross-check in the handoff; none was changed.
+
 ## Questions to answer
 
 1. Why does a railway mobile system favour a partial-response, constant-envelope
