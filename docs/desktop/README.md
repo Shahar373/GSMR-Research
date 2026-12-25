@@ -1,6 +1,6 @@
 # GSMR Analyzer: desktop application
 
-Version 0.3.0, **Laboratory Preview**. Use Laboratory → ETCS fixture inspector to inspect the bundled examples, select fields or click bits. Use Laboratory → RF measurements for the RSP1B (vendor API 3.15 required). The LIVE RF selector opens the same separate measurement window. The main event table continues to show its original data source. No signal is passed into the offline decoder.
+Version 0.4.0, **Laboratory Preview**. Use Laboratory → ETCS fixture inspector to inspect the bundled examples, select fields or click bits. Use Laboratory → RF measurements for the RSP1B (vendor API 3.15 required). The LIVE RF selector opens the same separate measurement window. The main event table continues to show its original data source. No signal is passed into the offline decoder.
 
 **עברית** — בתפריט מעבדה פותחים את מפענח דוגמאות ETCS או את חלון מדידות הרדיו. בחירת שדה מדגישה את הביטים שלו. המדידות אינן מפוענחות כהודעות רכבת. נדרש אימות עם מקלט פיזי.
 
@@ -48,3 +48,13 @@ Taken by the self-test of the application (`--self-test`). They are not mock-ups
 5. RF columns describe only the most recent displayed streaming frame from the selected source within one second. CSV includes age, incomplete, clipping and overload flags. Blank RF columns indicate no eligible frame. Coincidence does not establish a relationship between a signal and a message.
 
 **עברית** — במעבדה פתח את מפענח ETCS, בחר RADIO ולחץ על הרצה. בחירת שורה עוצרת את הנגן ומציגה את הביטים. ייצא CSV לפני החלפת מסנן או סגירה. הכיוון שייך לדוגמה. מדידת עוצמה נפרדת תופיע רק אם חלון המדידות מציג נתון עדכני.
+
+## 0.4 external schedule
+
+In the fixture inspector choose 10× then CSV → ETCS. Choose a local CSV exported by this version to repeat its case order at the selected rate. The app recalculates verdicts and measures fresh RF levels if available. It ignores recorded times and RF columns. Export before changing inputs. Reset returns to normal playback.
+
+For a live demo from the repository run `python apps/desktop/tools/schedule_demo.py trial.csv` with a new filename. Choose this file in the inspector and press Enter in the terminal. Expect 30 rows in about six seconds. Python is needed for this demo producer only.
+
+A simulator can append UTF-8 CSV lines under the header `index,sample,fixture`. Use consecutive zero-based indices and copy sample number and matching ID from a 0.4 export. Flush each newline. Finish with END on its own line or last=1 in an optional last column. Without an end marker the reader waits for more rows. Limit 10,000 events and 4096 bytes per row. The timer polls one line per tick, so faster producers build backlog. This input selects bundled cases only. It cannot import new telegrams.
+
+**עברית** — בחרו מהירות 10× ולחצו על CSV → ETCS כדי לפתוח קובץ שהופק בגרסה 0.4. סדר הדוגמאות נשמר. הזמנים ומדידות הרדיו נמדדים מחדש. איפוס מחזיר למצב הרגיל.

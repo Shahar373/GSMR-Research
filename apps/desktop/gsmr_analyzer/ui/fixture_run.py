@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QComboBox, QFileDialog, QHBoxLayout, QLabel,
                                QMessageBox, QPushButton, QTreeWidget, QTreeWidgetItem,
                                QVBoxLayout, QWidget)
 from .lang import tr
+from .schedule import Schedule
 
 
 def rf_snapshot(window, now):
@@ -28,7 +29,7 @@ def rf_snapshot(window, now):
 
 
 class FixtureRun(QWidget):
-    columns = ("index", "scheduled_ms", "host_utc", "direction", "fixture", "origin", "verdict",
+    columns = ("index", "sample", "scheduled_ms", "host_utc", "direction", "fixture", "origin", "verdict",
                "decode_ms", "rf_source", "rf_age_ms", "band_dbfs", "rf_incomplete", "rf_clipping", "rf_overload")
 
     def __init__(self, inspector, windows):
@@ -46,6 +47,8 @@ class FixtureRun(QWidget):
         self.step.clicked.connect(self.advance)
         self.clear = QPushButton()
         self.clear.clicked.connect(self.reset)
+        self.feed = QPushButton("CSV → ETCS")
+        self.feed.clicked.connect(self.attach)
         self.export = QPushButton("CSV")
         self.export.clicked.connect(self.save)
         self.rate = QComboBox()
@@ -60,7 +63,7 @@ class FixtureRun(QWidget):
         self.note = QLabel()
         self.note.setWordWrap(True)
         controls = QHBoxLayout()
-        for w in (self.kind, self.rate, self.play, self.step, self.clear, self.export, self.stats):
+        for w in (self.kind, self.rate, self.play, self.step, self.clear, self.feed, self.export, self.stats):
             controls.addWidget(w)
         controls.addStretch()
         self.events = QTreeWidget()
@@ -78,8 +81,24 @@ class FixtureRun(QWidget):
         tr.changed.connect(self.refresh)
         self.reset()
 
+    def attach(self):
+        path, _ = QFileDialog.getOpenFileName(self, "Fixture schedule", "", "CSV (*.csv)")
+        if path:
+            try:
+                source = Schedule(path, self.records)
+            except (OSError, ValueError) as exc:
+                QMessageBox.warning(self, "CSV", str(exc))
+                return
+            self.reset()
+            self.source = source
+            self.kind.setEnabled(False)
+            self.toggle()
+
     def reset(self):
         self.timer.stop()
+        self.source = None
+        self.finished = False
+        self.kind.setEnabled(True)
         self.events.clear()
         self.rows = []
         self.counts = Counter()
@@ -88,7 +107,7 @@ class FixtureRun(QWidget):
 
     def refresh(self):
         active = self.timer.isActive()
-        done = len(self.rows) >= len(self.queue)
+        done = self.finished if self.source else len(self.rows) >= len(self.queue)
         self.step.setEnabled(not active and not done)
         self.play.setEnabled(not done)
         self.export.setEnabled(bool(self.rows))
@@ -99,6 +118,11 @@ class FixtureRun(QWidget):
                            "   ".join(f"{k} {v}" for k, v in sorted(self.counts.items())))
         self.note.setText("הרצת דוגמאות בלבד. הכיוון והזמן שייכים לתרחיש. עוצמת RF מוצגת בנפרד לפי שעון המחשב."
                           if tr.rtl else "Fixture replay • time and direction belong to the scenario. RF is an independent host-time snapshot.")
+
+        if self.source:
+            self.stats.setText(f"CSV · {len(self.rows)}" + (" · END" if done else ""))
+            self.note.setText(("בחירת דוגמאות מקובץ. מדידת הרדיו נפרדת." if tr.rtl else
+                               "CSV selects bundled examples. RF is independent.") + " " + self.source.path.name)
 
     def toggle(self):
         if self.timer.isActive():
@@ -115,15 +139,28 @@ class FixtureRun(QWidget):
 
     def advance(self):
         i = len(self.rows)
-        if i >= len(self.queue):
-            return
-        r = self.queue[i]
+        if self.source:
+            try:
+                r = self.source.poll()
+            except (StopIteration, OSError, ValueError, csv.Error) as exc:
+                self.finished = True
+                self.timer.stop()
+                self.refresh()
+                if not isinstance(exc, StopIteration):
+                    QMessageBox.warning(self, "CSV", str(exc))
+                return
+            if r is None:
+                return
+        else:
+            if i >= len(self.queue):
+                return
+            r = self.queue[i]
         now = time.time()
         snapshot = rf_snapshot(self.windows.get("rf"), now)
         start = time.perf_counter_ns()
         result = r.decoded()
         elapsed = round((time.perf_counter_ns()-start)/1e6, 4)
-        row = dict(index=i, scheduled_ms=i*1000, host_utc=datetime.fromtimestamp(now, timezone.utc).isoformat(),
+        row = dict(index=i, sample=r.no, scheduled_ms=i*1000, host_utc=datetime.fromtimestamp(now, timezone.utc).isoformat(),
                    direction=r.direction if r.container == "RADIO" else "—", fixture=r.fixture_id,
                    origin=r.origin, verdict=str(result.verdict), decode_ms=elapsed, **snapshot)
         self.rows.append(row)
@@ -135,7 +172,7 @@ class FixtureRun(QWidget):
         self.events.addTopLevelItem(item)
         self.events.scrollToBottom()
         self.viewer.combo.setCurrentIndex(r.no)
-        if len(self.rows) == len(self.queue):
+        if not self.source and len(self.rows) == len(self.queue):
             self.timer.stop()
         self.refresh()
 
@@ -145,9 +182,13 @@ class FixtureRun(QWidget):
         path, _ = QFileDialog.getSaveFileName(self, "CSV", "fixture-run.csv", "CSV (*.csv)")
         if path:
             try:
+                from pathlib import Path
+                if self.source and Path(path).exists() and self.source.path.samefile(path):
+                    raise ValueError("Choose a different output file")
                 with open(path, "w", encoding="utf-8-sig", newline="") as f:
-                    writer = csv.DictWriter(f, fieldnames=self.columns)
+                    writer = csv.DictWriter(f, fieldnames=self.columns + ("last",))
                     writer.writeheader()
-                    writer.writerows(self.rows)
-            except OSError as exc:
+                    writer.writerows(dict(row, last=int(i == len(self.rows)-1)) for i, row in enumerate(self.rows))
+
+            except (OSError, ValueError) as exc:
                 QMessageBox.warning(self, "CSV", str(exc))

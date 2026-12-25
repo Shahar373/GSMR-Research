@@ -2,5 +2,5 @@
 
 APP_NAME = "GSMR Analyzer"
 APP_ID = "GSMRAnalyzer"
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 RELEASE_LABEL = "Desktop Preview"
