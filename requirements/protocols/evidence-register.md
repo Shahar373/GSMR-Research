@@ -32,6 +32,7 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-lch-012"></a>PDA-LCH-012 | System information type 1 need only be sent if frequency hopping is in use or an NCH is present in the cell. | TS 145 002 v4.8.0 §6.3.1.3 | VERIFIED_PRIMARY | SUPPORTED | high | Rel-4 |
 | <a id="pda-lch-013"></a>PDA-LCH-013 | Notifications may be sent on the NCH, on the PCH, or on the FACCH in dedicated or group receive mode. | TS 144 018 v4.23.0 §3.3.3.1 | VERIFIED_PRIMARY | SUPPORTED | high | Rel-4 |
 | <a id="pda-lch-014"></a>PDA-LCH-014 | For GSM-R interoperability, notification with channel description is required, while notification without channel description and VGCS call ciphering are not. | TS 103 169 v1.1.1 §4; TS 103 169 v1.1.1 §4 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-lch-015"></a>PDA-LCH-015 | System information type 10 on the SACCH of a group call downlink addresses all mobiles that receive that downlink, with information about neighbour cells. | TS 144 018 v4.23.0 §9.1.50 | VERIFIED_PRIMARY | SUPPORTED | high | Rel-4 |
 
 ## layer-2
 
@@ -51,6 +52,10 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-l2-012"></a>PDA-L2-012 | RLP provides the ARQ data link for non-transparent circuit-switched data. | TS 124 022 v19.0.0 §1 | VERIFIED_PRIMARY | SUPPORTED | high | Rel-19 |
 | <a id="pda-l2-013"></a>PDA-L2-013 | The RLC/MAC functions include selective retransmission of erroneous blocks and arbitration of the shared medium. | TS 143 064 v19.0.0 §6.3 | VERIFIED_PRIMARY | SUPPORTED | high | Rel-19 |
 | <a id="pda-l2-014"></a>PDA-L2-014 | "Layer 2" is not a single protocol in GSM: LAPDm, RLP, RLC/MAC and LLC each fill a data link role on a different path and with different end points. | derived: PDA-L2-001, PDA-L2-011, PDA-L2-012, PDA-L2-013 | DERIVED | SUPPORTED | high | Rel-4, Rel-19 |
+| <a id="pda-l2-015"></a>PDA-L2-015 | BCCH, PCH and AGCH support only unacknowledged operation; SDCCH, SACCH and FACCH support both types. | TS 144 005 v19.0.0 §3.1 | VERIFIED_PRIMARY | SUPPORTED | high | Rel-19 |
+| <a id="pda-l2-016"></a>PDA-L2-016 | Recovery from errors that the data link layer reports is the responsibility of layer 3. | TS 144 005 v19.0.0 §3.1 | VERIFIED_PRIMARY | SUPPORTED | high | Rel-19 |
+| <a id="pda-l2-017"></a>PDA-L2-017 | If establishment is not answered after N200 retransmissions, the data link layer reports a release to layer 3. | TS 144 006 v19.0.0 §8.4.1.3 | VERIFIED_PRIMARY | SUPPORTED | high | Rel-19 |
+| <a id="pda-l2-018"></a>PDA-L2-018 | Data links have priorities; SAPI 0 has the highest priority on the SDCCH. | TS 144 005 v19.0.0 §4.2.2 | VERIFIED_PRIMARY | SUPPORTED | high | Rel-19 |
 
 ## layer-3
 
@@ -135,6 +140,7 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-rwy-022"></a>PDA-RWY-022 | Every railway emergency call must be confirmed for post-incident analysis. | EIRENE SRS v16.1.0 §13.5.2 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-rwy-023"></a>PDA-RWY-023 | The AMR speech codec is not suitable for voice group or voice broadcast calls. | EIRENE SRS v16.1.0 §2.3.2 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-rwy-024"></a>PDA-RWY-024 | RANFlex adds MSC redundancy, but combining it with VGCS/VBS needs further enhancements because group calls rely on a fixed service hierarchy. | EIRENE SRS v16.1.0 §2.9.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-rwy-025"></a>PDA-RWY-025 | A network that supports enhanced railway emergency calls must serve mobiles with and without that capability at the same time. | EIRENE SRS v16.1.0 §13A.2.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 
 ## railway-numbering
 
@@ -170,6 +176,8 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-dat-012"></a>PDA-DAT-012 | The end-to-end transfer delay requirement (at most 0.5 s, 99 %) applies to a user data block of 28 octets. | SUBSET-093 v4.0.0 §6.6.4.2; SUBSET-093 v4.0.0 §6.6.7.1 (contradicts) | CONFLICTING_SOURCES | INCONCLUSIVE | medium | railway profile |
 | <a id="pda-dat-013"></a>PDA-DAT-013 | Packet-switched support is optional on the network side in SUBSET-093. | SUBSET-093 v4.0.0 §5.2.1.2 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-dat-014"></a>PDA-DAT-014 | Whether any operational GSM-R network meets the SUBSET-093 values. | none | UNKNOWN | NOT_TESTED | low | not applicable |
+| <a id="pda-dat-015"></a>PDA-DAT-015 | Movement authority transmission violation rate in circuit-switched mode: at most 0.01 per hour. | SUBSET-093 v4.0.0 §6.6.7.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-dat-016"></a>PDA-DAT-016 | Network registration delay in circuit-switched mode: at most 35 s in 99 % of cases. | SUBSET-093 v4.0.0 §6.6.7.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 
 ## etcs
 
@@ -186,6 +194,7 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-etc-009"></a>PDA-ETC-009 | Radio transport, network transport, safe transport and railway operational logic are separate responsibilities with separate specifications and owners. | derived: PDA-ETC-002, PDA-ETC-003, PDA-ETC-004, PDA-DAT-001 | DERIVED | SUPPORTED | high | railway profile |
 | <a id="pda-etc-010"></a>PDA-ETC-010 | An ETCS data only radio must handle at least two simultaneous ETCS connections. | EIRENE SRS v16.1.0 §16.3.3 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-etc-011"></a>PDA-ETC-011 | An ETCS data only radio must signal in its classmark that it has no VGCS/VBS capability and wants no notification. | EIRENE SRS v16.1.0 §16.3.9 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-etc-012"></a>PDA-ETC-012 | The guaranteed-bitrate QoS profile for ETCS may be assigned only to the APN used for ETCS. | EIRENE SRS v16.1.0 §10.8.5.2 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 
 ## frmcs
 
@@ -199,6 +208,7 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-frm-006"></a>PDA-FRM-006 | Over FRMCS, EuroRadio communication requires IPv6; support of IPv4 is for further study. | SUBSET-037-3 v4.0.0 §5.1.1.1.2 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
 | <a id="pda-frm-007"></a>PDA-FRM-007 | One FRMCS design goal is to decouple the strata so that they can evolve independently. | TS 103 764 v1.1.1 §4.2.0 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
 | <a id="pda-frm-008"></a>PDA-FRM-008 | ERA lists the FRMCS specifications in Appendix A with a note that they are not considered complete for tendering on-board equipment. | CCS TSI Appendix A index vweb page, consulted 2026-12-25 | VERIFIED_SECONDARY | SUPPORTED | medium | FRMCS |
+| <a id="pda-frm-009"></a>PDA-FRM-009 | The FRMCS system architecture does not specify procedures for moving between GSM-R and FRMCS. | TS 103 764 v1.1.1 §6.4.2 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
 
 ## security
 
@@ -225,6 +235,8 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-sec-018"></a>PDA-SEC-018 | SIM keys (subscriber access), EuroRadio keys (safe transport) and TLS credentials (secure transport) belong to three key management responsibilities that must not be conflated. | derived: PDA-SEC-002, PDA-SEC-013, PDA-SEC-015 | DERIVED | SUPPORTED | high | railway profile |
 | <a id="pda-sec-019"></a>PDA-SEC-019 | The required call set-up times must be achieved with authentication and ciphering procedures enabled. | EIRENE SRS v16.1.0 §3.4.2 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-sec-020"></a>PDA-SEC-020 | Safety integrity and communication security answer different questions: a safety code detects corruption and wrong origin so the system can react safely; it does not provide confidentiality or availability. | derived: PDA-SEC-009, PDA-SEC-010, PDA-SEC-012, PDA-SEC-014 | DERIVED | SUPPORTED | high | railway profile |
+| <a id="pda-sec-022"></a>PDA-SEC-022 | EIRENE allows closed user groups as an additional security measure, particularly where public network access to the radio system is provided. | EIRENE SRS v16.1.0 §10.4.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-sec-023"></a>PDA-SEC-023 | FRMCS cybersecurity is layered: measures in the transport and service strata, with applications free to add their own. | TS 103 764 v1.1.1 §4.2.5 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
 
 ## release
 
