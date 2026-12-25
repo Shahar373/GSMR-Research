@@ -1,0 +1,19 @@
+claim_id,subject,claim,status,confidence,evidence_ids,page_or_section,publication_date,what_would_change_it
+CL-01,Procurement,ISR's public parts list for the TRAXX fleet includes a Funkwerk (HOERMANN) MMIC panel,CONFIRMED,HIGH,ISR-E065 ISR-E068 ISR-E069,"tender 42246 p. 24, Appendix A5",2026-07-07,An amendment of the tender
+CL-02,Procurement,"The listed panel is the MMIC-1, not the MMIC-3 or the MMIS",CONFIRMED,HIGH,ISR-E065 FW-E023 FW-E024 FW-E026,tender 42246 p. 24; Funkwerk article list p. 3,2026-07-07; 2026-04-28,A corrected article list
+CL-03,Procurement,The same list includes a CR26 control unit (MESA 26) and a handset of the same maker,CONFIRMED,HIGH,ISR-E066 ISR-E067 FW-E025 FW-E011,tender 42246 p. 24; Funkwerk article list pp. 5 and 16,2026-07-07; 2026-04-28,An amendment of the tender
+CL-04,Installed equipment,ISR's TRAXX locomotives carry a MESA 26 voice cab radio with CR26 and MMIC-1,PROBABLE,MEDIUM,ISR-E065 ISR-E066 ISR-E067 ISR-E068 FW-E028 FW-E031,as CL-01 to CL-03,2026,"A delivery, installation or approval document, or a readable image from a TRAXX cab"
+CL-05,Installed equipment,ISR vehicles other than TRAXX carry the same radio,INSUFFICIENT_EVIDENCE,LOW,ISR-E074 ISR-E054,Railvolution article,2020-04-03,Documents for the other fleets. Driving trailers of the 2017 order are the best candidate because their desks copy the TRAXX desk.
+CL-06,Supply to Israel,Funkwerk has supplied GSM-R related products that are used in Israel,PROBABLE,MEDIUM,FW-E001 FW-E002 ISR-E065,brochure p. 6; reference list,2025-04-07; 2026-02-16,A delivery record or a named customer
+CL-07,Supply to Israel,Funkwerk supplied ISR directly with its onboard voice cab radios,INSUFFICIENT_EVIDENCE,LOW,FW-E003 ISR-E054,reference list pp. 12-20,2026-02-16,A contract or an ISR supplier list
+CL-08,Supply to Israel,The Nokia and Motorola network contract includes the cab radios,UNKNOWN,LOW,ISR-E016 ISR-E059,"Globes, article body",2017-11-15,The documents of tender 11605
+CL-09,Service,ISR drivers use GSM-R for operational voice today,UNKNOWN,LOW,ISR-E017 ISR-E070 ISR-E054,,,An ISR statement on voice service
+CL-10,"Owner's image, upper device",The panel seen by the owner belongs to the MMIC family,POSSIBLE_MATCH,LOW,FW-V005 FW-V007,owner statement,2026-12-25,The photograph itself
+CL-11,"Owner's image, upper device",The panel seen by the owner is an MMIC-1 rather than an MMIC-3,INSUFFICIENT_EVIDENCE,LOW,FW-E024 FW-V007,Funkwerk article list p. 3,2026-04-28,"Vehicle type, or a legible type label in an existing image"
+CL-12,"Owner's image, upper device",The panel seen by the owner is an MMIS,POSSIBLE_MATCH,LOW,FW-V002 FW-V007 FW-E007,owner statement,2026-12-25,The photograph: one key or two at the upper right
+CL-13,"Owner's image, upper device",The radio behind that panel is a MESA 26,INSUFFICIENT_EVIDENCE,LOW,FW-E005 FW-E027 FW-V007,2009 brochure pp. 5-6,2009-10,"Vehicle type together with CL-04, or a document"
+CL-14,"Owner's image, lower device",Make and model of the lower radio,UNKNOWN,LOW,FW-V007,owner statement,2026-12-25,The photograph
+CL-15,Legacy radio,ISR's own VHF network used Motorola equipment in 2018,CONFIRMED,HIGH,ISR-E003,Signal+Draht p. 12,2018-10,Nothing expected; it does not give the cab model
+CL-16,Products,An MMIC panel proves a MESA 26 radio,CONTRADICTED,HIGH,FW-E005 FW-E027,2009 brochure pp. 5-6,2009-10,Nothing expected
+CL-17,First pass of this study,Tender 42246 does not mention Funkwerk,CONTRADICTED,HIGH,ISR-E065,tender 42246 p. 24,2026-07-07,Nothing: this was an error of this study
+CL-18,Network,The GSM-R network had passed acceptance by November 2022,INSUFFICIENT_EVIDENCE,MEDIUM,ISR-E036 ISR-E071,annual report 2022 p. 100,2023-03-20,An acceptance document
