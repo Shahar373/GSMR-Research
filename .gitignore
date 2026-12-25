@@ -1,0 +1,22 @@
+# downloaded third-party documents are never committed (see CLAUDE.md)
+external/
+*.pdf
+*.doc
+*.docx
+*.zip
+# radio samples and captures are never committed
+*.iq
+*.cfile
+*.sigmf-data
+*.wav
+*.pcap
+*.pcapng
+# generated
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+# secrets
+.env
+*.key
+*.pem
