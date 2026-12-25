@@ -61,6 +61,7 @@ class LabFeedSource:
             self._joined = True  # a feed that appears from now on is read from its first line
             raise SourceLost("LAB_MISSING", str(self.path)) from None
         first = self._file.readline(MAX_LINE)
+        self._joined |= not first.endswith(b"\n")  # the producer is only starting
         header = self._parse_header(first)
         self._first, self._ending = first, False
         size = os.fstat(self._file.fileno()).st_size

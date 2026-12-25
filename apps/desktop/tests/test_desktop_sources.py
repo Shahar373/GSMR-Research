@@ -271,6 +271,18 @@ def test_lines_written_before_the_connection_are_not_live(run, feed, make_events
     assert [e.raw for e in runner.collect().events] == raw[6:]
 
 
+def test_a_feed_that_is_empty_at_first_loses_nothing(run, feed, make_events):
+    feed.path.write_text("")
+    runner = run(LabFeedSource(feed.path))
+    until(lambda: runner.status().reason == "LAB_HEADER")
+    raw = [e.raw for e in make_events(5, "NORMAL")]
+    writer = feed()
+    for r in raw:
+        writer.send(r)
+    until(lambda: runner.status().counters.received == 5)
+    assert [e.raw for e in runner.collect().events] == raw
+
+
 def test_bad_lines_are_counted_and_do_no_harm(run, feed, make_events):
     good = make_events(3, "NORMAL")
     writer = feed()
