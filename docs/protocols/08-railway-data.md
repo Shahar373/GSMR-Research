@@ -81,7 +81,7 @@ Two connections are needed at a handover between two RBCs. The explanation is ou
 | Transparent | Constant rate and delay, variable errors (PDA-DAT-002) |
 | Non-transparent | Errors repaired by repetition (RLP), so the delay varies |
 | V.110 rate adaptation | Fits terminal rates into the network's rates; split between radio and MSC interface texts (PDA-DAT-009) |
-| BS25 | Asynchronous 4.8 kbit/s, the EuroRadio bearer, used in transparent mode (PDA-DAT-001) |
+| BS25 | Asynchronous 4.8 kbit/s, the EuroRadio bearer, used in transparent mode (PDA-DAT-001); also the only circuit bearer required by SUBSET-093 v4.0.0 (PDA-DAT-017) |
 
 **Why transparent?** For a safety application, a late message can be worse than a lost one that is detected. Transparent mode gives a
 predictable delay, and EuroRadio handles the errors.
@@ -150,7 +150,9 @@ flowchart TB
 | Goal | Strata evolve independently | PDA-FRM-007 |
 | EuroRadio | IPv6 required, IPv4 for further study | PDA-FRM-006 |
 | Interworking | Own reference point and specification | PDA-FRM-005 |
-| Moving between systems | Procedures not specified in the system architecture | PDA-FRM-009 |
+| Services covered by interworking | Group, emergency group and point-to-point calls, text. ETCS data is not listed | PDA-FRM-010 |
+| From GSM-R to FRMCS on the move | On-board procedure in TS 103 765-3, not in the system architecture | PDA-FRM-012, PDA-FRM-009 |
+| Assumption during transition | One system at a time for all applications of a train | PDA-FRM-013 |
 | Maturity of v1.0.0 | Parts marked "to be completed" | PDA-FRM-004 |
 | Regulatory use | ERA notes the set is not complete for tendering on-board equipment | PDA-FRM-008 |
 

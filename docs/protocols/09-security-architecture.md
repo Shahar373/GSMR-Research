@@ -119,10 +119,10 @@ Cross-border trains need keys from another domain. That makes key exchange an in
 
 | Topic | Situation | Evidence | Defensive reading |
 |---|---|---|---|
-| Radio algorithms | EIRENE baseline requires the older algorithms where encryption is used, newer ones optional | PDA-SEC-005 | Behind the generic specification (PDA-SEC-006); do not rely on radio ciphering alone |
-| Withdrawn algorithm | A5/2 must not be implemented | PDA-SEC-004 | Standards do retire algorithms |
+| Radio algorithms | EIRENE baseline requires the older algorithms where encryption is used, newer ones optional | PDA-SEC-005 | In line with Release 99 and behind the current generic specification (PDA-SEC-006); do not rely on radio ciphering alone |
+| Withdrawn algorithm | A5/2 must not be implemented in mobiles, in Release 99 as well as in Release 19 | PDA-SEC-026, PDA-SEC-004 | Standards do retire algorithms, even in old releases |
 | One-way authentication | By design | PDA-SEC-003 | Mutual authentication has to come from a higher layer |
-| Group call ciphering | Specified, but not needed for interoperability | PDA-ASC-009, PDA-LCH-014 | Treat group calls as readable by others and plan their content accordingly |
+| Group call ciphering | Specified later; not in the baseline and not needed for interoperability | PDA-ASC-009, PDA-REL-010, PDA-LCH-014 | Treat group calls as readable by others and plan their content accordingly |
 | EuroRadio code | 64-bit code built from DES | PDA-SEC-011 | Legacy construction; a reason to add a separate security layer, not a statement about exploitability |
 | Performance | Call set-up targets apply with authentication and ciphering switched on | PDA-SEC-019 | Speed is no argument for leaving them out |
 
@@ -146,6 +146,7 @@ their validity must be maintained throughout the life of a train.
 | How do two systems in parallel affect the boundary? | Two paths, two sets of controls; the weaker defines the level |
 | What happens to group call membership and roles? | Moves from SIM and register to the service stratum |
 | Can security be updated without a new safety approval? | The goal of SUBSET-146 |
-| How is transition between the systems handled? | Not specified in the system architecture (PDA-FRM-009) |
+| How is transition between the systems handled? | An on-board procedure exists for GSM-R to FRMCS (PDA-FRM-012); check which protection applies at each step |
+| Where is group call media mixed? | With central mixing, end-to-end encryption across both systems is not possible (PDA-FRM-011) |
 
 The migration table is a checklist of ours, not a requirement.

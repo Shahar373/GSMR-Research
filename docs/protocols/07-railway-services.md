@@ -51,6 +51,10 @@ from Tables 2-1, 2-3 and 2-4 of EIRENE SRS 16.1.0.
 | Closed user groups | Yes | Extra protection where public access exists (PDA-SEC-022) | Optional | O | 3GPP |
 | SMS | Yes | None | – | O | 3GPP |
 
+**Network and terminal categories differ.** The matrix shows the network view of the SRS. For cab radios, the FRS makes reception of
+broadcast calls and the text message service mandatory for interoperability (PDA-RWY-029). Both can be true at once: a radio must be
+ready for a service that a network may leave out.
+
 ## Service by service
 
 ### ASCI

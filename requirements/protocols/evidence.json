@@ -4437,6 +4437,81 @@
    "remaining_questions": []
   },
   {
+   "id": "PDA-DAT-017",
+   "description": "SUBSET-093 v4.0.0 requires the BS25 transparent bearer service for circuit mode.",
+   "protocol_family": "railway-data",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.2.1.1",
+     "section_verified": true,
+     "anchor": "The BS25 transparent bearer service shall be used",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-RWY-029",
+   "description": "For cab radios, reception of broadcast voice calls and the text message service are mandatory for interoperability, although the network tables of the SRS rate VBS as M and the SMS teleservices as optional.",
+   "protocol_family": "railway-services",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "requirement_category": "MI",
+   "sources": [
+    {
+     "source_id": "UIC-EIRENE-FRS-8.1.0",
+     "specification_version": "8.1.0",
+     "section": "4.2.1",
+     "section_verified": true,
+     "anchor": "Broadcast voice calls MI NA M M M",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-EIRENE-FRS-8.1.0",
+     "specification_version": "8.1.0",
+     "section": "4.2.2",
+     "section_verified": true,
+     "anchor": "Text message service MI NA M M M",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-EIRENE-SRS-16.1.0",
+     "specification_version": "16.1.0",
+     "section": "2.2.1",
+     "section_verified": true,
+     "anchor": "22 Short message MO/PP O",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
    "id": "PDA-FRM-001",
    "description": "FRMCS is structured in a transport stratum and a service stratum; railway applications form a third stratum outside the FRMCS system.",
    "protocol_family": "frmcs",
@@ -4568,6 +4643,14 @@
      "section_verified": true,
      "anchor": "Reference point between an FRMCS System and an EIRENE System (GSM-R based System)",
      "stance": "supports"
+    },
+    {
+     "source_id": "ETSI-TS-103792-1.1.1",
+     "specification_version": "1.1.1",
+     "section": "1",
+     "section_verified": true,
+     "anchor": "defines the functional model including reference points as well as the protocol and procedure",
+     "stance": "supports"
     }
    ],
    "derived_from": [],
@@ -4581,9 +4664,7 @@
     "status": "SUPPORTED",
     "method": "primary_text_check"
    },
-   "remaining_questions": [
-    "TS 103 792 itself was not obtained."
-   ]
+   "remaining_questions": []
   },
   {
    "id": "PDA-FRM-006",
@@ -5730,6 +5811,237 @@
    "classification": "VERIFIED_PRIMARY",
    "applicable_release": [
     "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-FRM-010",
+   "description": "The FRMCS to GSM-R interworking specification covers four services: group call, emergency group call, point-to-point call and text messaging.",
+   "protocol_family": "frmcs",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "ETSI-TS-103792-1.1.1",
+     "specification_version": "1.1.1",
+     "section": "1",
+     "section_verified": true,
+     "anchor": "interworking between GSM-R R4 and FRMCS and covers the following services",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "FRMCS"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-FRM-011",
+   "description": "In FRMCS to GSM-R interworking, end-to-end media encryption is not possible if the group call media is mixed centrally on the MCPTT side.",
+   "protocol_family": "frmcs",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "ETSI-TS-103792-1.1.1",
+     "specification_version": "1.1.1",
+     "section": "7.2.7",
+     "section_verified": true,
+     "anchor": "end-to-end encryption of the media is not possible",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "FRMCS"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-REL-009",
+   "description": "For security-related network functions, TS 102 281 refers to TS 03.20 v8.6.0 of Release 1999.",
+   "protocol_family": "release",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "ETSI-TS-102281-3.1.1",
+     "specification_version": "3.1.1",
+     "section": "4.1",
+     "section_verified": true,
+     "anchor": "3GPP TS 03.20 version 8.6.0 Release 1999",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-REL-010",
+   "description": "Ciphering of group and broadcast calls is a later generic feature and is not part of the GSM-R baseline text.",
+   "protocol_family": "release",
+   "statement_type": "inference",
+   "subject_level": "railway_requirement",
+   "sources": [],
+   "derived_from": [
+    "PDA-REL-009",
+    "PDA-ASC-009",
+    "PDA-LCH-014"
+   ],
+   "confidence": "medium",
+   "classification": "DERIVED",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "TS 03.20 v8.6.0 was searched for group call ciphering and none was found; TS 102 281 lists no change request for that specification."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "derivation_review"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-REL-011",
+   "description": "TS 102 281 applies the Release 7 extension of the group ID to the railway baseline.",
+   "protocol_family": "release",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "ETSI-TS-102281-3.1.1",
+     "specification_version": "3.1.1",
+     "section": "4.1",
+     "section_verified": true,
+     "anchor": "CR 0105r1 to TS 43.068 Extension of Group ID",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-SEC-026",
+   "description": "The Release 99 text requires A5/1 and unencrypted mode in mobiles, prohibits A5/2 and recommends A5/3.",
+   "protocol_family": "security",
+   "statement_type": "normative_requirement",
+   "subject_level": "standards_capability",
+   "sources": [
+    {
+     "source_id": "ETSI-TS-100929-8.6.0",
+     "specification_version": "8.6.0",
+     "section": "4.9",
+     "section_verified": true,
+     "anchor": "It is mandatory for A5/1 and non encrypted mode to be implemented in mobile stations",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "R99"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-FRM-012",
+   "description": "TS 103 765-3 specifies an on-board procedure for the transition from GSM-R to FRMCS, started by a network transition trigger.",
+   "protocol_family": "frmcs",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "ETSI-TS-10376503-1.1.1",
+     "specification_version": "1.1.1",
+     "section": "7.1.4.1",
+     "section_verified": true,
+     "anchor": "The On-Board FRMCS has received a Network Transition Trigger (NTT) indicating the Target FRMCS Transport Domain",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "FRMCS"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": [
+    "No procedure for the opposite direction, FRMCS to GSM-R, was found in TS 103 765-3. Parts 1, 2, 4 and 5 were only searched by keyword."
+   ]
+  },
+  {
+   "id": "PDA-FRM-013",
+   "description": "The GSM-R to FRMCS transition procedure assumes that all running applications of a train are served by only one of the two systems at a given time.",
+   "protocol_family": "frmcs",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "ETSI-TS-10376503-1.1.1",
+     "specification_version": "1.1.1",
+     "section": "7.1.4.1",
+     "section_verified": true,
+     "anchor": "all running applications are served either by GSM-R or by FRMCS at a given time",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "FRMCS"
    ],
    "assumptions": [],
    "validation": {

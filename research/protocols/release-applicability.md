@@ -28,7 +28,8 @@ flowchart LR
 
 ## Applicability by family
 
-"Read" lists the versions held as text. A family marked generic continues to be published by 3GPP.
+"Read" names the releases whose text the register cites or compares. For most families the R98 or R99 edition was also held.
+A family marked generic continues to be published by 3GPP.
 
 | Family | Specifications | Read | Role in GSM-R |
 |---|---|---|---|
@@ -43,20 +44,46 @@ flowchart LR
 | Bearer services | TS 22.002 | Rel-4, Rel-19 | ETCS circuit mode keeps what the generic standard dropped (PDA-DAT-003) |
 | Follow Me | TS 22.094 | R99 | Functional addressing |
 | UUS | TS 22.087, 23.087, 24.087 | Rel-4, Rel-19 | Functional numbers, confirmation |
-| Security | TS 42.009, 43.020 | Rel-4; Rel-4, Rel-19 | Generic; algorithms differ from EIRENE (PDA-SEC-006) |
+| Security | TS 42.009, 43.020 | R99, Rel-4, Rel-19 | Generic; the algorithm lists differ by release and from EIRENE (PDA-SEC-006, PDA-SEC-026) |
 | Railway system | EIRENE FRS 8.1.0, SRS 16.1.0 | These editions | Railway profile |
 | Options and interoperability | TS 103 169, 102 610, 103 328 | These editions | Railway profile |
 | Train control | UNISIG subsets, 4.0.0 | These editions | ETCS |
-| Successor | TS 103 764, TS 22.280, 22.289, UIC FRMCS set | v1.1.1, Rel-19, v1.0.0 | FRMCS |
+| Successor | TS 103 764, 103 792, TS 22.280, 22.289, UIC FRMCS set | v1.1.1, Rel-19, v1.0.0 | FRMCS |
 
 ## Differences that were checked
 
 | Topic | Earlier | Later | Evidence |
 |---|---|---|---|
-| Group identity length | 1 to 6 digits, Rel-4 | 1 to 8 digits, Rel-19 | PDA-ASC-007 |
+| Group identity length | 1 to 6 digits, Rel-4 | 1 to 8 digits, Rel-19. TS 102 281 brings the Rel-7 extension into the railway baseline | PDA-ASC-007, PDA-REL-011 |
 | SI 10bis | Not in Rel-4 text | In Rel-19 | PDA-SI-008 |
 | Circuit data bearers | Required from networks in earlier releases | Not required from R99 | PDA-DAT-003 |
-| Ciphering algorithms in mobiles | – | Rel-19 requires A5/1, A5/3, A5/4 and forbids A5/2 | PDA-SEC-004 |
+| Ciphering algorithms in mobiles | R99: A5/1 required, A5/3 recommended, A5/2 forbidden | Rel-19: A5/1, A5/3, A5/4 required, A5/2 forbidden | PDA-SEC-026, PDA-SEC-004 |
+| Ciphering of group calls | Not in the R99 text that TS 102 281 refers to | Annex F of the later specification | PDA-REL-009, PDA-REL-010, PDA-ASC-009 |
+
+## Does newer generic text describe the railway baseline?
+
+A Rel-4 or Rel-19 clause is not automatically true for a baseline built on Release 99. To test this, each anchor phrase cited from a
+newer 3GPP text was searched in the R98 or R99 edition of the same specification.
+
+| Outcome | Citations |
+|---|---|
+| Same wording in the older edition | 81 |
+| Different wording | 6 |
+| No older edition at hand | 4 |
+
+The six differences:
+
+| Entry | Finding | Consequence |
+|---|---|---|
+| PDA-DAT-009 | Only the number of the referenced specification changed | None |
+| PDA-LCH-011 | The sentence about cells without an NCH is not in TS 03.68 v8.6.0 | Verified for Rel-4 only; plausible for the baseline, not verified |
+| PDA-ASC-007 | Longer group identity | In the baseline through TS 102 281 |
+| PDA-SI-008 | SI 10bis is new | No sign of it in the baseline |
+| PDA-ASC-009 | Group call ciphering is new | Not in the baseline (PDA-REL-010) |
+| PDA-SEC-004 | Different list of algorithms | Use PDA-SEC-026 for the baseline |
+
+No older edition was compared for PDA-ARC-001, PDA-ARC-005, PDA-DAT-002 and PDA-DAT-003. The same wording means that the statement
+applies to the older release too. It does not replace a check of the change requests in TS 102 281.
 
 Releases 5 to 18 were not compared. A difference between Rel-4 and Rel-19 shows that something changed, not when.
 
