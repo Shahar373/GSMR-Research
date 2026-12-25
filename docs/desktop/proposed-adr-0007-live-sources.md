@@ -1,4 +1,4 @@
-# Proposed ADR-0007: live sources in the desktop application
+# Proposed ADR-0008: live sources in the desktop application
 
 **Status:** proposed, 2026-12-25. Not in force. [ADR-0002](../decisions/ADR-0002-synthetic-only.md) and the rules in `CLAUDE.md` apply until the owner accepts this record. After acceptance it moves to `docs/decisions/`.
 

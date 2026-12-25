@@ -1,0 +1,60 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "GSMR-Research protocol evidence register (S3)",
+ "description": "One entry per technical statement. Structural rules live here; semantic rules (e.g. absence is not evidence of absence) are enforced by tools/protocols/pda_evidence.py.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["schema", "statements"],
+ "properties": {
+  "schema": {"const": "evidence-register/1"},
+  "statements": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/statement"}}
+ },
+ "$defs": {
+  "text": {"type": "string", "minLength": 3},
+  "statement": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["id", "description", "protocol_family", "statement_type", "subject_level", "sources", "confidence",
+    "classification", "applicable_release", "assumptions", "validation", "remaining_questions", "derived_from"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^PDA-[A-Z0-9]{2,5}-[0-9]{3}$"},
+    "description": {"type": "string", "minLength": 20},
+    "protocol_family": {"enum": ["architecture", "logical-channels", "layer-2", "layer-3", "system-information", "asci",
+     "railway-services", "railway-numbering", "railway-data", "etcs", "frmcs", "security", "release", "methodology"]},
+    "statement_type": {"enum": ["normative_requirement", "specification_fact", "architectural_explanation", "inference", "methodological_rule"]},
+    "subject_level": {"enum": ["standards_capability", "feature_compatibility", "service_support", "railway_requirement", "operational_behaviour", "not_applicable"]},
+    "requirement_category": {"enum": ["MI", "M", "O", "I"]},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/citation"}},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "classification": {"enum": ["VERIFIED_PRIMARY", "VERIFIED_SECONDARY", "DERIVED", "HYPOTHESIS", "CONFLICTING_SOURCES", "UNKNOWN"]},
+    "applicable_release": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+    "assumptions": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "validation": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["status", "method"],
+     "properties": {
+      "status": {"enum": ["SUPPORTED", "PARTIALLY_SUPPORTED", "NOT_SUPPORTED", "NOT_ESTABLISHED", "INCONCLUSIVE", "NOT_TESTED"]},
+      "method": {"enum": ["primary_text_check", "catalogue_check", "derivation_review", "synthetic_test", "none"]},
+      "note": {"$ref": "#/$defs/text"}
+     }
+    },
+    "remaining_questions": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "derived_from": {"type": "array", "items": {"type": "string", "pattern": "^PDA-[A-Z0-9]{2,5}-[0-9]{3}$"}}
+   }
+  },
+  "citation": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["source_id", "specification_version", "section", "section_verified", "anchor", "stance"],
+   "properties": {
+    "source_id": {"$ref": "#/$defs/text"},
+    "specification_version": {"type": "string", "minLength": 1},
+    "section": {"type": ["string", "null"]},
+    "section_verified": {"type": "boolean"},
+    "anchor": {"type": ["string", "null"], "maxLength": 160},
+    "stance": {"enum": ["supports", "contradicts", "context"]}
+   }
+  }
+ }
+}

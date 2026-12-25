@@ -1,0 +1,185 @@
+{
+ "config": {
+  "base": {
+   "bandwidth_hz": 100000.0,
+   "fading_margin_db": 20.0,
+   "interference_margin_db": 3.0,
+   "noise_figure_db": 6.0,
+   "path_loss_db": 100.0,
+   "required_snr_db": 10.0,
+   "rx_feeder_loss_db": 2.0,
+   "rx_gain_dbi": 0.0,
+   "shadowing_margin_db": 9.9,
+   "tx_feeder_loss_db": 3.0,
+   "tx_gain_dbi": 15.0,
+   "tx_power_dbm": 40.0
+  },
+  "carrier_hz": 1000000000.0,
+  "convergence_probability": 0.001,
+  "convergence_trials": 1000000,
+  "coverage_check_repeats": 2000,
+  "coverage_trials": 200000,
+  "distance_m": 5000.0,
+  "exponent": 3.0,
+  "h_base_m": 30.0,
+  "h_mobile_m": 4.0,
+  "scenarios": [
+   {
+    "changes": {},
+    "name": "Roof antenna, one branch"
+   },
+   {
+    "changes": {
+     "fading_margin_db": 10.0
+    },
+    "name": "Roof antenna, two branches"
+   },
+   {
+    "changes": {
+     "tx_power_dbm": 43.0
+    },
+    "name": "Roof antenna, +3 dB transmit power"
+   },
+   {
+    "changes": {
+     "penetration_loss_db": 10.0,
+     "rx_feeder_loss_db": 0.0
+    },
+    "name": "Inside carriage, plain glass"
+   },
+   {
+    "changes": {
+     "penetration_loss_db": 28.0,
+     "rx_feeder_loss_db": 0.0
+    },
+    "name": "Inside carriage, coated glass"
+   }
+  ],
+  "seed": 20260110,
+  "shadow_sigma_db": 6.0
+ },
+ "experiment": "e10_link_budget",
+ "figures": [
+  {
+   "assumptions": "Fictional parameters throughout; path loss from the 3GPP rural-macro formula at 5 km and 1 GHz; 100 kHz noise bandwidth, 6 dB noise figure.",
+   "experiment": "e10_link_budget",
+   "shows": "Every contribution in signal order for one fictional link. The bar at the foot is what remains after the required SNR and all planned margins.",
+   "slug": "fig37_link_budget_waterfall",
+   "status": "ANALYTICALLY_VERIFIED",
+   "title": "Itemised budget: 51 dB of signal-to-noise ratio shrinks to 8 dB of margin"
+  },
+  {
+   "assumptions": "Fictional values. Penetration losses are illustrative points inside the 3-28 dB range reported for British rolling stock; diversity is represented as a reduced fading margin.",
+   "experiment": "e10_link_budget",
+   "shows": "Residual margin of five variants of the same link. The second receive branch and the carriage body each shift the margin by more than the 3 dB transmit power increase shown.",
+   "slug": "fig38_link_budget_comparison",
+   "status": "NOT_VALIDATED",
+   "title": "Penetration loss and fading margin outweigh a 3 dB power increase"
+  },
+  {
+   "assumptions": "Log-normal shadowing \u03c3 = 6.0 dB, exponent 3.0, single site.",
+   "experiment": "e10_link_budget",
+   "shows": "Probability of sufficient level against margin. Averages over an area or a track look comfortable while the edge is still poor. Every train passes every edge, so the edge probability is the relevant figure.",
+   "slug": "fig39_coverage_probability",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Average coverage flatters a design; railways must plan for the edge"
+  },
+  {
+   "assumptions": "Independent trials with true rate 0.001. Across 2000 repeated experiments the interval contained the truth 95.1 % of the time.",
+   "experiment": "e10_link_budget",
+   "shows": "Left: an estimate and its exact interval as trials accumulate. Right: relative precision is 1.96/\u221aerrors, so a rate of 10\u207b\u2076 needs about 10\u2078 bits for \u00b120 %.",
+   "slug": "fig40_monte_carlo_confidence",
+   "status": "SIMULATION_VERIFIED",
+   "title": "About 100 errors are needed before an error rate is worth quoting"
+  }
+ ],
+ "results": {
+  "budgets": [
+   {
+    "max_path_loss_db": 125.07518719422808,
+    "noise_dbm": -117.97518719422808,
+    "path_loss_db": 116.83323232877964,
+    "residual_db": 8.241954865448442,
+    "rx_power_dbm": -66.83323232877964,
+    "scenario": "Roof antenna, one branch",
+    "snr_db": 51.14195486544844
+   },
+   {
+    "max_path_loss_db": 135.07518719422808,
+    "noise_dbm": -117.97518719422808,
+    "path_loss_db": 116.83323232877964,
+    "residual_db": 18.24195486544844,
+    "rx_power_dbm": -66.83323232877964,
+    "scenario": "Roof antenna, two branches",
+    "snr_db": 51.14195486544844
+   },
+   {
+    "max_path_loss_db": 128.07518719422808,
+    "noise_dbm": -117.97518719422808,
+    "path_loss_db": 116.83323232877964,
+    "residual_db": 11.241954865448442,
+    "rx_power_dbm": -63.833232328779644,
+    "scenario": "Roof antenna, +3 dB transmit power",
+    "snr_db": 54.14195486544844
+   },
+   {
+    "max_path_loss_db": 117.07518719422808,
+    "noise_dbm": -117.97518719422808,
+    "path_loss_db": 116.83323232877964,
+    "residual_db": 0.24195486544844158,
+    "rx_power_dbm": -74.83323232877964,
+    "scenario": "Inside carriage, plain glass",
+    "snr_db": 43.14195486544844
+   },
+   {
+    "max_path_loss_db": 99.07518719422808,
+    "noise_dbm": -117.97518719422808,
+    "path_loss_db": 116.83323232877964,
+    "residual_db": -17.75804513455156,
+    "rx_power_dbm": -92.83323232877964,
+    "scenario": "Inside carriage, coated glass",
+    "snr_db": 25.14195486544844
+   }
+  ],
+  "interval_coverage": {
+   "nominal": 0.95,
+   "observed": 0.951,
+   "repeats": 2000
+  },
+  "margin_for_95pct_edge_db": 9.869121761708833,
+  "track_coverage": [
+   {
+    "ci_high": 0.8575410008862132,
+    "ci_low": 0.854458673113551,
+    "margin_db": 0,
+    "simulated": 0.856005,
+    "theory": 0.8557723117101996,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.9437543286062968,
+    "ci_low": 0.9417128155351094,
+    "margin_db": 4,
+    "simulated": 0.94274,
+    "theory": 0.9425905205020308,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.9838866000516653,
+    "ci_low": 0.9827593284816454,
+    "margin_db": 8,
+    "simulated": 0.98333,
+    "theory": 0.9832783199318068,
+    "trials": 200000
+   },
+   {
+    "ci_high": 0.9970139507904691,
+    "ci_low": 0.996511480520425,
+    "margin_db": 12,
+    "simulated": 0.99677,
+    "theory": 0.9965547254212227,
+    "trials": 200000
+   }
+  ]
+ }
+}

@@ -98,7 +98,7 @@ The delay does not include the time until the screen shows the picture. No targe
 |---|---|
 | SIMULATION, REPLAY | complete |
 | LAB LIVE | complete for DEMO-TLV frames through a file. Tried only with the built-in producer and with test programs. |
-| LIVE RF | **no driver**. Mode, interface, display, quality figures and recovery exist and were tested with a fake device. It waits for the decision on the [proposed ADR-0007](proposed-adr-0007-live-sources.md). |
+| LIVE RF | **no driver**. Mode, interface, display, quality figures and recovery exist and were tested with a fake device. It waits for the decision on the [proposed ADR-0008](proposed-adr-0007-live-sources.md). |
 | `IMPORTED` | reserved word, no import |
 | S2 models | not connected. The interface `RadioAdapter` exists and is used by one model. |
 | S7 parsers | not connected. The place for them exists, the mapping does not. |

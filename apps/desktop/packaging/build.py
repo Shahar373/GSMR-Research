@@ -56,7 +56,7 @@ def make_icon(path: Path) -> None:
 def make_version_file(path: Path) -> None:
     numbers = ", ".join([*__version__.split("."), "0"])
     strings = {
-        "CompanyName": "GSMR-Research project", "FileDescription": f"{APP_NAME} (synthetic data only)", "FileVersion": __version__,
+        "CompanyName": "GSMR-Research project", "FileDescription": f"{APP_NAME} (laboratory preview)", "FileVersion": __version__,
         "InternalName": "GSMR-Analyzer", "OriginalFilename": "GSMR-Analyzer.exe", "ProductName": APP_NAME,
         "ProductVersion": f"{__version__} Desktop Preview",
     }  # fmt: skip

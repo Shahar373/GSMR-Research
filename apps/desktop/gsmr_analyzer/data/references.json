@@ -34,49 +34,49 @@
    "research_status": "VERIFIED_PRIMARY"
   },
   "REQ-DAT-001": {
-   "description": "Asynchronous transparent circuit-switched data at 4.8 kbit/s is the only bearer marked mandatory for interoperability; 2.4 and 9.6 kbit/s are optional.",
+   "description": "Asynchronous transparent circuit-switched data at 4.8 kbit/s (BS25) is the only circuit bearer marked mandatory for interoperability; 2.4 and 9.6 kbit/s are optional. SUBSET-093 v4.0.0 requires the same bearer.",
    "specification": "EIRENE-SRS",
    "section": "Table 2-2",
    "classification": "NORMATIVE_MI",
    "origin": "RAILWAY_SPECIFIC",
-   "research_status": "CONFLICTING_SOURCES"
+   "research_status": "VERIFIED_PRIMARY"
   },
   "REQ-DAT-002": {
-   "description": "End-to-end transfer delay of a 30-byte block over the circuit-switched ETCS bearer is at most 0.5 s in 99 % of cases.",
+   "description": "Superseded: End-to-end transfer delay of a 30-byte block over the circuit-switched ETCS bearer is at most 0.5 s in 99 % of cases.",
    "specification": "SUBSET-093-V2",
    "section": "6.3.4.3",
-   "classification": "NORMATIVE",
+   "classification": "HISTORICAL_FACT",
    "origin": "RAILWAY_SPECIFIC",
    "research_status": "VERIFIED_PRIMARY"
   },
   "REQ-DAT-003": {
-   "description": "Transmission interference periods last less than 0.8 s (95 %) and less than 1 s (99 %).",
+   "description": "Superseded: Transmission interference periods last less than 0.8 s (95 %) and less than 1 s (99 %).",
    "specification": "SUBSET-093-V2",
    "section": "6.3.6.3",
-   "classification": "NORMATIVE",
+   "classification": "HISTORICAL_FACT",
    "origin": "RAILWAY_SPECIFIC",
    "research_status": "VERIFIED_PRIMARY"
   },
   "REQ-DAT-005": {
-   "description": "Connection establishment takes less than 8.5 s (95 %) and at most 10 s; failures stay below 1 % per attempt.",
+   "description": "Superseded: Connection establishment takes less than 8.5 s (95 %) and at most 10 s; failures stay below 1 % per attempt.",
    "specification": "SUBSET-093-V2",
    "section": "6.3.2.3, 6.3.3.6",
-   "classification": "NORMATIVE",
+   "classification": "HISTORICAL_FACT",
    "origin": "RAILWAY_SPECIFIC",
    "research_status": "VERIFIED_PRIMARY"
   },
   "REQ-DAT-006": {
-   "description": "The connection loss rate stays below 0.01 per hour, conditional on the establishment error ratio being below 0.01.",
+   "description": "Superseded: The connection loss rate stays below 0.01 per hour, conditional on the establishment error ratio being below 0.01.",
    "specification": "SUBSET-093-V2",
    "section": "6.3.5.4",
-   "classification": "NORMATIVE",
+   "classification": "HISTORICAL_FACT",
    "origin": "RAILWAY_SPECIFIC",
    "research_status": "VERIFIED_PRIMARY"
   },
   "REQ-DAT-012": {
-   "description": "The network below EuroRadio is treated as an open transmission system in the sense of EN 50159, so end-to-end safety does not rely on GSM-R.",
+   "description": "The network below EuroRadio is treated as an open transmission system in the sense of EN 50159. The safety layer protects integrity and authenticity; protection against delay, reordering, deletion and replay is a duty of the application.",
    "specification": "SUBSET-037-2",
-   "section": "4.1.1",
+   "section": "4.1.1, 6.2.3.2.1.1, Annex A",
    "classification": "NORMATIVE",
    "origin": "RAILWAY_SPECIFIC",
    "research_status": "VERIFIED_PRIMARY"
@@ -218,19 +218,19 @@
    "text": "How long does service take to recover after an MSC failure with TS 103 147?"
   },
   "RQ-1-05": {
-   "text": "How is the emergency call set-up time measured in the field? The limits per part are known (SRS, Table 3-0)"
+   "text": "How is the emergency call set-up time measured in the field? **Answered:** from pressing the button on one mobile to the first audible warning on the other, with both in idle mode [UIC-O-2875, 3.1.2, 3.1.3.1]. Only calls that were set up count, and an intended delay in the radio is subtracted. Listeners that join late or already have another call are therefore not covered"
   },
   "RQ-2-02": {
    "text": "How large is the frequency step at handover near a mast, and how do receivers follow it?"
   },
   "RQ-2-03": {
-   "text": "Do field data show the relation between handover count and transmission interference that the arithmetic suggests?"
+   "text": "Do field data relate the number of handovers to late movement authorities? The arithmetic no longer predicts a limit"
   },
   "RQ-2-05": {
    "text": "Where do the 3 and 6 dB ETCS coverage increments come from?"
   },
   "RQ-F-01": {
-   "text": "What do the documents listed as [inaccessible](../../docs/00-foundation/inaccessible-specs.md) say, first of all SUBSET-093 v4.0.0?"
+   "text": "What do the documents listed as [inaccessible](../../docs/00-foundation/inaccessible-specs.md) say? SUBSET-093 v4.0.0 and O-2475 v4.0.0 were obtained in the second edition"
   }
  }
 }

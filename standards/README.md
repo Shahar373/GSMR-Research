@@ -5,6 +5,9 @@
 | [catalog.json](catalog.json) | Every document the project uses or knows it needs | Edited by hand |
 | [requirements.json](requirements.json) | Requirements and other traceable statements | Edited by hand |
 | [traceability.csv](traceability.csv) | The same requirements as a table | Generated: `python3 tools/build_traceability.py` |
+| [change-requests.json](change-requests.json) | Change requests to 03.68, 04.18 and 03.22 (group receive mode), with their state for GSM-R | Edited by hand |
+| [change-request-table.md](change-request-table.md) | The same as a table, with an index by clause | Generated: `python3 tools/build_cr_table.py` |
+| [cross-session-source-map.csv](cross-session-source-map.csv) | Which research session uses which edition of which document | Written once for the [reconciliation](../docs/00-foundation/cross-session-reconciliation.md); every catalogue entry must appear |
 
 The documents themselves are not in the repository. `python3 tools/fetch_standards.py ID` downloads one from its official URL into a git-ignored folder and compares its hash with the copy that was reviewed.
 
@@ -43,6 +46,21 @@ The review level is the most important field in the catalogue, because "listed" 
 | `confidence` | `HIGH`, `MEDIUM`, `LOW`: how likely the statement is to survive an expert review |
 
 "Verified" always means *verified against the text of a document*. No requirement here has been verified by measurement on equipment.
+
+## Change request fields
+
+| Field | Meaning |
+|---|---|
+| `id`, `cr_spec`, `cr`, `revision` | The specification that the change was written for, and its number there |
+| `baseline_spec`, `baseline_edition` | The Release 1999 document it affects |
+| `listing` | `LISTED` and `LISTED_OPTIONAL` (italic in the source) in TS 102 281; `NOT_LISTED` |
+| `approval`, `meeting`, `tdoc`, `incorporated_in` | Approval and the first edition that contains it |
+| `baseline_status`, `baseline_mirror` | Whether the baseline edition already contains it, and through which Release 1999 twin |
+| `superseded_by`, `superseded_note` | Later listed changes that rewrite part of it |
+| `clauses`, `clauses_absent_from_baseline` | Clauses named on the cover sheet, and those that the baseline does not have |
+| `normative` | How it applies to GSM-R |
+| `verification` | `COVER_READ`, or `HISTORY_ONLY` when it was seen only as a line in a change history |
+| `ambiguity` | What remains unclear |
 
 ## Evidence classes
 

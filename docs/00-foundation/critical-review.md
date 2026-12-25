@@ -1,6 +1,8 @@
 # Critical review
 
-## How the review was done
+This page keeps the first review and the current list of weak points. The later review of 2026-12-25 has [its own report](independent-review-2.md); every correction is in the [correction log](correction-log.md).
+
+## How the first review was done
 
 A separate reviewer, an AI agent that had not written the documents, received them together with the source texts and the task of finding errors. It compared about 80 cited clauses with the originals and recalculated the derived values. Its findings were then checked against the sources before anything was changed. No human expert has reviewed this work yet.
 
@@ -25,23 +27,24 @@ That ten substantive errors were found in a first draft with clause citations is
 
 | # | Conclusion | Why it may fail | What would settle it |
 |---|---|---|---|
-| 1 | All ETCS QoS figures | From SUBSET-093 v2.3.0, which v4.0.0 replaced | The current document |
-| 2 | Only 4.8 kbit/s data is MI | One table in SRS 16.1.0; SUBSET-093 v4.0.0 may say otherwise | Same |
-| 3 | No document closes the gap between 250 and 500 km/h | Absence of evidence in the clauses that were read. Conformance test documents were not reviewed | EIRENE test specifications, TR 45.050 annexes |
+| 1 | Acceptance tests for ETCS are 20 times less strict than the requirement | Rests on our conversion between two documents that count differently | UIC or ERA; RQ-7-07 |
+| 2 | A network fault costs ETCS availability and not safety | Rests on duties that EuroRadio passes to the ETCS application. SUBSET-026 was not available | SUBSET-026, Phase 8 |
+| 3 | No document closes the gap between 250 and 500 km/h | Absence of evidence in the clauses that were read | Mobile test specifications, TR 45.050 annexes |
 | 4 | An error floor at 500 km/h without line of sight | Assumes a receiver that holds one estimate per burst. Real receivers may track | Receiver measurements, SIM-03 |
-| 5 | 2 km cells at 350 km/h reach the limit for error-free periods | Assumes every handover causes an interference period; uses v2.3.0 | Published QoS campaigns |
-| 6 | ASCI details from Release 1999 text | TS 102 281 change requests were read as a list, not applied clause by clause | RQ-F-02 |
-| 7 | Yards are a hard case for interleaving | A toy model with an arbitrary loss threshold | A proper link simulation |
-| 8 | Statements about national practice, and those marked † in the comparison | General knowledge | Operator and supplier documents |
-| 9 | FRMCS chapter | The specifications are changing | Re-check against the first edition |
+| 5 | Handover alone does not reach the ETCS limit | Assumes the time budget of SUBSET-093, chapter 10, and one disturbance per handover | Published QoS campaigns |
+| 6 | 16 to 28 % of the 100 m intervals miss the coverage target with the usual margin | One value for the deviation, an exponential correlation, median level at the edge of the cell | Coverage measurements |
+| 7 | Yards are a hard case for interleaving | Supported by 05.05, Table 2, for interference; the railway channel may differ | A link simulation, measurements |
+| 8 | Which change requests apply to group calls | Complete for listed changes; the status of unlisted ones is unknown | ETSI TC RT; RQ-3-07 |
+| 9 | A wrong NCH is not noticed | True for the procedures read. Operators may have other checks | RQ-3-10 |
+| 10 | Statements about national practice, and those marked † in the comparison | General knowledge | Operator and supplier documents |
+| 11 | FRMCS chapter | The specifications are changing | Re-check against the first edition |
 
 ## Areas without independent checking
 
-- The content of `README_HE.md` and the Hebrew summaries was derived from the English text, not reviewed separately.
-- TETRA and DMR parameters in the comparison matrix.
-- TS 103 389 and TS 103 792 beyond their structure.
-- Catalogue metadata: titles and versions were extracted from cover pages by a script and spot-checked.
-- Deployment figures of UIC: taken from its page on 2026-12-25, without a second source.
+- Requirements and catalogue entries that neither review sampled. Titles and versions in the catalogue were extracted from cover pages by a script and spot-checked.
+- Entries marked † in the comparison matrix.
+- Deployment figures of UIC: taken from its page, read twice on 2026-12-25, without a second source.
+- The text written while correcting the second review's findings. It was checked by the author only.
 
 ## Terminology check
 

@@ -44,7 +44,7 @@ def start_log(folder: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="gsmr-analyzer", description="Offline teaching application on synthetic data")
+    parser = argparse.ArgumentParser(prog="gsmr-analyzer", description="Integrated RF and offline ETCS laboratory")
     parser.add_argument("--version", action="version", version=f"{APP_NAME} {__version__}")
     parser.add_argument("--data-dir", help="folder for history, settings and log")
     parser.add_argument("--lang", choices=("en", "he"), help="language for this start")

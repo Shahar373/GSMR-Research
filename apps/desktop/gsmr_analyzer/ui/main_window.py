@@ -135,6 +135,7 @@ class MainWindow(QMainWindow):
         self.history: HistoryWindow | None = None
         self.history_ready = False
         self._closing = False
+        self.lab_windows = {}
         self.setObjectName("main")
         self.setDockNestingEnabled(True)
         self.setDockOptions(self.dockOptions() | QMainWindow.DockOption.AllowTabbedDocks | QMainWindow.DockOption.GroupedDragging)
@@ -219,7 +220,7 @@ class MainWindow(QMainWindow):
         for mode in Mode:
             self.modes.addItem("", mode)
         self.modes.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
-        self.modes.activated.connect(lambda _: self.set_mode(Mode(self.modes.currentData())))
+        self.modes.activated.connect(lambda _: self.select_workspace(Mode(self.modes.currentData())))
         bar.addWidget(self.modes)
         self.scenarios = QComboBox()
         for key in SCENARIOS:
@@ -261,7 +262,7 @@ class MainWindow(QMainWindow):
         menu("simulation")
         self.mode_group = QActionGroup(self)
         for mode in Mode:
-            action = self.menus["simulation"].addAction("", lambda m=mode: self.set_mode(m))
+            action = self.menus["simulation"].addAction("", lambda m=mode: self.select_workspace(m))
             action.setCheckable(True)
             action.setData(mode)
             self.mode_group.addAction(action)
@@ -292,6 +293,9 @@ class MainWindow(QMainWindow):
             action.setCheckable(True)
             action.setData(code)
             self.language_group.addAction(action)
+        self.lab_menu = bar.addMenu("Laboratory")
+        self.offline_action = self.lab_menu.addAction("ETCS", lambda: self.open_lab("etcs"))
+        self.rf_action = self.lab_menu.addAction("RF", lambda: self.open_lab("rf"))
         menu("help", "about")
 
     def _status(self):
@@ -432,6 +436,14 @@ class MainWindow(QMainWindow):
         for name, m in self.menus.items():
             m.setTitle(tr(f"menu.{name}"))
         self.layout_menu.setTitle(tr("menu.layouts"))
+        self.lab_menu.setTitle("מעבדה" if tr.rtl else "Laboratory")
+        self.offline_action.setText("מפענח ETCS לא מקוון" if tr.rtl else "ETCS fixture inspector")
+        self.rf_action.setText("מדידות RF · RSP1B" if tr.rtl else "RF measurements · RSP1B")
+        if "etcs" in self.lab_windows:
+            self.lab_windows["etcs"].render()
+        if "rf" in self.lab_windows:
+            from gsmr_rf.ui.lang import tr as rf_tr
+            rf_tr.set(tr.code)
         self.language_menu.setTitle(tr("menu.language"))
         self.toolbar.setWindowTitle(tr("menu.toolbar"))
         for name, dock in self.docks.items():
@@ -477,6 +489,26 @@ class MainWindow(QMainWindow):
     # ---- mode and simulation
     def _may_leave(self) -> bool:
         return self.session.recording is None or message(self, QMessageBox.Icon.Question, APP_NAME, tr("scenario.confirm"), "button.yes", "button.no")
+
+    def select_workspace(self, mode):
+        if mode == Mode.LIVE_RF:
+            self.update_state()
+            self.open_lab("rf")
+        else:
+            self.set_mode(mode)
+
+    def open_lab(self, key):
+        from .laboratory import FixtureWindow, rf_window
+        if key not in self.lab_windows:
+            win = FixtureWindow() if key == "etcs" else rf_window(self.folder)
+            win.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+            win.destroyed.connect(lambda: self.lab_windows.pop(key, None))
+            self.lab_windows[key] = win
+        win = self.lab_windows[key]
+        win.showNormal()
+        win.raise_()
+        win.activateWindow()
+        return win
 
     def set_mode(self, mode: Mode):
         """Change the operating mode. A live source starts only when the user presses Start; a replay needs an experiment."""
@@ -679,6 +711,8 @@ class MainWindow(QMainWindow):
     def closeEvent(self, event):
         if not self._closing:
             self._closing = True
+            for win in list(self.lab_windows.values()):
+                win.close()
             self._pulse.stop()
             self.settings.update({"layout": self.layout_state(), "config": self.config,
                                   "geometry": bytes(self.saveGeometry().toBase64()).decode()})  # fmt: skip

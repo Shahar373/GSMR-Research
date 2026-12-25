@@ -1,19 +1,19 @@
 # Research questions and acceptance criteria, Phases 3 to 11
 
-These phases are planned, **not started**. The limits of [CLAUDE.md](../../CLAUDE.md) apply to all of them.
+Phase 3 is documented and awaits review. Phases 4 to 11 are planned, **not started**. The limits of [CLAUDE.md](../../CLAUDE.md) apply to all of them.
 
 ## Phase 3: Logical channel architecture
 
 | ID | Question |
 |---|---|
-| RQ-3-01 | Which control channel combinations allow an NCH, and how does it share blocks with paging and access grant? |
-| RQ-3-02 | Which channels does each service use, step by step: telephony, group call talker, group call listener, data, packet? |
-| RQ-3-03 | What does a mobile lose when notifications lack a channel description? |
-| RQ-3-04 | How are uplink access, uplink busy and uplink free signalled on a group channel? |
-| RQ-3-05 | How does a listener follow paging and notifications while receiving a group call? |
-| RQ-3-06 | Which information must a GCR hold for each group and area, and which part of it reaches the radio side? |
+| RQ-3-01 | Which control channel combinations allow an NCH, and how does it share blocks with paging and access grant? **Answered:** iv and v, on slot 0 only; it takes blocks reserved for access grants ([chapter 2](../../docs/03-logical-channels/02-channel-combinations.md)) |
+| RQ-3-02 | Which channels does each service use, step by step: telephony, group call talker, group call listener, data, packet? **Answered:** [chapter 3](../../docs/03-logical-channels/03-services-step-by-step.md) |
+| RQ-3-03 | What does a mobile lose when notifications lack a channel description? **Answered:** time, and silence on the uplink; excluded for interoperable calls ([chapter 4](../../docs/03-logical-channels/04-notification.md)) |
+| RQ-3-04 | How are uplink access, uplink busy and uplink free signalled on a group channel? **Answered:** [chapter 5](../../docs/03-logical-channels/05-group-channel.md); one point is disputed, DISC-24 |
+| RQ-3-05 | How does a listener follow paging and notifications while receiving a group call? **Answered:** over FACCH and SACCH of the group channel ([chapter 4](../../docs/03-logical-channels/04-notification.md)) |
+| RQ-3-06 | Which information must a GCR hold for each group and area, and which part of it reaches the radio side? **Answered:** [chapter 5](../../docs/03-logical-channels/05-group-channel.md) |
 
-**Accepted when** every logical channel has purpose, direction, mapping and clause; the mapping is reproduced by a test for each permitted combination; group channel behaviour is described for talker, listener and dispatcher; and NCH statements are checked against the change request list.
+**Accepted when** every logical channel has purpose, direction, mapping and clause; the mapping is reproduced by a test for each permitted combination; group channel behaviour is described for talker, listener and dispatcher; and NCH statements are checked against the change request list. Follow-up questions RQ-3-07 to RQ-3-11 are in the [open questions](open-questions.md); the assessment is on the [status page](../../RESEARCH_STATUS.md).
 
 ## Phase 4: Data link, LAPDm
 
@@ -54,12 +54,13 @@ These phases are planned, **not started**. The limits of [CLAUDE.md](../../CLAUD
 
 | ID | Question |
 |---|---|
-| RQ-7-01 | Which data rates are mandatory in SUBSET-093 v4.0.0? |
-| RQ-7-02 | What are the current QoS limits for circuit and packet mode? |
+| RQ-7-01 | Which data rates are mandatory in SUBSET-093 v4.0.0? **Answered:** only BS25, transparent 4.8 kbit/s [SUBSET-093-V4, 6.2.1.1] |
+| RQ-7-02 | What are the current QoS limits for circuit and packet mode? **Answered** in the [data chapter](../../docs/01-architecture/04-data-and-etcs-architecture.md). Remaining: how strict must acceptance be ([DISC-28](../../docs/00-foundation/discrepancies.md))? |
 | RQ-7-03 | How large are cell-change gaps in packet mode with and without NACC, by the standard's timers? |
 | RQ-7-04 | How does an RBC handover use two connections? |
 | RQ-7-05 | How do the EuroRadio layers divide connection supervision, and which timer reacts first? |
-| RQ-7-06 | How can a train move between GSM-R and FRMCS areas, and which document will define it? |
+| RQ-7-06 | How can a train move between GSM-R and FRMCS areas, and which document will define it? *Partly answered:* on-board procedure in TS 103 765-3, 7.1.4.1; network side open |
+| RQ-7-07 | Will the acceptance limit for late movement authorities be raised from 99.9 % towards the required 99.995 %, and what measurement time would that need? |
 
 **Accepted when** the ETCS session is described at service level for both modes; every QoS figure comes from the current version or is marked; and the FRMCS chapter is re-checked against the first edition.
 

@@ -1,0 +1,145 @@
+{
+ "config": {
+  "adc_samples": 400000,
+  "agc_doppler_hz": 60,
+  "agc_duration_s": 0.4,
+  "agc_rate_hz": 20000.0,
+  "agc_time_constants_s": [
+   0.0005,
+   0.02
+  ],
+  "cfo_hz": 30,
+  "clock_ppm": [
+   10,
+   30,
+   80
+  ],
+  "clock_symbols": 6000,
+  "clock_window": 100,
+  "linewidths_hz": [
+   0.1,
+   1,
+   10
+  ],
+  "seed": 20260109,
+  "sps": 8,
+  "symbol_rate_hz": 100000.0
+ },
+ "experiment": "e09_impairments",
+ "figures": [
+  {
+   "assumptions": "Fictional 100 ksym/s; 25 dB Es/N0 on the left. Markers: simulated phasor sums.",
+   "experiment": "e09_impairments",
+   "shows": "Left: the constellation rotates with time. Centre: integrating across a rotation loses energy, with a null after one full turn. Right: a residual phase error costs 20\u00b7log(cos \u03b8) in effective amplitude.",
+   "slug": "fig33_frequency_offset",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Uncorrected frequency offset rotates, then cancels, the received symbols"
+  },
+  {
+   "assumptions": "QPSK, matched RRC filters with roll-off 0.35, 8 samples/symbol, no noise; cubic-spline resampling.",
+   "experiment": "e09_impairments",
+   "shows": "Left: with no timing loop, a constant clock offset walks the sampling instant away from the eye centre. Right: the penalty for a fixed error. Drift in symbols is ppm \u00d7 10\u207b\u2076 \u00d7 elapsed symbols, so long blocks need tracking and short bursts may not.",
+   "slug": "fig34_sample_clock",
+   "status": "SIMULATION_VERIFIED",
+   "title": "A small clock error accumulates into a large timing error"
+  },
+  {
+   "assumptions": "Ideal uniform mid-rise quantiser, 400,000 samples; Gaussian signal for the backed-off cases.",
+   "experiment": "e09_impairments",
+   "shows": "Left: a full-scale sine follows 6 dB per bit; a noise-like signal must be backed off, and too little back-off leaves clipping that no resolution can fix. Right: clock jitter caps the ratio at high input frequency whatever the resolution.",
+   "slug": "fig35_quantization_jitter",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Converter range is set by loading as well as by resolution"
+  },
+  {
+   "assumptions": "Lorentzian linewidth model, 400 records; logarithmic first-order loop; Rayleigh input with f_d = 60 Hz and a 30 dB drop at mid-record.",
+   "experiment": "e09_impairments",
+   "shows": "Left: random-walk phase error grows with the square root of time since the last reference. Right: a fast gain loop flattens fading as well as level steps, erasing amplitude information; a slow one preserves fading but recovers slowly.",
+   "slug": "fig36_phase_noise_agc",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Loop speed decides which variations a receiver tracks"
+  }
+ ],
+ "results": {
+  "adc": [
+   {
+    "bits": 2,
+    "simulated_db": 12.807631804088553,
+    "theory_db": 13.80211241711606
+   },
+   {
+    "bits": 3,
+    "simulated_db": 19.093640455894242,
+    "theory_db": 19.822712330395685
+   },
+   {
+    "bits": 4,
+    "simulated_db": 25.314280988489525,
+    "theory_db": 25.84331224367531
+   },
+   {
+    "bits": 5,
+    "simulated_db": 31.482848590644448,
+    "theory_db": 31.863912156954935
+   },
+   {
+    "bits": 6,
+    "simulated_db": 37.61161926031952,
+    "theory_db": 37.88451207023456
+   },
+   {
+    "bits": 7,
+    "simulated_db": 43.71023975779892,
+    "theory_db": 43.90511198351418
+   },
+   {
+    "bits": 8,
+    "simulated_db": 49.787020883002455,
+    "theory_db": 49.92571189679381
+   },
+   {
+    "bits": 9,
+    "simulated_db": 55.84778272638532,
+    "theory_db": 55.94631181007343
+   },
+   {
+    "bits": 10,
+    "simulated_db": 61.89698049098407,
+    "theory_db": 61.96691172335306
+   },
+   {
+    "bits": 11,
+    "simulated_db": 67.93815761420589,
+    "theory_db": 67.98751163663268
+   },
+   {
+    "bits": 12,
+    "simulated_db": 73.97263160312586,
+    "theory_db": 74.0081115499123
+   },
+   {
+    "bits": 13,
+    "simulated_db": 80.00327232172245,
+    "theory_db": 80.02871146319193
+   },
+   {
+    "bits": 14,
+    "simulated_db": 86.03158763631927,
+    "theory_db": 86.04931137647155
+   }
+  ],
+  "agc_output_std_db": {
+   "0.5ms": 1.1437033972761816,
+   "20ms": 4.694626307249742
+  },
+  "cfo_loss_sim_minus_theory_db": 1.3952847890408293e-06,
+  "timing_evm_percent": {
+   "0.00": 0.2796031236643883,
+   "0.10": 13.683375590981017,
+   "0.20": 28.9798882055108,
+   "0.30": 47.79371165305874,
+   "0.40": 72.7617805504326,
+   "0.50": 108.21030508280151
+  }
+ }
+}

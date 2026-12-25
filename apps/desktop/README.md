@@ -1,6 +1,6 @@
 # GSMR Analyzer: source
 
-A desktop application with four modes: LIVE RF (no driver in this version), LAB LIVE, REPLAY and SIMULATION. The overview is in [docs/desktop](../../docs/desktop/README.md).
+A desktop application with four modes: LIVE RF (opens the RF panel), LAB LIVE, REPLAY and SIMULATION. The overview is in [docs/desktop](../../docs/desktop/README.md).
 
 ## Run from source
 
@@ -46,7 +46,7 @@ Package versions are fixed and time stamps come from the commit. Two builds of o
 
 ## Rules
 
-- No radio driver, network, import or process code. Tests check the imports and that the list of radio devices is empty.
+- Use Laboratory for RF measurements and packaged ETCS examples. Only the RF worker loads the optional SDRplay runtime. There is no path from RF to the ETCS parser.
 - A new source implements `DataSource`, declares its origin and never stands in for another source.
 - Every text exists in English and Hebrew. A test compares the keys and placeholders.
 - After a change to `standards/requirements.json` or the open questions, run `python apps/desktop/tools/sync_references.py`.

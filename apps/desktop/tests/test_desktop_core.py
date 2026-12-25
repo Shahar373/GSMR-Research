@@ -271,7 +271,7 @@ FORBIDDEN_STDLIB = {"socket", "ssl", "http", "urllib", "ftplib", "smtplib", "asy
                     "subprocess", "multiprocessing", "pickle"}  # fmt: skip
 
 
-def test_application_has_no_network_radio_or_process_code():
+def test_application_import_boundaries():
     for path in PACKAGE.rglob("*.py"):
         for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
             if isinstance(node, ast.Import):
@@ -281,6 +281,15 @@ def test_application_has_no_network_radio_or_process_code():
             else:
                 continue
             for name in names:
+                # Only the laboratory windows may reach the RF UI or the offline decoder.
+                exceptions = {
+                    "__main__.py": {"multiprocessing"},
+                    "ui/laboratory.py": {"gsmr_rf.ui", "gsmr_rf.ui.app", "gsmr_rf.ui.lang",
+                                         "gsmr_rf.ui.session", "railproto.fixtures", "railproto.inspector"},
+                    "ui/main_window.py": {"gsmr_rf.ui.lang"},
+                }
+                if name in exceptions.get(path.relative_to(PACKAGE).as_posix(), set()):
+                    continue
                 top = name.split(".")[0]
                 assert top in ALLOWED or top in sys.stdlib_module_names and top not in FORBIDDEN_STDLIB, f"{path.name}: {name}"
                 assert not re.match(r"PySide6\.Qt(Network|Bluetooth|SerialPort|Positioning|WebSockets|Multimedia)", name), path.name

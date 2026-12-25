@@ -1,13 +1,17 @@
 # GSMR Analyzer: desktop application
 
-Version 0.1.0, **Desktop Preview**. An offline Windows application for looking at radio and protocol events as they happen, to explain ideas from this research. It has four modes: LIVE RF, LAB LIVE, REPLAY and SIMULATION. This version has no driver for radio hardware, so LIVE RF is empty. There is no capture import and no network code.
+Version 0.2.0, **Laboratory Preview**. Use Laboratory → ETCS fixture inspector to inspect the bundled examples, select fields or click bits. Use Laboratory → RF measurements for the RSP1B (vendor API 3.15 required). The LIVE RF selector opens the same separate measurement window. The main event table continues to show its original data source. No signal is passed into the offline decoder.
+
+**עברית** — בתפריט מעבדה פותחים את מפענח דוגמאות ETCS או את חלון מדידות הרדיו. בחירת שדה מדגישה את הביטים שלו. המדידות אינן מפוענחות כהודעות רכבת. נדרש אימות עם מקלט פיזי.
+
+Screenshots and validation reports below refer to the original 0.1.0 standalone preview.
 
 | Document | Content |
 |---|---|
 | [Installation, English](installation-en.md) | Download, checksum, installation, data folder, removal |
 | [Installation, Hebrew](installation-he.md) | The same in Hebrew |
 | [Architecture](architecture.md) | Parts, modes and sources, delivery, threads, data, event format, adapter for the RF/DSP laboratory, design decisions |
-| [Proposed ADR-0007](proposed-adr-0007-live-sources.md) | What LIVE RF and LAB LIVE would change in the project rules; waits for the owner |
+| [Proposed ADR-0008](proposed-adr-0007-live-sources.md) | What LIVE RF and LAB LIVE would change in the project rules; waits for the owner |
 | [Validation report](validation-report.md) | What was tested, on which system, with which result; measurements; known limitations |
 
 Developers start with [apps/desktop/README.md](../../apps/desktop/README.md).

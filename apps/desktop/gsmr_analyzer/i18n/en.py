@@ -351,7 +351,7 @@ STRINGS = {
     "palette.gray": "Grey",
     "about.title": "About",
     "about.scope": "Purpose and limits",
-    "about.scope.body": "<p>A research and teaching application for GSM-R concepts. It works offline.</p><ul><li>Four modes: LIVE RF, LAB LIVE, REPLAY and SIMULATION. Every event and picture shows where it comes from.</li><li>LIVE RF has no device driver in this version. It never shows other data instead of a measurement.</li><li>LAB LIVE accepts only fictional demo frames that declare their laboratory origin.</li><li>There is no receiver or decoder for railway or other communications, no network access and no import of recordings.</li><li>Messages, identifiers and simulated levels are fictional.</li><li>Statements marked as verified come from the GSMR-Research repository and name their document and clause.</li><li>The application is a preview. It is not signed and must not be used for operational decisions.</li></ul>",
+    "about.scope.body": "<p>Laboratory opens separate RF measurement and offline ETCS windows. ETCS messages come from bundled test fixtures. Main dashboard messages use DEMO-TLV. RSP1B measurements require SDRplay API 3.15. Preview for laboratory use only.</p>",
     "about.licences": "Licences",
     "error.storage": "The experiment history reported a problem.\n{text}",
     "error.history": "The experiment history could not be opened. The simulation works, but nothing can be saved.\n{text}",

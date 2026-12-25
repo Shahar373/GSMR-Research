@@ -1,0 +1,8 @@
+contract_id,subject,client,contractor,tendered,awarded,signed,value,term,delivery_or_operational_status,evidence_ids,confidence
+CT-01,GSM-R network (tender 11605),Israel Railways,Nokia + Motorola Solutions Israel consortium,2016,2017-11-15 (reported),not found,"NIS 350 million (Globes, Büker/Dubov); more than NIS 300 million (TheMarker)",20 years,"Rollout declared complete by an ISR executive, November 2022",ISR-E012 ISR-E015 ISR-E016 ISR-E017 ISR-E036 ISR-E057,HIGH
+CT-02,GSM-R subcontract,Motorola Solutions Israel,NextCom,,2018-12,2018-12,not used,,unknown,ISR-E018,MEDIUM
+CT-03,ETCS trackside,Israel Railways,Thales (now Hitachi),2017-01,mid-2017 selection (press),2018-05-27,about EUR 70 million,70 months; addendum 1 approved 2025-09-10,Phase 1 PTO approval 2024; in use on the Jerusalem line from late November 2026,ISR-E022 ISR-E023 ISR-E039 ISR-E047 ISR-E058,HIGH
+CT-04,ETCS onboard,Israel Railways,Alstom,2017-09,2018-12,2019-04-12,"about EUR 40 million; addenda about 11.5, 5.7 and 6 million",,In execution; works order March 2019,ISR-E024 ISR-E025 ISR-E026 ISR-E034,HIGH
+CT-05,GSM-R spectrum clearance,Israel Railways,Ministry of Defense,,2015-08-24,2015-08-24 (board decision),NIS 220 million,Four milestones,Completed by the end of 2018,ISR-E006 ISR-E007,HIGH
+CT-06,WAVE push-to-talk over cellular (not GSM-R),Israel Railways,Motorola Solutions,,2019-06-24,,not disclosed,3 years,Later status not researched,ISR-E053,HIGH
+CT-07,TRAXX spare parts (tender 42246),Israel Railways,not awarded in the reviewed document,2026,,,,,"Tender stage, no award found; lists a Funkwerk MMIC, CR26 and handset, and a GSM-R antenna and module",ISR-E028 ISR-E065 ISR-E066 ISR-E067 ISR-E069,HIGH

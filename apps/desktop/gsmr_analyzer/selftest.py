@@ -188,6 +188,19 @@ class Tour:
         assert not s.events and w.spectrum.last is None and not w.waterfall.times, "data without a device"
         self.picture("15-live-rf")
 
+    def laboratory(self):
+        panel = self.w.open_lab("etcs")
+        assert panel.items and panel.bits.toPlainText()
+        self.picture("18-etcs", panel)
+        panel.close()
+        self.wait()
+        rf = self.w.open_lab("rf")
+        self.wait()
+        assert rf.isVisible()
+        self.picture("19-rf", rf)
+        rf.close()
+        self.wait()
+
     def hebrew(self):
         self.w.set_language("he")
         self.w.choose("VALIDATION_ERRORS")
@@ -237,7 +250,7 @@ def run(window, folder: Path) -> int:
     tour = Tour(window, folder, size)
     tour.wait(0.3)
     for name in ("dashboard", "filters", "inspector", "statistics", "record_and_replay", "compare", "lab_live", "live_rf",
-                 "hebrew", "layouts", "small_window"):
+                 "hebrew", "layouts", "small_window", "laboratory"):
         tour.step(name, getattr(tour, name))
     screen = window.screen()
     report = {

@@ -11,8 +11,8 @@ UNUSED = ["tkinter", "matplotlib", "scipy", "PIL", "IPython", "jupyter_rfb", "ss
 
 a = Analysis(
     [str(APP / "gsmr_analyzer/__main__.py")],
-    pathex=[str(APP)],
-    datas=[(str(APP / "gsmr_analyzer/data" / n), "gsmr_analyzer/data") for n in ("references.json", "THIRD-PARTY-NOTICES.txt")],
+    pathex=[str(APP), str(APP.parent / "rf"), str(APP.parent.parent / "decoder")],
+    datas=[(str(APP.parent.parent / "decoder/railproto/etcs/*.json"), "railproto/etcs"), (str(APP.parent.parent / "decoder/fixtures/*.json"), "fixtures")] + [(str(APP / "gsmr_analyzer/data" / n), "gsmr_analyzer/data") for n in ("references.json", "THIRD-PARTY-NOTICES.txt")],
     hiddenimports=["gsmr_analyzer.selftest"],
     excludes=UNUSED,
     noarchive=False,

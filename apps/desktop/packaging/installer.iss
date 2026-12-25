@@ -11,7 +11,7 @@ AppVerName=GSMR Analyzer {#AppVersion} Desktop Preview
 AppPublisher=GSMR-Research project
 AppPublisherURL=https://github.com/Shahar373/GSMR-Research
 VersionInfoVersion={#AppVersion}
-VersionInfoDescription=GSMR Analyzer Setup (synthetic data only)
+VersionInfoDescription=GSMR Analyzer Setup (laboratory preview)
 DefaultDirName={autopf}\GSMR Analyzer
 DefaultGroupName=GSMR Analyzer
 DisableProgramGroupPage=yes
@@ -37,8 +37,8 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "he"; MessagesFile: "compiler:Languages\Hebrew.isl"
 
 [CustomMessages]
-en.PreviewNote=This is an unsigned preview. It works only on synthetic data that it generates itself. Your experiments are kept in your local application data folder and are not removed when you uninstall.
-he.PreviewNote=זו גרסת תצוגה מקדימה לא חתומה. היא עובדת רק על נתונים סינתטיים שהיא יוצרת בעצמה. הניסויים נשמרים בתיקיית הנתונים המקומית שלך, ואינם נמחקים בהסרת ההתקנה.
+en.PreviewNote=This is an unsigned preview. The Laboratory menu offers separate RF measurements and offline ETCS examples. Your experiments are kept in your local application data folder and are not removed when you uninstall.
+he.PreviewNote=זו גרסת תצוגה מקדימה לא חתומה. תפריט המעבדה כולל מדידות רדיו ודוגמאות ETCS לא מקוונות. הניסויים נשמרים בתיקיית הנתונים המקומית שלך, ואינם נמחקים בהסרת ההתקנה.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"

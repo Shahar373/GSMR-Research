@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant M as Listener who wants to talk
+    participant B as Network, one cell
+    participant A as Network, all cells of the call
+    A-->>M: UPLINK FREE, repeated (FACCH)
+    Note over M: Last FREE less than 480 ms ago,<br/>no BUSY since: uplink is free
+    M->>B: UPLINK ACCESS, after a random 0 to 20 ms
+    M->>B: repeated every 100 to 120 ms, same random number
+    B->>M: VGCS UPLINK GRANT with this random number
+    A-->>M: UPLINK BUSY to everybody
+    M->>B: SABM with TALKER INDICATION: who I am
+    B->>M: UA with the same content: collision resolved
+    Note over M: Group transmit mode
+    M->>B: Speech
+    M->>B: UPLINK RELEASE
+    A-->>M: UPLINK FREE, repeated
