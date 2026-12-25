@@ -27,7 +27,8 @@ Branch: `research/israel-railways-funkwerk`
 ## Integration notes
 
 - Only the five owned directories were changed. The root README is untouched, because the repository was empty.
-- `main` did not exist on the remote when this work started. The branch therefore has no common ancestor with other session branches, and a merge will need `--allow-unrelated-histories` or a rebase onto the new `main`.
+- **No pull request was opened.** The repository had no branch when this work started, and `main` still did not exist on 25 December 2026. By then another session had pushed `research/phase-0-2-foundation`, which became the default branch. GitHub reports no common ancestor between the two branches, so it cannot compare them or open a pull request.
+- No file path exists in both branches, so a merge should not conflict. It needs `git merge --allow-unrelated-histories`, or these commits replayed on top of the chosen base. That is the owner's decision.
 - Evidence prefixes `ISR-`, `FW-`, `STD-` and source prefix `S-` should stay unique across sessions.
 - Do not add the owner's video or frames to this public repository.
 
