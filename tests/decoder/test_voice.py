@@ -8,7 +8,6 @@ import pytest
 np = pytest.importorskip("numpy")
 
 import capabilities  # noqa: E402
-from railproto.model import Verdict  # noqa: E402
 from railproto.voice import audio, calls, codec, numbering, report  # noqa: E402
 from railproto.voice.calls import Call, Change, Scenario, Service, State  # noqa: E402
 
