@@ -1,19 +1,19 @@
 # Research questions and acceptance criteria, Phases 3 to 11
 
-These phases are planned, **not started**. The limits of [CLAUDE.md](../../CLAUDE.md) apply to all of them.
+Phase 3 is documented and awaits review. Phases 4 to 11 are planned, **not started**. The limits of [CLAUDE.md](../../CLAUDE.md) apply to all of them.
 
 ## Phase 3: Logical channel architecture
 
 | ID | Question |
 |---|---|
-| RQ-3-01 | Which control channel combinations allow an NCH, and how does it share blocks with paging and access grant? |
-| RQ-3-02 | Which channels does each service use, step by step: telephony, group call talker, group call listener, data, packet? |
-| RQ-3-03 | What does a mobile lose when notifications lack a channel description? |
-| RQ-3-04 | How are uplink access, uplink busy and uplink free signalled on a group channel? |
-| RQ-3-05 | How does a listener follow paging and notifications while receiving a group call? |
-| RQ-3-06 | Which information must a GCR hold for each group and area, and which part of it reaches the radio side? |
+| RQ-3-01 | Which control channel combinations allow an NCH, and how does it share blocks with paging and access grant? **Answered:** iv and v, on slot 0 only; it takes blocks reserved for access grants ([chapter 2](../../docs/03-logical-channels/02-channel-combinations.md)) |
+| RQ-3-02 | Which channels does each service use, step by step: telephony, group call talker, group call listener, data, packet? **Answered:** [chapter 3](../../docs/03-logical-channels/03-services-step-by-step.md) |
+| RQ-3-03 | What does a mobile lose when notifications lack a channel description? **Answered:** time, and silence on the uplink; excluded for interoperable calls ([chapter 4](../../docs/03-logical-channels/04-notification.md)) |
+| RQ-3-04 | How are uplink access, uplink busy and uplink free signalled on a group channel? **Answered:** [chapter 5](../../docs/03-logical-channels/05-group-channel.md); one point is disputed, DISC-24 |
+| RQ-3-05 | How does a listener follow paging and notifications while receiving a group call? **Answered:** over FACCH and SACCH of the group channel ([chapter 4](../../docs/03-logical-channels/04-notification.md)) |
+| RQ-3-06 | Which information must a GCR hold for each group and area, and which part of it reaches the radio side? **Answered:** [chapter 5](../../docs/03-logical-channels/05-group-channel.md) |
 
-**Accepted when** every logical channel has purpose, direction, mapping and clause; the mapping is reproduced by a test for each permitted combination; group channel behaviour is described for talker, listener and dispatcher; and NCH statements are checked against the change request list.
+**Accepted when** every logical channel has purpose, direction, mapping and clause; the mapping is reproduced by a test for each permitted combination; group channel behaviour is described for talker, listener and dispatcher; and NCH statements are checked against the change request list. Follow-up questions RQ-3-07 to RQ-3-11 are in the [open questions](open-questions.md); the assessment is on the [status page](../../RESEARCH_STATUS.md).
 
 ## Phase 4: Data link, LAPDm
 
