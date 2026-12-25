@@ -49,7 +49,7 @@ _X50 = brentq(lambda x: j0(x) - 0.5, 0.1, 2.4)  # J0(x) = 0.5
 def coherence_time_s(speed_kmh, freq_hz, rule="correlation50"):
     """Coherence time for isotropic scatter; ``inf`` at zero speed.
 
-    rule: ``"correlation50"`` solves J0(2 pi fd T)=0.5 (0.2420/fd);
+    rule: ``"correlation50"`` solves J0(2 pi fd T)=0.5 (0.2421/fd);
     ``"clarke"`` is 9/(16 pi fd); ``"geometric"`` is 0.423/fd, the geometric
     mean of 1/fd and the Clarke value; ``"inverse"`` is 1/fd. The spread, a
     factor of nearly six, is definitional and not physical.
