@@ -3,7 +3,7 @@
 | # | Question | Why it is open | What would settle it |
 |---|---|---|---|
 | 1 | Is shunting mode mandatory for interoperability? | SRS 16.1.0 and FRS 8.1.0 disagree about support by the network (PDA-RWY-004). For the cab radio they agree on MI (PDA-RWY-030) | A UIC errata record or change request |
-| 2 | Is the transfer delay defined for 28 or 30 octets? | SUBSET-093 contradicts itself (PDA-DAT-012) | Clarification by UNISIG |
+| 2 | Is the transfer delay defined for 28 or 30 octets? | SUBSET-093 contradicts itself, and so does its test specification (PDA-DAT-012). The clause and the test frame favour 28 (PDA-DAT-020) | Clarification by UNISIG or UIC |
 | 3 | Does any system information field declare a railway network? | None found, review incomplete (PDA-SI-010) | A full review of all types and rest octets, both releases |
 | 4 | How often do public networks indicate ASCI? | Not tested, no observation planned (PDA-SI-013) | Published operator information |
 | 5 | Do operational networks meet the SUBSET-093 values? | Not examined (PDA-DAT-014) | Published measurement campaigns |
@@ -14,6 +14,8 @@
 | 10 | Why are *Uplink Reply* and *Notification Response* excluded for interoperability functions? | The rule is verified (PDA-ASC-008), and the UIC test specification treats the feature as optional and checks that emergency calls are unaffected (PDA-ASC-011). The reason is not stated in what we read | ETSI TC RT meeting documents |
 | 11 | Which releases introduced each group identity length? | Only R99, Rel-4 and Rel-19 texts were compared (PDA-ASC-007). TS 102 281 points to a Rel-7 change (PDA-REL-011) | The change request itself |
 | 12 | Is ETCS over GSM-R packet mode ever required to use TLS? | SUBSET-146 has no such entry (PDA-SEC-024); other sources were not searched exhaustively | National rules, later baselines |
+| 13 | Is SUBSET-093 binding, although it is on an informative list? | A mandatory document refers to it (PDA-REL-015) | The legal text and the application guide |
+| 14 | Which establishment delay belongs in the timer calculation of SUBSET-037-1? | It uses 8.5 s and names SUBSET-093, which now says 10 s (PDA-DAT-029) | UNISIG |
 
 Questions 1, 2 and 9 have the greatest effect on requirements work.
 

@@ -111,16 +111,30 @@ Packet mode exists because capacity is scarce at large stations: circuit mode ho
 
 ## Published quality requirements
 
-From SUBSET-093 v4.0.0, circuit mode. The document is not in the mandatory list of ERA Appendix A, which points to the application
-guide.
+From SUBSET-093 v4.0.0. ERA lists the document among the informative specifications of the application guide (PDA-REL-014). A
+mandatory document, SUBSET-037-1, refers to it for the network requirements (PDA-REL-015).
+
+Circuit mode:
 
 | Attribute | Requirement | Relates to | Evidence |
 |---|---|---|---|
 | Connection establishment delay | ≤ 10 s (99 %) | Availability at start | PDA-DAT-010 |
 | Connection loss rate | ≤ 0.01 per hour | Reliability | PDA-DAT-011 |
-| End-to-end transfer delay | ≤ 0.5 s (99 %) | Latency; block size **28 or 30 octets, the document contradicts itself** | PDA-DAT-012 |
+| End-to-end transfer delay | ≤ 0.5 s (99 %) | Latency; block size **28 or 30 octets, the document contradicts itself** | PDA-DAT-012, PDA-DAT-020 |
 | Movement authority violation rate | ≤ 0.01 per hour | Service quality | PDA-DAT-015 |
 | Registration delay | ≤ 35 s (99 %) | Recovery | PDA-DAT-016 |
+
+Packet mode, each at 99 %:
+
+| Attribute | Requirement | Evidence |
+|---|---|---|
+| Service setup, attach, context activation, name lookup | ≤ 35 s, 5 s, 3 s, 3 s | PDA-DAT-030 |
+| Round trip of a transaction, 100 octets from the train | ≤ 2.6 s | PDA-DAT-031 |
+| Same, 320 or 560 octets from the trackside | ≤ 3.0 s or 3.5 s | PDA-DAT-031 |
+
+**What changed from v2.3.0.** Separate limits for interference and error-free periods (PDA-DAT-023) were replaced by the movement
+authority violation rate (PDA-DAT-024). They survive only as auxiliary parameters of the test method (PDA-DAT-025). The effect on older
+conclusions is in the [reconciliation](15-foundation-reconciliation.md).
 
 These are requirements. Whether any real network meets them was not examined (PDA-DAT-014).
 

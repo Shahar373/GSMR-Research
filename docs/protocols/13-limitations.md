@@ -4,7 +4,7 @@
 
 | Limitation | Effect |
 |---|---|
-| 181 of 192 catalogue entries were available as text. Having the text is not the same as reading all of it | Only cited clauses were checked |
+| 184 of 196 catalogue entries were available as text. Having the text is not the same as reading all of it | Only cited clauses were checked |
 | Eight ITU-T entries were checked in the catalogue only | They support no verified statement |
 | Two sources were not obtained: CCS TSI legal text, EN 50159 | Statements that touch them say so. See [source holdings](../../research/protocols/source-holdings.md) |
 | The O-3001 test specifications, E 12 T 6001 and FRMCS SRS 2.1.0 were read in part | The parts are named in the holdings list |

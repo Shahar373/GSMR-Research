@@ -21,9 +21,11 @@ An architecture study of GSM and GSM-R protocols, railway services and railway d
 | 12 | [Open questions](12-open-questions.md) | 14 |
 | 13 | [Limitations](13-limitations.md) | 15 |
 | 14 | [Integration handoff](14-integration-handoff.md) | 16 |
+| 15 | [Reconciliation with the foundation](15-foundation-reconciliation.md) | Follow-up |
 
 The standards catalogue (8) is in [research/protocols](../../research/protocols/source-catalog.md), with
-[release applicability](../../research/protocols/release-applicability.md), [source holdings](../../research/protocols/source-holdings.md). The machine-readable evidence is in
+[release applicability](../../research/protocols/release-applicability.md), [source holdings](../../research/protocols/source-holdings.md) and the
+[identifier map](../../research/protocols/source-id-map.md) to the foundation catalogue. The machine-readable evidence is in
 [requirements/protocols](../../requirements/protocols/README.md).
 
 ## Notation

@@ -3544,6 +3544,22 @@
      "section_verified": true,
      "anchor": "of 30 octets data block",
      "stance": "contradicts"
+    },
+    {
+     "source_id": "UIC-O2475-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "3.5",
+     "section_verified": true,
+     "anchor": "A test frame as per definition consists of 28 octets",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-O2475-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "1.3",
+     "section_verified": true,
+     "anchor": "A frame is defined as 30 consecutive octets",
+     "stance": "contradicts"
     }
    ],
    "derived_from": [],
@@ -3552,13 +3568,15 @@
    "applicable_release": [
     "railway profile"
    ],
-   "assumptions": [],
+   "assumptions": [
+    "The clause is a requirement and the table calls itself a summary that refers back to the clause. This favours 28 but no text read states an order of precedence."
+   ],
    "validation": {
     "status": "INCONCLUSIVE",
     "method": "primary_text_check"
    },
    "remaining_questions": [
-    "Clause 6.6.4.2 says 28 octets, the summary table says 30. Which value was intended needs a UNISIG clarification."
+    "Clause 6.6.4.2 says 28 octets, Table 1 in 6.6.7.1 says 30. O-2475 v4.0.0 repeats the split: its test frame has 28 octets, its general definition of a data frame says 30. Which value was intended needs a UNISIG or UIC clarification."
    ]
   },
   {
@@ -6590,6 +6608,648 @@
     "SRS 10.1.4.6 refers to TS 103 765-1 and 765-2 for the procedure, while the GSM-R to FRMCS steps were found in TS 103 765-3 (PDA-FRM-012)."
    ],
    "requirement_category": "M"
+  },
+  {
+   "id": "PDA-DAT-019",
+   "description": "The earlier editions used one value: SUBSET-093 v2.3.0 sets the transfer delay for a block of 30 bytes, and the test specification O-2475 v3.0 prescribes frames of 30 bytes.",
+   "protocol_family": "railway-data",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-093-2.3.0",
+     "specification_version": "2.3.0",
+     "section": "6.3.4.3",
+     "section_verified": true,
+     "anchor": "The end-to-end transfer delay of a user data block of 30 bytes",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-O2475-3.0",
+     "specification_version": "3.0",
+     "section": "3.4.2",
+     "section_verified": true,
+     "anchor": "The length of data frame shall be 30 bytes",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-020",
+   "description": "O-2475 v4.0.0 measures the transfer delay with the test frame of its circuit-mode movement authority test, which has 28 octets including flags and checksum.",
+   "protocol_family": "railway-data",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UIC-O2475-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "3.4",
+     "section_verified": true,
+     "anchor": "The length of a test data frame shall be in accordance with 3.5.3",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-O2475-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "3.5",
+     "section_verified": true,
+     "anchor": "A test frame as per definition consists of 28 octets",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "The text of the frame definition stands under heading 3.5; the number 3.5.3 is used only in references to it."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-021",
+   "description": "The 30 octets in Table 1 of SUBSET-093 v4.0.0 are a remainder of the previous edition.",
+   "protocol_family": "railway-data",
+   "statement_type": "inference",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.6.7.1",
+     "section_verified": true,
+     "anchor": "of 30 octets data block",
+     "stance": "context"
+    }
+   ],
+   "derived_from": [
+    "PDA-DAT-012",
+    "PDA-DAT-019",
+    "PDA-DAT-020"
+   ],
+   "confidence": "low",
+   "classification": "HYPOTHESIS",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "INCONCLUSIVE",
+    "method": "derivation_review"
+   },
+   "remaining_questions": [
+    "A second reading is possible: 10.6.1.2 of the same document assumes HDLC frames of 30 octets, so the table may mean another kind of block."
+   ]
+  },
+  {
+   "id": "PDA-DAT-022",
+   "description": "At 4.8 kbit/s with ten line bits per octet, two octets take about 4.2 ms, less than 1 % of the 0.5 s limit.",
+   "protocol_family": "railway-data",
+   "statement_type": "inference",
+   "subject_level": "railway_requirement",
+   "sources": [],
+   "derived_from": [
+    "PDA-DAT-012",
+    "PDA-DAT-020"
+   ],
+   "confidence": "medium",
+   "classification": "DERIVED",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "Ten bits per octet: O-2475 v4.0.0 counts 280 bits and 58.3 ms for a frame of 28 octets."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "derivation_review",
+    "note": "Recalculated in tests/protocols/test_foundation_reconciliation.py"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-023",
+   "description": "SUBSET-093 v2.3.0 required transmission interference periods below 0.8 s (95 %) and 1 s (99 %), and error-free periods above 20 s (95 %) and 7 s (99 %).",
+   "protocol_family": "railway-data",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-093-2.3.0",
+     "specification_version": "2.3.0",
+     "section": "6.3.6.3",
+     "section_verified": true,
+     "anchor": "The transmission interference period shall be < 0.8s (95%), <1s (99%)",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UNISIG-SUBSET-093-2.3.0",
+     "specification_version": "2.3.0",
+     "section": "6.3.6.5",
+     "section_verified": true,
+     "anchor": "The error-free period shall be >20s (95%), >7s(99%)",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "Previous edition. Not a requirement of v4.0.0 (PDA-DAT-024)."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-024",
+   "description": "SUBSET-093 v4.0.0 lists five circuit-mode requirements: establishment delay, connection loss rate, transfer delay, movement authority violation rate and registration delay. Clause 6.6 no longer sets limits for interference, error-free periods or the establishment error ratio.",
+   "protocol_family": "railway-data",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.6.7.1",
+     "section_verified": true,
+     "anchor": "The description of the requirements and the applicable preconditions are specified",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.6.2",
+     "section_verified": true,
+     "anchor": "Intentionally deleted 6.6.3 Connection Loss Rate",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "Clause 6.6 and Table 1 were read in full. The modification history records the rework of interference and recovery (3.0.26) and the removal of the establishment error rate (3.0.27), so the change is deliberate."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-025",
+   "description": "Interference and recovery times survive as auxiliary parameters of the test method: a violation is assumed if more than one interference falls into the extended recovery window of about 11 s and no recovery of about 7 s is found in it.",
+   "protocol_family": "railway-data",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UIC-O2475-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "3.5",
+     "section_verified": true,
+     "anchor": "A Movement Authority Transmission Violation is assumed if more than one TI",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-O2475-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "3.5",
+     "section_verified": true,
+     "anchor": "TR monitoring ends if at least 105 continuous non-erroneous frames",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-O2475-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.2",
+     "section_verified": true,
+     "anchor": "A Movement Authority Transmission violation is present when TREC and TREC_ext are",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "The 20 s (95 %) criterion of the previous edition was not found in the clauses read.",
+    "The informative examples in 6.2 show that a second interference alone is not a violation if 7 s without errors still fit into the window."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-026",
+   "description": "The justification in SUBSET-093 v4.0.0 accepts disturbances of up to 5 s inside a 12 s window if 7 s without disruption follow.",
+   "protocol_family": "railway-data",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "10.6",
+     "section_verified": true,
+     "anchor": "transmission time is free of disruptions (MA expected to be received within 12 s)",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "Annex B is headed informative."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-027",
+   "description": "With 2 km cells at 350 km/h, handovers follow each other every 20.6 s. That was close to the 20 s of the previous edition, but by the v4.0.0 test method handovers alone, at that spacing and with interruptions below 1 s, do not cause a violation.",
+   "protocol_family": "railway-data",
+   "statement_type": "inference",
+   "subject_level": "railway_requirement",
+   "sources": [],
+   "derived_from": [
+    "PDA-DAT-023",
+    "PDA-DAT-025"
+   ],
+   "confidence": "medium",
+   "classification": "DERIVED",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "Each handover causes exactly one interference shorter than 1 s, and there is no other disturbance.",
+    "Capacity, field strength and other error sources are not considered."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "derivation_review",
+    "note": "Recalculated in tests/protocols/test_foundation_reconciliation.py"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-028",
+   "description": "The recommended minimum for T_NVCONTACT changed from 41 s in SUBSET-093 v2.3.0 to 38.5 s in v4.0.0.",
+   "protocol_family": "railway-data",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-093-2.3.0",
+     "specification_version": "2.3.0",
+     "section": "6.3.5.3",
+     "section_verified": true,
+     "anchor": "Recommended pre-condition for ETCS infrastructure",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.6.3.3",
+     "section_verified": true,
+     "anchor": "T_NVCONTACT ≥ 38.5s and",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "Both editions call it a recommended pre-condition for the ETCS infrastructure, not a network requirement."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-029",
+   "description": "The establishment delay that SUBSET-037-1 v4.0.0 takes from SUBSET-093 agrees with the current edition of that document.",
+   "protocol_family": "railway-data",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-037-1-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "E.1.1.7",
+     "section_verified": true,
+     "anchor": "Connection Establishment Delay 8.5 8.5 Refer to Subset-093",
+     "stance": "contradicts"
+    },
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.6.1.3",
+     "section_verified": true,
+     "anchor": "The Connection Establishment Delay of mobile originated calls shall be ≤10 s (99 %)",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "medium",
+   "classification": "CONFLICTING_SOURCES",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "8.5 s was the 95 % value of v2.3.0 (6.3.2.3). Annex E of SUBSET-037-1 is headed informative."
+   ],
+   "validation": {
+    "status": "INCONCLUSIVE",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": [
+    "The sum of 38.5 s in that annex contains 8.5 s for establishment. Whether 38.5 s in SUBSET-093 v4.0.0 rests on the same sum is not stated."
+   ]
+  },
+  {
+   "id": "PDA-DAT-030",
+   "description": "In packet mode SUBSET-093 v4.0.0 limits service setup to 35 s, attach to 5 s, context activation to 3 s and name lookup to 3 s, each at 99 %.",
+   "protocol_family": "railway-data",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.7.2.3",
+     "section_verified": true,
+     "anchor": "The PS Service Setup delay shall be ≤35s (99%)",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.7.3.3",
+     "section_verified": true,
+     "anchor": "The GPRS Attach Delay shall be ≤ 5s (99%)",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.7.4.3",
+     "section_verified": true,
+     "anchor": "The PDP Context Activation Delay shall be ≤ 3s (99%)",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.7.6.3",
+     "section_verified": true,
+     "anchor": "The ETCS-DNS Lookup Delay shall be ≤ 3s (99%)",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-031",
+   "description": "In packet mode SUBSET-093 v4.0.0 limits the round-trip transaction delay to 2.6 s for 100 octets from the train, and to 3.0 s for 320 or 3.5 s for 560 octets from the trackside, each at 99 %.",
+   "protocol_family": "railway-data",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.7.5.2",
+     "section_verified": true,
+     "anchor": "octet IP packet and one 40 octets IP packet shall be ≤ 2.6s (99%)",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.7.5.3",
+     "section_verified": true,
+     "anchor": "octet IP packet and one 40 octets IP packet shall be ≤ 3.0s (99%)",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.7.5.4",
+     "section_verified": true,
+     "anchor": "octet IP packet and one 40 octets IP packet shall be ≤ 3.5s (99%)",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-032",
+   "description": "The annex of SUBSET-093 v2.3.0 that justifies the figures works with 360 km/h, cells of 2 km and a handover every 20 s.",
+   "protocol_family": "railway-data",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-093-2.3.0",
+     "specification_version": "2.3.0",
+     "section": "10.6.1.10",
+     "section_verified": true,
+     "anchor": "Train speed : 360 km/h",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "The annex does not say that the 20 s limit was taken from this example, but it stands in the justification of that limit. A comparison of a similar handover rate with the limit is therefore not an independent confirmation."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-033",
+   "description": "For network acceptance O-2475 v4.0.0 recommends that 99.9 % of movement authorities arrive in time, a value set by ERA. The requirement in SUBSET-093 v4.0.0 is derived from 99.995 %.",
+   "protocol_family": "railway-data",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UIC-O2475-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "4.3",
+     "section_verified": true,
+     "anchor": "A decision has been taken by the EU Agency for Railways to set the",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-O2475-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.4.2.3",
+     "section_verified": true,
+     "anchor": "sufficient evidence on the acceptance criteria for this indicator which has been newly introduced could not be",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UNISIG-SUBSET-093-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "10.6.1.1",
+     "section_verified": true,
+     "anchor": "the probability to receive an MA is considered to be 99.995%",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "The modification history of O-2475 (3.0.11j) notes that the value was not agreed by all members of the working group."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": [
+    "Which violation rate disturbs ETCS operation is stated to be unknown in O-2475 itself."
+   ]
+  },
+  {
+   "id": "PDA-REL-014",
+   "description": "ERA lists SUBSET-093 v4.0.0 and O-2475 v4.0.0 among the informative specifications of the CCS TSI application guide, as index 37 and index 5.",
+   "protocol_family": "release",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "ERA-CCS-TSI-GUIDE-INFORMATIVE",
+     "specification_version": "web page, consulted 2026-12-25",
+     "section": null,
+     "section_verified": false,
+     "anchor": null,
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "medium",
+   "classification": "VERIFIED_SECONDARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "The same index numbers mean other documents in the mandatory list of Appendix A."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "catalogue_check",
+    "note": "Read on the ERA web page. The application guide itself and the legal text were not consulted."
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-REL-015",
+   "description": "SUBSET-037-1 v4.0.0, which is in the mandatory list, leaves the requirements to the mobile network to SUBSET-093.",
+   "protocol_family": "release",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-037-1-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "5.1.1.1",
+     "section_verified": true,
+     "anchor": "The requirements to the mobile network are specified by [Subset-093]",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": [
+    "Whether this reference makes the informative SUBSET-093 binding is a legal question that the texts read do not settle. EIRENE SRS 16.3.1 mentions its values under category (I)."
+   ]
   }
  ]
 }
