@@ -4317,6 +4317,126 @@
    "remaining_questions": []
   },
   {
+   "id": "PDA-RWY-026",
+   "description": "Railway emergency calls have the shortest required set-up time in the EIRENE FRS (under 4 s); high priority group calls must be set up in under 5 s.",
+   "protocol_family": "railway-services",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "requirement_category": "M",
+   "sources": [
+    {
+     "source_id": "UIC-EIRENE-FRS-8.1.0",
+     "specification_version": "8.1.0",
+     "section": "3.4.1",
+     "section_verified": true,
+     "anchor": "High priority group calls <5s (M)",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-RWY-027",
+   "description": "Joining a shunting group is controlled by operational rules, not by technical means.",
+   "protocol_family": "railway-services",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "requirement_category": "I",
+   "sources": [
+    {
+     "source_id": "UIC-EIRENE-SRS-16.1.0",
+     "specification_version": "16.1.0",
+     "section": "14.6.1",
+     "section_verified": true,
+     "anchor": "Users will not be prevented from joining a dedicated shunting group by technical means",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-NUM-012",
+   "description": "EIRENE states that its network cannot be considered fully private, because public operators may provide parts of it.",
+   "protocol_family": "railway-numbering",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "requirement_category": "I",
+   "sources": [
+    {
+     "source_id": "UIC-EIRENE-SRS-16.1.0",
+     "specification_version": "16.1.0",
+     "section": "9.3.1",
+     "section_verified": true,
+     "anchor": "The EIRENE network can not be considered as a fully private network",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-RWY-028",
+   "description": "A train that enters the area of an emergency call after the warning stage must be given the same audible and visual indications.",
+   "protocol_family": "railway-services",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "requirement_category": "MI",
+   "sources": [
+    {
+     "source_id": "UIC-EIRENE-FRS-8.1.0",
+     "specification_version": "8.1.0",
+     "section": "13.2.2.7",
+     "section_verified": true,
+     "anchor": "In the event that a train enters the affected area after the warning stage is complete",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
    "id": "PDA-FRM-001",
    "description": "FRMCS is structured in a transport stratum and a service stratum; railway applications form a third stratum outside the FRMCS system.",
    "protocol_family": "frmcs",
@@ -5550,6 +5670,66 @@
    "classification": "VERIFIED_PRIMARY",
    "applicable_release": [
     "FRMCS"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-SEC-024",
+   "description": "The application annex of SUBSET-146 covers on-line key management, ATO, and ETCS over FRMCS. It lists no ETCS over GSM-R case.",
+   "protocol_family": "security",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-146-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "A.4",
+     "section_verified": true,
+     "anchor": "Requirements from chapter 5.2. to 5.9 are applicable to Automatic Train Protection",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "The annex list was read in full; other documents could still require TLS for ETCS over GSM-R."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-SEC-025",
+   "description": "On-line key management must use cipher suites that encrypt the payload, because safety keys are confidential.",
+   "protocol_family": "security",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-146-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "A.2",
+     "section_verified": true,
+     "anchor": "Safety keys are confidential, thus, only cipher suites that",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
    ],
    "assumptions": [],
    "validation": {
