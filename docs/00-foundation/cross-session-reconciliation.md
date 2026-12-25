@@ -15,7 +15,7 @@ No branch of a session "S2" exists. The conflicts are listed in [cross-session c
 Agreement between sessions is not evidence: two sessions can copy the same mistake. So each claim that mattered was checked against the original document, downloaded again by S1 from the publisher.
 
 - **Sources:** all 187 sources of S3 and 97 of S4 were compared with the S1 catalogue by document number, edition and SHA-256.
-- **Claims:** 19 statements of S3 and 7 of S4 were read against the primary text. They were chosen because they touch an open question, a disagreement or a requirement word. The other 183 statements of S3 and 92 of S4 were **not** checked.
+- **Claims:** 19 statements of S3 (18 of its 202 register entries and one sentence without an identifier) and 7 of S4 were read against the primary text. They were chosen because they touch an open question, a disagreement or a requirement word. The other 184 register entries of S3 and 92 of S4 were **not** checked.
 
 ## Main results
 
@@ -88,7 +88,7 @@ No case was found in which the same address had delivered two different files.
 
 | S4 claim | Result |
 |---|---|
-| STD-E003, STD-E004, STD-E006, STD-E007, STD-E008, STD-E010 | Confirmed in the EIRENE text. STD-E004 rests on a clause of class I, STD-E008 on a function whose support is itself optional in the FRS |
+| STD-E003, STD-E004, STD-E006, STD-E007, STD-E008, STD-E010 | Confirmed in the EIRENE text. STD-E004 rests on a clause of class I, STD-E008 covers two functions: multi-driver communication (MI) and shunting, whose support is optional in the FRS |
 | FW-E014, "at least two radio subsystems" | A manufacturer's statement. Consistent with [EIRENE-SRS, 16.2.1], but not evidence for it |
 
 ## Open questions answered by another session
@@ -102,7 +102,7 @@ No case was found in which the same address had delivered two different files.
 
 ## Not reconciled
 
-- 183 statements of S3 and 92 of S4 were not checked. They keep the status that their session gave them and are not cited in this branch.
+- 184 statements of S3 and 92 of S4 were not checked. They keep the status that their session gave them and are not cited in this branch.
 - S3's fictional laboratory was not reviewed.
 - The evidence classes of S3 have the same names as here, but S3 has no equivalent of the review level. "VERIFIED_PRIMARY" in S3 may refer to a non-baseline edition.
 

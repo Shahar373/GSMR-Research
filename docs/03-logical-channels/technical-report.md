@@ -29,7 +29,7 @@ GSM-R adds **one** logical channel to a normal GSM cell, and even that one is st
 
 **The network does not know its listeners.** They cannot be handed over, counted or asked whether they hear. This one fact explains almost every special rule in the area.
 
-**Cell changes are the critical moment for a listener.** The mobile must find the call again by itself. The basic limit is 8 s of lost speech in 95 % of cases. With the optional neighbour information it is 300 ms. Across a border between location areas the listener must leave the call for a location update, and no separate limit was found for that (RQ-3-09).
+**Cell changes are the critical moment for a listener.** The mobile must find the call again by itself. The basic limit is 8 s of lost speech in 95 % of cases, stated for call areas of adjacent cells only. With the optional neighbour information it is 300 ms. Across a border between location areas the listener must leave the call for a location update, and no separate limit was found for that (RQ-3-09).
 
 **A missing or wrong NCH raises no alarm in the procedures.** Mobiles behave as if there were no group call. For an emergency call, the NCH of each cell and the cell list in the register are therefore safety-relevant *planning data*, although GSM-R itself is not a safety system.
 

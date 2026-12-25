@@ -16,7 +16,7 @@ Mandating one radio bearer is what makes GSM-R part of ERTMS, together with ETCS
 | 1993 | UIC decides to base the new system on GSM. The alternative was TETRA; GSM had the advantage of being deployed since 1991/92 | Date: `VERIFIED_PRIMARY` [TR-145050, 10]. Reason: `VERIFIED_SECONDARY` [WELTE-EP11-SLIDES] |
 | 1992 | EIRENE project starts, to write the railway requirements | `VERIFIED_SECONDARY` [WELTE-EP11-SLIDES] |
 | 1995 | CEPT recommends the 900 MHz railway frequencies in T/R 25-09 | `VERIFIED_PRIMARY` for the statement [TR-145050, 10]; the recommendation itself was not read |
-| 1995-2000 | MORANE validates the concept with trial networks in France, Germany and Italy | `VERIFIED_SECONDARY` [WELTE-EP11-SLIDES], [ITU-R-M2418] |
+| 1995-2000 | MORANE validates the concept in three trial deployments, led by French, Italian and German railways | `VERIFIED_SECONDARY` [WELTE-EP11-SLIDES] |
 | 1997 | Railways sign a memorandum of understanding to stop investing in analogue systems; an Agreement on Implementation follows | `VERIFIED_SECONDARY`; numbers of signatories conflict, [DISC-02](../00-foundation/discrepancies.md) |
 | 2000 | EIRENE and MORANE specifications finalised | `VERIFIED_SECONDARY` [ITU-R-M2418], [WELTE-EP11-SLIDES] |
 | 2010-2015 | Interference from public networks at 900 MHz leads to improved receiver specifications | `VERIFIED_PRIMARY` [TS-10293301]; background [ECC-REP-162], [ERA-INTERF] |

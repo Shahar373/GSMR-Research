@@ -28,7 +28,7 @@ Priority: **H** blocks or could reverse a conclusion, **M** improves it, **L** b
 
 | ID | Question | Priority | How to answer |
 |---|---|---|---|
-| RQ-2-01 | On what basis is reception at 900 MHz between 250 and 500 km/h verified? | H | EIRENE test specifications (O-3001-4), TR 45.050 annexes |
+| RQ-2-01 | On what basis is reception at 900 MHz between 250 and 500 km/h verified? *Partly answered:* the UIC network test specification does not cover it; it lists FRS 4.1.4 as a mobile requirement without network coverage [UIC-O-3001-4, table of requirements] | H | Mobile test specifications, TR 45.050 annexes |
 | RQ-2-02 | How large is the frequency step at handover near a mast, and how do receivers follow it? | M | SIM-01, literature |
 | RQ-2-03 | Do field data relate the number of handovers to late movement authorities? The arithmetic no longer predicts a limit | H | Published QoS campaigns |
 | RQ-2-04 | How often is SI 10bis/ter really deployed for listeners? | L | Operator publications |
@@ -36,6 +36,7 @@ Priority: **H** blocks or could reverse a conclusion, **M** improves it, **L** b
 | RQ-2-06 | What residual interference remains with improved receivers beside 5G carriers? | M | ECC Report 318, ERA material |
 | RQ-2-07 | Is there an official or accepted propagation model for railway tunnels at 900 MHz? | M | ITU-R recommendations, literature |
 | RQ-2-08 | Which national lines use frequency hopping, given so few carriers? | L | Operator publications |
+| RQ-2-09 | Which shadow margin do railways plan with, so that 95 % holds in *every* 100 m and not only on average? | H | Planning guidelines of UIC and operators; O-8350 if it becomes available |
 
 ## Logical channels
 
@@ -46,3 +47,4 @@ Priority: **H** blocks or could reverse a conclusion, **M** improves it, **L** b
 | RQ-3-09 | How much speech does a listener lose when the new cell belongs to another location area? No separate limit was found | M | Published measurements; UIC test specifications |
 | RQ-3-10 | How do networks verify that the NCH is present and correct in every cell of an emergency area? | L | Operator and supplier documents |
 | RQ-3-11 | In which order does a listener that lost the radio link search known channels, reselect a cell and return to idle mode (DISC-30)? | M | ETSI TC RT, conformance tests |
+| RQ-3-12 | Does "DRX mode" in TS 103 169, Table 1, include reduced NCH monitoring, which EIRENE advises against (DISC-21)? | M | ETSI TC RT |

@@ -38,7 +38,7 @@ flowchart LR
 
 Done since the first edition: SUBSET-093 v4.0.0 and O-2475 v4.0.0 obtained; change request table for 03.68, 04.18 and the group receive part of 03.22; Phase 3.
 
-1. **Review Phase 3**, best by somebody who has worked with GSM-R base stations. Three questions fit into one e-mail to ETSI TC RT: RQ-3-07, RQ-3-08 and RQ-3-11.
+1. **Review Phase 3**, best by somebody who has worked with GSM-R base stations. Four questions fit into one e-mail to ETSI TC RT: RQ-3-07, RQ-3-08, RQ-3-11 and RQ-3-12.
 2. **Extend the change request table** to 04.68, 04.69 and 08.08 (RQ-F-07) before Phase 5. The method and tools exist.
 3. **Start Phase 4** (LAPDm) after approval. Its documents are retrieved and it does not depend on step 2.
 4. **Ask UIC** for O-8350, O-8300, O-8664 and O-2875. Roaming in Phases 1 and 6 depends on them.

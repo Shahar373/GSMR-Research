@@ -1,6 +1,8 @@
 """Closed-form relations used in docs/02-rf-physical-layer."""
 import math
 
+import numpy as np
+
 from . import constants as k
 
 
@@ -35,7 +37,7 @@ def doppler_hz(speed_kmh, freq_hz):
 
 
 def coherence_time_s(fd):
-    """Common engineering form 9/(16*pi*fd) (50 % correlation, Clarke model)."""
+    """Common engineering form 9/(16*pi*fd): the envelope correlation J0^2 is 0.5 there, the complex one 0.71."""
     return 9 / (16 * math.pi * fd)
 
 
@@ -77,6 +79,20 @@ def shadow_margin_db(sigma_db, probability):
         else:
             hi = mid
     return lo * sigma_db
+
+
+def interval_shortfall(sigma_db, margin_db, decorrelation_m, rng, length_m=100, intervals=40_000):
+    """Share of track intervals in which fewer than 95 % of the places reach the threshold.
+
+    Synthetic log-normal shadowing, one value per metre, exponential correlation.
+    """
+    a = math.exp(-1 / decorrelation_m)
+    x = rng.standard_normal(intervals) * sigma_db
+    low = np.zeros(intervals, int)
+    for _ in range(length_m):
+        low += x < -margin_db
+        x = a * x + math.sqrt(1 - a * a) * sigma_db * rng.standard_normal(intervals)
+    return float(np.mean(low > 0.05 * length_m))
 
 
 def hata_urban_db(f_mhz, hb, hm, d_km):

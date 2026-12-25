@@ -3039,7 +3039,7 @@
    "source": "TS-102281, Table 1, p. 17",
    "cr_document": "ts_102281v030101p0.zip",
    "verification": "COVER_READ",
-   "ambiguity": "The cover sheet leaves \"clauses affected\" empty; the clauses were found by comparing its text with the baseline. The subject field ticks category F and C; the change history says C."
+   "ambiguity": "Listed in TS 102 281 without a revision number; the 3GPP history shows revision 1. The cover sheet leaves \"clauses affected\" empty; the clauses were found by comparing its text with the baseline. The subject field ticks category F and C; the change history says C."
   },
   {
    "id": "43.022-0024",

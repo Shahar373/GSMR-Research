@@ -230,7 +230,7 @@ Baseline edition: TS 100 930 V8.7.0 (R99).
 
 | Change request | Release | Title | State | Edition with the change | Clauses | Applicability | Source | Ambiguity |
 |---|---|---|---|---|---|---|---|---|
-| 43.022-0001 rev 1 | Rel-4 | Mandatory usage of SYSTEM INFORMATION TYPE 10 messages for VGCS and VBS | listed; approved; not in the baseline | TS 43.022 V4.1.0 | 5.2.1, 5.2.2 | Applies on top of the baseline edition. | TS-102281, Table 1, p. 17 | The cover sheet leaves "clauses affected" empty; the clauses were found by comparing its text with the baseline. The subject field ticks category F and C; the change history says C. |
+| 43.022-0001 rev 1 | Rel-4 | Mandatory usage of SYSTEM INFORMATION TYPE 10 messages for VGCS and VBS | listed; approved; not in the baseline | TS 43.022 V4.1.0 | 5.2.1, 5.2.2 | Applies on top of the baseline edition. | TS-102281, Table 1, p. 17 | Listed in TS 102 281 without a revision number; the 3GPP history shows revision 1. The cover sheet leaves "clauses affected" empty; the clauses were found by comparing its text with the baseline. The subject field ticks category F and C; the change history says C. |
 | 43.022-0024 rev 4 | Rel-8 | TCRT: Enhanced Cell Reselection for VGCS | listed, optional; approved; not in the baseline | TS 43.022 V8.0.0 | 5.2.2, 5.2.3 | Conditional: applies only if the option is selected. | TS-102281, Table 1, p. 17 | A later correction, CR 43.022-0025 (Release 8), is approved but not listed. |
 
 ### Not listed, 03.22

@@ -96,7 +96,7 @@ A railway emergency call is a VGCS call with the highest priority to a predefine
 |---|---|
 | 0 | Railway emergency calls |
 | 1 | Control-command, safety (ETCS) |
-| 2 | Public emergency and high-priority group calls |
+| 2 | Public emergency, high-priority calls, and group calls between drivers of one area **started by a driver** (started by a controller: level 3) |
 | 3 | Railway operation, and control-command information |
 | 4 | Railway information and all other calls |
 

@@ -38,4 +38,4 @@ Nothing below was read. Statements that would need these documents are marked op
 
 ## Retrieved but not reviewed
 
-117 documents are at level `RETRIEVED`. They are the working set for Phases 3 to 8. Their content is unverified here, and [the catalogue](../../standards/catalog.json) marks each one.
+123 documents are at level `RETRIEVED`. They are the working set for Phases 4 to 8. Their content is unverified here, and [the catalogue](../../standards/catalog.json) marks each one.

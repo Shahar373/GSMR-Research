@@ -78,3 +78,22 @@ def test_source_map_errors_are_reported(tmp_path, monkeypatch):
     validate_repo.check_source_map({"TS-A": {}, "TS-C": {}}, problems)
     for expected in ("TS-B is not in the catalogue", "TS-C is missing", "unknown relation SAME", "without equal hashes"):
         assert any(expected in p for p in problems), expected
+
+
+def test_counts_quoted_in_the_overview_pages_match_the_data():
+    root = validate_repo.ROOT
+    read = lambda p: (root / p).read_text(encoding="utf-8")
+    docs = json.loads(read("standards/catalog.json"))["entries"]
+    levels = [sum(d["review_level"] == x for d in docs) for x in ("TARGETED", "RETRIEVED", "IDENTIFIED")]
+    reqs = len(json.loads(read("standards/requirements.json"))["requirements"])
+    rows = [x for x in read("docs/00-foundation/discrepancies.md").splitlines() if x.lstrip("| ~").startswith("DISC-")]
+    disagreements = sum("ithdrawn" not in x for x in rows)
+    corrections = sum(x.startswith("| COR-") for x in read("docs/00-foundation/correction-log.md").splitlines())
+    status = read("RESEARCH_STATUS.md")
+    assert "{} entries ({} reviewed in part, {} retrieved, {} not obtained)".format(len(docs), *levels) in status
+    assert f"{reqs} requirements" in status and f"{disagreements} recorded disagreements" in status and f"{corrections} logged corrections" in status
+    report = read("docs/00-foundation/technical-report.md")
+    assert "lists {} documents. Of these, {} were reviewed in selected clauses, {} only retrieved, {} not obtained".format(len(docs), *levels) in report
+    assert f"{reqs} requirements" in report and f"{disagreements} disagreements" in report
+    hebrew = read("docs/00-foundation/executive-summary-he.md")
+    assert all(f"| {n} |" in hebrew for n in (len(docs), *levels, reqs, disagreements))

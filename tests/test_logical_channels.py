@@ -13,7 +13,7 @@ HAND_COUNT = {
     "vi": (11, 51, 0, 51), "vii": (3, 51, 3, 51), "viii": (1, 26, 1, 26), "ix": (1, 26, 1, 26), "x": (1, 26, 1, 1),
     "xi": (2, 52, 2, 52), "xii": (2, 52, 2, 52), "xiii": (2, 52, 2, 52), "xiv": (38, 52, 38, 52), "xv": (40, 52, 38, 52),
     "xvi": (50, 52, 1, 1), "xvii": (0, 52, 2, 52), "xviii": (1, 26, 1, 26), "xix": (1, 26, 1, 26), "xx": (1, 26, 1, 26),
-    "xxi": (1, 26, 1, 1), "xxii": (0, 52, 2, 52), "xxiii": (2, 52, 2, 52), "xxiv": (1, 26, 1, 26),
+    "xxi": (1, 26, 2, 26), "xxii": (0, 52, 2, 52), "xxiii": (2, 52, 2, 52), "xxiv": (1, 26, 1, 26),
 }
 
 
@@ -60,6 +60,7 @@ def test_sacch_rotates_with_the_time_slot():
 def test_cell_broadcast_replaces_sdcch_number_2():
     assert lc.mapping("CBCH", None, "D", 0, combined=True)[1] == lc.mapping("SDCCH/4", 2, "D", 0)[1]
     assert lc.mapping("CBCH", None, "D", 0)[1] == lc.mapping("SDCCH/8", 2, "D", 0)[1]
+    assert [tn for tn in range(8) if lc.mapping("CBCH", None, "D", tn)] == [0, 1, 2, 3]  # Table 3
 
 
 def test_notification_channel_shares_blocks_0_to_6_of_time_slot_0():

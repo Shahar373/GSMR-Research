@@ -81,7 +81,9 @@ def mapping(channel, sub, direction, tn, combined=False):
     if channel == "SACCH/C8":
         return 102, [(_run(32, 36, 40, 44, 83, 87, 91, 95) if d else _run(47, 51, 55, 59, 98, 0, 4, 8))[sub]]
     if channel == "CBCH":
-        return (51, _run(32) if combined else _run(8)) if d else None
+        if not d or tn not in ((0,) if combined else (0, 1, 2, 3)):
+            return None
+        return 51, _run(32) if combined else _run(8)
     if channel in ("PDTCH/F", "PACCH/F"):
         return 52, PACKET_BLOCKS
     if channel in ("PDTCH/H", "PACCH/H"):
@@ -92,7 +94,7 @@ def mapping(channel, sub, direction, tn, combined=False):
         return 52, PACKET_BLOCKS if d else PACKET_ACCESS
     if channel == "CPCCCH":
         return 52, PACKET_BLOCKS[1:] if d else PACKET_ACCESS
-    if channel == "PTCCH/F":
+    if channel == "PTCCH/F":  # counts frames only; Table 6 interleaves the downlink over four of them
         return 416, _single(*range(12, 416, 26))
     if channel in ("CTSBCH", "CFCCH+CSCH"):
         return (52, _single(25, 51)) if d else None
@@ -133,13 +135,13 @@ COMBINATIONS = {
     "xviii": ([("E-TCH/F", None), ("E-IACCH/F", None), ("E-FACCH/F", None), ("SACCH/TF", None)], ALL_TN),
     "xix": ([("E-TCH/F", None), ("E-IACCH/F", None), ("E-FACCH/F", None), ("SACCH/M", None)], ALL_TN),
     "xx": ([("E-TCH/F", None), ("E-IACCH/F", None), ("SACCH/M", None)], ALL_TN),
-    "xxi": ([("E-TCH/FD", None), ("SACCH/MD", None)], ALL_TN),
+    "xxi": ([("E-TCH/FD", None), ("E-IACCH/F", None), ("SACCH/MD", None)], ALL_TN),
     "xxii": ([("CFCCH+CSCH", None), ("CPBCCH", None), ("CPCCCH", None)] + PACKET, (1, 3, 5, 7)),
     "xxiii": ([("CPCCCH", None)] + PACKET, (1, 3, 5, 7)),
     "xxiv": ([("TCH/H", 0), ("FACCH/H", 0), ("SACCH/TH", 0), ("PDTCH/H", 1), ("PACCH/H", 1)], ALL_TN),
 }
 # Channels that share the same frames by design: stealing, block-by-block sharing, or both.
-SHARED = [{"TCH/F", "FACCH/F"}, {"TCH/H", "FACCH/H"}, {"E-TCH/F", "E-IACCH/F", "E-FACCH/F"}, {"PCH", "AGCH", "NCH"},
+SHARED = [{"TCH/F", "FACCH/F"}, {"TCH/H", "FACCH/H"}, {"E-TCH/F", "E-TCH/FD", "E-IACCH/F", "E-FACCH/F"}, {"PCH", "AGCH", "NCH"},
           {"PDTCH/F", "PACCH/F", "PBCCH", "PCCCH", "CPBCCH", "CPCCCH"}, {"PDTCH/H", "PACCH/H"}]
 
 

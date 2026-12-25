@@ -65,7 +65,9 @@ def sim_coding():
         "bits_per_burst_speech": coding.bits_per_burst(coding.interleave_block_diag),
         "bits_per_burst_data": coding.bits_per_burst(coding.interleave_data_diag),
         "interleaving_span_ms": {
-            "speech_8_bursts": 7 * float(k.FRAME) * 1e3,
+            # one speech block in three crosses a SACCH or idle frame
+            "speech_8_bursts_min": 7 * float(k.FRAME) * 1e3,
+            "speech_8_bursts_max": 8 * float(k.FRAME) * 1e3,
             # a run of traffic frames is 12 long, so 22 bursts cross one or two SACCH/idle frames
             "data_22_bursts_min": 22 * float(k.FRAME) * 1e3,
             "data_22_bursts_max": 23 * float(k.FRAME) * 1e3,
@@ -111,13 +113,11 @@ def sim_interleaver():
     for v in (3, 50, 250, 500):
         rng = np.random.default_rng(11)
         fd = r.doppler_hz(v, F_DL)
-        res = {}
-        # The erasure fraction tolerated is held at 1/4 in both cases (toy model).
-        for name, spread, limit in (("4_bursts", 4, 1), ("8_bursts", 8, 2), ("19_bursts", 19, 4)):
-            fer, bl = zip(*(channel.frame_error_with_interleaving(fd, spread, float(k.FRAME), 400, rng, limit) for _ in range(60)))
-            res[name] = float(np.mean(fer))
-            res["burst_loss"] = float(np.mean(bl))
-        out[str(v)] = res
+        kinds = ("control", "speech", "data", "SACCH")
+        runs = [channel.block_loss(fd, float(k.FRAME), kinds, 2400, rng) for _ in range(60)]
+        out[str(v)] = {kind: float(np.mean([x[0][kind] for x in runs])) for kind in kinds}
+        out[str(v)]["burst_loss"] = float(np.mean([x[1] for x in runs]))
+        out[str(v)]["mean_fade_ms"] = channel.clarke_afd(fd, 0.316) * 1e3
     return out
 
 
@@ -136,6 +136,10 @@ def sim_link_budget():
             "range_quasi_open_km_minus_15db_model_error": r.range_km(loss - 15, r.hata_quasi_open_db, f, hb, hm),
             "margin_over_reference_sensitivity_after_6db_loss_db": lvl - 6 + 104,
         }
+    # The margin above holds for the average over all places, not for each 100 m interval (EIRENE-SRS 3.2.5).
+    rng = np.random.default_rng(5)
+    out["share_of_100m_intervals_below_95_percent"] = {
+        f"{d}_m_decorrelation": r.interval_shortfall(sigma, m, d, rng) for d in (22, 96)}
     out["noise_floor_dbm_nf8"] = r.noise_floor_dbm(float(k.SYMBOL_RATE), 8)
     out["sensitivity_dbm_nf8_ec_n0_8"] = r.noise_floor_dbm(float(k.SYMBOL_RATE), 8) + 8
     return out

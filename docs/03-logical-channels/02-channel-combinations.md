@@ -18,7 +18,7 @@ Only 24 combinations may share a time slot [TS-100908, 6.4.1]. The [model](../..
 | viii, ix, x | Multislot: main, additional, downlink only | 1 of 26 | 1, 1, none used | Several slots for one user |
 | xi, xii, xiii | Packet, with and without packet control channels | 2 of 52 | 2 of 52 | GPRS, EGPRS |
 | xiv to xvii | CTS | 38, 40, 50, 0 of 52 | 38, 38, none used, 2 of 52 | Not railway |
-| xviii to xxi | ECSD | 1 of 26 | 1, 1, 1, none used | Not railway |
+| xviii to xxi | ECSD | 1 of 26 | 1, 1, 1, 2 of 26 | Not railway |
 | xxii, xxiii | COMPACT | 0, 2 of 52 | 2 of 52 | Not railway |
 | xxiv | Half rate speech + half rate packet data | 1 of 26 | 1 of 26 | Dual transfer mode |
 
@@ -50,14 +50,14 @@ The 28 codes are exactly all contiguous runs that fit into B0 to B6 `DERIVED`. I
 
 ## What the NCH costs
 
-The NCH takes blocks that are reserved for access grants. The network announces the number of reserved blocks as BS_AG_BLKS_RES, and paging gets the rest [TS-100908, 6.5.1, 7, Table 5].
+The NCH uses blocks that are reserved for access grants. Both can share a block: one occurrence may carry a grant and the next a notification, and the mobile finds out by decoding [TS-100908, 6.5.1 v, vii, Table 5]. The network announces the number of reserved blocks as BS_AG_BLKS_RES, and paging gets the rest [TS-100908, 6.5.1, 7, Table 5].
 
 | Reserved blocks | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
 | Paging blocks, separate SDCCH | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 |
 | Paging blocks, combined slot | 3 | 2 | 1 | not allowed | | | | |
 
-So the smallest NCH costs one paging block in nine, or **one in three on a combined slot**. If the NCH fills all reserved blocks, access grants must find a free paging block; the standard allows that, since a grant may use any part of the downlink CCCH [TS-101503, 3.3.1.1.3.1]. `DERIVED`
+An NCH needs at least one reserved block. A cell that reserved none before loses one paging block in nine, or **one in three on a combined slot**. A cell that already reserves blocks for access grants pays nothing for a small NCH, except that grants and notifications now compete for the same blocks. A grant may also use any other free part of the downlink CCCH [TS-101503, 3.3.1.1.3.1]. `DERIVED`
 
 One more side effect: SYSTEM INFORMATION TYPE 1 must be sent when frequency hopping is used **or when an NCH is present** [TS-100908, 6.3.1.3]. A GSM-R cell therefore needs it even without hopping.
 

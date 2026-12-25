@@ -17,7 +17,7 @@
 | Paging into running group calls | Required | [TS-103169, 4] |
 | SYSTEM INFORMATION 10 | Required | [TS-103169, 4] |
 | Mobile's share of emergency call set-up below 750 ms | MI (cab radio) | [EIRENE-SRS, 5.5.28] |
-| Speech lost at a cell change of a listener: below 8 s (95 %), 12 s (99 %) | M | [EIRENE-SRS, 3.3.7] |
+| Speech lost at a cell change of a listener, in areas of adjacent cells only: below 8 s (95 %), 12 s (99 %) | M | [EIRENE-SRS, 3.3.7] |
 | Emergency call set-up below 4 s in 95 % of cases | See the [voice chapter](../01-architecture/03-voice-services.md) | [EIRENE-FRS, 3.4.1] |
 
 **Optional.** SYSTEM INFORMATION 10bis and 10ter, uplink reply outside interoperable functions, group encryption, reduced monitoring in the mobile, notifications on all access grant blocks, half-rate group channels, group numbers of eight digits, packet control channels.
@@ -37,7 +37,7 @@ Each statement of this phase about the NCH and notification was looked up in the
 | Content of the list, bits per call | 04.18, 9.1.21a, 10.5.2.22c | 44.018-0438, -0269; -0453 (option) | -0438 and -0453 concern the FACCH message, whose length and content grow. No listed change edits 10.5.2.22c, so the count for the NCH stands |
 | First three notifications, late entry | 03.68, 11.3.1.3 | 43.068-0008, -0013 | FACCH repetition added |
 | Paging reorganisation is announced on the FACCH | 03.68, 11.3.1.3 | 43.068-0016 | **Baseline sentence is wrong for GSM-R**; SACCH |
-| Reduced monitoring "may be used" | 04.18, 3.3.3.3 | 44.018-0032, -0033, -0034 | "Shall" for mobiles that want to save effort |
+| Reduced monitoring "may be used" | 04.18, 3.3.3.3 | 44.018-0032, -0033, -0034 | "Shall" for mobiles that want to save effort; mandatory support in the network |
 | Listener in a new cell reads the NCH first | 04.18, 3.4.15.1.2.4.1 | 44.018-0032, -0033, -0035, -0036 | "Should" becomes "may" |
 | Listener reads neighbour data from their BCCH | 03.22, 5.2.1, 5.2.2 | 43.022-0001; -0024 (option) | The network **shall** send SYSTEM INFORMATION 10; the BCCH is the fallback. With the option, no reading in the new cell |
 | Paging message can carry a notification | 04.18, 3.3.3.1 | 44.018-0409 | Extended |
@@ -61,7 +61,7 @@ Three points follow from the texts together. None of them is written in a standa
 
 1. **The listener is the weak spot.** The network has no knowledge of listeners, cannot hand them over and cannot tell whether they hear. Every railway addition in this area moves information *towards* the listener: list numbers, FACCH notifications, SYSTEM INFORMATION 10, 10bis.
 2. **A wrong NCH configuration is silent.** It produces no alarm in the described procedures, and mobiles behave as if no group call existed. The cells of an area, the position code and the reserved blocks have to be verified by planning tools or drive tests.
-3. **One NCH block is normally enough, and costs little** except on a combined control slot, where it takes a third of the paging blocks.
+3. **One NCH block is normally enough, and costs little** except on a combined control slot that reserved no block before: there it takes a third of the paging blocks.
 
 ## Limits of this phase
 

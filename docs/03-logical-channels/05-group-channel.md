@@ -70,11 +70,11 @@ The network does not know the listener, so the mobile must find its own way.
 |---|---|---|
 | 1. Which neighbours exist? | SACCH of the group channel: SYSTEM INFORMATION 5; until then the list from the BCCH | [TS-100930, 5.2.2] |
 | 2. Which is better? | Own measurements, criterion C2 as in idle mode | [TS-100930, 5.1, 5.2.3] |
-| 3. Read basic data of the new cell | BCCH: SYSTEM INFORMATION 1 and 3 | [TS-100930, 5.2.2] |
+| 3. Read basic data of the new cell, **before** selecting it | BCCH: SYSTEM INFORMATION 1 and 3 | [TS-100930, 5.2.2] |
 | 4. Is the call running there, and where? | NCH of the new cell | [TS-100930, 5.2.3] |
 | 5. Continue | Group channel of the new cell | |
 
-**This is where the seconds go.** Speech is lost while the mobile reads the BCCH and NCH. SYSTEM INFORMATION 1 is sent once in eight multiframes, which is 1.9 s, and it holds the NCH position [TS-100908, 6.3.1.3]. A mobile that has not read it in advance waits up to 1.9 s before it can even look for the NCH, and then up to one NCH period `DERIVED`. The limit of EIRENE for this change is 8 s in 95 % of cases [EIRENE-SRS, 3.3.7].
+**Where the time goes.** The mobile "must have read" SYSTEM INFORMATION 1 and 3 of a cell before it selects that cell in group receive mode, and may drop up to 6 speech frames while it reads neighbour data [TS-100930, 5.2.2]. In a planned change the gap therefore starts with the search for the call on the NCH of the new cell. It grows when the mobile had no time to prepare, for example after a sudden loss of the old cell: SYSTEM INFORMATION 1 holds the NCH position and is sent only once in eight multiframes, or 1.9 s [TS-100908, 6.3.1.3]. `DERIVED` The limit of EIRENE, for call areas of adjacent cells only, is 8 s in 95 % of cases [EIRENE-SRS, 3.3.7].
 
 Three messages shorten it step by step:
 
@@ -82,9 +82,9 @@ Three messages shorten it step by step:
 |---|---|---|
 | SYSTEM INFORMATION 5, 6 | Neighbour carriers, NCH status | Network "should" send them when the area has more than one cell [TS-101503, 3.4.15.2.1.2] |
 | SYSTEM INFORMATION 10 | Reselection data of neighbours, so that the mobile need not leave the group channel to read them | **Release:** optional in the baseline, "shall" after the listed change 43.022-0001. **Railway:** required [TS-103169, 4]. See [DISC-20](../00-foundation/discrepancies.md) |
-| SYSTEM INFORMATION 10bis, 10ter | Position of the same call in neighbour cells; steps 3 and 4 are skipped and the mobile moves directly | **Railway option, Release:** absent from the baseline text, brought in by the optional listed change 43.022-0024. If both sides support it, the loss must stay below 300 ms (95 %) [EIRENE-SRS, 3.3.8 to 3.3.10] |
+| SYSTEM INFORMATION 10bis, 10ter | Position of the same call in neighbour cells; steps 3 and 4 are skipped and the mobile moves directly | **Railway option, Release:** absent from the baseline texts. The listed optional changes assume these messages (43.022-0024) or correct them (44.018-0685); the change that created them is not listed. If both sides support it, the loss must stay below 300 ms (95 %) [EIRENE-SRS, 3.3.8 to 3.3.10] |
 
-**A border between location areas is worse.** If the new cell belongs to another location area, the mobile leaves group receive mode and sets up a dedicated connection for the location update first [TS-100930, 5.2.3], [TS-100933, 11.3.5.1]. Only then can it read the notification and rejoin. None of the sources read here gives a separate time limit for this case; the EIRENE limit speaks of all cell changes inside the area of the call. Where the borders of location areas lie is therefore also a question for emergency calls. `DERIVED`
+**A border between location areas is worse.** If the new cell belongs to another location area, the mobile leaves group receive mode and sets up a dedicated connection for the location update first [TS-100930, 5.2.3], [TS-100933, 11.3.5.1]. Only then can it read the notification and rejoin. None of the sources read here gives a separate time limit for this case; the EIRENE limit speaks only of areas of adjacent cells and does not mention location areas. Where the borders of location areas lie is therefore also a question for emergency calls. `DERIVED`
 
 If the new cell does not notify the call, the listener has left the area and drops out silently [TS-101503, 3.4.15.1.4.1], [TS-100933, 11.3.4]. **The same happens if the NCH of that cell is wrongly configured.** Nobody is told, because the network never knew the listener. For an emergency call this makes a correct NCH in every cell a condition of availability. `DERIVED`
 

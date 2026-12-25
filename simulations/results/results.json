@@ -76,7 +76,8 @@
       6
     ],
     "interleaving_span_ms": {
-      "speech_8_bursts": 32.308,
+      "speech_8_bursts_min": 32.308,
+      "speech_8_bursts_max": 36.923,
       "data_22_bursts_min": 101.54,
       "data_22_bursts_max": 106.15
     }
@@ -164,28 +165,36 @@
   },
   "interleaver_toy": {
     "3": {
-      "4_bursts": 0.10542,
-      "burst_loss": 0.09368,
-      "8_bursts": 0.11604,
-      "19_bursts": 0.16583
+      "control": 0.10275,
+      "speech": 0.12043,
+      "data": 0.16509,
+      "SACCH": 0.049457,
+      "burst_loss": 0.093881,
+      "mean_fade_ms": 51.561
     },
     "50": {
-      "4_bursts": 0.049875,
-      "burst_loss": 0.09541,
-      "8_bursts": 0.041917,
-      "19_bursts": 0.042083
+      "control": 0.051708,
+      "speech": 0.042792,
+      "data": 0.024076,
+      "SACCH": 0.044928,
+      "burst_loss": 0.094696,
+      "mean_fade_ms": 3.0937
     },
     "250": {
-      "4_bursts": 0.045417,
-      "burst_loss": 0.094184,
-      "8_bursts": 0.033125,
-      "19_bursts": 0.0275
+      "control": 0.04709,
+      "speech": 0.032611,
+      "data": 0.013681,
+      "SACCH": 0.043478,
+      "burst_loss": 0.094296,
+      "mean_fade_ms": 0.61873
     },
     "500": {
-      "4_bursts": 0.047833,
-      "burst_loss": 0.094476,
-      "8_bursts": 0.03075,
-      "19_bursts": 0.027167
+      "control": 0.046285,
+      "speech": 0.032535,
+      "data": 0.013653,
+      "SACCH": 0.048551,
+      "burst_loss": 0.093776,
+      "mean_fade_ms": 0.30937
     }
   },
   "link_budget": {
@@ -213,6 +222,10 @@
       "range_quasi_open_km": 16.052,
       "range_quasi_open_km_minus_15db_model_error": 6.0215,
       "margin_over_reference_sensitivity_after_6db_loss_db": 6
+    },
+    "share_of_100m_intervals_below_95_percent": {
+      "22_m_decorrelation": 0.27508,
+      "96_m_decorrelation": 0.1636
     },
     "noise_floor_dbm_nf8": -111.67,
     "sensitivity_dbm_nf8_ec_n0_8": -103.67
@@ -301,7 +314,7 @@
       },
       "xxi": {
         "D": "4/104",
-        "U": "1/1"
+        "U": "2/26"
       },
       "xxii": {
         "D": "0/416",

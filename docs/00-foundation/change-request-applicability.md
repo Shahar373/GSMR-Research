@@ -41,7 +41,7 @@ flowchart TD
 | of these, optional | 6 | 4 | 1 |
 | **To be applied to the baseline by the reader** | **43** | **12** | **1** |
 | Release 1999 changes inside the baseline, for reference | 11 | 5 | not recorded |
-| Approved, not listed, but assumed by later listed changes | 5 | none found | 1, correcting the optional one |
+| Approved, not listed, and recorded because later listed changes build on them | 5 (Release 4 only) | none identified, but 5 listed changes edit clauses that the baseline lacks, so such changes exist | 1, correcting the optional one |
 
 Every listed change request was found as approved and incorporated in the change history of a 3GPP edition. For all of them the cover sheet was read, not each changed line.
 
@@ -62,8 +62,8 @@ Every listed change request was found as approved and incorporated in the change
 |---|---|---|
 | Late entry | 43.068-0008, -0013 | Periodic notification on the FACCH, so that listeners of another call hear about it; the operator sets a period of 1 to 5 s |
 | Paging reorganisation | 43.068-0016 | Announced on the SACCH, not on the FACCH ([DISC-23](discrepancies.md)) |
-| Notifications on the paging channel | 44.018-0409 | Also possible there |
-| Reduced monitoring of the NCH | 44.018-0032 to -0036 | From "may be used" to a firm rule for mobiles that want to save reception effort; the network sends the list number and its status |
+| Notifications on the paging channel | 44.018-0409 | Already possible in the baseline [TS-101503, 3.3.3.1]; the change removes the need for extended paging and adds the global count of the cell |
+| Reduced monitoring of the NCH | 44.018-0032 to -0036 | Support becomes mandatory for the network, which sends the list number and its status. Mobiles that want to save reception effort follow a firm rule |
 | System Information 10 | 44.018-0031, 43.022-0001 | The network **shall** give listeners the data of neighbour cells ([DISC-20](discrepancies.md)) |
 | Muting | 43.068-0014, -0072, -0131 | The talker's downlink is muted and opened by rules that fit railway operation |
 | Talker's channel | 43.068-0142, -0147; 44.018-0316 | Which channel is used for uplink access, and how a talker's dedicated channel is released |
@@ -76,7 +76,7 @@ Optional: group identities of 8 digits (43.068-0105, -0116), uplink reply (43.06
 ## Ambiguities
 
 1. **Gaps in the chain.** 23 listed changes edit clauses that the baseline does not have, for example 11.3.7.2 or 9.1.50b. The change that created such a clause is not listed. Whether it applies silently is not stated (RQ-3-07).
-2. **Five unlisted changes** of Release 4 (03.68-A027 to -A030, 43.068-0002) sit between the baseline and the listed ones. One of them probably introduced the rule that mobiles assume no group call service without an NCH.
+2. **Five unlisted changes** of Release 4 (03.68-A027 to -A030, 43.068-0002) sit between the baseline and the listed ones. Later releases have more such cases. From titles and dates, 43.068-0083 (Release 7, uplink requests) and 43.068-0138 (Release 8, talker channel parameter) seem to precede the listed -0142 and -0147; they are not in the register. One of the Release 4 changes probably introduced the rule that mobiles assume no group call service without an NCH.
 3. **43.068-0130** is Release 6 in the list and Release 8 in the 3GPP history ([DISC-26](discrepancies.md)).
 4. **43.068-0142** is listed without a revision number; the archive holds revision 2.
 5. **43.068-0046:** the purpose given in the list does not match the title of the change.
