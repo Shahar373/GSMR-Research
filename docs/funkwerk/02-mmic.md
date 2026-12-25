@@ -2,7 +2,7 @@
 
 ## What it is
 
-The MMIC is a driver control panel. Funkwerk calls it an "operating device" that is "part of the train radio system MESA 26" [FW-E004]. The driver uses it together with a handset and a loudspeaker. The published material describes no radio inside it.
+The MMIC is a driver control panel. Funkwerk calls it an "operating device" that is "part of the train radio system MESA 26" (FW-E004). The driver uses it together with a handset and a loudspeaker. The published material describes no radio inside it.
 
 ## Published data
 
@@ -24,7 +24,7 @@ The current booklet is titled "Operating device MMIC-1 and MMIC-3" and gives one
 
 ## The name does not fix the radio family
 
-In 2009 Funkwerk wrote of "Our new MESA 23 MMI with colour display (MMIC)" [FW-E005]. Today the MMIC belongs to MESA 26 [FW-E004]. So:
+In 2009 Funkwerk wrote of "Our new MESA 23 MMI with colour display (MMIC)" (FW-E005). Today the MMIC belongs to MESA 26 (FW-E004). So:
 
 - MMIC seen → the panel model is known.
 - MMIC seen → the radio may be MESA 23 or MESA 26.

@@ -39,21 +39,21 @@ This is a generic European diagram. It is not a drawing of the Israeli network.
 |---|---|---|
 | Purpose | People talk to each other | The system supervises the train |
 | User | Driver, controller, staff | ETCS onboard computer |
-| Equipment | Voice cab radio with panel | EDOR, normally at least two units [STD-E004] [FW-E014] |
-| Driver interface | Radio panel | ETCS display; the EDOR itself has none [STD-E003] |
+| Equipment | Voice cab radio with panel | EDOR, normally at least two units (STD-E004) (FW-E014) |
+| Driver interface | Radio panel | ETCS display; the EDOR itself has none (STD-E003) |
 | If it fails | Fall back to another voice channel | ETCS applies its own supervision rules |
 
 ## What is confirmed for Israel
 
-- ERTMS links the signalling system to trains over GSM-R [ISR-E042]. The State Comptroller's report says the same [ISR-E035].
-- ISR bought the radio network, trackside and onboard parts separately [ISR-E010].
-- TRAXX locomotives and Siemens EMUs came with ETCS, and Alstom equips the existing fleet [ISR-E027] [ISR-E025]. The onboard equipment therefore differs by fleet.
-- ETCS Level 2 is in passenger use on the Jerusalem line from late November 2026 [ISR-E047]. A northern line was in testing in August 2026 [ISR-E046].
-- INDUSI was still the system in use according to the report for 2025 [ISR-E041].
+- ERTMS links the signalling system to trains over GSM-R (ISR-E042). The State Comptroller's report says the same (ISR-E035).
+- ISR bought the radio network, trackside and onboard parts separately (ISR-E010).
+- TRAXX locomotives and Siemens EMUs came with ETCS, and Alstom equips the existing fleet (ISR-E027) (ISR-E025). The onboard equipment therefore differs by fleet.
+- ETCS Level 2 is in passenger use on the Jerusalem line from late November 2026 (ISR-E047). A northern line was in testing in August 2026 (ISR-E046).
+- INDUSI was still the system in use according to the report for 2025 (ISR-E041).
 
 ## Relationship to electrification
 
-Electrification and ERTMS overlap in time and in rolling stock: the electric locomotives and trainsets arrive with ETCS on board. They are still separate projects. A further project, with its own budget of NIS 1,115 million, adapts signalling and communications to electrification [ISR-E063].
+Electrification and ERTMS overlap in time and in rolling stock: the electric locomotives and trainsets arrive with ETCS on board. They are still separate projects. A further project, with its own budget of NIS 1,115 million, adapts signalling and communications to electrification (ISR-E063).
 
 ## European interoperability
 

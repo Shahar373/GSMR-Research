@@ -27,7 +27,7 @@ The tender documents could not be read: the ISR tender page refuses automated ac
 
 ## GSM-R parts in the TRAXX spare-parts tender
 
-Tender 42246 (2026) covers spare parts for the TRAXX locomotives. One basket lists a GSM-R antenna and a "MOUDULE GSM-R" [sic] under Alstom part numbers [ISR-E028].
+Tender 42246 (2026) covers spare parts for the TRAXX locomotives. One basket lists a GSM-R antenna and a "MOUDULE GSM-R" [sic] under Alstom part numbers (ISR-E028).
 
 - **It shows** that GSM-R components belong to this fleet's spare parts.
 - **It does not show** who made the module, whether it carries voice or ETCS data, or whether it is in use.
@@ -35,14 +35,14 @@ Tender 42246 (2026) covers spare parts for the TRAXX locomotives. One basket lis
 
 ## Spectrum clearance
 
-The agreement with the Ministry of Defense cost NIS 220 million and was completed by the end of 2018 [ISR-E006] [ISR-E007]. This is a separate cost item from the network contract.
+The agreement with the Ministry of Defense cost NIS 220 million and was completed by the end of 2018 (ISR-E006) (ISR-E007). This is a separate cost item from the network contract.
 
 ## Conflicting figures
 
 | Topic | Values | Resolution |
 |---|---|---|
 | GSM-R contract value | NIS 350 million; more than NIS 300 million | Compatible. NIS 350 million is used because the ISR co-authored article repeats it. |
-| GSM-R term | 20 years; five years extendable to ten | 20 years is used: three sources, all after the award. The other figure comes from an unread 2016 article [ISR-E014]. |
-| Trackside value | ~EUR 70 million; ~EUR 100 million | EUR 70 million is used: it is ISR's own figure for the signed contract. The press figure dates from the 2017 selection [ISR-E058]. |
-| Onboard value | ~EUR 40 million; EUR 45 million | Both are kept. ISR reports the first, Alstom's release the second [ISR-E025]. |
-| "NIS 2.5 billion tender" | One tender; whole programme | It is close to the whole programme budget in ISR's reports (NIS 2,518 million) [ISR-E032], so it is read as the programme figure. |
+| GSM-R term | 20 years; five years extendable to ten | 20 years is used: three sources, all after the award. The other figure comes from an unread 2016 article (ISR-E014). |
+| Trackside value | ~EUR 70 million; ~EUR 100 million | EUR 70 million is used: it is ISR's own figure for the signed contract. The press figure dates from the 2017 selection (ISR-E058). |
+| Onboard value | ~EUR 40 million; EUR 45 million | Both are kept. ISR reports the first, Alstom's release the second (ISR-E025). |
+| "NIS 2.5 billion tender" | One tender; whole programme | It is close to the whole programme budget in ISR's reports (NIS 2,518 million) (ISR-E032), so it is read as the programme figure. |

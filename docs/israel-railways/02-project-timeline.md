@@ -23,13 +23,13 @@ timeline
 
 | Stage | Meaning | GSM-R network | ETCS trackside | ETCS onboard | Voice cab radio |
 |---|---|---|---|---|---|
-| Announced | An intention is stated | 2006 [ISR-E001] | 2015 decision [ISR-E061] | 2015 decision [ISR-E061] | not found |
-| Tendered | Bids are invited | 2016 [ISR-E012] [ISR-E017] | January 2017 (S-NW-BUK18) | September 2017 (S-NW-BUK18) | not found |
-| Awarded | A winner is chosen | November 2017 [ISR-E015] [ISR-E016] | 2017-2018 [ISR-E022] [ISR-E058] | December 2018 [ISR-E025] | not found |
-| Delivered | Equipment is supplied or installed | Said to be complete, November 2022 [ISR-E036] | Installation almost complete, November 2022 [ISR-E036] | In progress, slightly delayed, November 2022 [ISR-E036] | not found |
-| Commissioned | Authorized and in use | Inferred from ETCS L2 operation (DERIVED) | Phase 1: approval 2024 [ISR-E039], use November 2026 [ISR-E047] | Partly, on trains used on the Jerusalem line (DERIVED) | not found |
+| Announced | An intention is stated | 2006 (ISR-E001) | 2015 decision (ISR-E061) | 2015 decision (ISR-E061) | not found |
+| Tendered | Bids are invited | 2016 (ISR-E012) (ISR-E017) | January 2017 (S-NW-BUK18) | September 2017 (S-NW-BUK18) | not found |
+| Awarded | A winner is chosen | November 2017 (ISR-E015) (ISR-E016) | 2017-2018 (ISR-E022) (ISR-E058) | December 2018 (ISR-E025) | not found |
+| Delivered | Equipment is supplied or installed | Said to be complete, November 2022 (ISR-E036) | Installation almost complete, November 2022 (ISR-E036) | In progress, slightly delayed, November 2022 (ISR-E036) | not found |
+| Commissioned | Authorized and in use | Inferred from ETCS L2 operation (DERIVED) | Phase 1: approval 2024 (ISR-E039), use November 2026 (ISR-E047) | Partly, on trains used on the Jerusalem line (DERIVED) | not found |
 
-The "commissioned" entry for GSM-R is an inference: ISR says that ERTMS reaches trains over GSM-R [ISR-E042], so Level 2 operation implies a working GSM-R data service. It says nothing about voice.
+The "commissioned" entry for GSM-R is an inference: ISR says that ERTMS reaches trains over GSM-R (ISR-E042), so Level 2 operation implies a working GSM-R data service. It says nothing about voice.
 
 ## Forecasts in ISR's annual reports
 
@@ -44,7 +44,7 @@ The "commissioned" entry for GSM-R is an inference: ISR says that ERTMS reaches 
 | 2024 | 2,117 | ~1,034 | PTO approval received in 2024 | June 2027 | ISR-E039 |
 | 2025 | 2,117 | ~971 | PTO approval received in 2024 | 2028 | ISR-E040 |
 
-By the third quarter of 2026 the remaining cost was about NIS 801 million [ISR-E043].
+By the third quarter of 2026 the remaining cost was about NIS 801 million (ISR-E043).
 
 Notes:
 

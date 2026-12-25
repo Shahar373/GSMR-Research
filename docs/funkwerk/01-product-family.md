@@ -9,8 +9,8 @@ Scope: published product information only. No statement here means that a produc
 | Product family | MESA 26 | A generation of compatible units |
 | Commercial model | CR26P, MMIC-3 | A specific unit in the catalogue |
 | Optional accessory | UIC interface, analogue radio unit | It can be ordered; it may not be fitted |
-| Customer-specific implementation | A railway's own software and key layout | Funkwerk says CR26S is configured to customer requirements [FW-E013] |
-| Confirmed installed equipment | A document or label from the vehicle | None found for Israel [ISR-E054] |
+| Customer-specific implementation | A railway's own software and key layout | Funkwerk says CR26S is configured to customer requirements (FW-E013) |
+| Confirmed installed equipment | A document or label from the vehicle | None found for Israel (ISR-E054) |
 
 ## Structure
 
@@ -36,7 +36,7 @@ flowchart TB
     MOD -. "used in" .-> RIU
 ```
 
-The MMIC appears under two families: MESA 23 in 2009 [FW-E005] and MESA 26 today [FW-E004].
+The MMIC appears under two families: MESA 23 in 2009 (FW-E005) and MESA 26 today (FW-E004).
 
 The 2009 brochure also describes MESA 24 and MESA 25 with their own panels (MMIR and MMIB; MMI25-1 and MMI25-2).
 
@@ -50,7 +50,7 @@ The 2009 brochure also describes MESA 24 and MESA 25 with their own panels (MMIR
 
 ## Funkwerk and Israel
 
-Funkwerk lists Israel among its GSM-R countries in a 2025 brochure [FW-E001] and in its reference list of February 2026 [FW-E002]. The detailed order tables in that reference list show no Israeli customer [FW-E003]. No ISR document that was read names Funkwerk [ISR-E054].
+Funkwerk lists Israel among its GSM-R countries in a 2025 brochure (FW-E001) and in its reference list of February 2026 (FW-E002). The detailed order tables in that reference list show no Israeli customer (FW-E003). No ISR document that was read names Funkwerk (ISR-E054).
 
 So the public record supports "Funkwerk claims some GSM-R business in Israel". It does not support "ISR trains use MESA 26".
 
@@ -58,7 +58,7 @@ Both Funkwerk documents come from the same publisher, so they count as one sourc
 
 ## Lifecycle
 
-- MESA 26 is the family that Funkwerk is extending towards 4G/5G and FRMCS [FW-E020] [FW-E019].
+- MESA 26 is the family that Funkwerk is extending towards 4G/5G and FRMCS (FW-E020) (FW-E019).
 - MESA 23 products are still on the website, with data sheets from 2022.
 - No official end-of-life notice was found for any product here.
 

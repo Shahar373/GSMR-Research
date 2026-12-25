@@ -4,16 +4,16 @@ Branch: `research/israel-railways-funkwerk`
 
 ## What the next session can rely on
 
-- Nokia and Motorola Solutions supplied ISR's GSM-R network [ISR-E016] [ISR-E037].
-- GSM-R carries ETCS data in Israel [ISR-E042], and ETCS Level 2 is in use on the Jerusalem line [ISR-E047].
-- MMIC is a driver panel. It is documented for MESA 26 and earlier for MESA 23 [FW-E004] [FW-E005].
-- An ETCS data radio has no panel [STD-E003].
+- Nokia and Motorola Solutions supplied ISR's GSM-R network (ISR-E016) (ISR-E037).
+- GSM-R carries ETCS data in Israel (ISR-E042), and ETCS Level 2 is in use on the Jerusalem line (ISR-E047).
+- MMIC is a driver panel. It is documented for MESA 26 and earlier for MESA 23 (FW-E004) (FW-E005).
+- An ETCS data radio has no panel (STD-E003).
 
 ## What must not be stated as fact
 
 - "ISR uses MESA 26" or "ISR uses the MMIC".
-- "Funkwerk is a contractor of ISR". Only a country listing exists [FW-E001].
-- "ISR drivers talk over GSM-R today". Planned [ISR-E017], not confirmed.
+- "Funkwerk is a contractor of ISR". Only a country listing exists (FW-E001).
+- "ISR drivers talk over GSM-R today". Planned (ISR-E017), not confirmed.
 - "ISR will move to FRMCS" or "to LTE-R".
 
 ## For the other sessions

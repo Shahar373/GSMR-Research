@@ -7,7 +7,7 @@ This page explains the technology in general. Statements about Israel are marked
 GSM-R is GSM adapted for railways. The EIRENE specifications define what the railway needs, and they are applied worldwide although they were written for Europe. GSM-R carries two kinds of traffic:
 
 - **Voice** between drivers, controllers, train staff and track workers.
-- **Data**, above all the radio link of ETCS Level 2 [STD-E007].
+- **Data**, above all the radio link of ETCS Level 2 (STD-E007).
 
 ## If you know DMR or P25
 
@@ -22,10 +22,10 @@ GSM-R is GSM adapted for railways. The EIRENE specifications define what the rai
 
 ## Railway features
 
-- **Functional addressing.** A controller calls "the driver of train X" rather than a telephone number [STD-E005]. This is needed because the train number changes between journeys while the cab equipment stays the same [STD-E010].
-- **Location-dependent addressing.** The network routes a driver's call to the controller responsible for the train's area [STD-E005].
-- **Group and broadcast calls** for several users in an area [STD-E001].
-- **Railway emergency call**, defined in a train and a shunting version [STD-E006].
+- **Functional addressing.** A controller calls "the driver of train X" rather than a telephone number (STD-E005). This is needed because the train number changes between journeys while the cab equipment stays the same (STD-E010).
+- **Location-dependent addressing.** The network routes a driver's call to the controller responsible for the train's area (STD-E005).
+- **Group and broadcast calls** for several users in an area (STD-E001).
+- **Railway emergency call**, defined in a train and a shunting version (STD-E006).
 
 ## Radio technology evolution
 
@@ -47,10 +47,10 @@ Evidence for the Israeli part: ISR-E003, ISR-E016, ISR-E051, ISR-E053, ISR-E056.
 
 | Element | Generic GSM-R | Confirmed for Israel |
 |---|---|---|
-| Dedicated railway network | Yes | Yes, described by ISR as an independent cellular network [ISR-E046] |
-| Carries ETCS data | Yes | Yes [ISR-E042] |
-| Carries operational voice | Yes | Intended: VHF is described as the backup for voice [ISR-E017]. Present use is not established. |
-| Voice cab radios | Yes | Not established [ISR-E054] |
+| Dedicated railway network | Yes | Yes, described by ISR as an independent cellular network (ISR-E046) |
+| Carries ETCS data | Yes | Yes (ISR-E042) |
+| Carries operational voice | Yes | Intended: VHF is described as the backup for voice (ISR-E017). Present use is not established. |
+| Voice cab radios | Yes | Not established (ISR-E054) |
 | Functional and location-dependent addressing | Yes | Not established |
 | Emergency call function | Yes | Not established |
 

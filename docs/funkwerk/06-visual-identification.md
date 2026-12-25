@@ -8,18 +8,18 @@ No video, frame or photograph was supplied to this session. No visual comparison
 
 | Hypothesis from the owner | Conclusion | Confidence | Reason |
 |---|---|---|---|
-| The panel is an MMIC | `POSSIBLE_MATCH` | Low | Owner statement only [FW-V005]; the MMIS is almost identical |
-| The panel belongs to a MESA family | `POSSIBLE_MATCH` | Low | Follows from the first; supported slightly by Funkwerk's country listing [FW-E001] |
-| The system is MESA 26 | `INSUFFICIENT_EVIDENCE` | Low | The MMIC is documented for MESA 23 as well [FW-E005] |
+| The panel is an MMIC | `POSSIBLE_MATCH` | Low | Owner statement only (FW-V005); the MMIS is almost identical |
+| The panel belongs to a MESA family | `POSSIBLE_MATCH` | Low | Follows from the first; supported slightly by Funkwerk's country listing (FW-E001) |
+| The system is MESA 26 | `INSUFFICIENT_EVIDENCE` | Low | The MMIC is documented for MESA 23 as well (FW-E005) |
 | The radio unit model | `INSUFFICIENT_EVIDENCE` | None | The unit is not visible on the desk |
 | The installed configuration | `INSUFFICIENT_EVIDENCE` | None | No document found |
-| GSM-R capability | Plausible | Medium | GSM-R exists at ISR [ISR-E036], but ISR cabs also had VHF and PTT radios [ISR-E055] |
+| GSM-R capability | Plausible | Medium | GSM-R exists at ISR (ISR-E036), but ISR cabs also had VHF and PTT radios (ISR-E055) |
 
 The owner's earlier rating, "relatively high confidence" for the MMIC, could not be reproduced. It is lowered until an image is available.
 
 ## Reference features from official photographs
 
-| Feature | MMIC [FW-V001] | MMIS [FW-V002] | MMIT [FW-V003] | MMIL [FW-V004] |
+| Feature | MMIC (FW-V001) | MMIS (FW-V002) | MMIT (FW-V003) | MMIL (FW-V004) |
 |---|---|---|---|---|
 | Red key | Octagonal, top left | Octagonal, top left | Round, in a light surround | Round, in a light surround |
 | Function keys | Four square keys in a column | Four square keys in a column | Round keys in a zig-zag | Round keys in a zig-zag |
@@ -46,9 +46,9 @@ Even the best result identifies the **panel**. It does not identify the radio un
 ## Alternative explanations to rule out
 
 1. MMIS of MESA 23.
-2. A cab radio from another maker, such as Siemens or Leonardo [FW-E022].
+2. A cab radio from another maker, such as Siemens or Leonardo (FW-E022).
 3. The ETCS display or another driver display.
-4. A VHF or push-to-talk radio panel [ISR-E055].
+4. A VHF or push-to-talk radio panel (ISR-E055).
 5. A customer-specific front with different labels.
 
 ## What the owner should supply

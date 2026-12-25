@@ -17,12 +17,12 @@ Each arrow needs its own evidence. Nothing moves to the next step automatically.
 
 | Step | Evidence needed | Example: railway emergency call on a Funkwerk panel | Example: ETCS data over GSM-R |
 |---|---|---|---|
-| 1. Defined | Standard | Yes [STD-E006] | Yes [STD-E007] |
-| 2. Supported | Manufacturer document | Yes [FW-E006] | Yes, by several makers, including Funkwerk [FW-E014] |
-| 3. Purchased by ISR | Contract, tender or financial report | **Not established** [ISR-E054] | Yes, as part of the ETCS contracts [ISR-E022] [ISR-E024]; radio make unknown |
+| 1. Defined | Standard | Yes (STD-E006) | Yes (STD-E007) |
+| 2. Supported | Manufacturer document | Yes (FW-E006) | Yes, by several makers, including Funkwerk (FW-E014) |
+| 3. Purchased by ISR | Contract, tender or financial report | **Not established** (ISR-E054) | Yes, as part of the ETCS contracts (ISR-E022) (ISR-E024); radio make unknown |
 | 4. Installed | Delivery or acceptance document, or a verified label | **Not established** | Yes, inferred from use |
 | 5. Enabled | Configuration or official statement | **Not established** | Yes, inferred from use |
-| 6. Operational | Official statement or independent report | **Not established** | Yes, on the Jerusalem line [ISR-E047] [ISR-E049] |
+| 6. Operational | Official statement or independent report | **Not established** | Yes, on the Jerusalem line (ISR-E047) (ISR-E049) |
 
 The first example stops at step 2. The second reaches step 6 for the function, while the make of the radio stays unknown.
 
@@ -30,7 +30,7 @@ The first example stops at step 2. The second reaches step 6 for the function, w
 
 - **1 to 2:** a standard contains optional items, and a maker may leave them out.
 - **2 to 3:** a catalogue describes what can be sold, not what a customer bought.
-- **3 to 4:** ordered equipment may be delayed or cancelled. ISR's onboard agreement has itself been amended several times [ISR-E024].
+- **3 to 4:** ordered equipment may be delayed or cancelled. ISR's onboard agreement has itself been amended several times (ISR-E024).
 - **4 to 5:** functions such as functional addressing depend on software and on the network.
 - **5 to 6:** an enabled function may be waiting for approval or training.
 
@@ -38,6 +38,6 @@ The first example stops at step 2. The second reaches step 6 for the function, w
 
 No ISR technical specification for the cab radio was accessible. Only these requirement-level facts are public in the material read:
 
-1. Three ERTMS layers, bought separately [ISR-E010].
-2. GSM-R as the link between signalling and trains [ISR-E042].
-3. VHF kept as backup for voice (2018 plan) [ISR-E017].
+1. Three ERTMS layers, bought separately (ISR-E010).
+2. GSM-R as the link between signalling and trains (ISR-E042).
+3. VHF kept as backup for voice (2018 plan) (ISR-E017).
