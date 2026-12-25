@@ -171,4 +171,13 @@ The thirteen archives of edition 4.0.0 are named `index37c_subset-076-6-3v4.0.0 
 
 ## Repository checks
 
-CHECKS_TABLE
+| Command | Result on 2026-12-25 |
+|---|---|
+| `python3 -m pytest -q` | 2,888 passed with the three complete collections present. In a fresh clone 2,885 passed, 3 skipped. Phase 1 had 860 |
+| `python3 tools/validate_repo.py` | No problems found |
+| `python3 simulations/run_all.py --check` | Results match |
+| `python3 tools/decoder/build_lab_fixtures.py --check` | Current |
+| `python3 tools/decoder/capabilities.py --check` | Current |
+| `python3 tools/build_traceability.py --check` | Current |
+
+All tests run offline. Tests of the codec are skipped where libgsm is missing, tests of the complete collections where these are missing.
