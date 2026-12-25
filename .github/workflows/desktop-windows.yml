@@ -64,7 +64,11 @@ jobs:
       - name: Tests on Windows
         env:
           QT_QPA_PLATFORM: windows
-        run: python -m pytest -q apps/desktop/tests --durations=10
+        run: python -m pytest -q apps/desktop/tests --durations=10 --deselect "apps/desktop/tests/test_desktop_ui_app.py::test_window_sizes[2560x1400]"
+      - name: Large window on Windows
+        env: # Windows limits a window to the screen, and this machine has at most 1920x1080. The virtual screen has no limit.
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest -q apps/desktop/tests/test_desktop_ui_app.py -k test_window_sizes
       - name: Measurements
         run: python apps/desktop/tools/benchmark.py --output benchmark-windows.json
       - name: Inno Setup

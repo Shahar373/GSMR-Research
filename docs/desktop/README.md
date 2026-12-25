@@ -23,7 +23,7 @@ Developers start with [apps/desktop/README.md](../../apps/desktop/README.md).
 
 ## Screenshots
 
-Taken by the self-test of the packaged application on Windows Server 2025. They are not mock-ups.
+Taken by the self-test of the application (`--self-test`). They are not mock-ups. The [validation report](validation-report.md) says on which system.
 
 | | |
 |---|---|

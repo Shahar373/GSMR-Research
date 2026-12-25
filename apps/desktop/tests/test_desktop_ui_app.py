@@ -449,7 +449,7 @@ def test_100_000_events_in_the_window(window, make_events, fill, qtbot):
     assert len(window.session.events) == 100_000 and window.session.events[-1] == events[-1]
 
 
-@pytest.mark.parametrize("size", [(1366, 728), (1920, 1040), (2560, 1400)])
+@pytest.mark.parametrize("size", [(1366, 728), (1920, 1040), (2560, 1400)], ids=lambda s: f"{s[0]}x{s[1]}")
 def test_window_sizes(window, size):
     window.resize(*size)
     window.default_layout()
