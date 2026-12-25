@@ -4,7 +4,7 @@ As of 2026-12-25. Assessments: COMPLETE, PARTIAL, BLOCKED, NOT STARTED.
 
 | Phase | Assessment | In one sentence |
 |---|---|---|
-| 0 Foundation | **PARTIAL**, improved | The largest gaps (SUBSET-093 v4.0.0, change requests for group calls) are closed; four UIC documents are missing |
+| 0 Foundation | **PARTIAL**, improved | The largest gaps (SUBSET-093 v4.0.0, change requests for group calls) are closed; three UIC documents are missing |
 | 1 Architecture | **PARTIAL**, improved | ETCS quality of service is now current; roaming detail and national practice are missing |
 | 2 Radio and physical layer, theory | **COMPLETE** for the theory requested, with known gaps | One planning conclusion was corrected; performance above 250 km/h remains open |
 | 3 Logical channels | **COMPLETE** for the theory in the roadmap, **awaiting review** | All six questions answered; three disagreements between baseline documents remain |
@@ -19,8 +19,8 @@ As of 2026-12-25. Assessments: COMPLETE, PARTIAL, BLOCKED, NOT STARTED.
 | Criterion | Result |
 |---|---|
 | Governing documents and versions identified | Met |
-| Machine-readable catalogue with review level per document | Met: 207 entries (65 reviewed in part, 123 retrieved, 19 not obtained) |
-| All applicable key documents obtained | **Not met**: UIC O-8350, O-8300, O-8664, O-2875. SUBSET-093 v4.0.0 and O-2475 v4.0.0 were obtained |
+| Machine-readable catalogue with review level per document | Met: 207 entries (66 reviewed in part, 123 retrieved, 18 not obtained) |
+| All applicable key documents obtained | **Not met**: UIC O-8350, O-8300, O-8664. SUBSET-093 v4.0.0, O-2475 v4.0.0 and O-2875 were obtained |
 | Change requests applied to the baseline text | **Partly met**: classified for 03.68, 04.18 and the group receive part of 03.22 ([page](docs/00-foundation/change-request-applicability.md)); other documents open (RQ-F-07) |
 | Source quality and disagreements recorded | Met |
 | Findings of other sessions checked before use | Met for 26 statements; 276 are unchecked and not used ([report](docs/00-foundation/cross-session-reconciliation.md)) |
@@ -73,7 +73,7 @@ Not claimed in any phase: measurement, tests on equipment, or complete coverage 
 
 ## Evidence at a glance
 
-106 requirements, 98 change request records, 29 recorded disagreements, 53 logged corrections, 69 questions. "Verified" means verified against the text of a document. See the [critical review](docs/00-foundation/critical-review.md) for the conclusions most likely to change.
+106 requirements, 98 change request records, 29 recorded disagreements, 54 logged corrections, 69 questions. "Verified" means verified against the text of a document. See the [critical review](docs/00-foundation/critical-review.md) for the conclusions most likely to change.
 
 ## Next
 

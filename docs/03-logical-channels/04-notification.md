@@ -74,7 +74,7 @@ A second field, the one-bit **NLN status**, changes when the list changed for an
 | Must a mobile use it? | Baseline: the mechanism "may be used". After 44.018-0032 to -0034: a mobile that wants to save effort shall do it this way. The declared purpose of -0032 is the other side: support becomes mandatory **for the network** | **Release** |
 | Should a railway mobile use it? | **No**: EIRENE says it should not be enabled, to shorten the set-up of emergency calls [EIRENE-SRS, 5.5.27, 7.3.11, 7A.3.9] | **Railway**, class O |
 
-For the list number the two railway documents are compatible. One point is open: TS 103 169 also requires "DRX mode on CCCH" and "on SACCH" from the mobile and does not define the term. If it includes reduced monitoring, it contradicts EIRENE; see [DISC-21](../00-foundation/discrepancies.md).
+For the list number the two railway documents are compatible. One point is open: TS 103 169 also requires "DRX mode on CCCH" and "on SACCH" from the mobile and does not define the term. If it includes reduced monitoring, it contradicts EIRENE. The UIC test of call set-up times points the same way as EIRENE: reduced monitoring "shall not be enabled" in the network or the mobile during the measurement [UIC-O-2875, 3.1.2]; see [DISC-21](../00-foundation/discrepancies.md).
 
 Because the number counts modulo 4, a mobile that misses exactly four new calls sees no change `DERIVED`. The rule in step 4 covers the case of bad reception. A mobile that stopped listening for a while, for instance after a loss of coverage, starts again at step 1.
 

@@ -315,7 +315,7 @@
       "classification": "NORMATIVE",
       "origin": "RAILWAY_SPECIFIC",
       "research_status": "VERIFIED_PRIMARY",
-      "validation_method": "Document inspection; field test per UIC O-2875 (not performed)",
+      "validation_method": "Document inspection; field test per UIC O-2875, 3.1 (not performed)",
       "evidence": "docs/01-architecture/03-voice-services.md",
       "open_questions": [
         "RQ-1-05"

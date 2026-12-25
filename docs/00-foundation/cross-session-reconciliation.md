@@ -8,7 +8,7 @@ Three research sessions worked on related subjects without a common starting poi
 | S3 | `research/protocol-data-architecture`, `8dd6a33` | Protocol and data architecture | No, own root commit |
 | S4 | `research/israel-railways-funkwerk`, `8291434`, and its copy rebased on S1, `integration/s4-israel-railways`, `1b3e8de` | Israel Railways and Funkwerk | The copy does |
 
-No branch of a session "S2" exists. The conflicts are listed in [cross-session conflicts](../../research/questions/cross-session-conflicts.md), and the sources of S1 and S3 in the [source map](../../standards/cross-session-source-map.csv).
+No branch of a session "S2" existed at that time; see the [last section](#later-changes-in-other-branches). The conflicts are listed in [cross-session conflicts](../../research/questions/cross-session-conflicts.md), and the sources of S1 and S3 in the [source map](../../standards/cross-session-source-map.csv).
 
 ## Method
 
@@ -120,3 +120,25 @@ Requests, for their owners to decide. This branch did not touch their files.
 | S3 | Record that MORANE F12T6003 is available, and UIC O-2475 v4.0.0 | Source map |
 | S4 | None. Mark STD-E004 as resting on an informative clause, if that is not yet visible | |
 | Integration | Keep catalogue IDs of S1 for shared sources and use the source map to translate | Source map |
+
+## Later changes in other branches
+
+Seen on 2026-12-25, after the comparison above. Read only.
+
+| Branch | Commit | What is new | Examined here? |
+|---|---|---|---|
+| `integration/s2-rf-dsp-laboratory` | `ff8b719` | A radio and DSP laboratory, 170 files | **No** |
+| `integration/s3-protocol-data` | `1c3cf45` | S3 rebased on S1, 32 more register entries and its own reconciliation with S1 | Its reconciliation page was read |
+| `integration/s4-israel-railways` | `ae72b6e` | Two more commits on Funkwerk equipment | No |
+
+**S3 reached the same results without knowing this report.** Its page agrees on the identity, date, hash and informative status of SUBSET-093 v4.0.0, on 28 octets with a contradiction inside the document, on the disagreement about shunting mode, and on the 2 km cell argument, which no longer holds. Both used the same documents, so this confirms the reading and not the facts behind it.
+
+| Point | State |
+|---|---|
+| UIC O-2875 is public | S3 was right. Verified here: v2.0.0, 22 November 2017, 46 pages, same SHA-256 (COR-54) |
+| CONF-04, reason for the transparent bearer | S3 has corrected its text |
+| CONF-01, CONF-02, CONF-03 and S3 question 11 (length of group IDs) | Unchanged at `1c3cf45`; the requests above stand |
+| SUBSET-037-1 calculates with a set-up time of 8.5 s "from Subset-093", which now says 10 s | Reported by S3, **not verified here**; for Phase 7 |
+| FRMCS SRS 2.1.0 describes the change between FRMCS and GSM-R | Reported by S3, **not verified here**; bears on RQ-7-06 |
+
+**Effect of a merge.** None of the three branches changes a file that this branch changes, and Git reports no conflict. The *content* can still disagree: all three start from `a29468d` and may quote statements that were corrected here, above all COR-18 (EuroRadio) and COR-20 (shadow margin). A check against the [correction log](correction-log.md) is needed at integration.

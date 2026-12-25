@@ -9,7 +9,6 @@ Nothing below was read. Statements that would need these documents are marked op
 | UIC O-8664 (GPRS/EGPRS for ETCS guideline) | Known from the SRS appendix | High for packet-mode dimensioning |
 | UIC O-8350 (interconnection and roaming) | Download gave an error page | High: the roaming chapter describes requirements, not interface detail |
 | UIC O-8300 (border functionality) | Known from the SRS appendix | High for border crossing |
-| UIC O-2875 (EIRENE QoS tests) | Known from the SRS appendix | Medium: the call set-up test method is unknown |
 | UIC O-8736 (radio environment report), ECC Report 229 | Known from the SRS appendix | Medium for interference practice |
 | MORANE F12T7003 (mobile terminal interface) | Known from the SRS appendix | Low for Phases 1 and 2 |
 | EEIG 04E117 (and 09E033, 11E017) | Not retrieved in full; the parts that SUBSET-093 uses are reprinted in its Annex D | Low: the derivation of the figures can be followed from Annexes B to D |

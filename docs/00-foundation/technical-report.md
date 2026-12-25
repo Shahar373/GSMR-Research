@@ -49,7 +49,7 @@ GSM-R is spectrally less efficient than TETRA or DMR for speech (25 kHz instead 
 
 ## 5. Reliability of these results
 
-- The catalogue lists 207 documents. Of these, 65 were reviewed in selected clauses, 123 only retrieved, 19 not obtained.
+- The catalogue lists 207 documents. Of these, 66 were reviewed in selected clauses, 123 only retrieved, 18 not obtained.
 - 106 requirements are recorded (17 of them from Phase 3), all but one with a checked clause; mathematical ones are recalculated by tests.
 - The ETCS quality figures now come from SUBSET-093 v4.0.0. That document is informative in law, and its acceptance test is less strict than its requirement.
 - Nothing was measured, on equipment or in a network.

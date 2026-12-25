@@ -41,6 +41,6 @@ Done since the first edition: SUBSET-093 v4.0.0 and O-2475 v4.0.0 obtained; chan
 1. **Review Phase 3**, best by somebody who has worked with GSM-R base stations. Four questions fit into one e-mail to ETSI TC RT: RQ-3-07, RQ-3-08, RQ-3-11 and RQ-3-12.
 2. **Extend the change request table** to 04.68, 04.69 and 08.08 (RQ-F-07) before Phase 5. The method and tools exist.
 3. **Start Phase 4** (LAPDm) after approval. Its documents are retrieved and it does not depend on step 2.
-4. **Ask UIC** for O-8350, O-8300, O-8664 and O-2875. Roaming in Phases 1 and 6 depends on them.
+4. **Ask UIC** for O-8350, O-8300 and O-8664. Roaming in Phases 1 and 6 depends on them.
 
 The FRMCS part of Phase 7 should wait for the first FRMCS edition planned for 2027.
