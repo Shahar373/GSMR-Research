@@ -179,6 +179,7 @@ class RfClient:
         if self._isolated and self._worker.is_alive():
             self._worker.terminate()  # the library hangs; the device service releases the device when the process is gone
             self._worker.join(2)
+        self._reader.join(2)  # it ends with the engine; closing the pipe under a thread that reads from it is not safe
         with contextlib.suppress(OSError):
             connection.close()
         self._worker = None

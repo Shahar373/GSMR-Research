@@ -347,3 +347,16 @@ def test_nothing_of_the_earlier_source_arrives_after_a_change(tmp_path):
                 time.sleep(0.002)
     finally:
         assert c.close()
+
+
+@pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")
+def test_closing_waits_for_the_reader():
+    from gsmr_rf.client import RfClient
+
+    for _ in range(25):
+        c = RfClient(isolated=False)
+        c.start()
+        reader = c._reader
+        while c.poll().spectrum is None:
+            time.sleep(0.002)
+        assert c.close() and not reader.is_alive()
