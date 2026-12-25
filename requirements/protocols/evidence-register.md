@@ -111,6 +111,7 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-asc-008"></a>PDA-ASC-008 | "Uplink Reply" and "Notification Response" must not be applied for interoperability functions in EIRENE networks. | EIRENE SRS v16.1.0 §2.7.3 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-asc-009"></a>PDA-ASC-009 | Ciphering of VGCS and VBS calls is specified in Annex F of the generic security specification. | TS 143 020 v19.0.0 §Annex F | VERIFIED_PRIMARY | SUPPORTED | high | Rel-19 |
 | <a id="pda-asc-010"></a>PDA-ASC-010 | The VGCS, VBS, GCC and BCC specifications are still published for Release 19. | TS 142 068 v19.0.0 §1; TS 142 069 v19.0.0 §1; TS 143 068 v19.0.0 §1; TS 144 068 v19.0.0 §1; TS 144 069 v19.0.0 §1 | VERIFIED_PRIMARY | SUPPORTED | high | Rel-19 |
+| <a id="pda-asc-011"></a>PDA-ASC-011 | The UIC network test specification treats Uplink Reply and Notification Response as an optional feature, and tests that an emergency call still gets a channel in empty cells. | O-3001-4 v2.0.0 §5.1; O-3001-4 v2.0.0 §5.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 
 ## railway-services
 
@@ -119,7 +120,7 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-rwy-001"></a>PDA-RWY-001 | The railway emergency call is implemented with VGCS. | EIRENE SRS v16.1.0 §13.2.2 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-rwy-002"></a>PDA-RWY-002 | EIRENE defines two types of railway emergency call: train emergency calls and shunting emergency calls. | EIRENE SRS v16.1.0 §13.1.2 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-rwy-003"></a>PDA-RWY-003 | EIRENE SRS lists functional addressing, location dependent addressing, shunting mode, multiple driver communications and railway emergency calls as railway-specific services to be supported. | EIRENE SRS v16.1.0 §2.5.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
-| <a id="pda-rwy-004"></a>PDA-RWY-004 | Shunting mode is mandatory for interoperability. | EIRENE SRS v16.1.0 §2.5.1; EIRENE FRS (FU-7100 series) v8.1.0 §2.5.2 (contradicts) | CONFLICTING_SOURCES | INCONCLUSIVE | medium | railway profile |
+| <a id="pda-rwy-004"></a>PDA-RWY-004 | Shunting mode is mandatory for interoperability. | EIRENE SRS v16.1.0 §2.5.1; EIRENE FRS (FU-7100 series) v8.1.0 §2.5.2 (contradicts); O-3001-5 v1.0.0 §3 | CONFLICTING_SOURCES | INCONCLUSIVE | medium | railway profile |
 | <a id="pda-rwy-005"></a>PDA-RWY-005 | Required call set-up times must be achieved in 95 % of cases. | EIRENE FRS (FU-7100 series) v8.1.0 §3.4.2 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-rwy-006"></a>PDA-RWY-006 | EIRENE allocates eMLPP levels to railway call types, with railway emergency calls at level 0. | EIRENE SRS v16.1.0 §10.2.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-rwy-007"></a>PDA-RWY-007 | Confirmation of high priority calls uses user-to-user signalling service 1. | F 12 T 6002 v5 §4.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
@@ -145,6 +146,7 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-rwy-027"></a>PDA-RWY-027 | Joining a shunting group is controlled by operational rules, not by technical means. | EIRENE SRS v16.1.0 §14.6.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-rwy-028"></a>PDA-RWY-028 | A train that enters the area of an emergency call after the warning stage must be given the same audible and visual indications. | EIRENE FRS (FU-7100 series) v8.1.0 §13.2.2.7 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-rwy-029"></a>PDA-RWY-029 | For cab radios, reception of broadcast voice calls and the text message service are mandatory for interoperability, although the network tables of the SRS rate VBS as M and the SMS teleservices as optional. | EIRENE FRS (FU-7100 series) v8.1.0 §4.2.1; EIRENE FRS (FU-7100 series) v8.1.0 §4.2.2; EIRENE SRS v16.1.0 §2.2.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-rwy-030"></a>PDA-RWY-030 | For the cab radio, the EIRENE FRS and SRS both classify shunting mode as mandatory for interoperability. | EIRENE FRS (FU-7100 series) v8.1.0 §4.2.4; EIRENE SRS v16.1.0 §4.3.4 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 
 ## railway-numbering
 
@@ -159,9 +161,14 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-num-007"></a>PDA-NUM-007 | The calling party functional number is passed to the receiving mobile through user-to-user signalling service 1 during call set-up. | EIRENE SRS v16.1.0 §11.5.2 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-num-008"></a>PDA-NUM-008 | The network-side realisation of functional addressing is left to the implementation. | EIRENE SRS v16.1.0 §11.3.3 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-num-009"></a>PDA-NUM-009 | Functional addressing, unlike ASCI, is tied to railway operation by its own specifications, but it is realised in network nodes and subscriber data and is not advertised in system information. | derived: PDA-NUM-002, PDA-NUM-003, PDA-NUM-006 | DERIVED | SUPPORTED | medium | R99, railway profile |
-| <a id="pda-num-010"></a>PDA-NUM-010 | Only the subscription associated with a functional number may deregister it in EIRENE. | EIRENE SRS v16.1.0 §11.3.10 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-num-010"></a>PDA-NUM-010 | In EIRENE, deregistration of a functional number is reserved for the subscription associated with it; forced deregistration is a separate procedure. | EIRENE SRS v16.1.0 §11.3.10 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-num-011"></a>PDA-NUM-011 | The addressing scheme must identify users by functional role and not by the terminal they are using. | EIRENE FRS (FU-7100 series) v8.1.0 §11.2.1.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-num-012"></a>PDA-NUM-012 | EIRENE states that its network cannot be considered fully private, because public operators may provide parts of it. | EIRENE SRS v16.1.0 §9.3.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-num-013"></a>PDA-NUM-013 | The functional number transferred between the parties is the international EIRENE number, including the international code. | F 12 T 6003 v4 §4 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-num-014"></a>PDA-NUM-014 | The interface between the mobile network and the external fixed network must carry the user-to-user information element in the SETUP, ALERT and CONNECT messages. | F 12 T 6003 v4 §4 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-num-015"></a>PDA-NUM-015 | In railway emergency calls the originator information for dispatchers is sent in compressed form on the radio and A interfaces, and the MSC converts it for the dispatchers. | F 12 T 6003 v4 §4 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-num-016"></a>PDA-NUM-016 | A functional number is linked to a subscriber number by registration, and the translation between them is made call by call. | E 12 T 6001 v5.1 §3 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-num-017"></a>PDA-NUM-017 | A functional number can also be removed by forced deregistration on behalf of another subscriber; the subscriber who loses it is notified by the network. | E 12 T 6001 v5.1 §6.1.1; EIRENE SRS v16.1.0 §11.3.9i | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 
 ## railway-data
 
@@ -184,6 +191,7 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-dat-015"></a>PDA-DAT-015 | Movement authority transmission violation rate in circuit-switched mode: at most 0.01 per hour. | SUBSET-093 v4.0.0 §6.6.7.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-dat-016"></a>PDA-DAT-016 | Network registration delay in circuit-switched mode: at most 35 s in 99 % of cases. | SUBSET-093 v4.0.0 §6.6.7.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-dat-017"></a>PDA-DAT-017 | SUBSET-093 v4.0.0 requires the BS25 transparent bearer service for circuit mode. | SUBSET-093 v4.0.0 §6.2.1.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-dat-018"></a>PDA-DAT-018 | In circuit mode the EuroRadio data link layer (HDLC) repeats unacknowledged frames, so errors on the transparent bearer are repaired end to end. | SUBSET-037-1 v4.0.0 §6.3.2.5; SUBSET-037-1 v4.0.0 §6.3.2.6 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 
 ## etcs
 
@@ -219,6 +227,11 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-frm-011"></a>PDA-FRM-011 | In FRMCS to GSM-R interworking, end-to-end media encryption is not possible if the group call media is mixed centrally on the MCPTT side. | TS 103 792 v1.1.1 §7.2.7 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
 | <a id="pda-frm-012"></a>PDA-FRM-012 | TS 103 765-3 specifies an on-board procedure for the transition from GSM-R to FRMCS, started by a network transition trigger. | TS 103 765-3 v1.1.1 §7.1.4.1 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
 | <a id="pda-frm-013"></a>PDA-FRM-013 | The GSM-R to FRMCS transition procedure assumes that all running applications of a train are served by only one of the two systems at a given time. | TS 103 765-3 v1.1.1 §7.1.4.1 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
+| <a id="pda-frm-014"></a>PDA-FRM-014 | For train protection, the transition from FRMCS to GSM-R relies on an EDOR registering in the target GSM-R network. | AT-7800 v2.1.0 §10.1.5.1 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
+| <a id="pda-frm-015"></a>PDA-FRM-015 | For voice, the transition from FRMCS to GSM-R ends the ongoing FRMCS communication, removes the FRMCS registration and registers the equivalent functional numbers in GSM-R; users re-establish the call themselves. | AT-7800 v2.1.0 §24.2.6.3.2; AT-7800 v2.1.0 §24.2.6.3.2; AT-7800 v2.1.0 §24.2.6.3.2 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
+| <a id="pda-frm-016"></a>PDA-FRM-016 | In FRMCS SRS 2.1.0 the voice transition uses a manual mode switch in both directions and is not synchronised with the transition of train protection. | AT-7800 v2.1.0 §24.2.6.3.0 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
+| <a id="pda-frm-017"></a>PDA-FRM-017 | FRMCS SRS 2.1.0 describes its V2 clauses as the minimum set for validation and names the V3 series as the version to be included in the TSI. | AT-7800 v2.1.0 §4.4.2; AT-7800 v2.1.0 §4.4.2 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
+| <a id="pda-frm-018"></a>PDA-FRM-018 | FRMCS SRS 2.1.0 requires the on-board FRMCS to perform the GSM-R to FRMCS transition when a network transition trigger implies it. | AT-7800 v2.1.0 §10.1.4.2 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
 
 ## security
 
@@ -266,6 +279,8 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-rel-009"></a>PDA-REL-009 | For security-related network functions, TS 102 281 refers to TS 03.20 v8.6.0 of Release 1999. | TS 102 281 v3.1.1 §4.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-rel-010"></a>PDA-REL-010 | Ciphering of group and broadcast calls is a later generic feature and is not part of the GSM-R baseline text. | derived: PDA-REL-009, PDA-ASC-009, PDA-LCH-014 | DERIVED | SUPPORTED | medium | railway profile |
 | <a id="pda-rel-011"></a>PDA-REL-011 | TS 102 281 applies the Release 7 extension of the group ID to the railway baseline. | TS 102 281 v3.1.1 §4.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-rel-012"></a>PDA-REL-012 | The UIC O-3001 test specifications cover functional requirements that are mandatory for interoperability; quality of service and performance are outside their scope. | O-3001-1 v2.0.0 §1.1; O-3001-3 v1.1.0 §1.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-rel-013"></a>PDA-REL-013 | Edition 1.1.0 of the SIM test specification refers to EIRENE SRS 16.0.0; edition 2.0.0 refers to the current pair, FRS 8.1.0 and SRS 16.1.0. | O-3001-3 v1.1.0 §1.3; O-3001-3 v2.0.0 §1.3 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 
 ## methodology
 

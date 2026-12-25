@@ -2501,6 +2501,14 @@
      "section_verified": true,
      "anchor": "The EIRENE network should also provide support for shunting mode",
      "stance": "contradicts"
+    },
+    {
+     "source_id": "UIC-O3001-5-1.0.0",
+     "specification_version": "1.0.0",
+     "section": "3",
+     "section_verified": true,
+     "anchor": "Shunting mode (section 14) (MI) RINF_FA_14",
+     "stance": "supports"
     }
    ],
    "derived_from": [],
@@ -2509,7 +2517,10 @@
    "applicable_release": [
     "railway profile"
    ],
-   "assumptions": [],
+   "assumptions": [
+    "O-3001-5 repeats the category of the SRS, so it is not an independent source and does not settle the conflict.",
+    "The conflict concerns the support by the network. For the cab radio both documents say MI (PDA-RWY-030)."
+   ],
    "validation": {
     "status": "INCONCLUSIVE",
     "method": "primary_text_check",
@@ -4080,7 +4091,7 @@
   },
   {
    "id": "PDA-NUM-010",
-   "description": "Only the subscription associated with a functional number may deregister it in EIRENE.",
+   "description": "In EIRENE, deregistration of a functional number is reserved for the subscription associated with it; forced deregistration is a separate procedure.",
    "protocol_family": "railway-numbering",
    "statement_type": "normative_requirement",
    "subject_level": "railway_requirement",
@@ -4101,7 +4112,9 @@
    "applicable_release": [
     "railway profile"
    ],
-   "assumptions": [],
+   "assumptions": [
+    "Wording corrected on 2026-12-25: the earlier text said that only this subscription may deregister and did not mention forced deregistration (PDA-NUM-017)."
+   ],
    "validation": {
     "status": "SUPPORTED",
     "method": "primary_text_check"
@@ -4621,7 +4634,9 @@
    "applicable_release": [
     "FRMCS"
    ],
-   "assumptions": [],
+   "assumptions": [
+    "Applies to 1.0.0 only. In 2.1.0 the phrase occurs once, in an editor's note about ETSI documents."
+   ],
    "validation": {
     "status": "SUPPORTED",
     "method": "primary_text_check",
@@ -6018,7 +6033,7 @@
     "method": "primary_text_check"
    },
    "remaining_questions": [
-    "No procedure for the opposite direction, FRMCS to GSM-R, was found in TS 103 765-3. Parts 1, 2, 4 and 5 were only searched by keyword."
+    "TS 103 765-3 has no procedure for the way back; FRMCS SRS 2.1.0 describes it (PDA-FRM-014, PDA-FRM-015). Parts 1, 2, 4 and 5 were only searched by keyword."
    ]
   },
   {
@@ -6048,7 +6063,533 @@
     "status": "SUPPORTED",
     "method": "primary_text_check"
    },
+   "remaining_questions": [
+    "FRMCS SRS 2.1.0 lets voice and train protection change at different times (PDA-FRM-016)."
+   ]
+  },
+  {
+   "id": "PDA-NUM-013",
+   "description": "The functional number transferred between the parties is the international EIRENE number, including the international code.",
+   "protocol_family": "railway-numbering",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "MORANE-F12T6003-4",
+     "specification_version": "4",
+     "section": "4",
+     "section_verified": true,
+     "anchor": "The functional number to be transferred is the international EIRENE number and includes the IC",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
    "remaining_questions": []
+  },
+  {
+   "id": "PDA-NUM-014",
+   "description": "The interface between the mobile network and the external fixed network must carry the user-to-user information element in the SETUP, ALERT and CONNECT messages.",
+   "protocol_family": "railway-numbering",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "MORANE-F12T6003-4",
+     "specification_version": "4",
+     "section": "4",
+     "section_verified": true,
+     "anchor": "transport of UUIE in the SETUP, ALERT and CONNECT messages",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-NUM-015",
+   "description": "In railway emergency calls the originator information for dispatchers is sent in compressed form on the radio and A interfaces, and the MSC converts it for the dispatchers.",
+   "protocol_family": "railway-numbering",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "MORANE-F12T6003-4",
+     "specification_version": "4",
+     "section": "4",
+     "section_verified": true,
+     "anchor": "MSC must convert the cOTDI to a decompressed UUIE for transmission to the dispatchers",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-NUM-016",
+   "description": "A functional number is linked to a subscriber number by registration, and the translation between them is made call by call.",
+   "protocol_family": "railway-numbering",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UIC-E12T6001-5.1",
+     "specification_version": "5.1",
+     "section": "3",
+     "section_verified": true,
+     "anchor": "a translation is to be performed call by call from functional to mobile",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-NUM-017",
+   "description": "A functional number can also be removed by forced deregistration on behalf of another subscriber; the subscriber who loses it is notified by the network.",
+   "protocol_family": "railway-numbering",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UIC-E12T6001-5.1",
+     "specification_version": "5.1",
+     "section": "6.1.1",
+     "section_verified": true,
+     "anchor": "If a subscriber is forced de-registered by another subscriber a network initiated USSD notification is generated at FFN",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-EIRENE-SRS-16.1.0",
+     "specification_version": "16.1.0",
+     "section": "11.3.9i",
+     "section_verified": true,
+     "anchor": "with the ability to perform automatically the forced de-registration of the previously",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "SRS 11.3.8ii also accepts removal without notification for operator management."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-RWY-030",
+   "description": "For the cab radio, the EIRENE FRS and SRS both classify shunting mode as mandatory for interoperability.",
+   "protocol_family": "railway-services",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UIC-EIRENE-FRS-8.1.0",
+     "specification_version": "8.1.0",
+     "section": "4.2.4",
+     "section_verified": true,
+     "anchor": "Shunting mode (section 14) MI NA NA NA M",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-EIRENE-SRS-16.1.0",
+     "specification_version": "16.1.0",
+     "section": "4.3.4",
+     "section_verified": true,
+     "anchor": "Shunting mode (section 14) MI NA NA M NA",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": [],
+   "requirement_category": "MI"
+  },
+  {
+   "id": "PDA-ASC-011",
+   "description": "The UIC network test specification treats Uplink Reply and Notification Response as an optional feature, and tests that an emergency call still gets a channel in empty cells.",
+   "protocol_family": "asci",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UIC-O3001-4-2.0.0",
+     "specification_version": "2.0.0",
+     "section": "5.1",
+     "section_verified": true,
+     "anchor": "Test case requires OPTIONAL functionality 'URNR' deployed in Network",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-O3001-4-2.0.0",
+     "specification_version": "2.0.0",
+     "section": "5.1",
+     "section_verified": true,
+     "anchor": "A GCH is allocated in cell_B despite the absence of",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [
+    "Consistent with PDA-ASC-008: the feature may exist but must not affect functions required for interoperability."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-REL-012",
+   "description": "The UIC O-3001 test specifications cover functional requirements that are mandatory for interoperability; quality of service and performance are outside their scope.",
+   "protocol_family": "release",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UIC-O3001-1-2.0.0",
+     "specification_version": "2.0.0",
+     "section": "1.1",
+     "section_verified": true,
+     "anchor": "QoS and performance requirements for voice and non-safety related data communications are not in the scope of this document",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-O3001-3-1.1.0",
+     "specification_version": "1.1.0",
+     "section": "1.1",
+     "section_verified": true,
+     "anchor": "requirements that have been identified as mandatory for interoperability (MI) according to the EIRENE",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-REL-013",
+   "description": "Edition 1.1.0 of the SIM test specification refers to EIRENE SRS 16.0.0; edition 2.0.0 refers to the current pair, FRS 8.1.0 and SRS 16.1.0.",
+   "protocol_family": "release",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UIC-O3001-3-1.1.0",
+     "specification_version": "1.1.0",
+     "section": "1.3",
+     "section_verified": true,
+     "anchor": "Doc.-N°: UIC CODE 951 v 0.0.2 | version: 16.0.0",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-O3001-3-2.0.0",
+     "specification_version": "2.0.0",
+     "section": "1.3",
+     "section_verified": true,
+     "anchor": "UIC, EIRENE System Requirement Specification [2] | Version: 16.1.0",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-DAT-018",
+   "description": "In circuit mode the EuroRadio data link layer (HDLC) repeats unacknowledged frames, so errors on the transparent bearer are repaired end to end.",
+   "protocol_family": "railway-data",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UNISIG-SUBSET-037-1-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.3.2.5",
+     "section_verified": true,
+     "anchor": "automatic re-transmission after missing acknowledge",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UNISIG-SUBSET-037-1-4.0.0",
+     "specification_version": "4.0.0",
+     "section": "6.3.2.6",
+     "section_verified": true,
+     "anchor": "option 3.2: multi-selective reject (SREJ)",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "railway profile"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-FRM-014",
+   "description": "For train protection, the transition from FRMCS to GSM-R relies on an EDOR registering in the target GSM-R network.",
+   "protocol_family": "frmcs",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UIC-AT-7800-2",
+     "specification_version": "2.1.0",
+     "section": "10.1.5.1",
+     "section_verified": true,
+     "anchor": "the transition from FRMCS to GSM-R relies on an EDOR registration in",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "FRMCS"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": [
+    "The trigger is defined in SUBSET-026 (SRS 10.1.5.2). That procedure was not studied here."
+   ],
+   "requirement_category": "I"
+  },
+  {
+   "id": "PDA-FRM-015",
+   "description": "For voice, the transition from FRMCS to GSM-R ends the ongoing FRMCS communication, removes the FRMCS registration and registers the equivalent functional numbers in GSM-R; users re-establish the call themselves.",
+   "protocol_family": "frmcs",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UIC-AT-7800-2",
+     "specification_version": "2.1.0",
+     "section": "24.2.6.3.2",
+     "section_verified": true,
+     "anchor": "ongoing FRMCS communication service",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-AT-7800-2",
+     "specification_version": "2.1.0",
+     "section": "24.2.6.3.2",
+     "section_verified": true,
+     "anchor": "of the equivalent Functional Number(s) without any user intervention",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-AT-7800-2",
+     "specification_version": "2.1.0",
+     "section": "24.2.6.3.2",
+     "section_verified": true,
+     "anchor": "The re-establishment of a previously ongoing communication service is left",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "FRMCS"
+   ],
+   "assumptions": [
+    "Leaving, deregistration and functional registration are (M); that users re-establish the call is (I)."
+   ],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": []
+  },
+  {
+   "id": "PDA-FRM-016",
+   "description": "In FRMCS SRS 2.1.0 the voice transition uses a manual mode switch in both directions and is not synchronised with the transition of train protection.",
+   "protocol_family": "frmcs",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UIC-AT-7800-2",
+     "specification_version": "2.1.0",
+     "section": "24.2.6.3.0",
+     "section_verified": true,
+     "anchor": "A manual mode switch is used for both transition directions",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "FRMCS"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": [
+    "TS 103 765-3 assumes that all applications of a train use one system at a time (PDA-FRM-013). How the two texts fit together is not stated in the clauses read."
+   ],
+   "requirement_category": "I"
+  },
+  {
+   "id": "PDA-FRM-017",
+   "description": "FRMCS SRS 2.1.0 describes its V2 clauses as the minimum set for validation and names the V3 series as the version to be included in the TSI.",
+   "protocol_family": "frmcs",
+   "statement_type": "specification_fact",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UIC-AT-7800-2",
+     "specification_version": "2.1.0",
+     "section": "4.4.2",
+     "section_verified": true,
+     "anchor": "which is the minimum set of requirements for validation",
+     "stance": "supports"
+    },
+    {
+     "source_id": "UIC-AT-7800-2",
+     "specification_version": "2.1.0",
+     "section": "4.4.2",
+     "section_verified": true,
+     "anchor": "The V3 series of specification are the target version to be included in the TSI",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "FRMCS"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": [],
+   "requirement_category": "I"
+  },
+  {
+   "id": "PDA-FRM-018",
+   "description": "FRMCS SRS 2.1.0 requires the on-board FRMCS to perform the GSM-R to FRMCS transition when a network transition trigger implies it.",
+   "protocol_family": "frmcs",
+   "statement_type": "normative_requirement",
+   "subject_level": "railway_requirement",
+   "sources": [
+    {
+     "source_id": "UIC-AT-7800-2",
+     "specification_version": "2.1.0",
+     "section": "10.1.4.2",
+     "section_verified": true,
+     "anchor": "the On-Board FRMCS shall perform the GSM-R to FRMCS transition procedure",
+     "stance": "supports"
+    }
+   ],
+   "derived_from": [],
+   "confidence": "high",
+   "classification": "VERIFIED_PRIMARY",
+   "applicable_release": [
+    "FRMCS"
+   ],
+   "assumptions": [],
+   "validation": {
+    "status": "SUPPORTED",
+    "method": "primary_text_check"
+   },
+   "remaining_questions": [
+    "SRS 10.1.4.6 refers to TS 103 765-1 and 765-2 for the procedure, while the GSM-R to FRMCS steps were found in TS 103 765-3 (PDA-FRM-012)."
+   ],
+   "requirement_category": "M"
   }
  ]
 }

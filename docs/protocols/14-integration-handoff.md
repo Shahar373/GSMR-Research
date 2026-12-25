@@ -13,17 +13,16 @@
 
 No file outside these six directories was created or changed.
 
-## Repository state to know before merging
+## Repository state
 
-The remote had no commits and no `main` branch when S3 started, so this branch has its **own root commit**. While S3 was working,
-another session pushed `research/phase-0-2-foundation`, which became the default branch, and `research/israel-railways-funkwerk`
-appeared. There is still no `main`.
-
-| Point | Consequence |
+| Branch | Role |
 |---|---|
-| None of the branches shares history with this one | A plain merge is refused, and GitHub cannot open a pull request between them |
-| No path exists in both this branch and another | `git merge --allow-unrelated-histories` works without conflicts |
-| Tested in a scratch clone | Results in the [verification log](../../research/protocols/verification-log.md) |
+| `research/protocol-data-architecture` | The original S3 history with its own root commit, ending at `8dd6a33`. Kept unchanged as provenance |
+| `integration/s3-protocol-data` | The same six commits replayed on `research/phase-0-2-foundation` at `a29468d`, followed by later S3 updates |
+
+Each replayed commit names its original in the message. The comparison is in the
+[verification log](../../research/protocols/verification-log.md). There is no `main` branch. `research/israel-railways-funkwerk`
+is not part of this integration and was not read.
 
 ## How to check
 
@@ -48,16 +47,21 @@ configuration, test file names are already prefixed to avoid clashes.
 S3 did not wait for S1 or S2. The research was finished before `research/phase-0-2-foundation` was seen. That branch was then read in
 part, to test the merge and to compare positions.
 
-### Compared with `research/phase-0-2-foundation` (commit `e5ec43d`)
+### Compared with `research/phase-0-2-foundation` (commit `a29468d`)
 
-| Their item | S3 finding |
-|---|---|
-| Rule: newer 3GPP text is not evidence for GSM-R unless TS 102 281 lists the change | S3 cites newer texts for generic facts. 81 of 87 compared phrases stand unchanged in R98 or R99; the exceptions are in the [release note](../../research/protocols/release-applicability.md) |
-| RQ-7-01, DISC-07: which data rates does SUBSET-093 v4.0.0 require? | It requires the BS25 transparent bearer (PDA-DAT-017) |
-| DISC-05: is VBS mandatory? | Same reading: network and terminal differ (PDA-RWY-029) |
-| RQ-7-06: GSM-R to FRMCS on the move | On-board procedure for GSM-R to FRMCS in TS 103 765-3, 7.1.4 (PDA-FRM-012). None found for the way back |
-| Citation style `[CATALOG-ID, clause]` | S3 cites `PDA-…` IDs that lead to source and clause. Both can stay; a mapping of source IDs is needed for one catalogue |
-| Name of the project baseline | Both say Release 99 with listed changes |
+Nothing in that session's files was changed. These points need a decision by its owner or by the integration session.
+
+| # | Their item | S3 finding | Suggested action |
+|---|---|---|---|
+| 1 | `SUBSET-093 v4.0.0` is listed as not obtained (RQ-F-01, RQ-7-01, DISC-07) | S3 read a public copy. Circuit mode requires the BS25 transparent bearer (PDA-DAT-017); QoS values are in PDA-DAT-010 to 016 | Re-check chapter 04 and the requirements that cite v2.3.0 |
+| 2 | Shunting mode is given as MI from SRS Table 2-4 | FRS 2.5.2 says optional for the network (PDA-RWY-004) | Add an entry to the discrepancy register |
+| 3 | RQ-7-06: how a train moves between GSM-R and FRMCS | Both directions are described in FRMCS SRS 2.1.0 (PDA-FRM-014, 015, 018) and one in TS 103 765-3 (PDA-FRM-012) | Update the question; the catalogue there has v1.0.0 |
+| 4 | Newer 3GPP text is not evidence for GSM-R unless TS 102 281 lists the change ([ADR-0003](../decisions/ADR-0003-release-baseline.md)) | S3 cites newer texts for generic facts. 81 of 87 compared phrases stand unchanged in R98 or R99; the others are in the [release note](../../research/protocols/release-applicability.md) | Decide whether to re-anchor these citations to R99 |
+| 5 | Citations are written `[CATALOG-ID, clause]`, requirements `REQ-…` | S3 uses `PDA-…` IDs and a second catalogue with other source IDs | Map the two catalogues |
+| 6 | O-3001-4 is catalogued as v1.2.0 | v2.0.0 exists and was read in part | Update the catalogue |
+| 7 | Its review rejected "a late message is worthless" as the reason for the transparent bearer | S3 had a similar sentence. It was wrong in the same way and has been replaced (PDA-DAT-018) | None |
+
+Agreement was found on DISC-05 (PDA-RWY-029), on DISC-19 (PDA-ASC-008) and on Release 99 as the project baseline.
 
 ### Open contact points
 
@@ -89,4 +93,4 @@ are stale or an entry is not cited. Never reuse an ID.
 
 1. Settle questions 1, 2 and 9 in the [open questions](12-open-questions.md).
 2. Have a second person review entries with requirement words.
-3. Study TS 103 765 and TS 103 792 in full and obtain the newer UIC FRMCS documents.
+3. Study TS 103 765, TS 103 792 and the UIC FRMCS v2 set in full.

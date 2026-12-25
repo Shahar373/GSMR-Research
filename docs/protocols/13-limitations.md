@@ -4,9 +4,10 @@
 
 | Limitation | Effect |
 |---|---|
-| 174 of 187 catalogue entries were available as text. Having the text is not the same as reading all of it | Only cited clauses were checked |
+| 181 of 192 catalogue entries were available as text. Having the text is not the same as reading all of it | Only cited clauses were checked |
 | Eight ITU-T entries were checked in the catalogue only | They support no verified statement |
-| Four sources were not obtained: CCS TSI legal text, EN 50159, later FRMCS SRS, MORANE F 12 T 6003 | Statements that touch them say so |
+| Two sources were not obtained: CCS TSI legal text, EN 50159 | Statements that touch them say so. See [source holdings](../../research/protocols/source-holdings.md) |
+| The O-3001 test specifications, E 12 T 6001 and FRMCS SRS 2.1.0 were read in part | The parts are named in the holdings list |
 | ERA information comes from a web page | Classified as secondary (PDA-REL-005) |
 | Generic GSM was read mainly in Rel-4 and Rel-19 and compared phrase by phrase with R98 or R99 | Six differences and four gaps are listed in the [release applicability note](../../research/protocols/release-applicability.md). Releases 5 to 18 were not compared |
 | TS 103 765 and TS 103 792 arrived late in the work | Searched for specific points, not studied |

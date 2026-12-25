@@ -32,6 +32,15 @@ def test_generated_views_are_current():
     assert pda.CATALOG_MD.read_text(encoding="utf-8") == pda.render_catalog(CATALOG, REGISTER)
 
 
+def test_owner_held_documents_are_listed_with_the_copy_that_was_inspected():
+    """The holdings list must name every owner-held document and the hash of the inspected copy."""
+    listing = (pda.ROOT / "research/protocols/source-holdings.md").read_text(encoding="utf-8")
+    owner_held = [s for s in CATALOG["sources"] if s.get("owner_held")]
+    assert len(owner_held) == 7
+    for source in owner_held:
+        assert source["access"] == "TEXT_HELD" and source["pdf_sha256"] in listing, source["id"]
+
+
 ALLOWED_IMPORTS = {
     "__future__", "argparse", "collections", "dataclasses", "enum", "json", "pathlib", "re", "struct", "sys", "typing",
     "zlib",

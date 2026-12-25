@@ -72,7 +72,7 @@ railways only as an example (PDA-ASC-001, PDA-ASC-002), and all are still carrie
 
 - **Components.** Mobiles, base stations, anchor and relay MSCs, Group Call Register, dispatchers.
 - **Railway profile.** TS 103 169 lists which options are needed for interoperability. Two generic options, *Uplink Reply* and
-  *Notification Response*, must not be used for interoperability functions (PDA-ASC-008), probably because a mixed fleet could not
+  *Notification Response*, must not be used for interoperability functions (PDA-ASC-008; tested as an option, PDA-ASC-011), probably because a mixed fleet could not
   rely on them. The reason is our reading.
 - **Terminals.** All EIRENE mobiles support both, except ETCS data radios (PDA-RWY-016).
 - **Codec.** AMR is not suitable for these calls (PDA-RWY-023). A network can therefore be modern in point-to-point speech and still
@@ -132,7 +132,8 @@ deliberate choice that puts availability first. A link assurance signal tells a 
 mean a broken link (PDA-RWY-013).
 
 Whether shunting mode is mandatory for interoperability is unresolved. SRS 16.1.0 says MI, FRS 8.1.0 says optional, and the
-difference was already there in the previous editions (PDA-RWY-004).
+difference was already there in the previous editions (PDA-RWY-004). The conflict concerns support by the network: for the cab radio
+both documents say MI (PDA-RWY-030). The UIC cross reference table repeats the SRS and does not settle the question.
 
 ### Functional addressing
 
@@ -160,8 +161,11 @@ sequenceDiagram
 | Registration | By USSD (PDA-NUM-006) |
 | Storage | A function node, on the HLR platform or elsewhere (PDA-NUM-003) |
 | Network realisation | Left to the implementation (PDA-NUM-008) |
-| Deregistration | Only by the associated subscription (PDA-NUM-010) |
-| Presentation | By UUS service 1 during set-up (PDA-NUM-007) |
+| Translation | Call by call, between the functional number and the subscriber number (PDA-NUM-016) |
+| Deregistration | By the associated subscription (PDA-NUM-010). Forced deregistration is a separate procedure with a notification (PDA-NUM-017) |
+| Presentation | By UUS service 1 during set-up (PDA-NUM-007), as the full international number (PDA-NUM-013) |
+| Presentation to fixed users | The link to the fixed network must carry the element too (PDA-NUM-014) |
+| Presentation in emergency calls | Compressed on the radio, converted by the MSC for dispatchers (PDA-NUM-015) |
 
 The generic Follow Me text also knows a supervisor who may change another user's registration. Real control strings are not
 reproduced here on purpose.

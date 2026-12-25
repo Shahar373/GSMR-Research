@@ -88,3 +88,9 @@ applies to the older release too. It does not replace a check of the change requ
 Releases 5 to 18 were not compared. A difference between Rel-4 and Rel-19 shows that something changed, not when.
 
 Exact versions, dates, addresses and hashes are in the [source catalogue](source-catalog.md).
+
+## Test specifications and editions
+
+The UIC O-3001 series turns EIRENE requirements into tests. It covers functional requirements marked MI and leaves quality of service
+out (PDA-REL-012). An edition belongs to one pair of EIRENE editions, so the test document and the requirement have to be matched
+(PDA-REL-013).

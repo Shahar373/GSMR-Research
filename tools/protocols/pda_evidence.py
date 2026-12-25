@@ -369,7 +369,8 @@ def render_catalog(catalog: dict[str, Any], register: dict[str, Any]) -> str:
     ]
     for s in catalog["sources"]:
         name = f"[{s['number']}]({s['url']})" if s["url"] else s["number"]
-        note = s.get("regulatory_status") or s.get("access_note") or ""
+        notes = [s.get("regulatory_status") or s.get("access_note"), s.get("owner_held")]
+        note = "; ".join(n for n in notes if n)
         row = [name, s.get("equivalent", ""), s["version"], s["published"] or "", s["release"], s["title"],
                s["family"], s["access"], used[s["id"]] or "", note]  # fmt: skip
         out.append("| " + " | ".join(map(_cell, row)) + " |")
