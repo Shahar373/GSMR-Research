@@ -190,9 +190,16 @@ class Tour:
 
     def laboratory(self):
         panel = self.w.open_lab("etcs")
+        panel.run.advance()
+        assert panel.run.rows[0]["fixture"] == panel.samples[panel.combo.currentIndex()].id
         assert panel.items and panel.bits.toPlainText()
         self.picture("18-etcs", panel)
         panel.close()
+        self.wait()
+        s2 = self.w.open_lab("s2")
+        assert len(s2.charts) == 40 and len(s2.experiments) == 10 and not s2.original.isNull()
+        self.picture("20-s2", s2)
+        s2.close()
         self.wait()
         rf = self.w.open_lab("rf")
         self.wait()

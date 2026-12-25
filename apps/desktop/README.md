@@ -51,3 +51,5 @@ Package versions are fixed and time stamps come from the commit. Two builds of o
 - Every text exists in English and Hebrew. A test compares the keys and placeholders.
 - After a change to `standards/requirements.json` or the open questions, run `python apps/desktop/tools/sync_references.py`.
 - Never change a released entry of `MIGRATIONS`; add a new one.
+
+Version 0.3 includes the [laboratory walkthrough](../../docs/desktop/README.md#03-lab-walkthrough). Packaging requires the S2 figures and result files in the repository.

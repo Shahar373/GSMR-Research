@@ -295,6 +295,7 @@ class MainWindow(QMainWindow):
             self.language_group.addAction(action)
         self.lab_menu = bar.addMenu("Laboratory")
         self.offline_action = self.lab_menu.addAction("ETCS", lambda: self.open_lab("etcs"))
+        self.s2_action = self.lab_menu.addAction("S2", lambda: self.open_lab("s2"))
         self.rf_action = self.lab_menu.addAction("RF", lambda: self.open_lab("rf"))
         menu("help", "about")
 
@@ -438,6 +439,7 @@ class MainWindow(QMainWindow):
         self.layout_menu.setTitle(tr("menu.layouts"))
         self.lab_menu.setTitle("מעבדה" if tr.rtl else "Laboratory")
         self.offline_action.setText("מפענח ETCS לא מקוון" if tr.rtl else "ETCS fixture inspector")
+        self.s2_action.setText("ניסויי RF · S2" if tr.rtl else "RF experiments · S2")
         self.rf_action.setText("מדידות RF · RSP1B" if tr.rtl else "RF measurements · RSP1B")
         if "etcs" in self.lab_windows:
             self.lab_windows["etcs"].render()
@@ -500,7 +502,13 @@ class MainWindow(QMainWindow):
     def open_lab(self, key):
         from .laboratory import FixtureWindow, rf_window
         if key not in self.lab_windows:
-            win = FixtureWindow() if key == "etcs" else rf_window(self.folder)
+            if key == "s2":
+                from .results_lab import ResultsLab
+                win = ResultsLab()
+            elif key == "etcs":
+                win = FixtureWindow(self.lab_windows)
+            else:
+                win = rf_window(self.folder)
             win.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
             win.destroyed.connect(lambda: self.lab_windows.pop(key, None))
             self.lab_windows[key] = win

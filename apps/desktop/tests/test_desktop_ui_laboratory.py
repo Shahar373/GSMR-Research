@@ -31,3 +31,53 @@ def test_rf_tool_is_separate(window, qtbot):
     assert panel.isVisible() and window.session.mode == before
     panel.close()
     qtbot.waitUntil(lambda: "rf" not in window.lab_windows)
+
+
+def test_run(window, qtbot, tmp_path, monkeypatch):
+    import csv
+    from PySide6.QtWidgets import QFileDialog
+    panel = window.open_lab("etcs")
+    run = panel.run
+    run.rate.setCurrentIndex(3)
+    run.play.click()
+    qtbot.waitUntil(lambda: len(run.rows) >= 3, timeout=3000)
+    run.events.setCurrentItem(run.events.topLevelItem(1))
+    assert not run.timer.isActive()
+    assert panel.samples[panel.combo.currentIndex()].id == run.rows[1]["fixture"]
+    assert "rf_age_ms" not in run.rows[0]
+    path = tmp_path / "report.csv"
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *args: (str(path), ""))
+    run.export.click()
+    with path.open(encoding="utf-8-sig") as f:
+        assert len(list(csv.DictReader(f))) == len(run.rows)
+    for kind in ("BALISE", "LOOP", "ALL"):
+        run.kind.setCurrentText(kind)
+        assert not run.rows
+        run.step.click()
+        assert run.rows[0]["fixture"] == panel.samples[panel.combo.currentIndex()].id
+
+
+def test_results(window):
+    panel = window.open_lab("s2")
+    assert len(panel.charts) == 40 and len(panel.experiments) == 10
+    for i in range(40):
+        panel.chart.setCurrentIndex(i)
+        assert not panel.original.isNull()
+    for i in range(10):
+        panel.experiment.setCurrentIndex(i)
+        assert panel.raw.toPlainText()
+    panel.speed.setValue(0)
+    assert "0.00 Hz" in panel.estimate.text()
+
+
+def test_rf_age():
+    from types import SimpleNamespace as NS
+    from gsmr_analyzer.ui.fixture_run import rf_snapshot
+    meta = NS(time_utc=10, source="test", incomplete=False, clipping=False, overload=False)
+    frame = NS(meta=meta, measurements=NS(total_power_db=-42))
+    status = NS(state="STREAMING", source="test")
+    tool = NS(panel=NS(frame=frame), session=NS(status=status))
+    assert rf_snapshot(tool, 10.5)["band_dbfs"] == -42
+    assert not rf_snapshot(tool, 9) and not rf_snapshot(tool, 12)
+    status.source = "other"
+    assert not rf_snapshot(tool, 10)
