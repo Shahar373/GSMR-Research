@@ -8,7 +8,7 @@
 
 ## Why replace GSM-R
 
-- Supplier support ends; UIC expects this around 2035 [UIC-FRMCS-PAGE].
+- Obsolescence. UIC expects support for GSM-R to end around 2035 [UIC-FRMCS-PAGE].
 - Capacity: a 200 kHz carrier gives eight slots, and circuit-mode ETCS uses one per train.
 - New applications such as automatic train operation and video need more bandwidth.
 

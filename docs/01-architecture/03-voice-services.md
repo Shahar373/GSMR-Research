@@ -60,7 +60,7 @@ Points that are easy to get wrong:
 - **Late entry works by repetition.** The notification is repeated for as long as the call lasts, so that a mobile entering the area can join.
 - **The notification channel is part of the common control channel**, on blocks reserved for access grants. It does not take an SDCCH as cell broadcast does ([DISC-04](../00-foundation/discrepancies.md)).
 - **The uplink request is sent on the group channel**, with bursts coded like random access bursts, not on the RACH of the cell ([DISC-06](../00-foundation/discrepancies.md)).
-- **Listeners are anonymous.** The standard notes that a mobile in group receive mode cannot be authenticated [TS-100933, 4.2.2.1].
+- **Listeners are anonymous.** The standard notes that a mobile in group receive mode cannot be authenticated unless it had a dedicated connection before [TS-100933, 4.2.2.1].
 - **Group ciphering exists as an option** but is not required for interoperability [TS-103169, 4].
 
 ### Options fixed for interoperability
@@ -82,9 +82,9 @@ The GSM documents leave many ASCI options open. ETSI chose among them [TS-103169
 
 A railway emergency call is a VGCS call with the highest priority to a predefined group and area: group ID 299 for trains and 599 for shunting [EIRENE-SRS, 13.2.2, 13.4.1].
 
-- **Set-up time:** under 4 s in 95 % of cases, and 99 % within 6 s [EIRENE-FRS, 3.4].
+- **Set-up time:** under 4 s in 95 % of cases, and 99 % within 6 s [EIRENE-FRS, 3.4]. The SRS divides this into less than 2.5 s for the network, 750 ms for the cab radio and 500 ms for the controller equipment [EIRENE-SRS, 3.4.5, Table 3-0].
 - **Effect:** lower-priority calls are pre-empted, including those of listeners who are busy.
-- **Confirmation:** afterwards each cab radio reports through user-to-user signalling, for later analysis [EIRENE-SRS, 13.5].
+- **Confirmation:** after the call the mobiles report through user-to-user signalling, delayed at random and at priority 4, for later analysis. This applies to cab radios and to other mobiles [EIRENE-SRS, 13.5].
 - **Enhanced version:** the optional eREC adds areas defined by sectors.
 
 ## Priorities

@@ -48,14 +48,14 @@ Documents differ on whether 974 belongs to the railway ranges ([DISC-09](../00-f
 - **1900-1910 MHz**, unpaired, for wideband systems.
 - 873-876/918-921 MHz can be extended nationally.
 
-So $n=1$ is ARFCN 955 and $n=19$ is ARFCN 973, while $n<0$ falls in the ER-GSM part.
+So $n=1$ is ARFCN 955 and $n=19$ is ARFCN 973, while $n \le 0$ falls in the ER-GSM part.
 
 ## Outside Europe
 
 | Country | Band (MHz) | Source |
 |---|---|---|
 | China | 885-889 / 930-934 | [ITU-R-M2442, Table 6.1.4] |
-| UAE, South Africa, Mozambique, Eswatini, Russia, Zambia | 876-880 / 921-925 | same |
+| UAE, South Africa, Mozambique, Eswatini, Russia, Zambia, Mexico | 876-880 / 921-925 | same |
 | Thailand | 885-890 / 930-935, marked as future usage | same |
 | Australia | 1710-1880 (1800 MHz band) | same |
 | India | Not in the table. Welte's "P-GSM" was not confirmed | `UNKNOWN` |

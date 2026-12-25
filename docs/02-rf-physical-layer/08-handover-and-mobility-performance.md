@@ -17,12 +17,12 @@
 | Synchronised handover | About 150 ms | I | [EIRENE-SRS, 3.3.5] |
 | Speech loss when a listener reselects | < 8 s (95 %), < 12 s (99 %) | M | [EIRENE-SRS, 3.3.7] |
 | Same, with neighbour information sent in the group channel (SI 10bis/ter) | < 300 ms (95 %), < 450 ms (99 %) | M if both sides support it; support is O | [EIRENE-SRS, 3.3.10] |
-| Packet mode interruption | < 1.5 s (95 %), < 2 s (99 %) | M | [EIRENE-SRS, 16.3.3vi] |
+| Packet mode, discontinuation of the data flow (cause not named; cell change is the obvious one) | < 1.5 s (95 %), < 2 s (99 %) | M | [EIRENE-SRS, 16.3.3vi] |
 | ETCS transmission interference, circuit mode | < 0.8 s (95 %), < 1 s (99 %) | v2.3.0 | [SUBSET-093-V2, 6.3.6.3] |
 
 Two points deserve attention:
 
-- **Listeners may lose up to 8 s of an emergency call** at a cell border under the basic requirement. The SI 10 extensions cut this by a factor of about 27.
+- **Listeners may lose several seconds of an emergency call** at a cell border under the basic requirement: up to 5 % of the cell changes may even take longer than 8 s. System information 10, which tells listeners about neighbour cells, is required for interoperability [TS-103169, 4]; its optional extensions 10bis and 10ter bring the limit down to 300 ms.
 - Public GSM has no comparable end-to-end limits; the time values are railway requirements on top of a GSM mechanism.
 
 ## Handover and the ETCS budget

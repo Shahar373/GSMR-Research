@@ -12,6 +12,7 @@ The talk is a good starting point and mostly right. It is aimed at people who im
 | One downlink channel per cell serves all listeners; one talker at a time | [TS-100933, 4.2] |
 | Notification acts as a shared assignment with group reference and channel description | [TS-100933, 4.2], [TS-103169] |
 | Emergency calls use priority 0 | [EIRENE-SRS, Table 10-1] |
+| MSC pooling is the way to redundancy (redundancy itself is optional) | [EIRENE-SRS, 2.9] |
 | At least two mobiles in an EDOR | [EIRENE-SRS, 16.3.3] |
 | USSD registers functional numbers; short code and function numbering | [EIRENE-SRS, 11.3.2, Table 9-1] |
 | UUS1 and USSD are mandatory | [EIRENE-SRS, Table 2-3] |
@@ -29,7 +30,7 @@ The talk is a good starting point and mostly right. It is aimed at people who im
 | 2.4, 4.8 and 9.6 kbit/s required | Only 4.8 is MI today | DISC-07 |
 | R-GSM = 876-880 MHz | That is the UIC band | DISC-08 |
 | ER-GSM = 873-876 MHz | The 3GPP ER-GSM band runs from 873 to 915; the slide names the extension | DISC-08 |
-| MSC pooling "required" | Optional | DISC-11 |
+| "Each BTS with at least one participant" transmits the group call | Normally every cell of the group call area does, with or without participants | DISC-19 |
 | Inter-PCU forwarding mandatory | Only within one network service entity | DISC-12 |
 | Priority 4 for classic 1:1 calls | Priority follows function | DISC-14 |
 | Data over a "transparent, async teleservice" | It is a **bearer service**, not a teleservice | Terminology |

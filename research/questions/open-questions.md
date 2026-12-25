@@ -17,11 +17,11 @@ Priority: **H** blocks or could reverse a conclusion, **M** improves it, **L** b
 
 | ID | Question | Priority | How to answer |
 |---|---|---|---|
-| RQ-1-01 | When exactly was GSM chosen, and how many railways signed the MoU and the Agreement on Implementation? | L | Original UIC documents |
+| RQ-1-01 | How many railways signed the MoU and the Agreement on Implementation? | L | Original UIC documents |
 | RQ-1-02 | How are functional numbers of a roaming train translated between networks? | M | O-8350, MORANE E10T6001 and E12T6001 |
 | RQ-1-03 | How long does service take to recover after an MSC failure with TS 103 147? | M | No figure found; perhaps supplier or operator papers |
 | RQ-1-04 | Which mandatory controller functions differ between ISDN and SIP dispatcher interfaces? | M | EIRENE SRS chapter 8 against TS 103 389 |
-| RQ-1-05 | How is the 4 s emergency call limit divided and measured? | M | SRS chapter 3, UIC O-2875 |
+| RQ-1-05 | How is the emergency call set-up time measured in the field? The limits per part are known (SRS, Table 3-0) | M | UIC O-2875 |
 
 ## Radio and physical layer
 

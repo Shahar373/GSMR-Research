@@ -88,11 +88,11 @@ The core follows Release 99 or Release 4, the radio part Release 99 [EIRENE-SRS,
 - **Release 99 core:** each MSC switches both signalling and speech.
 - **Release 4 core:** an MSC server handles signalling and controls one or more CS media gateways, over the Mc, Nc and Nb reference points [TS-103066, 5.2].
 
-The choice is invisible to a mobile but matters for redundancy, because the ETSI redundancy scheme assumes a Release 4 core [TS-103147].
+The choice is invisible to a mobile but matters for redundancy, because the ETSI redundancy scheme, neutral in principle, assumes a Release 4 core to reach railway quality [TS-103147, 4.3].
 
 ## Group calls: anchor and relay
 
-A group call area can span several MSCs. One of them, the **anchor MSC**, owns the call: it reads the GCR, holds the only conference bridge and decides who may talk. The others are **relay MSCs** that copy the speech to their cells [TS-100933, 5.2, 7.1].
+A group call area can span several MSCs. One of them, the **anchor MSC**, owns the call: it holds the main conference bridge and decides who may talk. The others are **relay MSCs** that copy the speech to their cells [TS-100933, 5.2, 7.1]. A relay MSC needs a secondary bridge while a talker in its own area uses the group channel; BSCs never have bridges. Each MSC involved obtains its call attributes from its own GCR [TS-100933, 5.1].
 
 <!-- diagram: group-call-architecture.mmd -->
 ```mermaid
@@ -114,7 +114,7 @@ flowchart LR
 Three consequences:
 
 - Radio cost depends on the number of **cells**, not listeners: one channel per cell serves everybody in it [TS-100933, 4.2.1.1].
-- Listeners normally do not transmit, so the network does not know who is listening. That is why a separate confirmation procedure exists after emergency calls.
+- Listeners normally do not transmit, so the network does not know who is listening. The confirmation procedure after emergency calls, whose stated purpose is post-incident analysis [EIRENE-SRS, 13.5.1], closes this gap afterwards. `DERIVED`
 - The anchor MSC is a single point of failure for the call unless a redundancy scheme is added; see [chapter 5](05-availability-interoperability-roaming.md).
 
 ## Dispatcher interface

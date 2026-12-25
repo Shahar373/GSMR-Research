@@ -36,7 +36,7 @@ Only the peer protocol between the two sides must match for interoperability; in
 
 ## Circuit-switched data
 
-The EDOR sets up a data call to the RBC and keeps it while it is under control of that RBC. The bearer is **transparent**: no retransmission by the network, constant delay, residual errors passed on. That choice suits a control link, where a late message is worthless and the layers above detect errors.
+The EDOR sets up a data call to the RBC and keeps it while it is under control of that RBC. The bearer is **transparent**: no retransmission by the network, constant delay, residual errors passed on. Correction happens end to end instead: the EuroRadio communication layer uses HDLC with selective retransmission [SUBSET-037-1, 6.3.2]. This explains the requirement for error-free periods below, which SUBSET-093 defines as the time to repeat damaged data [SUBSET-093-V2, 6.3.6.4].
 
 Which rates are mandatory is not consistent between documents ([DISC-07](../00-foundation/discrepancies.md)): the EIRENE table marks only asynchronous transparent **4.8 kbit/s** as MI [EIRENE-SRS, Table 2-2], while the older SUBSET-093 v2.3.0 requires 4.8 and 9.6.
 
@@ -64,7 +64,7 @@ With GPRS or EDGE several trains share a time slot, and an ETCS connection becom
 
 - circuit **and** packet mode, both MI;
 - mobile class B, IPv4, at least four PDP contexts;
-- interruption at cell change below 1.5 s (95 %) and 2 s (99 %).
+- discontinuation of the data flow below 1.5 s (95 %) and 2 s (99 %).
 
 Network features required for this use [TS-103328, 5.1.10]:
 

@@ -77,7 +77,8 @@
     ],
     "interleaving_span_ms": {
       "speech_8_bursts": 32.308,
-      "data_22_bursts_min": 96.923
+      "data_22_bursts_min": 101.54,
+      "data_22_bursts_max": 106.15
     }
   },
   "mobility": {

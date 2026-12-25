@@ -66,7 +66,9 @@ def sim_coding():
         "bits_per_burst_data": coding.bits_per_burst(coding.interleave_data_diag),
         "interleaving_span_ms": {
             "speech_8_bursts": 7 * float(k.FRAME) * 1e3,
-            "data_22_bursts_min": 21 * float(k.FRAME) * 1e3,
+            # a run of traffic frames is 12 long, so 22 bursts cross one or two SACCH/idle frames
+            "data_22_bursts_min": 22 * float(k.FRAME) * 1e3,
+            "data_22_bursts_max": 23 * float(k.FRAME) * 1e3,
         },
     }
 

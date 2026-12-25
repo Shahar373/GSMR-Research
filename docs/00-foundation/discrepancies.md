@@ -4,7 +4,7 @@ Disagreements between sources are kept visible. "Position used" says what this r
 
 | ID | Subject | Source A | Source B | Position used |
 |---|---|---|---|---|
-| DISC-01 | When GSM was chosen | Welte: GSM won in 1991/92 | TR 45.050, clause 10: UIC decided in 1993 | Both reported. They may describe different steps (technical preference and formal decision). Open: RQ-1-01 |
+| DISC-01 | When GSM was chosen | Welte: GSM won "as it is already deployed in 1991/1992" | TR 45.050, clause 10: UIC decided in 1993 | **Withdrawn after review.** The slide dates the deployment, not the decision. 1993 is used |
 | DISC-02 | Signatories of the MoU and the Agreement on Implementation | UIC material: 17 railways for the Agreement | A published academic text: 32 for the MoU, 18 for the Agreement | None. Both were seen only as secondary text, so no number is stated. Open: RQ-1-01 |
 | DISC-03 | "Controller" and RBC | Welte defines a controller as "a person in a RBC" | ETCS documents: the RBC is a trackside computer; EIRENE: controllers use dispatcher terminals | ETCS and EIRENE. The slide is wrong |
 | DISC-04 | Mapping of the notification channel | Welte: NCH "steals one SDCCH/8 like CBCH" | GSM 05.02, 6.5.1: NCH is on common control blocks reserved for access grants | GSM 05.02. Whether the slide describes one implementation is unknown |
@@ -14,7 +14,7 @@ Disagreements between sources are kept visible. "Position used" says what this r
 | DISC-08 | Meaning of "R-GSM" | Welte and common usage: 876-880/921-925 | GSM 05.05: 876-915/921-960 | GSM 05.05. "UIC band" is used for the 4 MHz |
 | DISC-09 | Railway channel range | TS 102 932-1 and part of TS 102 933-1 list ARFCN up to 974 | SRS 3.5.3 and the requirement tables of TS 102 933-1: 955 to 973 | 955 to 973. ARFCN 974 is centred on the band edge at 880.0 MHz |
 | DISC-10 | FRMCS channel width in n100 | TS 103 793 V1.1.1: only 5 MHz | CEPT Report 90 and the amended ECC Decision (20)02 also provide 3 MHz conditions | Both reported. The ETSI profile may be extended: RQ-F-06 |
-| DISC-11 | Is MSC pooling required? | Welte: "required for redundancy" | SRS 2.9.1, 2.9.2: *can* be used, optional | SRS |
+| DISC-11 | Is MSC pooling required? | Welte: "required for redundancy" | SRS 2.9: redundancy is optional; if implemented, it is based on RANflex | **Withdrawn after review.** Compatible: redundancy is optional, and the standard scheme uses pooling |
 | DISC-12 | LLC forwarding between PCUs | Welte: inter-PCU forwarding mandatory | TS 103 328 Table 1: re-routing inside one network service entity mandatory, between entities optional | TS 103 328 |
 | DISC-13 | Cross-reference for group call access bursts | GSM 05.03, 4.9 refers to 4.5 for RACH coding | The RACH clause in the same document is 4.6 | Editorial slip; 4.6 is meant |
 | DISC-14 | Use of priority 4 | Welte: "classic 1:1 calls" | SRS Table 10-1: priority follows the function, and point-to-point calls occur at several levels | SRS |
@@ -22,3 +22,4 @@ Disagreements between sources are kept visible. "Position used" says what this r
 | DISC-16 | End of GSM-R | ITU-R M.2442-1: in service at least until 2025-2030 | UIC page: support until about 2035 | UIC as the more recent statement; both are forecasts |
 | DISC-17 | Current EIRENE versions | Welte (2021): FRS 8.0 and SRS 16.0 | ERA list: 8.1.0 and 16.1.0 | ERA list. The slides are simply older |
 | DISC-18 | India's GSM-R band | Welte: P-GSM | ITU-R M.2442-1 table: India not listed | Unknown |
+| DISC-19 | Which cells transmit a group call | Welte: each BTS "with at least one participant" | GSM 03.68, 4.2.1.1: normally every cell of the group call area; establishment after responses is an alternative, which SRS 2.7.3 excludes for interoperable functions | GSM 03.68 and SRS |

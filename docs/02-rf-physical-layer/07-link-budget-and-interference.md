@@ -25,7 +25,7 @@ $$E\,[\text{dBµV/m}] = P\,[\text{dBm}] + 20\log_{10} f_{MHz} + 77.2$$
 
 which gives 38.5 for −98 dBm at 922.5 MHz and confirms that both columns are the same requirement.
 
-**Where the numbers come from.** The figures include up to 6 dB loss between antenna and receiver, of which 3 dB is for ageing [EIRENE-SRS, 3.2.5]. So −98 − 6 = −104 dBm, exactly the reference sensitivity. The higher ETCS levels leave 3 and 6 dB on top for speed and quality. `DERIVED`
+**Where the numbers come from.** The figures include up to 6 dB loss between antenna and receiver, of which 3 dB is for ageing [EIRENE-SRS, 3.2.5]. So −98 − 6 = −104 dBm, exactly the reference sensitivity. `DERIVED` The higher ETCS levels leave 3 and 6 dB on top. That they compensate for speed and for the stricter quality of data is plausible, but no document reviewed gives the reason: `HYPOTHESIS`, RQ-2-05.
 
 **How this differs from public GSM.** Public planning commonly averages over an area, such as 90 % of the cell [TR-101362, 3.1]. The railway demand holds for *each 100 m of track*. Along a line there is no "remaining 10 %" in which users may be told to move.
 
@@ -49,7 +49,7 @@ Path loss: the Hata model with the open-area corrections of [TR-101362, Annex B]
 
 Lessons:
 
-- Model uncertainty (15 dB, the size of the error that He et al. observed in cuttings) matters far more than the 3 dB steps between requirements.
+- Model uncertainty matters far more than the 3 dB steps between requirements. The 15 dB is taken from the viaduct experience reported by He et al. ([chapter 6](06-channel-and-mobility.md)) and is applied here in the unfavourable direction, which that source does not state.
 - Real railway cells are often shorter than such ranges, because of terrain, handover overlap, redundancy and capacity. SUBSET-093 uses 2 km cells in an example [SUBSET-093-V2, Annex B].
 - The **uplink** has to be calculated separately: cab radios transmit at most 8 W (class 2) and handhelds 2 W (class 4) [EIRENE-SRS, Table 4-2], much less than a BTS.
 
@@ -86,11 +86,13 @@ Three mechanisms:
 | Blocking | In the train receiver | Filter |
 | Wideband emissions of public base stations | In the railway band itself | Only at the source; no receiver filter helps |
 
-The first two led to the **improved receiver** [TS-10293301], now mandatory for cab radios and EDORs [EIRENE-SRS, 4.2.2]:
+The receiver-side mechanisms are addressed by the **improved receiver** [TS-10293301], now mandatory (MI) for cab radios and EDORs and optional for handhelds [EIRENE-SRS, 4.2.2.ii to 4.2.2.iv]. ERA names intermodulation as the observed problem [ERA-INTERF]; the ETSI limits are written as blocking tests. All values are for a wanted signal of −101 dBm:
 
-| Interferer | Original limit | Improved receiver, 8 W |
+| Interferer | Original limit [TS-100910, 5.1] | Improved receiver, 8 W |
 |---|---|---|
-| Public carrier just above 925 MHz | −38 to −23 dBm by offset | −13 dBm at 925.6-927 MHz, −10 dBm above |
+| Continuous wave, 925.0-925.6 MHz | −38, −33 or −23 dBm by offset | Unchanged |
+| Continuous wave, 925.6-927 MHz | same | −13 dBm |
+| Continuous wave, 927-960 MHz | same | −10 dBm |
 | 5 MHz LTE signal at 927.6 MHz | None specified | −13 dBm |
 
-2 W handhelds have a weaker requirement of −26 dBm for LTE. The third mechanism is a matter for spectrum regulation and local coordination [ECC-REP-162].
+The first 600 kHz next to the railway band gain nothing. For 2 W handhelds the LTE value is −26 dBm. The third mechanism is a matter for spectrum regulation and local coordination [ECC-REP-162].

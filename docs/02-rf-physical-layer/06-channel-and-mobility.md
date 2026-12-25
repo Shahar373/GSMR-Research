@@ -14,7 +14,7 @@ $$h(t,\tau) = \sum_i a_i(t)\,\delta(\tau - \tau_i)$$
 
 $$f_d = \frac{v}{c} f, \qquad T_c \approx \frac{9}{16\pi f_d}$$
 
-$T_c$ is a rule of thumb for the time over which the channel stays correlated.
+$T_c$ is a rule of thumb for the time over which the channel stays correlated (here: to about 50 %). Other definitions are in use; $0.423/f_d$ gives values 2.4 times larger. Only the order of magnitude has meaning.
 
 ## Numbers at 925 MHz
 
@@ -28,7 +28,7 @@ $T_c$ is a rule of thumb for the time over which the channel stays correlated.
 | 350 | 300 | 0.60 | 62.3° | 29.2 m |
 | 500 | 428.5 | **0.42** | 89° | 41.7 m |
 
-**The key fact of high-speed GSM:** a slot lasts 0.577 ms. Above about 360 km/h the coherence time is shorter than a slot, so the channel changes within a burst.
+**The key fact of high-speed GSM:** at several hundred km/h the coherence time is of the same order as a slot (0.577 ms), so the channel changes noticeably *within* a burst. The error calculation below shows this without depending on a coherence time definition.
 
 A GSM receiver measures the channel once, in the training sequence in the middle of the burst. If it holds that estimate for the whole burst, the mean error at the data symbols (scattering without line of sight) is
 
@@ -71,12 +71,12 @@ Specifications require service in tunnels, cuttings, on viaducts, gradients, bri
 | Environment | Behaviour | Evidence |
 |---|---|---|
 | **Open line, viaduct** | Direct ray, low fading, long straight cells. Masts near the track: the strongest Doppler change is at the mast | Measured at 930 MHz: shadowing deviation about 3.5 dB away from the mast, but 6.3 dB in the 400-800 m near it, below the antenna beam [HE-2013-WCNC] |
-| **Cutting** | Walls give reflections, bridges cross above. Fading deeper than on a viaduct | K about 1.5 dB on average, shadowing about 4.7 dB [HE-2013-TAP]. One study of one line |
+| **Cutting** | Walls give reflections, bridges cross above. Fading deeper than on a viaduct | Ricean K-factor: mean 1.52 dB, standard deviation 4.67 dB [HE-2013-TAP]. One study of one line; shadowing was not its subject |
 | **Station, yard** | Many reflections, low speed, trains as moving walls. The worst case for slow fades and capacity | `DERIVED` from the TU profile and [chapter 5](05-channel-coding.md) |
 | **Tunnel** | Not free space: the tube guides the wave and loss depends on cross-section, frequency, bends and trains. Usually served by radiating cable, repeaters or tunnel antennas | No requirement or model found in the documents reviewed `UNKNOWN`. Repeater parameters: [TS-100910, Annex E] |
 | **Tunnel mouth** | Sudden change of level and serving cell | `HYPOTHESIS`, HYP-05 |
 
-He et al. also found that common prediction models (Hata, Winner) missed their cutting measurements by 15 to 20 dB. A planning margin does not repair a wrong model; railway lines have to be measured.
+He et al. also report, from earlier **viaduct** measurements on the same line, that the Hata and Winner models "may result in 15 and 20 dB errors" respectively [HE-2013-TAP, I]. The earlier papers were not read, and the sign of the error is not stated. `VERIFIED_SECONDARY` A planning margin does not repair a wrong model; railway lines have to be measured.
 
 ## Fading statistics as a check
 

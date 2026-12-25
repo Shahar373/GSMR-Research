@@ -28,7 +28,7 @@ For ETCS the network is a **channel that is not trusted**. EuroRadio protects me
 | How wide is a GSM signal? | 99 % of the power in 245 kHz, more than the 200 kHz spacing |
 | What does the Gaussian filter cost? | 0.49 dB against MSK |
 | How strong must the signal be? | −98 dBm for voice; −95 to −92 dBm for ETCS, with 95 % probability in every 100 m |
-| What does 500 km/h do? | 428 Hz Doppler; the channel changes within one time slot |
+| What does 500 km/h do? | 428 Hz Doppler; without line of sight the channel changes within one time slot |
 | Is timing advance a limit? | No: one step in 4 s at 500 km/h, 34.9 km maximum range |
 | Where does interleaving fail? | At walking speed, as in yards |
 | Why do public networks disturb? | Neighbouring band without a gap: intermodulation, blocking, wideband emissions |
@@ -39,7 +39,7 @@ Three results deserve special attention.
 
 **Cell size is a compromise with three sides.** Long cells mean few handovers and long error-free periods for ETCS. Short cells mean field strength and capacity. With 2 km cells at 350 km/h the handover rate alone reaches the limit for error-free periods in SUBSET-093 v2.3.0.
 
-**A propagation model can be off by more than any margin.** Measurements in a cutting deviated from common models by 15 to 20 dB [HE-2013-TAP]. In our fictional example, a 15 dB error reduces a 23.8 km range to 8.9 km.
+**A propagation model can be off by more than any margin.** For viaducts on one Chinese line, errors of 15 dB (Hata) and 20 dB (Winner) are reported at second hand [HE-2013-TAP, I]. In our fictional example, a 15 dB error in the unfavourable direction reduces a 23.8 km range to 8.9 km.
 
 ## 4. Comparison
 
@@ -48,10 +48,10 @@ GSM-R is spectrally less efficient than TETRA or DMR for speech (25 kHz instead 
 ## 5. Reliability of these results
 
 - The catalogue lists 192 documents. Of these, 54 were reviewed in selected clauses, 117 only retrieved, 21 not obtained.
-- 78 requirements are traced to clauses; mathematical ones are recalculated by tests.
+- 81 requirements are recorded, all but one with a checked clause; mathematical ones are recalculated by tests.
 - **Weakest point:** all ETCS quality figures come from a superseded version, since SUBSET-093 v4.0.0 was not obtained.
 - Nothing was measured, on equipment or in a network.
-- 18 disagreements between sources are recorded in the [register](discrepancies.md).
+- 17 disagreements or gaps between sources are recorded in the [register](discrepancies.md); two more were withdrawn after review.
 
 The [critical review](critical-review.md) lists the conclusions most likely to be wrong.
 

@@ -54,7 +54,7 @@ The data interleaver spreads a block over 22 bursts with 6, 12, 18, 24 … 24, 1
 |---|---|---|
 | SACCH | 4, one per 120 ms | 480 ms multiframe |
 | Speech | 8 half-bursts | 32 ms from first to last |
-| Data | 22 | about 97 ms or more from first to last |
+| Data | 22 | 102 to 106 ms from first to last, including the one or two SACCH and idle frames it crosses |
 
 The span of the data channel is one part of the 0.5 s end-to-end limit for a 30-byte block ([data chapter](../01-architecture/04-data-and-etcs-architecture.md)). At 4.8 kbit/s, 30 bytes alone take 50 ms, or 62.5 ms if each byte is sent with start and stop bits. `DERIVED`
 

@@ -14,7 +14,7 @@ GSM-R specifications say little about *how* a network reaches its availability; 
 
 **Limits of core redundancy.** The ETSI scheme switches over automatically but does not have to keep calls alive when an MSC fails [TS-103147, 4.2]. A failure still interrupts emergency calls and ETCS sessions in progress. What it shortens is the time until new ones are possible.
 
-**Why redundancy was hard to add.** RANflex spreads mobiles in one cell over several MSCs. A group call needs all of them to follow one anchor MSC and one GCR. TS 103 147 closes that gap with a designated group-call-serving MSC. This is an example of a railway feature (group calls) colliding with a generic GSM feature (pooling).
+**Why redundancy was hard to add.** RANflex spreads mobiles in one cell over several MSCs. A group call needs all of them to follow one anchor MSC and one GCR. TS 103 147 combines the solutions that 3GPP had added in later releases, among them a designated group-call-serving MSC. This is an example of a railway feature (group calls) colliding with a generic GSM feature (pooling).
 
 ## Interoperability
 

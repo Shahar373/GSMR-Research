@@ -145,3 +145,11 @@ def test_fading_statistics():
     env = np.abs(np.concatenate([channel.rayleigh(fd, fs, 40_000, rng) for _ in range(10)]))
     assert np.mean(env**2) == pytest.approx(1, rel=0.05)
     assert channel.level_crossing_rate(env, fs, 0.3) == pytest.approx(channel.clarke_lcr(fd, 0.3), rel=0.12)
+
+
+def test_data_block_spans_102_to_106_ms_on_air():
+    # traffic frames of the 26-multiframe; frame 12 is SACCH and frame 25 is idle for a full-rate channel
+    traffic = [26 * m + f for m in range(4) for f in range(26) if f not in (12, 25)]
+    frames = {traffic[b + 21] - traffic[b] for b in range(0, 24, 4)}
+    spans = sorted(float(k.FRAME) * 1e3 * n for n in frames)
+    assert [round(x) for x in spans] == [102, 106]

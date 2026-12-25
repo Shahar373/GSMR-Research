@@ -11,3 +11,4 @@ First version, on branch `research/phase-0-2-foundation`.
 - Questions and acceptance criteria for Phases 3 to 11; proposed software architecture.
 - Hebrew README and a Hebrew executive summary for each phase.
 - Validation tools.
+- Corrections after an independent review; see the [critical review](docs/00-foundation/critical-review.md).

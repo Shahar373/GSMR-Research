@@ -9,4 +9,4 @@ Plausible statements that the evidence does not yet support. They must not be qu
 | HYP-03 | 4.8 kbit/s was made the interoperable rate because of its stronger coding | Error rates in GSM 05.05 | EIRENE or MORANE change history with another reason |
 | HYP-04 | For yards, slow fading and capacity are a greater risk than path loss | Interleaver toy model | Measurements in stations |
 | HYP-05 | Tunnel mouths need specific handover design because level and serving cell change together | Engineering reasoning | Measurements showing smooth transitions |
-| HYP-06 | Early specification of redundancy was limited because group calls assume one anchor MSC | Structure and date of TS 103 147 | Older ETSI or UIC work with a complete scheme |
+| HYP-06 | Early specification of redundancy was limited because group calls assume one anchor MSC | TS 103 147 cites 3GPP solutions for group calls with RANflex only from Release 7, and for GCR redundancy from Release 11 | Older ETSI or UIC work with a complete scheme |

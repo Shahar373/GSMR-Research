@@ -25,8 +25,8 @@ which works because 26 and 51 share no factor and $51 \equiv -1 \pmod{26}$.
 
 A fast train's Doppler shift is almost five times the oscillator tolerance. Two effects follow. `DERIVED`
 
-- The mobile locks to a carrier that is already shifted by $f_d$ and transmits accordingly, so the BTS sees up to $2f_d \approx 857$ Hz at 500 km/h.
-- When the train passes a mast, the line-of-sight shift jumps from $+f_d$ to $-f_d$. At handover the old and the new cell can differ by $2f_d$ too.
+- The mobile locks to a carrier that is already shifted by 0.463 ppm and transmits accordingly; the uplink path adds the same shift again. At 880 MHz the BTS sees up to $2 \times 407 \approx 815$ Hz at 500 km/h.
+- When the train passes a mast, the line-of-sight shift jumps from $+f_d$ to $-f_d$. At handover the old and the new cell can differ by $2f_d \approx 857$ Hz too.
 
 The model:
 
