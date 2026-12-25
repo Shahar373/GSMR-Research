@@ -1,0 +1,96 @@
+# 7. Link budget, sensitivity and interference
+
+## Receiver sensitivity
+
+$$S = -174 + 10\log_{10}B + NF + \frac{E_c}{N_0}$$
+
+With B = 271 kHz, noise figure 8 dB and $E_c/N_0$ = 8 dB (which includes a 2 dB implementation margin) this gives −103.7 dBm. The standard asks for **−104 dBm** [TS-100910, 6.2]; GSM 03.30 does the same calculation [TR-101362, Annex A.2]. Small handhelds need only −102 dBm.
+
+Sensitivity is not one bit error rate. It is a table of error rates per channel and profile; speech, signalling and data fail at different levels.
+
+## Coverage requirements for GSM-R
+
+At a 0 dBi antenna on the train roof, 4 m above the track, with **95 % probability in every 100 m interval** [EIRENE-SRS, 3.2]:
+
+| Use | Level | Field strength |
+|---|---|---|
+| Voice and non-safety data | −98 dBm | 38.5 dBµV/m |
+| ETCS level 2, up to 220 km/h | −95 dBm | 41.5 dBµV/m |
+| ETCS level 2, 220 to 280 km/h | between −95 and −92 dBm | 41.5 to 44.5 |
+| ETCS level 2, above 280 km/h | −92 dBm | 44.5 dBµV/m |
+
+**Units.** For an isotropic antenna
+
+$$E\,[\text{dBµV/m}] = P\,[\text{dBm}] + 20\log_{10} f_{MHz} + 77.2$$
+
+which gives 38.5 for −98 dBm at 922.5 MHz and confirms that both columns are the same requirement.
+
+**Where the numbers come from.** The figures include up to 6 dB loss between antenna and receiver, of which 3 dB is for ageing [EIRENE-SRS, 3.2.5]. So −98 − 6 = −104 dBm, exactly the reference sensitivity. The higher ETCS levels leave 3 and 6 dB on top for speed and quality. `DERIVED`
+
+**How this differs from public GSM.** Public planning commonly averages over an area, such as 90 % of the cell [TR-101362, 3.1]. The railway demand holds for *each 100 m of track*. Along a line there is no "remaining 10 %" in which users may be told to move.
+
+## Link budget
+
+$$P_{rx} = \underbrace{P_{tx} - L_{feeder} + G_{ant}}_{EIRP} - L_{path} - M_{shadow}$$
+
+The shadow margin for probability $p$ and deviation $\sigma$ is $M = \sigma\,Q^{-1}(1-p)$. For 95 % and $\sigma$ = 6 dB, M = 9.9 dB.
+
+Path loss: the Hata model with the open-area corrections of [TR-101362, Annex B]. Our implementation matches the document's own example (143 dB corresponds to about 30.7 km).
+
+### Fictional example
+
+**Invented laboratory parameters:** EIRP 57 dBm, mast 30 m, antenna on the train 4 m, σ = 6 dB, quasi-open terrain. This describes no real line.
+
+| Level required | Largest median path loss | Range | Range if the model is 15 dB too optimistic |
+|---|---|---|---|
+| −98 dBm | 145.1 dB | 23.8 km | 8.9 km |
+| −95 dBm | 142.1 dB | 19.5 km | 7.3 km |
+| −92 dBm | 139.1 dB | 16.1 km | 6.0 km |
+
+Lessons:
+
+- Model uncertainty (15 dB, the size of the error that He et al. observed in cuttings) matters far more than the 3 dB steps between requirements.
+- Real railway cells are often shorter than such ranges, because of terrain, handover overlap, redundancy and capacity. SUBSET-093 uses 2 km cells in an example [SUBSET-093-V2, Annex B].
+- The **uplink** has to be calculated separately: cab radios transmit at most 8 W (class 2) and handhelds 2 W (class 4) [EIRENE-SRS, Table 4-2], much less than a BTS.
+
+## Interference ratios
+
+Minimum ratios at which reference performance must still be met [TS-100910, 6.3]:
+
+| Interferer | Offset | C/I |
+|---|---|---|
+| Co-channel | 0 | 9 dB |
+| Adjacent, first | 200 kHz | −9 dB |
+| Adjacent, second | 400 kHz | −41 dB |
+| Adjacent, third | 600 kHz | −49 dB |
+
+Negative values mean that the interferer may be stronger than the wanted signal.
+
+**Co-channel** interference comes from frequency reuse. A line is a one-dimensional network: only two cells at the first reuse distance matter, instead of six in a plane. For equal powers and path loss exponent $n$, with cell radius $R$ and reuse distance $D$,
+
+$$\frac{C}{I} \approx \frac{1}{2}\left(\frac{D-R}{R}\right)^{n} \quad \text{(two interferers, simplified)}$$
+
+For n = 3.5 and D/R = 6 this gives 21.5 dB before shadowing. `DERIVED` Junctions and cities are two-dimensional and harder.
+
+**Adjacent channel.** The modulated signal is wider than 200 kHz ([chapter 3](03-gmsk.md)), so part of the neighbour falls in band whatever the filter does.
+
+## Public networks beside the railway band
+
+This is the genuinely railway-specific interference problem. ERA describes measurements in 2013 and 2014 in which both the public network and the GSM-R radio met their specifications, and the GSM-R receiver still suffered [ERA-INTERF].
+
+Three mechanisms:
+
+| Mechanism | Where it arises | Cure |
+|---|---|---|
+| Intermodulation of strong public carriers | In the train receiver | More linear receiver, filter |
+| Blocking | In the train receiver | Filter |
+| Wideband emissions of public base stations | In the railway band itself | Only at the source; no receiver filter helps |
+
+The first two led to the **improved receiver** [TS-10293301], now mandatory for cab radios and EDORs [EIRENE-SRS, 4.2.2]:
+
+| Interferer | Original limit | Improved receiver, 8 W |
+|---|---|---|
+| Public carrier just above 925 MHz | −38 to −23 dBm by offset | −13 dBm at 925.6-927 MHz, −10 dBm above |
+| 5 MHz LTE signal at 927.6 MHz | None specified | −13 dBm |
+
+2 W handhelds have a weaker requirement of −26 dBm for LTE. The third mechanism is a matter for spectrum regulation and local coordination [ECC-REP-162].
