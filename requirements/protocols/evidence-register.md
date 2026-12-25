@@ -141,6 +141,9 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-rwy-023"></a>PDA-RWY-023 | The AMR speech codec is not suitable for voice group or voice broadcast calls. | EIRENE SRS v16.1.0 §2.3.2 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-rwy-024"></a>PDA-RWY-024 | RANFlex adds MSC redundancy, but combining it with VGCS/VBS needs further enhancements because group calls rely on a fixed service hierarchy. | EIRENE SRS v16.1.0 §2.9.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-rwy-025"></a>PDA-RWY-025 | A network that supports enhanced railway emergency calls must serve mobiles with and without that capability at the same time. | EIRENE SRS v16.1.0 §13A.2.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-rwy-026"></a>PDA-RWY-026 | Railway emergency calls have the shortest required set-up time in the EIRENE FRS (under 4 s); high priority group calls must be set up in under 5 s. | EIRENE FRS (FU-7100 series) v8.1.0 §3.4.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-rwy-027"></a>PDA-RWY-027 | Joining a shunting group is controlled by operational rules, not by technical means. | EIRENE SRS v16.1.0 §14.6.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-rwy-028"></a>PDA-RWY-028 | A train that enters the area of an emergency call after the warning stage must be given the same audible and visual indications. | EIRENE FRS (FU-7100 series) v8.1.0 §13.2.2.7 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 
 ## railway-numbering
 
@@ -157,6 +160,7 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-num-009"></a>PDA-NUM-009 | Functional addressing, unlike ASCI, is tied to railway operation by its own specifications, but it is realised in network nodes and subscriber data and is not advertised in system information. | derived: PDA-NUM-002, PDA-NUM-003, PDA-NUM-006 | DERIVED | SUPPORTED | medium | R99, railway profile |
 | <a id="pda-num-010"></a>PDA-NUM-010 | Only the subscription associated with a functional number may deregister it in EIRENE. | EIRENE SRS v16.1.0 §11.3.10 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-num-011"></a>PDA-NUM-011 | The addressing scheme must identify users by functional role and not by the terminal they are using. | EIRENE FRS (FU-7100 series) v8.1.0 §11.2.1.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-num-012"></a>PDA-NUM-012 | EIRENE states that its network cannot be considered fully private, because public operators may provide parts of it. | EIRENE SRS v16.1.0 §9.3.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 
 ## railway-data
 
@@ -237,6 +241,8 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-sec-020"></a>PDA-SEC-020 | Safety integrity and communication security answer different questions: a safety code detects corruption and wrong origin so the system can react safely; it does not provide confidentiality or availability. | derived: PDA-SEC-009, PDA-SEC-010, PDA-SEC-012, PDA-SEC-014 | DERIVED | SUPPORTED | high | railway profile |
 | <a id="pda-sec-022"></a>PDA-SEC-022 | EIRENE allows closed user groups as an additional security measure, particularly where public network access to the radio system is provided. | EIRENE SRS v16.1.0 §10.4.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-sec-023"></a>PDA-SEC-023 | FRMCS cybersecurity is layered: measures in the transport and service strata, with applications free to add their own. | TS 103 764 v1.1.1 §4.2.5 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
+| <a id="pda-sec-024"></a>PDA-SEC-024 | The application annex of SUBSET-146 covers on-line key management, ATO, and ETCS over FRMCS. It lists no ETCS over GSM-R case. | SUBSET-146 v4.0.0 §A.4 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-sec-025"></a>PDA-SEC-025 | On-line key management must use cipher suites that encrypt the payload, because safety keys are confidential. | SUBSET-146 v4.0.0 §A.2 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 
 ## release
 
