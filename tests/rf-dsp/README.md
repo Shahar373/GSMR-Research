@@ -14,6 +14,7 @@ python -m pytest tests/rf-dsp
 | `test_rfdsp_channel_receiver.py` | Impairments, noise, estimation, equalisation |
 | `test_rfdsp_mobility_budget.py` | Doppler, cell change, link budget, coverage |
 | `test_rfdsp_worked_examples.py` | Numbers printed in the documents |
+| `test_rfdsp_dependencies.py` | Isolation of the optional packages (ADR-0005); also runs without them |
 | `test_rfdsp_laboratory.py` | Reproducibility, regression, figures, isolation, documentation links |
 
-The last file reruns all experiments (about 25 s); the others need about 6 s. Statistical tests use fixed seeds, so they pass or fail deterministically.
+The last file reruns all experiments (about 25 s); the others need about 6 s. Without SciPy or Matplotlib all files except the dependency test are reported as skipped; see the [environments](../../requirements/README.md). Statistical tests use fixed seeds, so they pass or fail deterministically.
