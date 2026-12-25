@@ -9,7 +9,7 @@ As of 2026-12-25. Original branch `research/rf-dsp-laboratory` (`20ba19e`, uncha
 | Propagation comparison matrix | Done | [03](../../docs/rf-dsp/03-propagation-comparison.md) |
 | High-mobility analysis | Done | [04](../../docs/rf-dsp/04-high-speed-mobility.md) |
 | Simulation laboratory | Done, 10 experiments | [simulations/rf-dsp](../../simulations/rf-dsp/README.md) |
-| Automated tests | 320 pass | [tests/rf-dsp](../../tests/rf-dsp/README.md) |
+| Automated tests | 341 pass | [tests/rf-dsp](../../tests/rf-dsp/README.md) |
 | Experiment configurations | Done | `simulations/rf-dsp/configs/` |
 | Figures | 40, PNG and SVG | [07](../../docs/rf-dsp/07-visual-catalog.md) |
 | Source catalog | Done; some sources not opened | [source-catalog.md](source-catalog.md) |

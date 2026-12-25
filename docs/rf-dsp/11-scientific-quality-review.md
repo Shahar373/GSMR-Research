@@ -1,6 +1,6 @@
 # 11. Scientific quality review
 
-Seven points were checked again before integration, on 2026-12-25. Method: sources were reopened, numbers were recomputed without the laboratory library, and a second reviewer (an AI agent, not a person) answered the source questions without seeing the conclusions. No human expert has reviewed this work.
+Seven points were checked again before integration, on 2026-12-25; an eighth was found by comparing this work with the foundation documents. Method: sources were reopened, numbers were recomputed without the laboratory library, and a second reviewer (an AI agent, not a person) answered the source questions without seeing the conclusions. No human expert has reviewed this work.
 
 | # | Point | Result | Open |
 |---|---|---|---|
@@ -11,6 +11,7 @@ Seven points were checked again before integration, on 2026-12-25. Method: sourc
 | 5 | Tunnel formula | Implementation confirmed; evidence weaker than stated before | Validity in a railway tunnel |
 | 6 | Confidence intervals | Method sound; reading rules added | Correlated errors make some intervals too narrow |
 | 7 | Simulation and measurement | Two wordings corrected | Nothing here is measured |
+| 8 | Model errors of 15 and 20 dB | **Misattributed here, corrected** | The earlier papers were not opened |
 
 ## 1. MSK occupied bandwidth
 
@@ -75,3 +76,9 @@ Three kinds of numbers appear in this work:
 Two passages said "measured" for simulated envelope ratios and now say "simulated". In the results file of E04, `lcr_measured` and `afd_measured` are values counted in simulated fading. The names were kept so that the committed results stay unchanged.
 
 No result establishes the performance of a real radio, train or line.
+
+## 8. An error found by comparing sessions
+
+Four passages said that measurements in a 930 MHz cutting differed from common models by 15 to 20 dB. That was wrong. He et al., TAP 2013, clause I, says that "the Hata and Winner models may result in 15 and 20 dB errors" on the Zhengzhou-Xi'an line. It is a statement in the introduction, taken from earlier papers: 15 dB belongs to Hata, 20 dB to Winner, and neither is a result for the cutting. The foundation document `docs/02-rf-physical-layer/06-channel-and-mobility.md` had read it correctly. **Unresolved:** the earlier papers were not opened, and the sign of the error is unknown.
+
+The rest of the comparison agreed. Two independently written libraries give the same values for Doppler shift, shadowing margin, fade rate and duration, the Bessel function and the Hata formula, to rounding. They differ by 0.02 dB in thermal noise (−174 dBm/Hz against 290 K) and by design in the definition of coherence time.

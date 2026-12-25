@@ -101,7 +101,7 @@ The classification follows the high-speed-train channel survey [Wang et al. 2016
 
 - Steep walls produce strong, short-delay echoes and guide some energy; the rim diffracts when the mast is set back.
 - 930 MHz: mean K 1.52 dB, standard deviation of K 4.67 dB, fade depth about 17 dB. K rose up to about 200 m from the mast and flattened after that. Bridges across the cutting cost about 5 dB extra [He et al., TAP 2013].
-- The same study found that common models erred by 15 to 20 dB.
+- The paper's introduction adds that Hata and Winner "may result in 15 and 20 dB errors" on the same line. That is quoted from earlier papers, not a result for this cutting, and the sign is not given.
 
 ### Hills and valleys
 

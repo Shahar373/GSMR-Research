@@ -38,7 +38,7 @@ python tools/rf-dsp/run_experiments.py
 python -m pytest tests/rf-dsp
 ```
 
-All ten experiments take about 20 seconds on four cores, the tests about 30. `--only e07_path_loss` runs one experiment; `--output DIR` writes elsewhere and leaves the committed results alone.
+All ten experiments take about 20 seconds on four cores, the tests about 50. `--only e07_path_loss` runs one experiment; `--output DIR` writes elsewhere and leaves the committed results alone.
 
 ## 8.3 Reproducibility
 
@@ -64,7 +64,7 @@ All ten experiments take about 20 seconds on four cores, the tests about 30. `--
 
 ## 8.5 Validation results
 
-320 automated tests pass (NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2, Python 3.13).
+341 automated tests pass (NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2, Python 3.13).
 
 | Kind | Examples | Tolerance |
 |---|---|---|

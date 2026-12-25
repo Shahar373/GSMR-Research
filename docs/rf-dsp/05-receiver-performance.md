@@ -213,7 +213,7 @@ $$M=P_{rx}-N-SNR_{req}-(M_{fade}+M_{shadow}+M_{int})$$
 | Inside the carriage, plain glass, 10 dB | +0.2 dB |
 | Inside the carriage, coated glass, 28 dB | −17.8 dB |
 
-A 15 dB error in the path loss model would erase the first case, and errors of that size were measured in a cutting. The budget is as good as its least certain line.
+A 15 dB error in the path loss model would erase the first case, and an error of that size is reported for Hata on a high-speed line [He et al., TAP 2013, clause I, at second hand]. The budget is as good as its least certain line.
 
 ![Link budget](../../simulations/rf-dsp/figures/png/fig37_link_budget_waterfall.png)
 

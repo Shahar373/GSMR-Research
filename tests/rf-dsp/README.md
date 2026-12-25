@@ -17,4 +17,4 @@ python -m pytest tests/rf-dsp
 | `test_rfdsp_dependencies.py` | Isolation of the optional packages (ADR-0005); also runs without them |
 | `test_rfdsp_laboratory.py` | Reproducibility, regression, figures, isolation, documentation links |
 
-The last file reruns all experiments (about 25 s); the others need about 6 s. Without SciPy or Matplotlib all files except the dependency test are reported as skipped; see the [environments](../../requirements/README.md). Statistical tests use fixed seeds, so they pass or fail deterministically.
+The last file reruns all experiments (about 45 s); the others need about 6 s. Without SciPy or Matplotlib all files except the dependency test are reported as skipped; see the [environments](../../requirements/README.md). Statistical tests use fixed seeds, so they pass or fail deterministically.

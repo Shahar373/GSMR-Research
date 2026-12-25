@@ -4,30 +4,34 @@
 
 | Item | Value |
 |---|---|
-| Branch | `research/rf-dsp-laboratory` |
+| Integration branch | `integration/s2-rf-dsp-laboratory`, based on `research/phase-0-2-foundation` (`a29468d`) |
+| Original branch | `research/rf-dsp-laboratory` (`20ba19e`), unchanged |
 | Owned directories | `docs/rf-dsp/`, `research/rf-dsp/`, `simulations/rf-dsp/`, `tests/rf-dsp/`, `tools/rf-dsp/`, `requirements/rf-dsp/` |
-| Shared or foreign files changed | None |
-| Tests | 320 passing, about 30 s |
+| Added outside them | `docs/decisions/ADR-0005-…md`, `requirements/README.md`, `requirements/foundation.txt`, `requirements/dev.txt`, `requirements/full.txt` |
+| Existing foundation files changed | None |
+| Tests | 341 passing, about 50 s |
 | Experiments | 10, about 20 s, 40 figures |
 
-## 9.2 Merging
+## 9.2 Integration
 
-**There is no common history.** The remote repository was empty when this session started, so `main` did not exist and the branch begins with its own root commit. The first branch pushed by another session (`research/phase-0-2-foundation`) became the default branch and has a separate root. GitHub does not open pull requests between unrelated histories.
+The original branch began with its own root commit because the remote was empty, so GitHub could not open a pull request from it. Its seven commits were replayed onto the foundation with `git cherry-pick -x`. Authors, author dates, messages, order and patches are the same, and all 163 files were byte-identical after the replay. Each replayed commit names its original.
 
-The integration session can combine them once a base has been chosen:
+Later commits on the integration branch add ADR-0005 and the [scientific quality review](11-scientific-quality-review.md). They change documents and tests. Library, experiments, configurations, results and figures are still those of `20ba19e`.
 
-```bash
-git merge --allow-unrelated-histories origin/research/rf-dsp-laboratory
-```
+**Combined validation, 2026-12-25, in a disposable clone that was not pushed.** Foundation `a29468d`, this branch, `integration/s3-protocol-data` (`1c3cf45`) and `integration/s4-israel-railways` (`ae72b6e`), Python 3.13, environment `requirements/full.txt`:
 
-**Tried on 2026-12-25 in a disposable copy, not pushed.**
+| Check | Result |
+|---|---|
+| Merge | No conflicts; no path belongs to two sessions; no foundation file changed |
+| Tests | 500 pass, none skipped, none failed |
+| `tools/validate_repo.py`, `tools/build_traceability.py --check` | No problems |
+| S3 `pda_evidence.py validate`, `docs`, `render`; S4 `validate.py` | No problems; rendering changes nothing |
+| `simulations/run_all.py --check` | Results match |
+| S2 experiments run again | 10 result files, 40 PNG and 40 SVG byte-identical |
+| Mermaid diagrams | 57 of 57 render |
+| Source catalogues | 87 documents catalogued by both S1 and S3 with equal hashes; one version difference (9.5) |
 
-| Merged onto | Conflicts | Tests | `tools/validate_repo.py` |
-|---|---|---|---|
-| `research/phase-0-2-foundation` (`a29468d`) | None | 29 there and 320 here pass | No problems |
-| `integration/s4-israel-railways` (`1b3e8de`) plus `research/protocol-data-architecture` (`8dd6a33`) | None | 439 pass, 1 skipped (not from this branch) | No problems |
-
-The second row means that all four sessions can live in one tree. The merged environment needs SciPy and Matplotlib in addition to NumPy and Pytest.
+`pda_evidence.py citations` was not run. It needs local copies of the standards, which are not in the repository.
 
 ## 9.3 Interfaces for other sessions
 
@@ -57,15 +61,18 @@ The other session worked independently, so agreement is meaningful. Its document
 | Shadowing beside and beyond the mast, 930 MHz | 6.3 / 3.5 dB | 6.28 / 3.48 dB | Agree |
 | Cutting, 930 MHz | K-factor mean 1.52 dB, standard deviation 4.67 dB | Same | Agree. An earlier commit there read 4.67 dB as shadowing; it has been corrected |
 | Coherence time | 9/(16πf_d) | 50 % correlation, 0.242/f_d | Different definitions, ratio 1.35. State the definition or unify |
-| Tunnel model at 900 MHz | Open question RQ-2-07 | P.2040-4 §2.2.3 gives a waveguide model checked from 200 MHz to 12 GHz in an *empty* corridor | Partial answer |
+| Hata, Doppler, margin, fade statistics | `gsmr_lab` | `rfdsplab` | Equal to rounding when run side by side |
+| Errors of common models on a high-speed line | 15 dB Hata, 20 dB Winner, second hand | Was given as a result for a cutting | S1 right, corrected here |
+| Tunnel model at 900 MHz | Open question RQ-2-07 | P.2040-4 §2.2.3 gives a waveguide model, checked by its source only in an empty pedestrian corridor | Hint, not an answer |
 | Speed-related proposals SIM-01, SIM-04, SIM-08 | Proposed | E06 (mast passage, two-cell change) and E07 (tunnel) cover SIM-01 and SIM-08 and part of SIM-04 | Avoid duplicating |
 
 ## 9.5 Decisions needed
 
-1. **Dependencies.** ADR-0004 on the other branch allows NumPy only and says there are no plots. This laboratory was commissioned with SciPy and Matplotlib. Suggested: scope ADR-0004 to `simulations/gsmr_lab` and the root tools, and permit the pinned list in `requirements/rf-dsp/requirements.txt` for this laboratory.
-2. **Source catalog.** That branch keeps `standards/catalog.json`. The entries in [source-catalog.md](../../research/rf-dsp/source-catalog.md) could be imported; ITU, 3GPP and academic items overlap only in part.
-3. **Default branch.** The first branch pushed became the default. Someone has to create `main`.
-4. **Requirement IDs** here use the prefix `S2-` and collide with nothing seen on the other branch.
+1. **ADR-0005** takes effect when the pull request is merged. A pointer from ADR-0004 to it was left to the owner of the foundation, so that the older record stays untouched.
+2. **3GPP release.** ADR-0003 makes Release 1999 the baseline. This work cites Release 17 for modulation constants (TS 45.004, TS 45.005) and channel models. It uses them for general radio facts and claims nothing about GSM-R requirements. The foundation has read the Release 1999 texts (`TS-100959`, `TS-100910`), so re-anchoring is possible.
+3. **Source catalogues.** There are four formats: `standards/catalog.json` (S1), Markdown (S2), JSON (S3) and CSV (S4). Merging them is a task of its own. TS 129 002 appears as V19.1.0 in S1 and V4.18.0 in S3; which one a statement needs depends on its release.
+4. **Coherence time** has two definitions, see 9.4. Choose one, or always name it.
+5. **RQ-2-07** (tunnel) can cite the waveguide formula as a hint but should stay open.
 
 ## 9.6 Statements safe to reuse
 

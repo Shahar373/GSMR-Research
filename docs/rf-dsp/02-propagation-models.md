@@ -136,7 +136,7 @@ The laboratory accepts 150 to 1500 MHz. Its experiments use 1 GHz, which all thr
 | **Measurements needed** | Local calibration of at least the constant term |
 | **Assumptions** | Quasi-smooth terrain; base antenna above roof level; land use in one of a few classes |
 | **Limitations** | An empirical fit to measurements around Tokyo in the 1960s. No terrain profile, no line of sight, no use below 1 km [TR 43.030, clause 3.4.2], which is where many railway handover and near-mast effects occur |
-| **Railway applicability** | Frequency range fits. Environment does not: a railway has a cleared corridor, directional antennas along the track, cuttings and viaducts. In a 930 MHz cutting study the errors reached 15 to 20 dB [He et al., TAP 2013] |
+| **Railway applicability** | Frequency range fits. Environment does not: a railway has a cleared corridor, directional antennas along the track, cuttings and viaducts. For one high-speed line, coverage prediction errors of 15 dB are reported for Hata and 20 dB for Winner, at second hand from earlier measurements [He et al., TAP 2013, clause I] |
 
 **Example.** At 5 km: urban 145.7 dB, suburban 135.5 dB, open 116.7 dB. The choice of *category* moves the answer by 29 dB, which is far more than any refinement within a category.
 
