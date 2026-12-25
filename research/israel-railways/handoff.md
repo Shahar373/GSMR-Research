@@ -1,18 +1,22 @@
 # Handoff from Session S4
 
-Branch: `research/israel-railways-funkwerk`
+Branch: `integration/s4-israel-railways`, [draft pull request 1](https://github.com/Shahar373/GSMR-Research/pull/1) into `research/phase-0-2-foundation`. The original branch `research/israel-railways-funkwerk` is kept unchanged as a record of the first pass.
+
+**The first-pass branch contains an error:** it says that tender 42246 does not mention Funkwerk. Use this branch instead.
 
 ## What the next session can rely on
 
 - Nokia and Motorola Solutions supplied ISR's GSM-R network (ISR-E016) (ISR-E037).
 - GSM-R carries ETCS data in Israel (ISR-E042), and ETCS Level 2 is in use on the Jerusalem line (ISR-E047).
 - MMIC is a driver panel. It is documented for MESA 26 and earlier for MESA 23 (FW-E004) (FW-E005).
+- ISR's public list of TRAXX spare parts contains a Funkwerk MMIC-1, a CR26 and a handset (ISR-E065) (ISR-E066) (ISR-E067) (FW-E023).
 - An ETCS data radio has no panel (STD-E003).
 
 ## What must not be stated as fact
 
-- "ISR uses MESA 26" or "ISR uses the MMIC".
-- "Funkwerk is a contractor of ISR". Only a country listing exists (FW-E001).
+- "All ISR trains use MESA 26". It is `PROBABLE` for the TRAXX fleet only.
+- "The panel in the owner's photograph is an MMIC". The image was not examined (FW-V007).
+- "Funkwerk is a contractor of ISR". Its products are listed as spare parts; the seller and contract are unknown (ISR-E054).
 - "ISR drivers talk over GSM-R today". Planned (ISR-E017), not confirmed.
 - "ISR will move to FRMCS" or "to LTE-R".
 
@@ -26,16 +30,15 @@ Branch: `research/israel-railways-funkwerk`
 
 ## Integration notes
 
-- Only the five owned directories were changed. The root README is untouched, because the repository was empty.
-- **No pull request was opened.** The repository had no branch when this work started, and `main` still did not exist on 25 December 2026. By then another session had pushed `research/phase-0-2-foundation`, which became the default branch. GitHub reports no common ancestor between the two branches, so it cannot compare them or open a pull request.
-- No file path exists in both branches, so a merge should not conflict. It needs `git merge --allow-unrelated-histories`, or these commits replayed on top of the chosen base. That is the owner's decision.
-- Evidence prefixes `ISR-`, `FW-`, `STD-` and source prefix `S-` should stay unique across sessions.
-- Do not add the owner's video or frames to this public repository.
+- Only the five owned directories were changed. The root documentation is untouched.
+- The commits were replayed on top of `research/phase-0-2-foundation`, because the original branch has no common ancestor with it.
+- Evidence prefixes `ISR-`, `FW-`, `OT-`, `STD-` and source prefix `S-` should stay unique across sessions.
+- Do not add the owner's photograph, video or frames to this public repository.
 
 ## Recommended next steps
 
-1. Get a cropped still image of the panel and run the decision steps in [06-visual-identification.md](../../docs/funkwerk/06-visual-identification.md).
-2. Ask ISR for the public documents of tender 11605.
-3. Ask Funkwerk what its Israel listing refers to.
-4. Find the ISR annual reports for 2020 and 2022.
+1. Receive the owner's photograph and apply the [visual identification guide](../../docs/israel-railways/visual-identification-guide.md) to both devices. Record text only.
+2. With the owner's authorization, ask Funkwerk about the Israeli customer and about MMIC-1 against MMIC-3, and ask ISR for the documents of tender 11605.
+3. Watch tender 42246 for amendments and an award.
+4. Find the ISR annual report for 2020.
 5. Recheck ISR reports and tenders in the first half of 2027.

@@ -19,12 +19,12 @@ Each arrow needs its own evidence. Nothing moves to the next step automatically.
 |---|---|---|---|
 | 1. Defined | Standard | Yes (STD-E006) | Yes (STD-E007) |
 | 2. Supported | Manufacturer document | Yes (FW-E006) | Yes, by several makers, including Funkwerk (FW-E014) |
-| 3. Purchased by ISR | Contract, tender or financial report | **Not established** (ISR-E054) | Yes, as part of the ETCS contracts (ISR-E022) (ISR-E024); radio make unknown |
+| 3. Purchased by ISR | Contract, tender or financial report | Original purchase not found (ISR-E054). Spare parts are listed for TRAXX (ISR-E065) | Yes, as part of the ETCS contracts (ISR-E022) (ISR-E024); radio make unknown |
 | 4. Installed | Delivery or acceptance document, or a verified label | **Not established** | Yes, inferred from use |
 | 5. Enabled | Configuration or official statement | **Not established** | Yes, inferred from use |
 | 6. Operational | Official statement or independent report | **Not established** | Yes, on the Jerusalem line (ISR-E047) (ISR-E049) |
 
-The first example stops at step 2. The second reaches step 6 for the function, while the make of the radio stays unknown.
+The first example is proven to step 2. Listed spare parts make steps 3 and 4 `PROBABLE` for the TRAXX fleet, but no purchase or installation record was found. The second reaches step 6 for the function, while the make of the radio stays unknown.
 
 ## Why each jump fails
 

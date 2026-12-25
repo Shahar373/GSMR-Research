@@ -16,7 +16,7 @@ RI = ROOT / "research/israel-railways"
 RF = ROOT / "research/funkwerk"
 RQ = ROOT / "requirements/israel-railways"
 OWNED = [RI, RF, RQ, ROOT / "docs/israel-railways", ROOT / "docs/funkwerk"]
-EV_ID = re.compile(r"\b(?:ISR|FW|STD)-[EV]\d{3}\b")
+EV_ID = re.compile(r"\b(?:ISR|FW|STD|OT)-[EV]\d{3}\b")
 SRC_ID = re.compile(r"\bS-(?:IL|NW|FW|OT|ST)-[A-Z0-9]+(?:-[A-Z0-9]+)?\b")
 errors = []
 
@@ -69,6 +69,12 @@ for key, entry in evidence.items():
         err(f"{key}: unknown source {entry['source_id']}")
     elif source["access_status"] != "REVIEWED" and entry["confidence"] == "HIGH":
         err(f"{key}: HIGH confidence on a source that was not read")
+
+STATUS = {"CONFIRMED", "PROBABLE", "POSSIBLE_MATCH", "INSUFFICIENT_EVIDENCE",
+          "CONTRADICTED", "UNKNOWN"}
+for row in rows(RI / "claim-register.csv"):
+    if row["status"] not in STATUS:
+        err(f"{row['claim_id']}: unknown status {row['status']}")
 
 files = [f for d in OWNED for f in sorted(d.rglob("*")) if f.is_file()]
 cited = set()

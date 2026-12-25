@@ -5,4 +5,4 @@ CT-03,ETCS trackside,Israel Railways,Thales (now Hitachi),2017-01,mid-2017 selec
 CT-04,ETCS onboard,Israel Railways,Alstom,2017-09,2018-12,2019-04-12,"about EUR 40 million; addenda about 11.5, 5.7 and 6 million",,In execution; works order March 2019,ISR-E024 ISR-E025 ISR-E026 ISR-E034,HIGH
 CT-05,GSM-R spectrum clearance,Israel Railways,Ministry of Defense,,2015-08-24,2015-08-24 (board decision),NIS 220 million,Four milestones,Completed by the end of 2018,ISR-E006 ISR-E007,HIGH
 CT-06,WAVE push-to-talk over cellular (not GSM-R),Israel Railways,Motorola Solutions,,2019-06-24,,not disclosed,3 years,Later status not researched,ISR-E053,HIGH
-CT-07,TRAXX spare parts (tender 42246),Israel Railways,not awarded in the reviewed document,2026,,,,,Tender stage; lists a GSM-R antenna and module,ISR-E028,HIGH
+CT-07,TRAXX spare parts (tender 42246),Israel Railways,not awarded in the reviewed document,2026,,,,,"Tender stage, no award found; lists a Funkwerk MMIC, CR26 and handset, and a GSM-R antenna and module",ISR-E028 ISR-E065 ISR-E066 ISR-E067 ISR-E069,HIGH
