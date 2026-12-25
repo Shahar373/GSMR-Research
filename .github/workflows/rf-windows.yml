@@ -204,7 +204,7 @@ jobs:
             # The ordinary start on a computer without the SDRplay API: a window appears and closes in the normal way.
             $p = Start-Process -FilePath $exe -PassThru
             $end = (Get-Date).AddSeconds(60)
-            while (-not $p.MainWindowHandle -and (Get-Date) -lt $end) { Start-Sleep -Milliseconds 300; $p.Refresh() }
+            while (-not $p.MainWindowTitle -and (Get-Date) -lt $end) { Start-Sleep -Milliseconds 300; $p.Refresh() }
             "window: '$($p.MainWindowTitle)'"
             if ($p.MainWindowTitle -notlike "*GSMR RF Measurement*LIVE RF*") { throw "no main window" }
             Start-Sleep 2
