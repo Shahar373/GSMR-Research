@@ -87,7 +87,7 @@ def test_session_established_depends_on_the_version():  # 6.5.2.3 and 8.6.17
     assert "PACKET_MISSING" in codes(run(f"{train_message(159)} {own}", "RADIO", "2.0"))
 
 
-@pytest.mark.parametrize("version", ["0.1", "1.0", "1.1", "3.0", "7.15"])
+@pytest.mark.parametrize("version", ["0.1", "1.2", "1.15", "2.4", "2.15", "4.0", "7.15"])
 def test_other_versions_are_not_guessed(version):
     r = run(track_message(3), "RADIO", version)
     assert r.verdict == Verdict.UNSUPPORTED and codes(r) == ["VERSION_UNSUPPORTED"]

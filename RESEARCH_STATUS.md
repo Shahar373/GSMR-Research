@@ -7,7 +7,7 @@ As of 2026-12-25. Assessments: COMPLETE, PARTIAL, BLOCKED, NOT STARTED.
 | 0 Foundation | **PARTIAL** | The document structure is clear, but key documents are missing |
 | 1 Architecture | **PARTIAL** | All topics are covered at requirement level; roaming detail and current ETCS QoS are missing |
 | 2 Radio and physical layer, theory | **COMPLETE** for the theory requested, with open questions | Physical layer verified against the baseline; high-speed performance remains open |
-| Protocol decoder (S7) | **PARTIAL** | ETCS versions 2.0 and 2.1 verified against published vectors; other versions, call signalling and other codecs are missing ([report](docs/protocol-decoder/validation-report.md)) |
+| Protocol decoder (S7) | **PARTIAL** | ETCS versions 1.0 to 3.0 decoded and checked against published sequences, unevenly by version; no published octets were found; call signalling and other codecs are missing ([report](docs/protocol-decoder/validation-report.md)) |
 | 3 to 11 | **NOT STARTED** | Questions and acceptance criteria are ready |
 
 ## Acceptance criteria
@@ -17,7 +17,7 @@ As of 2026-12-25. Assessments: COMPLETE, PARTIAL, BLOCKED, NOT STARTED.
 | Criterion | Result |
 |---|---|
 | Governing documents and versions identified | Met |
-| Machine-readable catalogue with review level per document | Met: 192 entries at the end of Phase 0 (54 reviewed in part, 117 retrieved, 21 not obtained); 199 with those of session S7 |
+| Machine-readable catalogue with review level per document | Met: 192 entries at the end of Phase 0 (54 reviewed in part, 117 retrieved, 21 not obtained); 207 with those of session S7 |
 | All applicable key documents obtained | **Not met**: SUBSET-093 v4.0.0, UIC O-8350, O-8300, O-8664, O-2875 |
 | Change requests applied to the baseline text | **Not met**: listed, not applied (RQ-F-02) |
 | Source quality and disagreements recorded | Met |

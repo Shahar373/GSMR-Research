@@ -71,45 +71,6 @@ def test_cell_dependent_routing():
     assert numbering.route("1300", "lab cell 1", table) is None and numbering.route("1612", "lab cell 1", table) is None
 
 
-# ---- presentation of functional numbers: octets written by hand from the figure in 11.5.5
-
-
-def test_functional_number_from_octets():
-    r = numbering.decode_functional_number(bytes.fromhex("7e 09 00 05 06 30 23 21 43 05 f1"))
-    assert r.verdict == Verdict.ACCEPTED
-    assert r.fields[-1].value == "03321234501"
-    assert (r.fields[-1].bit_offset, r.fields[-1].bit_length) == (40, 48)
-    assert [i.code for i in r.issues] == ["FILLER"]
-
-
-def test_no_functional_number():
-    r = numbering.decode_functional_number(bytes.fromhex("7e 03 00 05 00"))
-    assert r.verdict == Verdict.ACCEPTED and [i.code for i in r.issues] == ["NO_NUMBER"]
-
-
-@pytest.mark.parametrize(
-    ("octets", "code"),
-    [("7e", "TRUNCATED"), ("7e0900050630232143", "ELEMENT_LENGTH"), ("7e0900050630232143", "NUMBER_LENGTH"), ("7e04010501 21", "INVALID_VALUE"),
-     ("7e04000601 21", "INVALID_VALUE"), ("7e04000501 1a", "INVALID_VALUE")],
-)  # fmt: skip
-def test_functional_number_errors(octets, code):
-    data = bytes.fromhex(octets)
-    r = numbering.decode_functional_number(data)
-    assert r.verdict == Verdict.REJECTED and code in [i.code for i in r.issues]
-    assert sum(f.bit_length for f in r.fields) == len(data) * 8
-
-
-def test_functional_number_never_raises():
-    rng = np.random.default_rng(3)
-    for _ in range(3000):
-        data = rng.integers(0, 256, rng.integers(0, 14), dtype=np.uint8).tobytes()
-        if len(data) > 3 and rng.random() < 0.7:
-            data = data[:1] + bytes([len(data) - 2, 0, 5]) + data[4:]
-        r = numbering.decode_functional_number(data)
-        json.dumps(r.to_dict())
-        assert sum(f.bit_length for f in r.fields) == len(data) * 8
-
-
 # ---- calls
 
 

@@ -1,7 +1,9 @@
 """Structure of ETCS packets and messages as data, with the clause that defines each one.
 
-Source: SUBSET-026-7 and -8, issue 3.6.0, and SUBSET-026-6 issue 3.6.0 for exchanges with trackside of version 2.0.
+This file holds the language of system versions 2.0 and 2.1. Source: SUBSET-026-7 and -8, issue 3.6.0, and SUBSET-026-6
+issue 3.6.0 for exchanges with trackside of version 2.0. ``languages.py`` derives the other versions from it.
 Texts are our own short descriptions. ``tools/decoder/check_srs.py`` compares these tables with the published document.
+A clause that names a document ("SUBSET-026-V230, 8.7.16") overrides the document of the language.
 
 A body is a tuple of
     "NAME"            a variable
@@ -15,7 +17,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Collection
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cache
 from importlib import resources
 
@@ -43,11 +45,17 @@ class VariableDef:
 
 
 @cache
-def variables() -> dict[str, VariableDef]:
-    text = resources.files(__package__).joinpath("variables_v360.json").read_text(encoding="utf-8")
+def variables(*files: str) -> dict[str, VariableDef]:
+    """Variables of issue 3.6.0, changed by the entries of further files, which list only what differs."""
+    merged: dict[str, dict] = {}
+    for f in ("variables_v360.json", *files):
+        doc = json.loads(resources.files(__package__).joinpath(f).read_text(encoding="utf-8"))
+        for name in doc.get("withdrawn", ()):
+            del merged[name]
+        for name, d in doc["variables"].items():
+            merged[name] = {**merged.get(name, {}), **d}
     out = {}
-    for name, d in json.loads(text)["variables"].items():
-        d = dict(d)
+    for name, d in merged.items():
         d["values"] = {int(k): v for k, v in d.get("values", {}).items()}
         d["spare"] = tuple(tuple(r) for r in d.get("spare", ()))
         out[name] = VariableDef(name=name, **d)
@@ -96,10 +104,13 @@ class MessageDef:
     body: tuple[str, ...] = ()
     required: tuple[tuple[int, ...], ...] = ()  # one packet of each tuple must be present
     optional: tuple[int, ...] = ()
+    located: bool = True  # the header refers to a balise group
 
     @property
     def header(self) -> tuple[str, ...]:
-        return ("NID_MESSAGE", "L_MESSAGE", "T_TRAIN", *(("M_ACK", "NID_LRBG") if self.direction == TO_TRAIN else ("NID_ENGINE",)))
+        if self.direction == TO_TRACK:
+            return ("NID_MESSAGE", "L_MESSAGE", "T_TRAIN", "NID_ENGINE")
+        return ("NID_MESSAGE", "L_MESSAGE", "T_TRAIN", "M_ACK", *(("NID_LRBG",) if self.located else ()))
 
 
 S = "Q_SCALE"
@@ -312,6 +323,28 @@ LOOP_HEADER = ("Q_UPDOWN", "M_VERSION", "Q_MEDIA", "NID_C", "NID_LOOP")  # 8.4.3
 
 # Packets that a message may contain several times in the same direction [8.4.1.4, exceptions; 8.4.1.5.1]
 REPEATABLE = {TO_TRAIN: {0, 6, 44, 65, 66, 88, 145, 254}, TO_TRACK: {44}}
+
+
+# The same variable carries another name in another issue. Used when published rows are compared, never while decoding.
+SYNONYMS = {"V_LOA": "V_EMA", "T_LOA": "T_EMA", "NID_STM": "NID_NTC", "Q_NVSRBKTRG": "Q_NVSBTSMPERM", "Q_INTEGRITY": "Q_LENGTH", "Q_STATUSLRBG": "Q_STATUS"}
+
+
+@dataclass(frozen=True)
+class Language:
+    """Everything that depends on the system version."""
+
+    version: str
+    spec: str  # the issue whose text defines this version
+    variables: dict[str, VariableDef]
+    track_packets: dict[int, PacketDef]
+    train_packets: dict[int, PacketDef]
+    messages: dict[int, MessageDef]
+    repeatable: frozenset[int] = frozenset(REPEATABLE[TO_TRAIN])
+    first: int = 0  # packet that must open a telegram if it is used [8.4.2.3]
+    since: dict[int, str] = field(default_factory=dict)  # packets that need a higher version of the same X
+
+    def packets(self, direction: str) -> dict[int, PacketDef]:
+        return self.track_packets if direction == TO_TRAIN else self.train_packets
 
 
 def packets(direction: str) -> dict[int, PacketDef]:

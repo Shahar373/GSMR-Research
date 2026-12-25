@@ -14,9 +14,11 @@ from railproto.fixtures import Origin, assemble, decode_fixture, differences, lo
 from railproto.model import Verdict
 
 ROOT = Path(__file__).resolve().parents[2]
-OFFICIAL = load_file(ROOT / "decoder/fixtures/subset-076-6-3-excerpt.json")
+EXCERPTS = {"2.3.3": "subset-076-6-3-v233-excerpt.json", "3.2.0": "subset-076-6-3-excerpt.json", "4.0.0": "subset-076-6-3-v400-excerpt.json"}
+BY_EDITION = {e: load_file(ROOT / "decoder/fixtures" / name) for e, name in EXCERPTS.items()}
+OFFICIAL = [f for part in BY_EDITION.values() for f in part]
 LAB = load_file(ROOT / "decoder/fixtures/lab-etcs.json")
-FULL = ROOT / "external/etcs-vectors"
+FULL = ROOT / "external"
 
 
 def named(fixtures):
@@ -42,8 +44,9 @@ CLEAN = [f for f in OFFICIAL if decode_fixture(f).verdict == Verdict.ACCEPTED]
 
 
 def test_excerpt_is_mostly_clean():
-    assert len(OFFICIAL) == 189
-    assert len(CLEAN) >= 150
+    assert {e: len(part) for e, part in BY_EDITION.items()} == {"2.3.3": 150, "3.2.0": 289, "4.0.0": 537}
+    assert len(CLEAN) >= 850
+    assert all(f.source["edition"] == e for e, part in BY_EDITION.items() for f in part)
     assert all(f.origin == Origin.OFFICIAL_VECTOR and len(f.source["sha256"]) == 64 for f in OFFICIAL)
 
 
@@ -52,7 +55,7 @@ def test_official_vector_accepted(f):
     """Every published variable has the decoded name, length, raw value and position, and none is left over."""
     r = decode_fixture(f)
     if any(i.code == "UNKNOWN_PACKET" for i in r.issues):  # allowed for a newer version only; the content stays closed
-        assert r.system_version == "2.15"
+        assert r.system_version in ("3.1", "3.2")
         return
     assert differences(r, evaluated(f.rows)) == []
 
@@ -85,19 +88,19 @@ def test_lab_fixtures_match_their_source():
 
 
 def test_every_definition_is_exercised():
-    """All variables of all packets, messages and headers occur in fixtures whose rows were reproduced."""
+    """Version 2.1: all variables of all packets, messages and headers occur in fixtures whose rows were reproduced."""
     official, lab = set(), set()
     for f in OFFICIAL:
         r = decode_fixture(f)
-        if not r.unsupported and not differences(r, f.rows):
+        if r.system_version == "2.1" and not r.unsupported and not differences(r, f.rows):
             official |= observed_parts(r)
     for f in LAB:
         r = decode_fixture(f)
-        if r.verdict == Verdict.ACCEPTED:
+        if r.system_version == "2.1" and r.verdict == Verdict.ACCEPTED:
             lab |= observed_parts(r)
     parts = defined_parts()
     assert len(parts) == 103
-    assert sum(p <= official for p in parts.values()) == 84
+    assert sum(p <= official for p in parts.values()) == 88
     assert [k for k, p in parts.items() if not p <= official | lab] == []
 
 
@@ -121,20 +124,23 @@ def test_regression_bitset_value_is_not_a_spare_value():
     assert x.valid and x.meaning == "passenger train"
 
 
-@pytest.mark.skipif(not FULL.is_dir(), reason="the complete collection is not in the repository; see docs/protocol-decoder/validation-report.md")
-def test_complete_collection():
+COLLECTIONS = [("etcs-vectors-233", 7253, 7214), ("etcs-vectors", 10755, 10712), ("etcs-vectors-400", 42136, 41781)]
+
+
+@pytest.mark.parametrize("folder, messages, equal", COLLECTIONS)
+def test_complete_collection(folder, messages, equal):
+    """Runs only where the converted collections are present; see docs/protocol-decoder/validation-report.md."""
+    if not (FULL / folder).is_dir():
+        pytest.skip("the complete collections are not in the repository")
+    from concurrent.futures import ProcessPoolExecutor
+
     import official_vectors
 
-    rows = [r for p in official_vectors.sequences(FULL) for r in official_vectors.check_file(p)]
-    assert len(rows) == 10755
+    with ProcessPoolExecutor() as pool:
+        rows = [r for part in pool.map(official_vectors.check_file, official_vectors.sequences(FULL / folder), chunksize=16) for r in part]
+    assert len(rows) == messages
     assert all(r["tiled"] for r in rows)
-    equal = [r for r in rows if r["verdict"] != "UNSUPPORTED" and not r["differences"]]
-    assert len(equal) == 10579
-    open_cases = {r["id"] for r in rows if r["differences"] and not (r["contradictions"] or any("UNKNOWN_PACKET" in i for i in r["issues"]))}
-    assert len(open_cases) == 4
-    for f in (f for p in official_vectors.sequences(FULL) for f in load_file(p) if f.id in open_cases):  # they continue after packet 255
-        assert len(evaluated(f.rows)) < len(f.rows)
-        assert differences(decode_fixture(f), evaluated(f.rows)) == []
+    assert sum(r["verdict"] != "UNSUPPORTED" and not r["differences"] for r in rows) == equal
 
 
 def test_the_decoder_has_no_input_for_expected_values():

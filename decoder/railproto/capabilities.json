@@ -1,5 +1,5 @@
 {
- "schema": "railproto-capabilities/1",
+ "schema": "railproto-capabilities/2",
  "statuses": [
   "SPECIFICATION_VERIFIED",
   "OFFICIAL_VECTOR_VERIFIED",
@@ -11,957 +11,7924 @@
  ],
  "etcs": [
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Balise header",
    "title": "",
    "variables": 10,
    "official": 10,
-   "with_lab": 10,
+   "lab": 10,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Loop header",
    "title": "",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 2",
    "title": "SR Authorisation",
    "variables": 7,
    "official": 7,
-   "with_lab": 7,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 3",
    "title": "Movement Authority",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 6",
    "title": "Recognition of exit from TRIP mode",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 8",
    "title": "Acknowledgement of Train Data",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 9",
    "title": "Request to Shorten MA",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 15",
    "title": "Conditional Emergency Stop",
-   "variables": 10,
-   "official": 10,
-   "with_lab": 10,
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 16",
    "title": "Unconditional Emergency Stop",
    "variables": 6,
    "official": 6,
-   "with_lab": 6,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 18",
    "title": "Revocation of Emergency Stop",
    "variables": 6,
    "official": 6,
-   "with_lab": 6,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 24",
    "title": "General message",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 27",
    "title": "SH Refused",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 28",
    "title": "SH Authorised",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 32",
    "title": "RBC/RIU System Version",
    "variables": 6,
    "official": 6,
-   "with_lab": 6,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 33",
    "title": "MA with Shifted Location Reference",
    "variables": 7,
    "official": 7,
-   "with_lab": 7,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 34",
    "title": "Track Ahead Free Request",
-   "variables": 10,
-   "official": 10,
-   "with_lab": 10,
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 37",
    "title": "Infill MA",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
+   "direction": "to train",
+   "definition": "Message 38",
+   "title": "Initiation of a communication session",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 39",
    "title": "Acknowledgement of termination of a communication session",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 40",
    "title": "Train Rejected",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 41",
    "title": "Train Accepted",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 43",
    "title": "SoM position report confirmed by RBC",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Message 45",
    "title": "Assignment of coordinate system",
    "variables": 6,
    "official": 6,
-   "with_lab": 6,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 129",
    "title": "Validated Train Data",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 130",
    "title": "Request for Shunting",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 132",
    "title": "MA Request",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 136",
    "title": "Train Position Report",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 137",
    "title": "Request to shorten MA is granted",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 138",
    "title": "Request to shorten MA is rejected",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 146",
    "title": "Acknowledgement",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 147",
    "title": "Acknowledgement of Emergency Stop",
    "variables": 6,
    "official": 6,
-   "with_lab": 6,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 149",
    "title": "Track Ahead Free Granted",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 150",
    "title": "End of Mission",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 153",
    "title": "Radio infill request",
    "variables": 7,
    "official": 7,
-   "with_lab": 7,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 154",
    "title": "No compatible version supported",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 155",
    "title": "Initiation of a communication session",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 156",
    "title": "Termination of a communication session",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 157",
    "title": "SoM Position Report",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
-   "direction": "to track",
-   "definition": "Message 158",
-   "title": "Text message acknowledged by driver",
-   "variables": 5,
-   "official": 5,
-   "with_lab": 5,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
-  },
-  {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Message 159",
    "title": "Session Established",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
-   "direction": "to train",
-   "definition": "Packet 0",
-   "title": "Virtual Balise Cover marker",
-   "variables": 2,
-   "official": 2,
-   "with_lab": 2,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
-  },
-  {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 2",
    "title": "System Version order",
    "variables": 4,
-   "official": 4,
-   "with_lab": 4,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 3",
    "title": "National Values",
-   "variables": 55,
-   "official": 47,
-   "with_lab": 55,
-   "status": "LAB_FIXTURE_VERIFIED"
+   "variables": 25,
+   "official": 25,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 5",
    "title": "Linking",
    "variables": 19,
-   "official": 18,
-   "with_lab": 19,
-   "status": "LAB_FIXTURE_VERIFIED"
+   "official": 19,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 6",
    "title": "Virtual Balise Cover order",
    "variables": 7,
-   "official": 7,
-   "with_lab": 7,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 12",
    "title": "Level 1 Movement Authority",
    "variables": 27,
    "official": 27,
-   "with_lab": 27,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
-   "direction": "to train",
-   "definition": "Packet 13",
-   "title": "Staff Responsible distance information from loop",
-   "variables": 13,
-   "official": 8,
-   "with_lab": 13,
-   "status": "LAB_FIXTURE_VERIFIED"
-  },
-  {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 15",
    "title": "Level 2/3 Movement Authority",
    "variables": 26,
-   "official": 26,
-   "with_lab": 26,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
+   "official": 24,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 16",
    "title": "Repositioning Information",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 21",
    "title": "Gradient Profile",
    "variables": 11,
    "official": 11,
-   "with_lab": 11,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 27",
    "title": "International Static Speed Profile",
-   "variables": 20,
+   "variables": 16,
    "official": 16,
-   "with_lab": 20,
-   "status": "LAB_FIXTURE_VERIFIED"
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 39",
    "title": "Track Condition Change of traction system",
-   "variables": 7,
-   "official": 7,
-   "with_lab": 7,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
-  },
-  {
-   "direction": "to train",
-   "definition": "Packet 40",
-   "title": "Track Condition Change of allowed current consumption",
    "variables": 6,
    "official": 6,
-   "with_lab": 6,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 41",
    "title": "Level Transition Order",
    "variables": 12,
-   "official": 12,
-   "with_lab": 12,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
+   "official": 10,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 42",
    "title": "Session Management",
    "variables": 8,
    "official": 8,
-   "with_lab": 8,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 44",
    "title": "Data used by applications outside ERTMS/ETCS",
-   "variables": 6,
+   "variables": 5,
    "official": 5,
-   "with_lab": 6,
+   "lab": 0,
    "status": "PARTIALLY_IMPLEMENTED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 45",
    "title": "Radio Network registration",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 46",
    "title": "Conditional Level Transition Order",
    "variables": 8,
-   "official": 7,
-   "with_lab": 8,
-   "status": "LAB_FIXTURE_VERIFIED"
+   "official": 6,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 49",
    "title": "List of balises for SH Area",
    "variables": 7,
    "official": 6,
-   "with_lab": 7,
-   "status": "LAB_FIXTURE_VERIFIED"
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 51",
    "title": "Axle Load Speed Profile",
-   "variables": 18,
-   "official": 12,
-   "with_lab": 18,
-   "status": "LAB_FIXTURE_VERIFIED"
+   "variables": 17,
+   "official": 17,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
-   "direction": "to train",
-   "definition": "Packet 52",
-   "title": "Permitted Braking Distance Information",
-   "variables": 19,
-   "official": 13,
-   "with_lab": 19,
-   "status": "LAB_FIXTURE_VERIFIED"
-  },
-  {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 57",
    "title": "Movement Authority Request Parameters",
    "variables": 6,
    "official": 6,
-   "with_lab": 6,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 58",
    "title": "Position Report Parameters",
    "variables": 10,
    "official": 10,
-   "with_lab": 10,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 63",
    "title": "List of Balises in SR Authority",
    "variables": 7,
-   "official": 6,
-   "with_lab": 7,
-   "status": "LAB_FIXTURE_VERIFIED"
-  },
-  {
-   "direction": "to train",
-   "definition": "Packet 64",
-   "title": "Inhibition of revocable TSRs from balises in L2/3",
-   "variables": 3,
-   "official": 3,
-   "with_lab": 3,
+   "official": 7,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 65",
    "title": "Temporary Speed Restriction",
    "variables": 9,
    "official": 9,
-   "with_lab": 9,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 66",
    "title": "Temporary Speed Restriction Revocation",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 67",
    "title": "Track Condition Big Metal Masses",
    "variables": 9,
    "official": 7,
-   "with_lab": 9,
-   "status": "LAB_FIXTURE_VERIFIED"
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 68",
    "title": "Track Condition",
    "variables": 13,
    "official": 13,
-   "with_lab": 13,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
-   "direction": "to train",
-   "definition": "Packet 69",
-   "title": "Track Condition Station Platforms",
-   "variables": 15,
-   "official": 15,
-   "with_lab": 15,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
-  },
-  {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 70",
    "title": "Route Suitability Data",
-   "variables": 19,
-   "official": 13,
-   "with_lab": 19,
-   "status": "LAB_FIXTURE_VERIFIED"
+   "variables": 17,
+   "official": 16,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 71",
    "title": "Adhesion Factor",
    "variables": 7,
    "official": 7,
-   "with_lab": 7,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 72",
    "title": "Plain text message",
-   "variables": 20,
-   "official": 19,
-   "with_lab": 20,
-   "status": "LAB_FIXTURE_VERIFIED"
+   "variables": 15,
+   "official": 14,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 76",
    "title": "Fixed text message",
-   "variables": 19,
-   "official": 18,
-   "with_lab": 19,
-   "status": "LAB_FIXTURE_VERIFIED"
+   "variables": 14,
+   "official": 13,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 79",
    "title": "Geographical Position Information",
    "variables": 17,
-   "official": 15,
-   "with_lab": 17,
-   "status": "LAB_FIXTURE_VERIFIED"
+   "official": 16,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 80",
    "title": "Mode profile",
-   "variables": 17,
-   "official": 17,
-   "with_lab": 17,
+   "variables": 15,
+   "official": 15,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
-   "direction": "to train",
-   "definition": "Packet 88",
-   "title": "Level Crossing information",
-   "variables": 11,
-   "official": 11,
-   "with_lab": 11,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
-  },
-  {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 90",
    "title": "Track Ahead Free up to level 2/3 transition location",
    "variables": 6,
    "official": 5,
-   "with_lab": 6,
-   "status": "LAB_FIXTURE_VERIFIED"
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 131",
    "title": "RBC transition order",
    "variables": 9,
    "official": 9,
-   "with_lab": 9,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 132",
    "title": "Danger for Shunting information",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 133",
    "title": "Radio infill area information",
    "variables": 10,
    "official": 10,
-   "with_lab": 10,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 134",
    "title": "EOLM Packet",
    "variables": 9,
    "official": 9,
-   "with_lab": 9,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 135",
    "title": "Stop Shunting on desk opening",
    "variables": 3,
-   "official": 3,
-   "with_lab": 3,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 136",
    "title": "Infill location reference",
    "variables": 6,
    "official": 5,
-   "with_lab": 6,
-   "status": "LAB_FIXTURE_VERIFIED"
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 137",
    "title": "Stop if in Staff Responsible",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 138",
    "title": "Reversing area information",
    "variables": 6,
    "official": 6,
-   "with_lab": 6,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 139",
    "title": "Reversing supervision information",
    "variables": 6,
    "official": 6,
-   "with_lab": 6,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 140",
    "title": "Train running number from RBC",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 141",
    "title": "Default Gradient for Temporary Speed Restriction",
    "variables": 5,
    "official": 5,
-   "with_lab": 5,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
-   "direction": "to train",
-   "definition": "Packet 143",
-   "title": "Session Management with neighbouring Radio Infill Unit",
-   "variables": 7,
-   "official": 7,
-   "with_lab": 7,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
-  },
-  {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 145",
    "title": "Inhibition of balise group message consistency reaction",
    "variables": 3,
-   "official": 3,
-   "with_lab": 3,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
-   "definition": "Packet 180",
-   "title": "LSSMA display toggle order",
-   "variables": 5,
-   "official": 5,
-   "with_lab": 5,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
+   "definition": "Packet 200",
+   "title": "Virtual Balise Cover marker",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
-   "definition": "Packet 181",
-   "title": "Generic LS function marker",
-   "variables": 3,
-   "official": 3,
-   "with_lab": 3,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
+   "definition": "Packet 203",
+   "title": "National Values for braking curves",
+   "variables": 31,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
+   "direction": "to train",
+   "definition": "Packet 206",
+   "title": "Track Condition",
+   "variables": 13,
+   "official": 0,
+   "lab": 6,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.0",
+   "direction": "to train",
+   "definition": "Packet 207",
+   "title": "Route Suitability Data",
+   "variables": 19,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.0",
+   "direction": "to train",
+   "definition": "Packet 239",
+   "title": "Track Condition Change of traction system",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 254",
    "title": "Default balise, loop or RIU information",
    "variables": 3,
    "official": 3,
-   "with_lab": 3,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to train",
    "definition": "Packet 255",
    "title": "End of Information",
    "variables": 1,
    "official": 1,
-   "with_lab": 1,
+   "lab": 1,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Packet 0",
    "title": "Position Report",
    "variables": 16,
-   "official": 16,
-   "with_lab": 16,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
+   "official": 14,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Packet 1",
    "title": "Position Report based on two balise groups",
    "variables": 17,
-   "official": 16,
-   "with_lab": 17,
-   "status": "LAB_FIXTURE_VERIFIED"
+   "official": 15,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
   },
   {
-   "direction": "to track",
-   "definition": "Packet 2",
-   "title": "Onboard supported system versions",
-   "variables": 5,
-   "official": 5,
-   "with_lab": 5,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
-  },
-  {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Packet 3",
    "title": "On-board telephone numbers",
    "variables": 4,
    "official": 4,
-   "with_lab": 4,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Packet 4",
    "title": "Error reporting",
    "variables": 3,
    "official": 3,
-   "with_lab": 3,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
-   "direction": "to track",
-   "definition": "Packet 5",
-   "title": "Train running number",
-   "variables": 3,
-   "official": 3,
-   "with_lab": 3,
-   "status": "OFFICIAL_VECTOR_VERIFIED"
-  },
-  {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Packet 9",
    "title": "Level 2/3 transition information",
    "variables": 3,
    "official": 3,
-   "with_lab": 3,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Packet 11",
    "title": "Validated train data",
-   "variables": 14,
-   "official": 14,
-   "with_lab": 14,
+   "variables": 12,
+   "official": 12,
+   "lab": 0,
    "status": "OFFICIAL_VECTOR_VERIFIED"
   },
   {
+   "version": "1.0",
    "direction": "to track",
    "definition": "Packet 44",
    "title": "Data used by applications outside ERTMS/ETCS",
    "variables": 4,
    "official": 0,
-   "with_lab": 4,
+   "lab": 0,
    "status": "PARTIALLY_IMPLEMENTED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Balise header",
+   "title": "",
+   "variables": 10,
+   "official": 10,
+   "lab": 10,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Loop header",
+   "title": "",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 2",
+   "title": "SR Authorisation",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 3",
+   "title": "Movement Authority",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 6",
+   "title": "Recognition of exit from TRIP mode",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 8",
+   "title": "Acknowledgement of Train Data",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 9",
+   "title": "Request to Shorten MA",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 15",
+   "title": "Conditional Emergency Stop",
+   "variables": 9,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 16",
+   "title": "Unconditional Emergency Stop",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 18",
+   "title": "Revocation of Emergency Stop",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 24",
+   "title": "General message",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 27",
+   "title": "SH Refused",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 28",
+   "title": "SH Authorised",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 32",
+   "title": "RBC/RIU System Version",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 33",
+   "title": "MA with Shifted Location Reference",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 34",
+   "title": "Track Ahead Free Request",
+   "variables": 9,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 37",
+   "title": "Infill MA",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 38",
+   "title": "Initiation of a communication session",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 39",
+   "title": "Acknowledgement of termination of a communication session",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 40",
+   "title": "Train Rejected",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 41",
+   "title": "Train Accepted",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 43",
+   "title": "SoM position report confirmed by RBC",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Message 45",
+   "title": "Assignment of coordinate system",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 129",
+   "title": "Validated Train Data",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 130",
+   "title": "Request for Shunting",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 132",
+   "title": "MA Request",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 136",
+   "title": "Train Position Report",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 137",
+   "title": "Request to shorten MA is granted",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 138",
+   "title": "Request to shorten MA is rejected",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 146",
+   "title": "Acknowledgement",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 147",
+   "title": "Acknowledgement of Emergency Stop",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 149",
+   "title": "Track Ahead Free Granted",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 150",
+   "title": "End of Mission",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 153",
+   "title": "Radio infill request",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 154",
+   "title": "No compatible version supported",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 155",
+   "title": "Initiation of a communication session",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 156",
+   "title": "Termination of a communication session",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 157",
+   "title": "SoM Position Report",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Message 159",
+   "title": "Session Established",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 2",
+   "title": "System Version order",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 3",
+   "title": "National Values",
+   "variables": 25,
+   "official": 25,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 5",
+   "title": "Linking",
+   "variables": 19,
+   "official": 11,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 6",
+   "title": "Virtual Balise Cover order",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 12",
+   "title": "Level 1 Movement Authority",
+   "variables": 27,
+   "official": 13,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 15",
+   "title": "Level 2/3 Movement Authority",
+   "variables": 26,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 16",
+   "title": "Repositioning Information",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 21",
+   "title": "Gradient Profile",
+   "variables": 11,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 27",
+   "title": "International Static Speed Profile",
+   "variables": 16,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 39",
+   "title": "Track Condition Change of traction system",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 41",
+   "title": "Level Transition Order",
+   "variables": 12,
+   "official": 8,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 42",
+   "title": "Session Management",
+   "variables": 8,
+   "official": 8,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 44",
+   "title": "Data used by applications outside ERTMS/ETCS",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "PARTIALLY_IMPLEMENTED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 45",
+   "title": "Radio Network registration",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 46",
+   "title": "Conditional Level Transition Order",
+   "variables": 8,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 49",
+   "title": "List of balises for SH Area",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 51",
+   "title": "Axle Load Speed Profile",
+   "variables": 17,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 57",
+   "title": "Movement Authority Request Parameters",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 58",
+   "title": "Position Report Parameters",
+   "variables": 10,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 63",
+   "title": "List of Balises in SR Authority",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 65",
+   "title": "Temporary Speed Restriction",
+   "variables": 9,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 66",
+   "title": "Temporary Speed Restriction Revocation",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 67",
+   "title": "Track Condition Big Metal Masses",
+   "variables": 9,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 68",
+   "title": "Track Condition",
+   "variables": 13,
+   "official": 9,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 70",
+   "title": "Route Suitability Data",
+   "variables": 17,
+   "official": 9,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 71",
+   "title": "Adhesion Factor",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 72",
+   "title": "Plain text message",
+   "variables": 15,
+   "official": 14,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 76",
+   "title": "Fixed text message",
+   "variables": 14,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 79",
+   "title": "Geographical Position Information",
+   "variables": 17,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 80",
+   "title": "Mode profile",
+   "variables": 15,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 90",
+   "title": "Track Ahead Free up to level 2/3 transition location",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 131",
+   "title": "RBC transition order",
+   "variables": 9,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 132",
+   "title": "Danger for Shunting information",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 133",
+   "title": "Radio infill area information",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 134",
+   "title": "EOLM Packet",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 135",
+   "title": "Stop Shunting on desk opening",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 136",
+   "title": "Infill location reference",
+   "variables": 6,
+   "official": 5,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 137",
+   "title": "Stop if in Staff Responsible",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 138",
+   "title": "Reversing area information",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 139",
+   "title": "Reversing supervision information",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 140",
+   "title": "Train running number from RBC",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 141",
+   "title": "Default Gradient for Temporary Speed Restriction",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 145",
+   "title": "Inhibition of balise group message consistency reaction",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 200",
+   "title": "Virtual Balise Cover marker",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 203",
+   "title": "National Values for braking curves",
+   "variables": 31,
+   "official": 12,
+   "lab": 29,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 206",
+   "title": "Track Condition",
+   "variables": 13,
+   "official": 9,
+   "lab": 12,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 207",
+   "title": "Route Suitability Data",
+   "variables": 19,
+   "official": 9,
+   "lab": 14,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 239",
+   "title": "Track Condition Change of traction system",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 254",
+   "title": "Default balise, loop or RIU information",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to train",
+   "definition": "Packet 255",
+   "title": "End of Information",
+   "variables": 1,
+   "official": 1,
+   "lab": 1,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Packet 0",
+   "title": "Position Report",
+   "variables": 16,
+   "official": 14,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Packet 1",
+   "title": "Position Report based on two balise groups",
+   "variables": 17,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Packet 3",
+   "title": "On-board telephone numbers",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Packet 4",
+   "title": "Error reporting",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Packet 9",
+   "title": "Level 2/3 transition information",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Packet 11",
+   "title": "Validated train data",
+   "variables": 12,
+   "official": 11,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "1.1",
+   "direction": "to track",
+   "definition": "Packet 44",
+   "title": "Data used by applications outside ERTMS/ETCS",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "PARTIALLY_IMPLEMENTED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Balise header",
+   "title": "",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Loop header",
+   "title": "",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 2",
+   "title": "SR Authorisation",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 3",
+   "title": "Movement Authority",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 6",
+   "title": "Recognition of exit from TRIP mode",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 8",
+   "title": "Acknowledgement of Train Data",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 9",
+   "title": "Request to Shorten MA",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 15",
+   "title": "Conditional Emergency Stop",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 16",
+   "title": "Unconditional Emergency Stop",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 18",
+   "title": "Revocation of Emergency Stop",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 24",
+   "title": "General message",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 27",
+   "title": "SH Refused",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 28",
+   "title": "SH Authorised",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 32",
+   "title": "RBC/RIU System Version",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 33",
+   "title": "MA with Shifted Location Reference",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 34",
+   "title": "Track Ahead Free Request",
+   "variables": 10,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 37",
+   "title": "Infill MA",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 39",
+   "title": "Acknowledgement of termination of a communication session",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 40",
+   "title": "Train Rejected",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 41",
+   "title": "Train Accepted",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 43",
+   "title": "SoM position report confirmed by RBC",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Message 45",
+   "title": "Assignment of coordinate system",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 129",
+   "title": "Validated Train Data",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 130",
+   "title": "Request for Shunting",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 132",
+   "title": "MA Request",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 136",
+   "title": "Train Position Report",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 137",
+   "title": "Request to shorten MA is granted",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 138",
+   "title": "Request to shorten MA is rejected",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 146",
+   "title": "Acknowledgement",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 147",
+   "title": "Acknowledgement of Emergency Stop",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 149",
+   "title": "Track Ahead Free Granted",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 150",
+   "title": "End of Mission",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 153",
+   "title": "Radio infill request",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 154",
+   "title": "No compatible version supported",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 155",
+   "title": "Initiation of a communication session",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 156",
+   "title": "Termination of a communication session",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 157",
+   "title": "SoM Position Report",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 158",
+   "title": "Text message acknowledged by driver",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Message 159",
+   "title": "Session Established",
+   "variables": 4,
+   "official": 4,
+   "lab": 4,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 0",
+   "title": "Virtual Balise Cover marker",
+   "variables": 2,
+   "official": 2,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 2",
+   "title": "System Version order",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 3",
+   "title": "National Values",
+   "variables": 55,
+   "official": 36,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 5",
+   "title": "Linking",
+   "variables": 19,
+   "official": 17,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 6",
+   "title": "Virtual Balise Cover order",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 12",
+   "title": "Level 1 Movement Authority",
+   "variables": 27,
+   "official": 13,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 13",
+   "title": "Staff Responsible distance information from loop",
+   "variables": 13,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 15",
+   "title": "Level 2/3 Movement Authority",
+   "variables": 26,
+   "official": 12,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 16",
+   "title": "Repositioning Information",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 21",
+   "title": "Gradient Profile",
+   "variables": 11,
+   "official": 8,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 27",
+   "title": "International Static Speed Profile",
+   "variables": 20,
+   "official": 8,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 39",
+   "title": "Track Condition Change of traction system",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 40",
+   "title": "Track Condition Change of allowed current consumption",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 41",
+   "title": "Level Transition Order",
+   "variables": 12,
+   "official": 10,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 42",
+   "title": "Session Management",
+   "variables": 8,
+   "official": 8,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 44",
+   "title": "Data used by applications outside ERTMS/ETCS",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "PARTIALLY_IMPLEMENTED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 45",
+   "title": "Radio Network registration",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 46",
+   "title": "Conditional Level Transition Order",
+   "variables": 8,
+   "official": 5,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 49",
+   "title": "List of balises for SH Area",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 51",
+   "title": "Axle Load Speed Profile",
+   "variables": 18,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 52",
+   "title": "Permitted Braking Distance Information",
+   "variables": 19,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 57",
+   "title": "Movement Authority Request Parameters",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 58",
+   "title": "Position Report Parameters",
+   "variables": 10,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 63",
+   "title": "List of Balises in SR Authority",
+   "variables": 7,
+   "official": 6,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 64",
+   "title": "Inhibition of revocable TSRs from balises in L2/3",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 65",
+   "title": "Temporary Speed Restriction",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 66",
+   "title": "Temporary Speed Restriction Revocation",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 67",
+   "title": "Track Condition Big Metal Masses",
+   "variables": 9,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 68",
+   "title": "Track Condition",
+   "variables": 13,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 69",
+   "title": "Track Condition Station Platforms",
+   "variables": 15,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 70",
+   "title": "Route Suitability Data",
+   "variables": 19,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 71",
+   "title": "Adhesion Factor",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 72",
+   "title": "Plain text message",
+   "variables": 20,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 76",
+   "title": "Fixed text message",
+   "variables": 19,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 79",
+   "title": "Geographical Position Information",
+   "variables": 17,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 80",
+   "title": "Mode profile",
+   "variables": 17,
+   "official": 11,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 88",
+   "title": "Level Crossing information",
+   "variables": 11,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 90",
+   "title": "Track Ahead Free up to level 2/3 transition location",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 131",
+   "title": "RBC transition order",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 132",
+   "title": "Danger for Shunting information",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 133",
+   "title": "Radio infill area information",
+   "variables": 10,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 134",
+   "title": "EOLM Packet",
+   "variables": 9,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 135",
+   "title": "Stop Shunting on desk opening",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 136",
+   "title": "Infill location reference",
+   "variables": 6,
+   "official": 5,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 137",
+   "title": "Stop if in Staff Responsible",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 138",
+   "title": "Reversing area information",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 139",
+   "title": "Reversing supervision information",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 140",
+   "title": "Train running number from RBC",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 141",
+   "title": "Default Gradient for Temporary Speed Restriction",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 143",
+   "title": "Session Management with neighbouring Radio Infill Unit",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 145",
+   "title": "Inhibition of balise group message consistency reaction",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 180",
+   "title": "LSSMA display toggle order",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 181",
+   "title": "Generic LS function marker",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 254",
+   "title": "Default balise, loop or RIU information",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to train",
+   "definition": "Packet 255",
+   "title": "End of Information",
+   "variables": 1,
+   "official": 1,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Packet 0",
+   "title": "Position Report",
+   "variables": 16,
+   "official": 14,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Packet 1",
+   "title": "Position Report based on two balise groups",
+   "variables": 17,
+   "official": 15,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Packet 2",
+   "title": "Onboard supported system versions",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Packet 3",
+   "title": "On-board telephone numbers",
+   "variables": 4,
+   "official": 4,
+   "lab": 4,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Packet 4",
+   "title": "Error reporting",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Packet 5",
+   "title": "Train running number",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Packet 9",
+   "title": "Level 2/3 transition information",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Packet 11",
+   "title": "Validated train data",
+   "variables": 14,
+   "official": 14,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.0",
+   "direction": "to track",
+   "definition": "Packet 44",
+   "title": "Data used by applications outside ERTMS/ETCS",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "PARTIALLY_IMPLEMENTED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Balise header",
+   "title": "",
+   "variables": 10,
+   "official": 10,
+   "lab": 10,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Loop header",
+   "title": "",
+   "variables": 5,
+   "official": 5,
+   "lab": 5,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 2",
+   "title": "SR Authorisation",
+   "variables": 7,
+   "official": 7,
+   "lab": 7,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 3",
+   "title": "Movement Authority",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 6",
+   "title": "Recognition of exit from TRIP mode",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 8",
+   "title": "Acknowledgement of Train Data",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 9",
+   "title": "Request to Shorten MA",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 15",
+   "title": "Conditional Emergency Stop",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 16",
+   "title": "Unconditional Emergency Stop",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 18",
+   "title": "Revocation of Emergency Stop",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 24",
+   "title": "General message",
+   "variables": 5,
+   "official": 5,
+   "lab": 5,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 27",
+   "title": "SH Refused",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 28",
+   "title": "SH Authorised",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 32",
+   "title": "RBC/RIU System Version",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 33",
+   "title": "MA with Shifted Location Reference",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 34",
+   "title": "Track Ahead Free Request",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 37",
+   "title": "Infill MA",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 39",
+   "title": "Acknowledgement of termination of a communication session",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 40",
+   "title": "Train Rejected",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 41",
+   "title": "Train Accepted",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 43",
+   "title": "SoM position report confirmed by RBC",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Message 45",
+   "title": "Assignment of coordinate system",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 129",
+   "title": "Validated Train Data",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 130",
+   "title": "Request for Shunting",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 132",
+   "title": "MA Request",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 136",
+   "title": "Train Position Report",
+   "variables": 4,
+   "official": 4,
+   "lab": 4,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 137",
+   "title": "Request to shorten MA is granted",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 138",
+   "title": "Request to shorten MA is rejected",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 146",
+   "title": "Acknowledgement",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 147",
+   "title": "Acknowledgement of Emergency Stop",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 149",
+   "title": "Track Ahead Free Granted",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 150",
+   "title": "End of Mission",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 153",
+   "title": "Radio infill request",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 154",
+   "title": "No compatible version supported",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 155",
+   "title": "Initiation of a communication session",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 156",
+   "title": "Termination of a communication session",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 157",
+   "title": "SoM Position Report",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 158",
+   "title": "Text message acknowledged by driver",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Message 159",
+   "title": "Session Established",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 0",
+   "title": "Virtual Balise Cover marker",
+   "variables": 2,
+   "official": 2,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 2",
+   "title": "System Version order",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 3",
+   "title": "National Values",
+   "variables": 55,
+   "official": 47,
+   "lab": 55,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 5",
+   "title": "Linking",
+   "variables": 19,
+   "official": 19,
+   "lab": 18,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 6",
+   "title": "Virtual Balise Cover order",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 12",
+   "title": "Level 1 Movement Authority",
+   "variables": 27,
+   "official": 27,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 13",
+   "title": "Staff Responsible distance information from loop",
+   "variables": 13,
+   "official": 11,
+   "lab": 13,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 15",
+   "title": "Level 2/3 Movement Authority",
+   "variables": 26,
+   "official": 26,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 16",
+   "title": "Repositioning Information",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 21",
+   "title": "Gradient Profile",
+   "variables": 11,
+   "official": 11,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 27",
+   "title": "International Static Speed Profile",
+   "variables": 20,
+   "official": 16,
+   "lab": 16,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 39",
+   "title": "Track Condition Change of traction system",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 40",
+   "title": "Track Condition Change of allowed current consumption",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 41",
+   "title": "Level Transition Order",
+   "variables": 12,
+   "official": 12,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 42",
+   "title": "Session Management",
+   "variables": 8,
+   "official": 8,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 44",
+   "title": "Data used by applications outside ERTMS/ETCS",
+   "variables": 6,
+   "official": 5,
+   "lab": 5,
+   "status": "PARTIALLY_IMPLEMENTED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 45",
+   "title": "Radio Network registration",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 46",
+   "title": "Conditional Level Transition Order",
+   "variables": 8,
+   "official": 8,
+   "lab": 8,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 49",
+   "title": "List of balises for SH Area",
+   "variables": 7,
+   "official": 6,
+   "lab": 7,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 51",
+   "title": "Axle Load Speed Profile",
+   "variables": 18,
+   "official": 12,
+   "lab": 17,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 52",
+   "title": "Permitted Braking Distance Information",
+   "variables": 19,
+   "official": 13,
+   "lab": 18,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 57",
+   "title": "Movement Authority Request Parameters",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 58",
+   "title": "Position Report Parameters",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 63",
+   "title": "List of Balises in SR Authority",
+   "variables": 7,
+   "official": 7,
+   "lab": 7,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 64",
+   "title": "Inhibition of revocable TSRs from balises in L2/3",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 65",
+   "title": "Temporary Speed Restriction",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 66",
+   "title": "Temporary Speed Restriction Revocation",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 67",
+   "title": "Track Condition Big Metal Masses",
+   "variables": 9,
+   "official": 9,
+   "lab": 9,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 68",
+   "title": "Track Condition",
+   "variables": 13,
+   "official": 13,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 69",
+   "title": "Track Condition Station Platforms",
+   "variables": 15,
+   "official": 15,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 70",
+   "title": "Route Suitability Data",
+   "variables": 19,
+   "official": 13,
+   "lab": 15,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 71",
+   "title": "Adhesion Factor",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 72",
+   "title": "Plain text message",
+   "variables": 20,
+   "official": 19,
+   "lab": 20,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 76",
+   "title": "Fixed text message",
+   "variables": 19,
+   "official": 18,
+   "lab": 14,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 79",
+   "title": "Geographical Position Information",
+   "variables": 17,
+   "official": 15,
+   "lab": 17,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 80",
+   "title": "Mode profile",
+   "variables": 17,
+   "official": 17,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 88",
+   "title": "Level Crossing information",
+   "variables": 11,
+   "official": 11,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 90",
+   "title": "Track Ahead Free up to level 2/3 transition location",
+   "variables": 6,
+   "official": 5,
+   "lab": 6,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 131",
+   "title": "RBC transition order",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 132",
+   "title": "Danger for Shunting information",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 133",
+   "title": "Radio infill area information",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 134",
+   "title": "EOLM Packet",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 135",
+   "title": "Stop Shunting on desk opening",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 136",
+   "title": "Infill location reference",
+   "variables": 6,
+   "official": 5,
+   "lab": 6,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 137",
+   "title": "Stop if in Staff Responsible",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 138",
+   "title": "Reversing area information",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 139",
+   "title": "Reversing supervision information",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 140",
+   "title": "Train running number from RBC",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 141",
+   "title": "Default Gradient for Temporary Speed Restriction",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 143",
+   "title": "Session Management with neighbouring Radio Infill Unit",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 145",
+   "title": "Inhibition of balise group message consistency reaction",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 180",
+   "title": "LSSMA display toggle order",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 181",
+   "title": "Generic LS function marker",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 254",
+   "title": "Default balise, loop or RIU information",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to train",
+   "definition": "Packet 255",
+   "title": "End of Information",
+   "variables": 1,
+   "official": 1,
+   "lab": 1,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Packet 0",
+   "title": "Position Report",
+   "variables": 16,
+   "official": 16,
+   "lab": 14,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Packet 1",
+   "title": "Position Report based on two balise groups",
+   "variables": 17,
+   "official": 16,
+   "lab": 16,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Packet 2",
+   "title": "Onboard supported system versions",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Packet 3",
+   "title": "On-board telephone numbers",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Packet 4",
+   "title": "Error reporting",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Packet 5",
+   "title": "Train running number",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Packet 9",
+   "title": "Level 2/3 transition information",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Packet 11",
+   "title": "Validated train data",
+   "variables": 14,
+   "official": 14,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.1",
+   "direction": "to track",
+   "definition": "Packet 44",
+   "title": "Data used by applications outside ERTMS/ETCS",
+   "variables": 4,
+   "official": 0,
+   "lab": 4,
+   "status": "PARTIALLY_IMPLEMENTED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Balise header",
+   "title": "",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Loop header",
+   "title": "",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 2",
+   "title": "SR Authorisation",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 3",
+   "title": "Movement Authority",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 6",
+   "title": "Recognition of exit from TRIP mode",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 8",
+   "title": "Acknowledgement of Train Data",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 9",
+   "title": "Request to Shorten MA",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 15",
+   "title": "Conditional Emergency Stop",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 16",
+   "title": "Unconditional Emergency Stop",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 18",
+   "title": "Revocation of Emergency Stop",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 24",
+   "title": "General message",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 27",
+   "title": "SH Refused",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 28",
+   "title": "SH Authorised",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 32",
+   "title": "RBC/RIU System Version",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 33",
+   "title": "MA with Shifted Location Reference",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 34",
+   "title": "Track Ahead Free Request",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 37",
+   "title": "Infill MA",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 39",
+   "title": "Acknowledgement of termination of a communication session",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 40",
+   "title": "Train Rejected",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 41",
+   "title": "Train Accepted",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 43",
+   "title": "SoM position report confirmed by RBC",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Message 45",
+   "title": "Assignment of coordinate system",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 129",
+   "title": "Validated Train Data",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 130",
+   "title": "Request for Shunting",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 132",
+   "title": "MA Request",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 136",
+   "title": "Train Position Report",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 137",
+   "title": "Request to shorten MA is granted",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 138",
+   "title": "Request to shorten MA is rejected",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 146",
+   "title": "Acknowledgement",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 147",
+   "title": "Acknowledgement of Emergency Stop",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 149",
+   "title": "Track Ahead Free Granted",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 150",
+   "title": "End of Mission",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 153",
+   "title": "Radio infill request",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 154",
+   "title": "No compatible version supported",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 155",
+   "title": "Initiation of a communication session",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 156",
+   "title": "Termination of a communication session",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 157",
+   "title": "SoM Position Report",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 158",
+   "title": "Text message acknowledged by driver",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Message 159",
+   "title": "Session Established",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 0",
+   "title": "Virtual Balise Cover marker",
+   "variables": 2,
+   "official": 2,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 2",
+   "title": "System Version order",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 3",
+   "title": "National Values",
+   "variables": 55,
+   "official": 47,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 5",
+   "title": "Linking",
+   "variables": 19,
+   "official": 18,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 6",
+   "title": "Virtual Balise Cover order",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 12",
+   "title": "Level 1 Movement Authority",
+   "variables": 27,
+   "official": 27,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 13",
+   "title": "Staff Responsible distance information from loop",
+   "variables": 13,
+   "official": 11,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 15",
+   "title": "Level 2 Movement Authority",
+   "variables": 26,
+   "official": 26,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 16",
+   "title": "Repositioning Information",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 21",
+   "title": "Gradient Profile",
+   "variables": 11,
+   "official": 11,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 27",
+   "title": "International Static Speed Profile",
+   "variables": 20,
+   "official": 16,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 39",
+   "title": "Track Condition Change of traction system",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 40",
+   "title": "Track Condition Change of allowed current consumption",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 41",
+   "title": "Level Transition Order",
+   "variables": 12,
+   "official": 12,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 42",
+   "title": "Session Management for an RBC interfaced to GSM-R",
+   "variables": 8,
+   "official": 8,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 44",
+   "title": "Data used by applications outside ERTMS/ETCS",
+   "variables": 6,
+   "official": 5,
+   "lab": 0,
+   "status": "PARTIALLY_IMPLEMENTED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 45",
+   "title": "Radio Network transition order",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 46",
+   "title": "Conditional Level Transition Order",
+   "variables": 8,
+   "official": 8,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 49",
+   "title": "List of balises for SH Area",
+   "variables": 7,
+   "official": 6,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 51",
+   "title": "Axle Load Speed Profile",
+   "variables": 18,
+   "official": 12,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 52",
+   "title": "Permitted Braking Distance Information",
+   "variables": 19,
+   "official": 13,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 57",
+   "title": "Movement Authority Request Parameters",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 58",
+   "title": "Position Report Parameters",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 63",
+   "title": "List of Balises in SR Authority",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 64",
+   "title": "Inhibition of revocable TSRs from balises in level 2",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 65",
+   "title": "Temporary Speed Restriction",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 66",
+   "title": "Temporary Speed Restriction Revocation",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 67",
+   "title": "Track Condition Big Metal Masses",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 68",
+   "title": "Track Condition",
+   "variables": 13,
+   "official": 13,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 69",
+   "title": "Track Condition Station Platforms",
+   "variables": 15,
+   "official": 15,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 70",
+   "title": "Route Suitability Data",
+   "variables": 19,
+   "official": 13,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 71",
+   "title": "Adhesion Factor",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 73",
+   "title": "Plain text message",
+   "variables": 20,
+   "official": 19,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 74",
+   "title": "Fixed text message",
+   "variables": 19,
+   "official": 18,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 79",
+   "title": "Geographical Position Information",
+   "variables": 17,
+   "official": 15,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 80",
+   "title": "Mode profile",
+   "variables": 17,
+   "official": 17,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 88",
+   "title": "Level Crossing information",
+   "variables": 11,
+   "official": 11,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 90",
+   "title": "Track Ahead Free up to level 2 transition location",
+   "variables": 6,
+   "official": 5,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 131",
+   "title": "RBC transition order for an RBC interfaced to GSM-R",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 132",
+   "title": "Danger for Shunting information",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 133",
+   "title": "Radio infill area information",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 134",
+   "title": "EOLM Packet",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 135",
+   "title": "Stop Shunting on desk opening",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 136",
+   "title": "Infill location reference",
+   "variables": 6,
+   "official": 5,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 137",
+   "title": "Stop if in Staff Responsible",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 138",
+   "title": "Reversing area information",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 139",
+   "title": "Reversing supervision information",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 140",
+   "title": "Train running number from RBC",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 141",
+   "title": "Default Gradient for Temporary Speed Restriction",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 143",
+   "title": "Session Management with neighbouring Radio Infill Unit",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 145",
+   "title": "Inhibition of balise group message consistency reaction",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 180",
+   "title": "LSSMA display toggle order",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 181",
+   "title": "Generic LS function marker",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 254",
+   "title": "Default balise, loop or RIU information",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to train",
+   "definition": "Packet 255",
+   "title": "End of Information",
+   "variables": 1,
+   "official": 1,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Packet 0",
+   "title": "Position Report",
+   "variables": 16,
+   "official": 15,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Packet 1",
+   "title": "Position Report based on two balise groups",
+   "variables": 17,
+   "official": 16,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Packet 2",
+   "title": "Onboard supported system versions",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Packet 4",
+   "title": "Error reporting",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Packet 5",
+   "title": "Train running number",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Packet 9",
+   "title": "Level 2 transition information",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Packet 11",
+   "title": "Validated train data",
+   "variables": 14,
+   "official": 14,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.2",
+   "direction": "to track",
+   "definition": "Packet 44",
+   "title": "Data used by applications outside ERTMS/ETCS",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "PARTIALLY_IMPLEMENTED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Balise header",
+   "title": "",
+   "variables": 10,
+   "official": 10,
+   "lab": 10,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Loop header",
+   "title": "",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 2",
+   "title": "SR Authorisation",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 3",
+   "title": "Movement Authority",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 4",
+   "title": "SM Authorisation",
+   "variables": 8,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 5",
+   "title": "SM Refused",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 6",
+   "title": "Recognition of exit from TRIP mode",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 7",
+   "title": "Acknowledgement of safe consist length information for SM",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 8",
+   "title": "Acknowledgement of Train Data",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 9",
+   "title": "Request to Shorten MA",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 15",
+   "title": "Conditional Emergency Stop",
+   "variables": 10,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 16",
+   "title": "Unconditional Emergency Stop",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 18",
+   "title": "Revocation of Emergency Stop",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 24",
+   "title": "General message",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 27",
+   "title": "SH Refused",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 28",
+   "title": "SH Authorised",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 32",
+   "title": "RBC/RIU System Version",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 33",
+   "title": "MA with Shifted Location Reference",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 34",
+   "title": "Track Ahead Free Request",
+   "variables": 10,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 37",
+   "title": "Infill MA",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 38",
+   "title": "Acknowledgement of session establishment",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 39",
+   "title": "Acknowledgement of termination of a communication session",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 40",
+   "title": "Train Rejected",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 41",
+   "title": "Train Accepted",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 43",
+   "title": "SoM position report confirmed by RBC",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Message 45",
+   "title": "Assignment of coordinate system",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 129",
+   "title": "Validated Train Data",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 130",
+   "title": "Request for Shunting",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 131",
+   "title": "Request for Supervised Manoeuvre",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 132",
+   "title": "MA Request",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 133",
+   "title": "Safe consist length information for Supervised Manoeuvre",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 136",
+   "title": "Train Position Report",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 137",
+   "title": "Request to shorten MA is granted",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 138",
+   "title": "Request to shorten MA is rejected",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 146",
+   "title": "Acknowledgement",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 147",
+   "title": "Acknowledgement of Emergency Stop",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 149",
+   "title": "Track Ahead Free Granted",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 150",
+   "title": "End of Mission",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 153",
+   "title": "Radio infill request",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 154",
+   "title": "No compatible version supported",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 155",
+   "title": "Initiation of a communication session",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 156",
+   "title": "Termination of a communication session",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 157",
+   "title": "SoM Position Report",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 158",
+   "title": "Text message acknowledged by driver",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Message 159",
+   "title": "Session Established",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 0",
+   "title": "Virtual Balise Cover marker",
+   "variables": 2,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 2",
+   "title": "System Version order",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 3",
+   "title": "National Values",
+   "variables": 55,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 5",
+   "title": "Linking",
+   "variables": 19,
+   "official": 11,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 6",
+   "title": "Virtual Balise Cover order",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 12",
+   "title": "Level 1 Movement Authority",
+   "variables": 27,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 13",
+   "title": "Staff Responsible distance information from loop",
+   "variables": 13,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 15",
+   "title": "Level 2 Movement Authority",
+   "variables": 26,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 16",
+   "title": "Repositioning Information",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 21",
+   "title": "Gradient Profile",
+   "variables": 11,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 27",
+   "title": "International Static Speed Profile",
+   "variables": 20,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 31",
+   "title": "RBC transition order for an RBC interfaced to FRMCS only",
+   "variables": 8,
+   "official": 0,
+   "lab": 8,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 32",
+   "title": "Session Management for an RBC interfaced to FRMCS only",
+   "variables": 7,
+   "official": 0,
+   "lab": 7,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 39",
+   "title": "Track Condition Change of traction system",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 40",
+   "title": "Track Condition Change of allowed current consumption",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 41",
+   "title": "Level Transition Order",
+   "variables": 12,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 42",
+   "title": "Session Management for an RBC interfaced to GSM-R",
+   "variables": 8,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 44",
+   "title": "Data used by applications outside ERTMS/ETCS",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "PARTIALLY_IMPLEMENTED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 45",
+   "title": "Radio Network transition order",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 46",
+   "title": "Conditional Level Transition Order",
+   "variables": 8,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 49",
+   "title": "List of balises for SH Area",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 51",
+   "title": "Axle Load Speed Profile",
+   "variables": 18,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 52",
+   "title": "Permitted Braking Distance Information",
+   "variables": 19,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 57",
+   "title": "Movement Authority Request Parameters",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 58",
+   "title": "Position Report Parameters",
+   "variables": 10,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 63",
+   "title": "List of Balises in SR Authority",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 64",
+   "title": "Inhibition of revocable TSRs from balises in level 2",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 65",
+   "title": "Temporary Speed Restriction",
+   "variables": 9,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 66",
+   "title": "Temporary Speed Restriction Revocation",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 67",
+   "title": "Track Condition Big Metal Masses",
+   "variables": 9,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 68",
+   "title": "Track Condition",
+   "variables": 13,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 69",
+   "title": "Track Condition Station Platforms",
+   "variables": 15,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 70",
+   "title": "Route Suitability Data",
+   "variables": 19,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 71",
+   "title": "Adhesion Factor",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 73",
+   "title": "Plain text message",
+   "variables": 20,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 74",
+   "title": "Fixed text message",
+   "variables": 19,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 79",
+   "title": "Geographical Position Information",
+   "variables": 17,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 80",
+   "title": "Mode profile",
+   "variables": 17,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 88",
+   "title": "Level Crossing information",
+   "variables": 11,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 90",
+   "title": "Track Ahead Free up to level 2 transition location",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 131",
+   "title": "RBC transition order for an RBC interfaced to GSM-R",
+   "variables": 9,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 132",
+   "title": "Danger for Shunting information",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 133",
+   "title": "Radio infill area information",
+   "variables": 10,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 134",
+   "title": "EOLM Packet",
+   "variables": 9,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 135",
+   "title": "Stop Shunting on desk opening",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 136",
+   "title": "Infill location reference",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 137",
+   "title": "Stop if in Staff Responsible",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 138",
+   "title": "Reversing area information",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 139",
+   "title": "Reversing supervision information",
+   "variables": 6,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 140",
+   "title": "Train running number from RBC",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 141",
+   "title": "Default Gradient for Temporary Speed Restriction",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 143",
+   "title": "Session Management with neighbouring Radio Infill Unit",
+   "variables": 7,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 145",
+   "title": "Inhibition of balise group message consistency reaction",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 180",
+   "title": "LSSMA display toggle order",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 181",
+   "title": "Generic LS function marker",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 245",
+   "title": "Radio Network type",
+   "variables": 4,
+   "official": 0,
+   "lab": 4,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 254",
+   "title": "Default balise, loop or RIU information",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to train",
+   "definition": "Packet 255",
+   "title": "End of Information",
+   "variables": 1,
+   "official": 1,
+   "lab": 1,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Packet 0",
+   "title": "Position Report",
+   "variables": 16,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Packet 1",
+   "title": "Position Report based on two balise groups",
+   "variables": 17,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Packet 2",
+   "title": "Onboard supported system versions",
+   "variables": 5,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Packet 4",
+   "title": "Error reporting",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Packet 5",
+   "title": "Train running number",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Packet 9",
+   "title": "Level 2 transition information",
+   "variables": 3,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Packet 10",
+   "title": "Safe consist length information for Supervised Manoeuvre",
+   "variables": 9,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Packet 11",
+   "title": "Validated train data",
+   "variables": 14,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Packet 12",
+   "title": "Default train data for Supervised Manoeuvre",
+   "variables": 12,
+   "official": 0,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "2.3",
+   "direction": "to track",
+   "definition": "Packet 44",
+   "title": "Data used by applications outside ERTMS/ETCS",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "PARTIALLY_IMPLEMENTED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Balise header",
+   "title": "",
+   "variables": 10,
+   "official": 10,
+   "lab": 10,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Loop header",
+   "title": "",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 2",
+   "title": "SR Authorisation",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 3",
+   "title": "Movement Authority",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 4",
+   "title": "SM Authorisation",
+   "variables": 8,
+   "official": 8,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 5",
+   "title": "SM Refused",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 6",
+   "title": "Recognition of exit from TRIP mode",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 7",
+   "title": "Acknowledgement of safe consist length information for SM",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 8",
+   "title": "Acknowledgement of Train Data",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 9",
+   "title": "Request to Shorten MA",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 15",
+   "title": "Conditional Emergency Stop",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 16",
+   "title": "Unconditional Emergency Stop",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 18",
+   "title": "Revocation of Emergency Stop",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 24",
+   "title": "General message",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 27",
+   "title": "SH Refused",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 28",
+   "title": "SH Authorised",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 32",
+   "title": "RBC/RIU System Version",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 33",
+   "title": "MA with Shifted Location Reference",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 34",
+   "title": "Track Ahead Free Request",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 37",
+   "title": "Infill MA",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 38",
+   "title": "Acknowledgement of session establishment",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 39",
+   "title": "Acknowledgement of termination of a communication session",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 40",
+   "title": "Train Rejected",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 41",
+   "title": "Train Accepted",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 43",
+   "title": "SoM position report confirmed by RBC",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Message 45",
+   "title": "Assignment of coordinate system",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 129",
+   "title": "Validated Train Data",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 130",
+   "title": "Request for Shunting",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 131",
+   "title": "Request for Supervised Manoeuvre",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 132",
+   "title": "MA Request",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 133",
+   "title": "Safe consist length information for Supervised Manoeuvre",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 136",
+   "title": "Train Position Report",
+   "variables": 4,
+   "official": 4,
+   "lab": 4,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 137",
+   "title": "Request to shorten MA is granted",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 138",
+   "title": "Request to shorten MA is rejected",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 146",
+   "title": "Acknowledgement",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 147",
+   "title": "Acknowledgement of Emergency Stop",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 149",
+   "title": "Track Ahead Free Granted",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 150",
+   "title": "End of Mission",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 153",
+   "title": "Radio infill request",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 154",
+   "title": "No compatible version supported",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 155",
+   "title": "Initiation of a communication session",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 156",
+   "title": "Termination of a communication session",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 157",
+   "title": "SoM Position Report",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 158",
+   "title": "Text message acknowledged by driver",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Message 159",
+   "title": "Session Established",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 0",
+   "title": "Virtual Balise Cover marker",
+   "variables": 2,
+   "official": 2,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 2",
+   "title": "System Version order",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 3",
+   "title": "National Values",
+   "variables": 55,
+   "official": 47,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 5",
+   "title": "Linking",
+   "variables": 19,
+   "official": 18,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 6",
+   "title": "Virtual Balise Cover order",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 12",
+   "title": "Level 1 Movement Authority",
+   "variables": 27,
+   "official": 27,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 13",
+   "title": "Staff Responsible distance information from loop",
+   "variables": 13,
+   "official": 11,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 15",
+   "title": "Level 2 Movement Authority",
+   "variables": 26,
+   "official": 26,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 16",
+   "title": "Repositioning Information",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 21",
+   "title": "Gradient Profile",
+   "variables": 11,
+   "official": 11,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 27",
+   "title": "International Static Speed Profile",
+   "variables": 20,
+   "official": 16,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 31",
+   "title": "RBC transition order for an RBC interfaced to FRMCS only",
+   "variables": 8,
+   "official": 0,
+   "lab": 8,
+   "status": "LAB_FIXTURE_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 32",
+   "title": "Session Management for an RBC interfaced to FRMCS only",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 39",
+   "title": "Track Condition Change of traction system",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 40",
+   "title": "Track Condition Change of allowed current consumption",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 41",
+   "title": "Level Transition Order",
+   "variables": 12,
+   "official": 12,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 42",
+   "title": "Session Management for an RBC interfaced to GSM-R",
+   "variables": 8,
+   "official": 8,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 44",
+   "title": "Data used by applications outside ERTMS/ETCS",
+   "variables": 6,
+   "official": 5,
+   "lab": 0,
+   "status": "PARTIALLY_IMPLEMENTED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 45",
+   "title": "Radio Network transition order",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 46",
+   "title": "Conditional Level Transition Order",
+   "variables": 8,
+   "official": 8,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 49",
+   "title": "List of balises for SH Area",
+   "variables": 7,
+   "official": 6,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 51",
+   "title": "Axle Load Speed Profile",
+   "variables": 18,
+   "official": 12,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 52",
+   "title": "Permitted Braking Distance Information",
+   "variables": 19,
+   "official": 13,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 57",
+   "title": "Movement Authority Request Parameters",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 58",
+   "title": "Position Report Parameters",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 63",
+   "title": "List of Balises in SR Authority",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 64",
+   "title": "Inhibition of revocable TSRs from balises in level 2",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 65",
+   "title": "Temporary Speed Restriction",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 66",
+   "title": "Temporary Speed Restriction Revocation",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 67",
+   "title": "Track Condition Big Metal Masses",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 68",
+   "title": "Track Condition",
+   "variables": 13,
+   "official": 13,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 69",
+   "title": "Track Condition Station Platforms",
+   "variables": 15,
+   "official": 15,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 70",
+   "title": "Route Suitability Data",
+   "variables": 19,
+   "official": 13,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 71",
+   "title": "Adhesion Factor",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 73",
+   "title": "Plain text message",
+   "variables": 20,
+   "official": 19,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 74",
+   "title": "Fixed text message",
+   "variables": 19,
+   "official": 18,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 79",
+   "title": "Geographical Position Information",
+   "variables": 17,
+   "official": 15,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 80",
+   "title": "Mode profile",
+   "variables": 17,
+   "official": 17,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 88",
+   "title": "Level Crossing information",
+   "variables": 11,
+   "official": 11,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 90",
+   "title": "Track Ahead Free up to level 2 transition location",
+   "variables": 6,
+   "official": 5,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 131",
+   "title": "RBC transition order for an RBC interfaced to GSM-R",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 132",
+   "title": "Danger for Shunting information",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 133",
+   "title": "Radio infill area information",
+   "variables": 10,
+   "official": 10,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 134",
+   "title": "EOLM Packet",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 135",
+   "title": "Stop Shunting on desk opening",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 136",
+   "title": "Infill location reference",
+   "variables": 6,
+   "official": 5,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 137",
+   "title": "Stop if in Staff Responsible",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 138",
+   "title": "Reversing area information",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 139",
+   "title": "Reversing supervision information",
+   "variables": 6,
+   "official": 6,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 140",
+   "title": "Train running number from RBC",
+   "variables": 4,
+   "official": 4,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 141",
+   "title": "Default Gradient for Temporary Speed Restriction",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 143",
+   "title": "Session Management with neighbouring Radio Infill Unit",
+   "variables": 7,
+   "official": 7,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 145",
+   "title": "Inhibition of balise group message consistency reaction",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 180",
+   "title": "LSSMA display toggle order",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 181",
+   "title": "Generic LS function marker",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 254",
+   "title": "Default balise, loop or RIU information",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to train",
+   "definition": "Packet 255",
+   "title": "End of Information",
+   "variables": 1,
+   "official": 1,
+   "lab": 1,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Packet 0",
+   "title": "Position Report",
+   "variables": 16,
+   "official": 16,
+   "lab": 16,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Packet 1",
+   "title": "Position Report based on two balise groups",
+   "variables": 17,
+   "official": 16,
+   "lab": 0,
+   "status": "SPECIFICATION_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Packet 2",
+   "title": "Onboard supported system versions",
+   "variables": 5,
+   "official": 5,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Packet 4",
+   "title": "Error reporting",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Packet 5",
+   "title": "Train running number",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Packet 9",
+   "title": "Level 2 transition information",
+   "variables": 3,
+   "official": 3,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Packet 10",
+   "title": "Safe consist length information for Supervised Manoeuvre",
+   "variables": 9,
+   "official": 9,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Packet 11",
+   "title": "Validated train data",
+   "variables": 14,
+   "official": 14,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Packet 12",
+   "title": "Default train data for Supervised Manoeuvre",
+   "variables": 12,
+   "official": 12,
+   "lab": 0,
+   "status": "OFFICIAL_VECTOR_VERIFIED"
+  },
+  {
+   "version": "3.0",
+   "direction": "to track",
+   "definition": "Packet 44",
+   "title": "Data used by applications outside ERTMS/ETCS",
+   "variables": 4,
+   "official": 0,
+   "lab": 0,
+   "status": "PARTIALLY_IMPLEMENTED"
+  }
+ ],
+ "statistics": [
+  {
+   "source": "2.3.3",
+   "version": "1.0",
+   "containers": [
+    "BALISE",
+    "LOOP",
+    "RADIO"
+   ],
+   "messages": [
+    37,
+    37
+   ],
+   "packets": [
+    47,
+    57
+   ],
+   "variables": [
+    654,
+    769
+   ],
+   "conditions": [
+    61,
+    124
+   ],
+   "repetitions": [
+    57,
+    90
+   ],
+   "nested_repetitions": [
+    12,
+    36
+   ]
+  },
+  {
+   "source": "2.3.3",
+   "version": "2.0",
+   "containers": [
+    "BALISE"
+   ],
+   "messages": [
+    0,
+    37
+   ],
+   "packets": [
+    2,
+    64
+   ],
+   "variables": [
+    28,
+    842
+   ],
+   "conditions": [
+    2,
+    146
+   ],
+   "repetitions": [
+    1,
+    96
+   ],
+   "nested_repetitions": [
+    0,
+    36
+   ]
+  },
+  {
+   "source": "3.2.0",
+   "version": "1.0",
+   "containers": [
+    "BALISE",
+    "RADIO"
+   ],
+   "messages": [
+    19,
+    37
+   ],
+   "packets": [
+    26,
+    57
+   ],
+   "variables": [
+    360,
+    769
+   ],
+   "conditions": [
+    32,
+    124
+   ],
+   "repetitions": [
+    23,
+    90
+   ],
+   "nested_repetitions": [
+    5,
+    36
+   ]
+  },
+  {
+   "source": "3.2.0",
+   "version": "1.1",
+   "containers": [
+    "BALISE",
+    "LOOP"
+   ],
+   "messages": [
+    0,
+    37
+   ],
+   "packets": [
+    16,
+    57
+   ],
+   "variables": [
+    158,
+    769
+   ],
+   "conditions": [
+    24,
+    124
+   ],
+   "repetitions": [
+    7,
+    90
+   ],
+   "nested_repetitions": [
+    4,
+    36
+   ]
+  },
+  {
+   "source": "3.2.0",
+   "version": "2.0",
+   "containers": [
+    "BALISE",
+    "LOOP",
+    "RADIO"
+   ],
+   "messages": [
+    16,
+    37
+   ],
+   "packets": [
+    15,
+    64
+   ],
+   "variables": [
+    210,
+    842
+   ],
+   "conditions": [
+    10,
+    146
+   ],
+   "repetitions": [
+    11,
+    96
+   ],
+   "nested_repetitions": [
+    0,
+    36
+   ]
+  },
+  {
+   "source": "3.2.0",
+   "version": "2.1",
+   "containers": [
+    "BALISE",
+    "LOOP",
+    "RADIO"
+   ],
+   "messages": [
+    37,
+    37
+   ],
+   "packets": [
+    62,
+    64
+   ],
+   "variables": [
+    786,
+    842
+   ],
+   "conditions": [
+    106,
+    146
+   ],
+   "repetitions": [
+    65,
+    96
+   ],
+   "nested_repetitions": [
+    15,
+    36
+   ]
+  },
+  {
+   "source": "4.0.0",
+   "version": "1.0",
+   "containers": [
+    "BALISE",
+    "LOOP",
+    "RADIO"
+   ],
+   "messages": [
+    17,
+    37
+   ],
+   "packets": [
+    33,
+    57
+   ],
+   "variables": [
+    407,
+    769
+   ],
+   "conditions": [
+    40,
+    124
+   ],
+   "repetitions": [
+    27,
+    90
+   ],
+   "nested_repetitions": [
+    6,
+    36
+   ]
+  },
+  {
+   "source": "4.0.0",
+   "version": "1.1",
+   "containers": [
+    "BALISE",
+    "LOOP",
+    "RADIO"
+   ],
+   "messages": [
+    3,
+    37
+   ],
+   "packets": [
+    23,
+    57
+   ],
+   "variables": [
+    228,
+    769
+   ],
+   "conditions": [
+    24,
+    124
+   ],
+   "repetitions": [
+    10,
+    90
+   ],
+   "nested_repetitions": [
+    4,
+    36
+   ]
+  },
+  {
+   "source": "4.0.0",
+   "version": "2.0",
+   "containers": [
+    "BALISE",
+    "LOOP",
+    "RADIO"
+   ],
+   "messages": [
+    10,
+    37
+   ],
+   "packets": [
+    30,
+    64
+   ],
+   "variables": [
+    312,
+    842
+   ],
+   "conditions": [
+    21,
+    146
+   ],
+   "repetitions": [
+    18,
+    96
+   ],
+   "nested_repetitions": [
+    0,
+    36
+   ]
+  },
+  {
+   "source": "4.0.0",
+   "version": "2.1",
+   "containers": [
+    "BALISE",
+    "LOOP",
+    "RADIO"
+   ],
+   "messages": [
+    37,
+    37
+   ],
+   "packets": [
+    62,
+    64
+   ],
+   "variables": [
+    791,
+    842
+   ],
+   "conditions": [
+    109,
+    146
+   ],
+   "repetitions": [
+    66,
+    96
+   ],
+   "nested_repetitions": [
+    15,
+    36
+   ]
+  },
+  {
+   "source": "4.0.0",
+   "version": "2.2",
+   "containers": [
+    "BALISE",
+    "LOOP",
+    "RADIO"
+   ],
+   "messages": [
+    37,
+    37
+   ],
+   "packets": [
+    62,
+    63
+   ],
+   "variables": [
+    791,
+    838
+   ],
+   "conditions": [
+    109,
+    146
+   ],
+   "repetitions": [
+    66,
+    93
+   ],
+   "nested_repetitions": [
+    15,
+    36
+   ]
+  },
+  {
+   "source": "4.0.0",
+   "version": "2.3",
+   "containers": [
+    "BALISE"
+   ],
+   "messages": [
+    0,
+    43
+   ],
+   "packets": [
+    2,
+    68
+   ],
+   "variables": [
+    22,
+    909
+   ],
+   "conditions": [
+    1,
+    150
+   ],
+   "repetitions": [
+    1,
+    96
+   ],
+   "nested_repetitions": [
+    0,
+    36
+   ]
+  },
+  {
+   "source": "4.0.0",
+   "version": "3.0",
+   "containers": [
+    "BALISE",
+    "LOOP",
+    "RADIO"
+   ],
+   "messages": [
+    43,
+    43
+   ],
+   "packets": [
+    65,
+    67
+   ],
+   "variables": [
+    852,
+    906
+   ],
+   "conditions": [
+    115,
+    152
+   ],
+   "repetitions": [
+    67,
+    96
+   ],
+   "nested_repetitions": [
+    15,
+    36
+   ]
+  },
+  {
+   "source": "lab",
+   "version": "1.0",
+   "containers": [
+    "BALISE"
+   ],
+   "messages": [
+    0,
+    37
+   ],
+   "packets": [
+    2,
+    57
+   ],
+   "variables": [
+    17,
+    769
+   ],
+   "conditions": [
+    2,
+    124
+   ],
+   "repetitions": [
+    0,
+    90
+   ],
+   "nested_repetitions": [
+    0,
+    36
+   ]
+  },
+  {
+   "source": "lab",
+   "version": "1.1",
+   "containers": [
+    "BALISE"
+   ],
+   "messages": [
+    0,
+    37
+   ],
+   "packets": [
+    4,
+    57
+   ],
+   "variables": [
+    66,
+    769
+   ],
+   "conditions": [
+    20,
+    124
+   ],
+   "repetitions": [
+    6,
+    90
+   ],
+   "nested_repetitions": [
+    6,
+    36
+   ]
+  },
+  {
+   "source": "lab",
+   "version": "2.0",
+   "containers": [
+    "RADIO"
+   ],
+   "messages": [
+    1,
+    37
+   ],
+   "packets": [
+    1,
+    64
+   ],
+   "variables": [
+    8,
+    842
+   ],
+   "conditions": [
+    0,
+    146
+   ],
+   "repetitions": [
+    1,
+    96
+   ],
+   "nested_repetitions": [
+    0,
+    36
+   ]
+  },
+  {
+   "source": "lab",
+   "version": "2.1",
+   "containers": [
+    "BALISE",
+    "LOOP",
+    "RADIO"
+   ],
+   "messages": [
+    3,
+    37
+   ],
+   "packets": [
+    21,
+    64
+   ],
+   "variables": [
+    317,
+    842
+   ],
+   "conditions": [
+    59,
+    146
+   ],
+   "repetitions": [
+    21,
+    96
+   ],
+   "nested_repetitions": [
+    11,
+    36
+   ]
+  },
+  {
+   "source": "lab",
+   "version": "2.3",
+   "containers": [
+    "BALISE"
+   ],
+   "messages": [
+    0,
+    43
+   ],
+   "packets": [
+    4,
+    68
+   ],
+   "variables": [
+    30,
+    909
+   ],
+   "conditions": [
+    0,
+    150
+   ],
+   "repetitions": [
+    0,
+    96
+   ],
+   "nested_repetitions": [
+    0,
+    36
+   ]
+  },
+  {
+   "source": "lab",
+   "version": "3.0",
+   "containers": [
+    "BALISE",
+    "RADIO"
+   ],
+   "messages": [
+    1,
+    43
+   ],
+   "packets": [
+    3,
+    67
+   ],
+   "variables": [
+    39,
+    906
+   ],
+   "conditions": [
+    2,
+    152
+   ],
+   "repetitions": [
+    0,
+    96
+   ],
+   "nested_repetitions": [
+    0,
+    36
+   ]
   }
  ],
  "other": [
   {
    "area": "ETCS",
-   "capability": "System versions 2.0 and 2.1",
+   "capability": "System version 1.0",
    "status": "OFFICIAL_VECTOR_VERIFIED",
-   "basis": "SUBSET-026 v3.6.0; excerpt of SUBSET-076-6-3"
+   "basis": "72 of 96 definitions completely in official vectors. SUBSET-026 v2.3.0 with SUBSET-108 v1.2.0, exceptions for X = 1 in v3.6.0; sequences 2.3.3, 3.2.0 and 4.0.0"
   },
   {
    "area": "ETCS",
-   "capability": "System versions 2.2 and later with X = 2",
+   "capability": "System version 1.1",
+   "status": "SPECIFICATION_VERIFIED",
+   "basis": "17 of 96 definitions completely in official vectors. SUBSET-026 v3.6.0, exceptions for X = 1; sequences 3.2.0 and 4.0.0"
+  },
+  {
+   "area": "ETCS",
+   "capability": "System version 2.0",
+   "status": "SPECIFICATION_VERIFIED",
+   "basis": "41 of 103 definitions completely in official vectors. SUBSET-026 v3.6.0; sequences 2.3.3, 3.2.0 and 4.0.0"
+  },
+  {
+   "area": "ETCS",
+   "capability": "System version 2.1",
+   "status": "OFFICIAL_VECTOR_VERIFIED",
+   "basis": "88 of 103 definitions completely in official vectors. SUBSET-026 v3.6.0; sequences 3.2.0 and 4.0.0"
+  },
+  {
+   "area": "ETCS",
+   "capability": "System version 2.2",
+   "status": "OFFICIAL_VECTOR_VERIFIED",
+   "basis": "85 of 102 definitions completely in official vectors. SUBSET-026 v4.0.0; sequences 4.0.0"
+  },
+  {
+   "area": "ETCS",
+   "capability": "System version 2.3",
+   "status": "SPECIFICATION_VERIFIED",
+   "basis": "2 of 113 definitions completely in official vectors. SUBSET-026 v4.0.0; sequences 4.0.0, a few balise telegrams with two packet types"
+  },
+  {
+   "area": "ETCS",
+   "capability": "System version 3.0",
+   "status": "OFFICIAL_VECTOR_VERIFIED",
+   "basis": "95 of 112 definitions completely in official vectors. SUBSET-026 v4.0.0; sequences 4.0.0"
+  },
+  {
+   "area": "ETCS",
+   "capability": "System versions 3.1 to 3.15",
    "status": "PARTIALLY_IMPLEMENTED",
-   "basis": "decoded as 2.1 with the warning VERSION_NEWER; no vectors and no later specification were used"
+   "basis": "reserved for future use; read with the definitions of 3.0 and the warning VERSION_NEWER"
   },
   {
    "area": "ETCS",
-   "capability": "System versions 1.x",
+   "capability": "System versions 0.x, 1.2 to 1.15, 2.4 to 2.15, 4.0 and higher",
    "status": "UNSUPPORTED",
-   "basis": "recognised and refused; several packets and variables differ"
-  },
-  {
-   "area": "ETCS",
-   "capability": "System versions 0.x, 3.x and higher",
-   "status": "UNSUPPORTED",
-   "basis": "recognised and refused"
+   "basis": "recognised and refused; no document defines them"
   },
   {
    "area": "ETCS",
@@ -1007,9 +7974,27 @@
   },
   {
    "area": "Voice",
-   "capability": "Presentation of functional numbers (user-user element)",
-   "status": "PARTIALLY_IMPLEMENTED",
-   "basis": "layout of the SRS; the unit of the inner length and the filler digit are assumptions"
+   "capability": "User-user element: functional number, tag 5",
+   "status": "SPECIFICATION_VERIFIED",
+   "basis": "TS 102 610 V1.3.0, 5.1; the text has no example in octets for this tag"
+  },
+  {
+   "area": "Voice",
+   "capability": "User-user element: enhanced functional number, compressed initiator number, eREC sectors",
+   "status": "SPECIFICATION_VERIFIED",
+   "basis": "TS 102 610 V1.3.0; the printed examples of Figures 13a and 18 to 21 are reproduced"
+  },
+  {
+   "area": "Voice",
+   "capability": "User-user element: confirmation of high priority calls, driver safety alarm, controller alert",
+   "status": "SPECIFICATION_VERIFIED",
+   "basis": "TS 102 610 V1.3.0; no published example"
+  },
+  {
+   "area": "Voice",
+   "capability": "User-user element: location for addressing (tags 6 to 8), plain text (tag 10)",
+   "status": "UNSUPPORTED",
+   "basis": "frame and length are read, the content is shown as undefined; it is specified in documents that were not read"
   },
   {
    "area": "Voice",
@@ -1033,7 +8018,13 @@
    "area": "Voice",
    "capability": "GSM full rate codec",
    "status": "OFFICIAL_VECTOR_VERIFIED",
-   "basis": "libgsm (Ubuntu package 1.0.22) with homing added here: all SEQ and HOMING sequences of TS 100 961 are bit exact; vectors are not redistributed"
+   "basis": "libgsm (Ubuntu package 1.0.22) with homing added here: all speech and homing sequences of TS 100 961 are bit exact, linear, A-law and u-law; vectors are not redistributed"
+  },
+  {
+   "area": "Voice",
+   "capability": "G.711 speech, A-law and u-law",
+   "status": "RESEARCH_ONLY",
+   "basis": "converted only in the tool that runs the ETSI sequences"
   },
   {
    "area": "Voice",

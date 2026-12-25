@@ -27,7 +27,17 @@ A national EIRENE number is a call type, then the identity of a train, engine, c
 
 **Functional addressing** maps such a number to the subscriber who registered it; the module interprets the number and does not simulate the register. **Location dependent addressing** needs at least the serving cell and a short code [EIRENE-SRS, 11.7]; `route` shows this with an invented table.
 
-**Presentation of functional numbers** uses an information element during call set-up [EIRENE-SRS, 11.5]. The module reads and writes it. Two points are assumptions, because the referenced MORANE document on the element was not available: the inner length counts octets, and an odd number of digits is filled with F. The second case gives a warning.
+**Presentation of functional numbers** uses the user-user information element during call set-up [EIRENE-SRS, 11.5]. `voice.uuie` reads it as [TS-102610, 4 and 5] defines it: a list of tags, each with a length and content.
+
+| Tag | Content | In the module |
+|---|---|---|
+| 5 | Functional number, two digits per octet, F fills an odd number | Read and written |
+| 2, 3, 4 | Confirmation of a high priority call, with sectors for eREC | Read. Tag 2 has another layout if the network sends it, so the sender is an input |
+| 9 | Functional number with text | Read; the text is shown if it uses plain characters |
+| 11, 12 | Alarm of the driver safety device; alert of a controller | Read |
+| 6, 7, 8, 10 | Location for addressing; plain text | Length only, content shown as undefined |
+
+The compressed number of the initiator of an emergency call (five octets) is expanded to twelve digits as in clause 6. The two assumptions of phase 1 about lengths and the filler are confirmed by the text of 5.1. The MORANE document H 22 T 0001 was still not available, see [missing specifications](missing-specifications.md).
 
 ## Priorities
 

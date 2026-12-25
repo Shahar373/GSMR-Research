@@ -2,6 +2,7 @@
 
 import ast
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -40,7 +41,7 @@ def test_every_field_has_a_clause_and_both_languages():
     for f in FIXTURES:
         for x in decode_fixture(f).leaves():
             assert x.label and x.label_he
-            assert x.kind != "variable" or x.clause.startswith("SUBSET-026-V360, 7.5.")
+            assert x.kind != "variable" or re.match(r"SUBSET-026-V(230|360|400), (7\.5|6\.5|8\.\d)", x.clause)
 
 
 def test_selection_in_both_directions():
@@ -100,7 +101,7 @@ def test_input_without_declared_origin_is_refused(change):
 
 
 def test_text_views():
-    f = one("lab-version-1")
+    f = one("lab-v11-p206")
     assert hexdump(f.data).startswith("0000  91 ")
     assert bitdump(b"\xa5\xf0", 12) == "    0  10100101 1111...."
     assert "INVALID" in tree(decode_fixture(one("lab-spare-scale")))
@@ -110,7 +111,7 @@ def test_text_views():
 def test_command_line(capsys):
     assert main(["decode", str(LAB), "--id", "lab-p27-categories", "--bits"]) == 0
     assert "160 km/h" in capsys.readouterr().out
-    assert main(["decode", str(LAB), "--id", "lab-version-3", "--json"]) == 3
+    assert main(["decode", str(LAB), "--id", "lab-version-4", "--json"]) == 3
     assert json.loads(capsys.readouterr().out)["verdict"] == "UNSUPPORTED"
     assert main(["decode", str(LAB), "--id", "nothing"]) == 2
     assert main(["octets", "--container", "BALISE", "--origin", "LAB_GENERATED", "--source", "test", one("lab-p90-other-country").data.hex()]) == 0

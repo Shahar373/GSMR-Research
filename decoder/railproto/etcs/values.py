@@ -39,6 +39,9 @@ def _distance(raw: int, scale: int | None) -> Meaning:
 def interpret(v: VariableDef, raw: int, scale: int | None = None) -> Meaning:
     if not 0 <= raw < 1 << v.bits:
         raise ValueError(f"{raw} does not fit {v.name}")
+    if v.kind == "version":
+        good = not any(low <= raw <= high for low, high in v.spare)
+        return Meaning(version_text(raw), "", "" if good else "not a valid version", good)
     if v.kind != "bitset" and any(low <= raw <= high for low, high in v.spare):  # a bitset lists spare bits, not values
         return Meaning(None, "", SPARE, False)
     if raw in v.values and v.kind != "bitset":
@@ -58,10 +61,8 @@ def interpret(v: VariableDef, raw: int, scale: int | None = None) -> Meaning:
             return Meaning(None, "", "; ".join([v.values[b] for b in on if b in v.values] + [f"spare bit {b}" for b in spare]), not spare)
         case "digits":
             return _digits(raw, v.bits // 4)
-        case "version":
-            if raw >> 4 == 1 and raw & 15 > 1:
-                return Meaning(version_text(raw), "", "not a valid version", False)
-            return Meaning(version_text(raw), "", "")
+        case "national":  # every value is allowed, only some are listed
+            return Meaning(raw, "", "non-interoperable value")
         case "balise_group":
             return Meaning(f"{raw >> 14}-{raw & 0x3FFF}", "", f"NID_C {raw >> 14}, NID_BG {raw & 0x3FFF}")
         case "char":

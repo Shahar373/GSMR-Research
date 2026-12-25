@@ -4,7 +4,7 @@ Research on GSM-R, the digital radio system of European railways, and on its suc
 
 [עברית](README_HE.md)
 
-**State:** Phases 0 to 2 are documented; see [the status page](RESEARCH_STATUS.md) for what is complete and what is not. There is no receiver here, and none is planned. An [offline decoder](docs/protocol-decoder/README.md) parses ETCS application data from published test vectors and laboratory fixtures; it awaits the owner's decision on [ADR-0006](docs/decisions/ADR-0006-offline-application-decoder.md).
+**State:** Phases 0 to 2 are documented; see [the status page](RESEARCH_STATUS.md) for what is complete and what is not. There is no receiver here, and none is planned. An [offline decoder](docs/protocol-decoder/README.md) parses ETCS application data from published test vectors and laboratory fixtures; its scope is set by [ADR-0006](docs/decisions/ADR-0006-offline-application-decoder.md).
 
 ## GSM-R in one minute
 

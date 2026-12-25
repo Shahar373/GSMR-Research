@@ -11,11 +11,13 @@ from collections.abc import Iterable, Iterator
 from dataclasses import asdict, dataclass
 
 from .etcs import decode
-from .etcs.schema import MESSAGES, TO_TRAIN
+from .etcs.languages import VERSIONS, language
+from .etcs.schema import TO_TRAIN
 from .fixtures import Fixture, Origin
 from .model import DecodeResult
 
 RECORD_SCHEMA = "railproto-record/1"
+MESSAGES = {n: m for v in VERSIONS for n, m in language(v).messages.items()}  # a number has the same direction in every version
 
 
 @dataclass(frozen=True, slots=True)

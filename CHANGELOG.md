@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-25, session S7, phase 2
+
+On branch `research/s7-standards-protocol-decoder`.
+
+- ADR-0006 accepted by the owner.
+- System versions 1.0, 1.1, 2.2, 2.3 and 3.0 added. Decoding of 2.0 and 2.1 is unchanged. Versions 2.4 to 2.15 are now refused, because SUBSET-026 v4.0.0 calls them not valid.
+- Test sequences of editions 2.3.3 and 4.0.0 converted and compared; every difference classified; discrepancies DISC-47 to DISC-58.
+- Statistics of official vectors and laboratory fixtures kept apart, by edition and system version.
+- Element for functional numbers rewritten after ETSI TS 102 610.
+- Contract 2 for the desktop application with automated tests; benchmark; codec checked with the A-law, µ-law and synchronisation sequences.
+
 ## 2026-12-25, session S7
 
 On branch `research/s7-standards-protocol-decoder`.

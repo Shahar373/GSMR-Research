@@ -9,21 +9,17 @@ from __future__ import annotations
 
 from ..bits import BitReader, OutOfBits
 from ..model import DecodeResult, Field, Issue, Severity
-from . import schema
-from .schema import (BALISE, BALISE_HEADER, LOOP, LOOP_HEADER, MESSAGES, OPAQUE, REPEATABLE, SPEC, TEXT, TO_TRACK, TO_TRAIN,
-                     PacketDef, Repeat, When)  # fmt: skip
+from .languages import V400, VERSIONS, for_version, language
+from .schema import (BALISE, BALISE_HEADER, LOOP, LOOP_HEADER, OPAQUE, REPEATABLE, TEXT, TO_TRACK, TO_TRAIN, MessageDef, PacketDef,
+                     Repeat, When)  # fmt: skip
 from .values import interpret, version_text
 
 PROTOCOL = "ETCS"
 RADIO = "RADIO"
 CONTAINERS = (BALISE, LOOP, RADIO)
-SUPPORTED = ("2.0", "2.1")  # described by SRS 3.6.0
+SUPPORTED = VERSIONS
 MAX_OCTETS = 4096
 ERROR, WARNING, INFO = Severity.ERROR, Severity.WARNING, Severity.INFO
-
-
-def _clause(number: str) -> str:
-    return f"{SPEC}, {number}"
 
 
 class _Stop(Exception):
@@ -38,13 +34,18 @@ class _Decoder:
         self.issues: list[Issue] = []
         self.unsupported = False
         self.version = ""
-        self.newer = False  # same X, higher Y than SRS 3.6.0 defines
+        self.newer = False  # same X, higher Y than the documents define
+        self.language, self.spec = language("3.0"), V400  # replaced as soon as the version is known
         self.title = {BALISE: "Balise telegram", LOOP: "Loop message", RADIO: "Radio message"}[container]
         self.seen: list[tuple[PacketDef, int | None, Field]] = []
 
     # ---- helpers
+    def clause(self, number: str) -> str:
+        """The clause with its document. Definitions that come from another document name it themselves."""
+        return number if not number or "," in number else f"{self.spec}, {number}"
+
     def issue(self, code, severity, start, length, detail="", clause=""):
-        self.issues.append(Issue(code, severity, start, length, detail, _clause(clause) if clause else ""))
+        self.issues.append(Issue(code, severity, start, length, detail, self.clause(clause)))
 
     def rest(self, out: list[Field], kind: str, label: str, label_he: str) -> None:
         """Cover the unread bits up to the current limit with one leaf."""
@@ -63,12 +64,12 @@ class _Decoder:
 
     # ---- variables and bodies
     def variable(self, name: str, env: dict[str, int], out: list[Field], index=()) -> int:
-        v = schema.variables()[name]
+        v = self.language.variables[name]
         start = self.r.pos
         raw = self.r.read(v.bits)
         env[name] = raw
         value, unit, text, valid = interpret(v, raw, env.get("Q_SCALE"))
-        out.append(Field(name, "variable", start, v.bits, raw, value, unit, text, valid, _clause(v.clause), index, v.en, v.he))
+        out.append(Field(name, "variable", start, v.bits, raw, value, unit, text, valid, self.clause(v.clause), index, v.en, v.he))
         if not valid:
             self.issue("INVALID_VALUE", ERROR, start, v.bits, f"{name} = {raw}: {text or 'digit outside 0-9'}", v.clause)
         return raw
@@ -94,8 +95,8 @@ class _Decoder:
             elif item is TEXT:
                 count = env["L_TEXT"]
                 if count:
-                    v = schema.variables()["X_TEXT"]
-                    g = self.group(out, "X_TEXT", "text", v.en, v.he, _clause(v.clause), index)
+                    v = self.language.variables["X_TEXT"]
+                    g = self.group(out, "X_TEXT", "text", v.en, v.he, self.clause(v.clause), index)
                     try:
                         for k in range(1, count + 1):
                             self.variable("X_TEXT", env, g.children, (*index, k))
@@ -114,17 +115,22 @@ class _Decoder:
         """Decode one packet and return its number. Raises _Stop if the position of the next one is unknown."""
         r, start = self.r, self.r.pos
         number = r.peek(8)
-        d = schema.packets(direction).get(number)
+        d = self.language.packets(direction).get(number)
         name = f"Packet {number}"
         if d is None:
-            g = self.group(out, name, "packet", "Unknown packet, unsupported", "חבילה לא מוכרת, לא נתמכת", _clause("7.3.3.2"))
+            g = self.group(out, name, "packet", "Unknown packet, unsupported", "חבילה לא מוכרת, לא נתמכת", self.clause("7.3.3.2"))
             header = ("NID_PACKET", "Q_DIR", "L_PACKET") if direction == TO_TRAIN else ("NID_PACKET", "L_PACKET")
         else:
-            g = self.group(out, name, "packet", d.en, d.he, _clause(d.clause))
+            g = self.group(out, name, "packet", d.en, d.he, self.clause(d.clause))
             header = d.header
         env: dict[str, int] = {}
         limit = r.end
         try:
+            if d is None and number == 0 and direction == TO_TRAIN:
+                # Packet 0 has neither Q_DIR nor L_PACKET where it exists (X >= 2), so its end is not known here.
+                self.variable("NID_PACKET", env, g.children)
+                self.issue("UNKNOWN_PACKET", ERROR, start, 8, f"packet 0 is not defined for version {self.version} and has no length", "6.5.1.5.3")
+                raise _Stop
             try:
                 for var in header:
                     self.variable(var, env, g.children)
@@ -177,10 +183,14 @@ class _Decoder:
     # ---- containers
     def check_packets(self, direction: str, media: set[str]) -> None:
         first: dict[tuple[int, int | None], int] = {}
+        repeatable = self.language.repeatable if direction == TO_TRAIN else REPEATABLE[TO_TRACK]
         for d, q_dir, g in self.seen:
             if not media & set(d.media):
                 self.issue("PACKET_MEDIUM", WARNING, g.bit_offset, 8, f"packet {d.number} is not defined for {'/'.join(sorted(media))}", d.clause)
-            if d.number in REPEATABLE[direction]:
+            since = self.language.since.get(d.number, "") if direction == TO_TRAIN else ""
+            if since > self.version:
+                self.issue("PACKET_VERSION", WARNING, g.bit_offset, 8, f"packet {d.number} needs system version {since}", "6.5.1.7")
+            if d.number in repeatable:
                 continue
             for other in ((q_dir,) if q_dir in (None, 3) else (q_dir, 2) if q_dir != 2 else (0, 1, 2)):
                 if (d.number, other) in first:
@@ -191,24 +201,28 @@ class _Decoder:
 
     def check_version(self, raw: int, start: int) -> bool:
         """Decide what may be decoded. The version comes before every other check [3.17.3.3]."""
-        x, y = raw >> 4, raw & 15
         self.version = version_text(raw)
-        if x == 2:
-            self.newer = y > 1
+        found = for_version(self.version)
+        if found:
+            self.language, self.spec = found, found.spec
+            self.newer = self.version != found.version
             if self.newer:
-                self.issue("VERSION_NEWER", WARNING, start, 7, f"{self.version} is newer than SRS 3.6.0; known packets follow the 2.1 definitions",
-                           "3.17.3.11")  # fmt: skip
+                self.issue("VERSION_NEWER", WARNING, start, 7, f"{self.version} is newer than SRS 4.0.0; known packets follow the "
+                           f"{found.version} definitions", "3.17.3.11")  # fmt: skip
             return True
         self.unsupported = True
-        why = {0: "information of such systems is to be ignored", 1: "its language differs (chapter 6) and is not implemented"}.get(
-            x, "higher than any version that SRS 3.6.0 can interpret")
-        self.issue("VERSION_UNSUPPORTED", ERROR, start, 7, f"system version {self.version}: {why}", "6.5.1" if x == 1 else "3.17.3.5")
+        x = raw >> 4
+        if x in (1, 2):
+            why, clause = "SRS 4.0.0 lists it as not valid and no document defines its content", "7.5.1.79"
+        else:
+            why, clause = "information of such systems is to be ignored" if not x else "no published document defines it", "3.17.3.5"
+        self.issue("VERSION_UNSUPPORTED", ERROR, start, 7, f"system version {self.version}: {why}", clause)
         return False
 
     def telegram(self) -> None:
         r = self.r
         names, clause = (BALISE_HEADER, "8.4.2.1") if self.container == BALISE else (LOOP_HEADER, "8.4.3.1")
-        head = self.group(self.root, "Header", "header", "Telegram header", "כותרת הטלגרמה", _clause(clause))
+        head = self.group(self.root, "Header", "header", "Telegram header", "כותרת הטלגרמה", self.clause(clause))
         env: dict[str, int] = {}
         try:
             for name in names:
@@ -236,8 +250,9 @@ class _Decoder:
         while r.left >= 8:
             count += 1
             number = self.packet(TO_TRAIN, self.root)
-            if number == 0 and count > 1 and self.container == BALISE:
-                self.issue("PACKET_ORDER", WARNING, self.root[-1].bit_offset, 8, "packet 0 must be the first packet", "8.4.2.3")
+            if number == self.language.first and count > 1 and self.container == BALISE:
+                self.issue("PACKET_ORDER", WARNING, self.root[-1].bit_offset, 8, f"packet {number} must be the first packet",
+                           "6.5.1.6.4" if number else "8.4.2.3")  # fmt: skip
             if number == 255:
                 self.rest(self.root, "filler", "After the end of information, not evaluated", "אחרי סוף המידע, לא נבדק")
                 break
@@ -253,9 +268,9 @@ class _Decoder:
             self.issues[-1] = Issue("VERSION_UNSUPPORTED", ERROR, 0, 0, self.issues[-1].detail, self.issues[-1].clause)
             self.rest(self.root, "opaque", "Not decoded: unsupported system version", "לא פוענח: גרסת מערכת לא נתמכת")
             return
-        head = self.group(self.root, "Header", "header", "Message header", "כותרת ההודעה", _clause("8.4.4"))
+        head = self.group(self.root, "Header", "header", "Message header", "כותרת ההודעה", self.clause("8.4.4"))
         env: dict[str, int] = {}
-        d = MESSAGES.get(r.peek(8)) if r.left >= 8 else None
+        d = self.language.messages.get(r.peek(8)) if r.left >= 8 else None
         try:
             for name in d.header if d else ("NID_MESSAGE", "L_MESSAGE"):
                 self.variable(name, env, head.children)
@@ -276,7 +291,7 @@ class _Decoder:
                 return
             self.title = f"Message {d.number}: {d.en}"
             if d.body:
-                g = self.group(self.root, "Variables", "header", "Variables of this message", "משתני ההודעה", _clause(d.clause))
+                g = self.group(self.root, "Variables", "header", "Variables of this message", "משתני ההודעה", self.clause(d.clause))
                 try:
                     self.body(d.body, env, g.children)
                 finally:
@@ -293,13 +308,12 @@ class _Decoder:
         self.rest(self.root, "padding", "Padding to a full octet", "ריפוד לאוקטט שלם")  # 8.4.4.5
         self.check_message(d)
 
-    def check_message(self, d: schema.MessageDef) -> None:
-        required = ((3,),) if d.number == 159 and self.version == "2.0" else d.required  # 6.5.2.3.2.2
+    def check_message(self, d: MessageDef) -> None:
         numbers = {p.number for p, _, _ in self.seen}
-        for choice in required:
+        for choice in d.required:
             if not numbers & set(choice):
                 self.issue("PACKET_MISSING", ERROR, 0, 8, f"message {d.number} needs packet {' or '.join(map(str, choice))}", d.clause)
-        allowed = {n for c in required for n in c} | set(d.optional)
+        allowed = {n for c in d.required for n in c} | set(d.optional)
         for p, _, g in self.seen:
             if p.number not in allowed:
                 self.issue("PACKET_NOT_LISTED", WARNING, g.bit_offset, 8, f"packet {p.number} is not listed for message {d.number}", "8.4.4.4")
@@ -316,7 +330,7 @@ class _Decoder:
         self.r.end = self.r.length
         self.unparsed(self.root)
         self.issues.sort(key=lambda i: (i.bit_offset, i.code))
-        return DecodeResult(PROTOCOL, self.container, self.title, SPEC, self.version, self.data, self.r.length,
+        return DecodeResult(PROTOCOL, self.container, self.title, self.spec, self.version, self.data, self.r.length,
                             [f for f in self.root if f.bit_length], self.issues, self.unsupported)  # fmt: skip
 
 
@@ -337,7 +351,7 @@ def decode(data: bytes, container: str, *, bit_length: int | None = None, system
         n = len(data) * 8
         whole = Field("(not parsed)", "unparsed", 0, n, valid=False, label="Input is too long", label_he="הקלט ארוך מדי")
         issue = Issue("INPUT_TOO_LONG", ERROR, 0, n, f"{len(data)} octets, the limit of this program is {MAX_OCTETS}")
-        return DecodeResult(PROTOCOL, container, "Input too long", SPEC, "", data, n, [whole], [issue], True)
+        return DecodeResult(PROTOCOL, container, "Input too long", V400, "", data, n, [whole], [issue], True)
     return _Decoder(data, bit_length, container).run(system_version)
 
 

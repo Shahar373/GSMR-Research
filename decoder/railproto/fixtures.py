@@ -13,6 +13,7 @@ from pathlib import Path
 
 from .bits import BitWriter
 from .etcs import decode
+from .etcs.schema import SYNONYMS
 from .model import DecodeResult
 
 FIXTURE_SCHEMA = "railproto-fixture/1"
@@ -49,7 +50,9 @@ class Fixture:
     note: str = ""
     adapted: tuple[str, ...] = ()  # what differs from the source
     rows: tuple[Row, ...] = ()
-    expect: dict = field(default_factory=dict)  # verdict and issue codes, for lab fixtures
+    expect: dict = field(default_factory=dict)  # verdict and issue codes, for lab fixtures and recorded differences
+    classification: dict = field(default_factory=dict)  # why the published rows and the decoder differ
+    authorisation: str = ""
 
 
 def assemble(rows) -> tuple[bytes, int]:
@@ -83,7 +86,7 @@ def load_fixture(item: dict) -> Fixture:
         raise FixtureError(f"{item['id']}: bit_length {bits} does not match {len(data)} octets")
     rows = tuple(Row(*r) for r in item.get("rows", ()))
     return Fixture(need("id", str), origin, source, need("kind", str), item.get("system_version", "2.1"), bits, data,
-                   item.get("note", ""), tuple(item.get("adapted", ())), rows, item.get("expect", {}))  # fmt: skip
+                   item.get("note", ""), tuple(item.get("adapted", ())), rows, item.get("expect", {}), item.get("classification", {}), item["authorisation"])  # fmt: skip
 
 
 def load_file(path: str | Path) -> list[Fixture]:
@@ -100,12 +103,15 @@ def decode_fixture(f: Fixture) -> DecodeResult:
 
 
 def differences(result: DecodeResult, rows) -> list[str]:
-    """Compare decoded variables with the expected rows, in order: name, length, raw value and position."""
+    """Compare decoded variables with the expected rows, in order: name, length, raw value and position.
+
+    Names that another issue of the SRS uses for the same variable count as equal (``schema.SYNONYMS``).
+    """
     got = [(x.name, x.bit_length, x.raw, x.bit_offset) for x in result.leaves() if x.kind == "variable"]
     out, position = [], 0
     for k, r in enumerate(rows):
         want = (r.name, r.bits, r.raw, position)
-        if k >= len(got) or got[k] != want:
+        if k >= len(got) or got[k][1:] != want[1:] or SYNONYMS.get(got[k][0], got[k][0]) != SYNONYMS.get(r.name, r.name):
             out.append(f"row {k + 1}: expected {want}, decoded {got[k] if k < len(got) else 'nothing'}")
             break  # everything after the first difference is shifted
         position += r.bits

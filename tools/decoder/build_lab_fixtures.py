@@ -29,6 +29,11 @@ def up(number: int) -> str:
     return f"NID_PACKET:8={number} L_PACKET:13=?"
 
 
+def version(raw: int) -> str:
+    """The telegram header with another system version."""
+    return BALISE.replace("M_VERSION:7=33", f"M_VERSION:7={raw}")
+
+
 def track_message(number: int) -> str:
     return f"NID_MESSAGE:8={number} L_MESSAGE:10=? T_TRAIN:32=12345 M_ACK:1=0 NID_LRBG:24=16367693"  # 999-77
 
@@ -131,13 +136,39 @@ FIXTURES = [
      f"{BALISE} NID_PACKET:8=137 Q_DIR:2=1 L_PACKET:13=32 Q_STOPLX:1=1 *:8=0 {END}", {"verdict": "REJECTED", "issues": ["PACKET_LENGTH"]}),
     ("unknown-packet", "BALISE", "", "Packet number without a definition, skipped by its length",
      f"{BALISE} {down(200)} *:11=1365 {down(137)} Q_STOPLX:1=0 {END}", {"verdict": "REJECTED", "issues": ["UNKNOWN_PACKET"]}),
-    ("unknown-packet-newer", "BALISE", "", "The same with system version 2.3: to be ignored, not an error",
-     f"{BALISE.replace('M_VERSION:7=33', 'M_VERSION:7=35')} {down(200)} *:11=1365 {down(137)} Q_STOPLX:1=0 {END}",
-     {"verdict": "ACCEPTED", "issues": ["UNKNOWN_PACKET", "VERSION_NEWER"]}),
-    ("version-1", "BALISE", "", "System version 1.1 is recognised and not decoded",
-     f"{BALISE.replace('M_VERSION:7=33', 'M_VERSION:7=17')} {END}", {"verdict": "UNSUPPORTED", "issues": ["VERSION_UNSUPPORTED"]}),
-    ("version-3", "BALISE", "", "System version 3.0 is recognised and not decoded",
-     f"{BALISE.replace('M_VERSION:7=33', 'M_VERSION:7=48')} {END}", {"verdict": "UNSUPPORTED", "issues": ["VERSION_UNSUPPORTED"]}),
+    ("unknown-packet-newer", "BALISE", "", "The same with system version 3.1: to be ignored, not an error",
+     f"{version(49)} {down(200)} *:11=1365 {down(137)} Q_STOPLX:1=0 {END}", {"verdict": "ACCEPTED", "issues": ["UNKNOWN_PACKET", "VERSION_NEWER"]}),
+    ("version-1-5", "BALISE", "", "System version 1.5 does not exist: recognised and not decoded",
+     f"{version(21)} {END}", {"verdict": "UNSUPPORTED", "issues": ["INVALID_VALUE", "VERSION_UNSUPPORTED"]}),
+    ("version-4", "BALISE", "", "System version 4.0 is recognised and not decoded",
+     f"{version(64)} {END}", {"verdict": "UNSUPPORTED", "issues": ["VERSION_UNSUPPORTED"]}),
+    # other system versions
+    ("v11-p203-factors", "BALISE", "", "System version 1.1, packet 203 with correction factors for passenger trains",
+     f"""{version(17)} {down(203)} Q_NVGUIPERM:1=0 Q_NVSBFBPERM:1=1 Q_NVINHSMICPERM:1=0 A_NVMAXREDADH1:6=20 A_NVMAXREDADH2:6=14 A_NVMAXREDADH3:6=14
+     M_NVAVADH:5=0 M_NVEBCL:4=9 Q_NVKINT:1=1 Q_NVKVINTSET:2=1 A_NVP12:6=18 A_NVP23:6=22 V_NVKVINT:7=0 M_NVKVINT:7=45 M_NVKVINT:7=48
+     N_ITER:5=1 V_NVKVINT:7=20 M_NVKVINT:7=40 M_NVKVINT:7=44
+     N_ITER:5=1 Q_NVKVINTSET:2=0 V_NVKVINT:7=0 M_NVKVINT:7=43 N_ITER:5=1 V_NVKVINT:7=24 M_NVKVINT:7=39
+     L_NVKRINT:5=0 M_NVKRINT:5=18 N_ITER:5=1 L_NVKRINT:5=6 M_NVKRINT:5=17 M_NVKTINT:5=20 {END}""",
+     ACCEPTED | {"values": [["A_NVP12", 1, 0.9, "m/s²", ""], ["M_NVKVINT", 5, 0.86, "", ""], ["V_NVKVINT", 2, 100, "km/h", ""]]}),
+    ("v11-p206", "BALISE", "", "System version 1.1, packet 206 with two areas",
+     f"""{version(17)} {down(206)} Q_SCALE:2=1 Q_TRACKINIT:1=0 D_TRACKCOND:15=500 L_TRACKCOND:15=100 M_TRACKCONDBC:4=0
+     N_ITER:5=1 D_TRACKCOND:15=900 L_TRACKCOND:15=70 M_TRACKCONDBC:4=1 {END}""", ACCEPTED | {"values": [["D_TRACKCOND", 2, 900.0, "m", ""]]}),
+    ("v11-p207", "BALISE", "", "System version 1.1, packet 207 with all three kinds of limits",
+     f"""{version(17)} {down(207)} Q_SCALE:2=1 Q_TRACKINIT:1=0 D_SUITABILITY:15=500 Q_SUITABILITY:2=0 M_LINEGAUGE:8=3
+     N_ITER:5=2 D_SUITABILITY:15=600 Q_SUITABILITY:2=1 M_AXLELOADCAT:7=1 D_SUITABILITY:15=700 Q_SUITABILITY:2=2 M_VOLTAGE:4=1 NID_CTRACTION:10=55 {END}""",
+     ACCEPTED | {"values": [["D_SUITABILITY", 3, 700.0, "m", ""], ["NID_CTRACTION", 1, 55, "", ""]]}),
+    ("v11-packet-in-1-0", "BALISE", "", "Packet 206 in a telegram of version 1.0: defined for 1.1 only",
+     f"{version(16)} {down(206)} Q_SCALE:2=1 Q_TRACKINIT:1=1 D_TRACKINIT:15=500 {END}", {"verdict": "ACCEPTED", "issues": ["PACKET_VERSION"]}),
+    ("v23-p245", "BALISE", "", "System version 2.3, packet 245", f"{version(35)} {down(245)} Q_NETWORKTYPE:2=1 {END}", ACCEPTED),
+    ("v23-p31-p32", "BALISE", "", "System version 2.3, transition and session with a centre on FRMCS",
+     f"""{version(35)} {down(31)} Q_SCALE:2=1 D_RBCTR:15=800 NID_C:10=999 NID_RBC:14=5 Q_SLEEPSESSION:1=0
+     {down(32)} Q_RBC:1=1 NID_C:10=999 NID_RBC:14=5 Q_SLEEPSESSION:1=1 {END}""", ACCEPTED | {"values": [["D_RBCTR", 1, 800.0, "m", ""], ["NID_RBC", 2, 5, "", ""]]}),
+    ("v30-p31", "BALISE", "", "System version 3.0, transition to a centre on FRMCS",
+     f"{version(48)} {down(31)} Q_SCALE:2=0 D_RBCTR:15=800 NID_C:10=999 NID_RBC:14=5 Q_SLEEPSESSION:1=0 {END}", ACCEPTED | {"values": [["D_RBCTR", 1, 80.0, "m", ""]]}),
+    ("v30-p0-ntc", "RADIO", "3.0", "Position report of version 3.0 at level NTC with a confirmed train length",
+     f"""{train_message(136)} {up(0)} Q_SCALE:2=1 NID_LRBG:24=16367693 D_LRBG:15=150 Q_DIRLRBG:2=1 Q_DLRBG:2=1 L_DOUBTOVER:15=5 L_DOUBTUNDER:15=6
+     Q_INTEGRITY:2=1 L_TRAININT:15=400 V_TRAIN:7=24 Q_DIRTRAIN:2=1 M_MODE:5=0 M_LEVEL:3=1 NID_NTC:8=22""",
+     ACCEPTED | {"values": [["L_TRAININT", 1, 400, "m", ""], ["NID_NTC", 1, 22, "", ""]]}),
     ("unknown-message", "RADIO", "2.1", "Message number without a definition",
      "NID_MESSAGE:8=99 L_MESSAGE:10=? T_TRAIN:32=1 *:22=5", {"verdict": "UNSUPPORTED", "issues": ["UNKNOWN_MESSAGE"]}),
     ("missing-packet", "RADIO", "2.1", "Movement authority without packet 15", track_message(3), {"verdict": "REJECTED", "issues": ["PACKET_MISSING"]}),

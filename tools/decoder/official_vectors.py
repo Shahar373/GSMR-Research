@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Turn the ERTMS test sequences of SUBSET-076-6-3 into fixtures and compare the decoder with them.
 
-    official_vectors.py convert external/etcs-vectors FILE.zip...   needs the package access-parser
+    official_vectors.py convert external/etcs-vectors --edition 3.2.0 FILE.zip...
+    official_vectors.py convert external/etcs-vectors-400 --edition 4.0.0 FILE.zip...
+    official_vectors.py convert external/etcs-vectors-233 --edition 2.3.3 FOLDER
     official_vectors.py verify external/etcs-vectors [--report FILE]
     official_vectors.py excerpt external/etcs-vectors decoder/fixtures/subset-076-6-3-excerpt.json
 
 The archives come from the European Union Agency for Railways; docs/protocol-decoder/validation-report.md lists names and
-digests. ``convert`` concatenates the published rows (name, length, value) and does not import the packet definitions,
+digests. Edition 3.2.0 consists of databases (needs the package access-parser), edition 4.0.0 of PDF files (needs pdftotext),
+edition 2.3.3 of protected databases, which are not read, and Word files with the same tables (unpack the inner archives
+into one folder; needs LibreOffice). ``convert`` concatenates the published rows (name, length, value) and does not import the packet definitions,
 so the expected values and the decoder have independent sources.
 """
 
@@ -28,12 +32,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "decoder"))
 
-from railproto.etcs import schema  # noqa: E402
-from railproto.etcs.coverage import observed_parts  # noqa: E402
+from railproto.etcs.coverage import observed_outcomes, observed_parts  # noqa: E402
+from railproto.etcs.languages import for_version  # noqa: E402
+from sequence_text import messages, text_of  # noqa: E402
+
 from railproto.fixtures import FIXTURE_SCHEMA, Row, assemble, decode_fixture, differences, load_file  # noqa: E402
 
+SUFFIX = {"2.3.3": ".doc", "3.2.0": ".mdb", "4.0.0": ".pdf"}
 KINDS = {0: "BALISE", 1: "LOOP", 2: "RADIO"}
-DOCUMENT = {"document": "SUBSET-076-6-3-V320", "edition": "3.2.0", "publisher": "European Union Agency for Railways"}
+PUBLISHER = "European Union Agency for Railways"
+DOCUMENTS = {e: {"document": f"SUBSET-076-6-3-V{e.replace('.', '')}", "edition": e, "publisher": PUBLISHER} for e in ("2.3.3", "3.2.0", "4.0.0")}
+INVARIANT = (32, 38, 39, 154, 155, 156)  # the same in every version [SUBSET-026-V360, 8.5]; 38 in issue 2.3.0
 AUTHORISATION = "published conformance test data, plaintext, used offline"
 
 
@@ -59,8 +68,10 @@ def parse_value(name: str, bits: int, text: str | None) -> tuple[int, str]:
         return int(s, 16), f"{name} has no base; read as 16 BCD digits"
     if s.isdecimal():
         return int(s), ""
-    if re.fullmatch(r"t_train_\d+", s, re.I):
+    if re.fullmatch(name + r"[_x\d]*\s*d?", s, re.I):
         return 0, f"{name} is the placeholder {s}; 0 inserted"
+    if name == "X_TEXT" and not s:
+        return ord(" "), "X_TEXT is an empty cell; read as a space"
     raise RowError(f"{name}: {text!r}")
 
 
@@ -78,6 +89,64 @@ def contradiction(packets: dict, rows: list[Row], kind: str) -> list[str]:
     return out
 
 
+def vector(name: str, kind: str, version: str, source: dict, rows: list[Row], packets: dict, adapted: list[str]) -> dict:
+    contradictions = contradiction(packets, rows, kind)
+    data, length = assemble(rows)
+    if kind == "RADIO" and length % 8:
+        adapted.append(f"{-length % 8} padding bits added [SUBSET-026-V360, 8.4.4.5]")
+        length = len(data) * 8
+    return {"id": name, "kind": kind, "system_version": version, "bit_length": length, "hex": data.hex(),
+            "source": source | ({"contradictions": contradictions} if contradictions else {}),
+            "adapted": adapted, "rows": [[r.name, r.bits, r.raw] for r in rows]}  # fmt: skip
+
+
+def read_document(text: str, name: str, edition: str, digest: str) -> dict:
+    """Convert the text of one printed sequence. It does not print the version of a radio session.
+
+    The version is the lower one of what the RBC states in message 32 and the highest version with the same X that the
+    train lists in packet 2 of message 159. A train without packet 2 supports the version in the file name (edition
+    4.0.0) or 1.0 (edition 2.3.3).
+    """
+    train = next((f"{v[0]}.{v[1]}" for v in re.findall(r"_SV(\d\d)$", name)), "1.0")
+    vectors, unusable, track, supported = [], [], {}, []
+
+    def session(unit: str) -> str:
+        rbc = track.get(unit, train)
+        return min(rbc, max((v for v in supported if v[0] == rbc[0]), default=train))
+
+    for order, m in enumerate(messages(text)):
+        if not m.kind:
+            continue
+        rows, adapted, packets, start = [], [], defaultdict(list), None
+        try:
+            for k, (var, bits, printed) in enumerate(m.rows):
+                raw, remark = parse_value(var, bits, printed)
+                if raw >> bits:
+                    raise RowError(f"{var}: {printed!r} does not fit {bits} bits")
+                rows.append(Row(var, bits, raw))
+                start = (k, raw) if var == "NID_PACKET" else start
+                packets[start].append(rows[-1])
+                adapted += [remark] if remark else []
+        except RowError as e:
+            unusable.append({"step": m.step, "order": order, "reason": str(e)})
+            continue
+        if m.kind == "RADIO" and rows[0] == Row("NID_MESSAGE", 8, 32):
+            raw = next((r.raw for r in rows if r.name == "M_VERSION"), None)
+            track[m.unit] = f"{raw >> 4}.{raw & 15}" if raw is not None else train
+        invariant = m.kind == "RADIO" and rows[0].raw in INVARIANT
+        if m.kind == "RADIO" and rows[0].raw == 159 and Row("NID_PACKET", 8, 2) in rows:
+            supported = [f"{r.raw >> 4}.{r.raw & 15}" for r in rows if r.name == "M_VERSION"]
+        stated = next((f"{r.raw >> 4}.{r.raw & 15}" for r in rows if r.name == "M_VERSION"), train)
+        version = stated if m.kind != "RADIO" else train if invariant else session(m.unit)
+        source = {"step": m.step, "message": order}
+        if m.kind == "RADIO" and not invariant and m.unit not in track:
+            source["session"] = "version of the train; no message 32 before this one"
+        vectors.append(vector(f"{name}#{m.step}.{order}", m.kind, version, source, rows, packets, adapted))
+    return {"id": name, "schema": FIXTURE_SCHEMA, "unusable": unusable, "vectors": vectors,
+            "defaults": {"origin": "OFFICIAL_VECTOR", "plaintext": True, "authorisation": AUTHORISATION,
+                         "source": DOCUMENTS[edition] | {"file": name, "sha256": digest}}}  # fmt: skip
+
+
 def read_database(data: bytes, name: str) -> dict:
     """Convert one database. Every message becomes a fixture; unusable ones are counted with their reason."""
     from access_parser import AccessParser
@@ -91,17 +160,17 @@ def read_database(data: bytes, name: str) -> dict:
         except KeyError:
             return {"id": name, "skipped": "database pages are encrypted; not read"}
         head, body, info = (db.parse_table(t) for t in ("TSW_MessageHeader", "TSW_MessageBody", "TSW_TestSequence"))
-    messages: dict[tuple, dict] = defaultdict(lambda: {"head": [], "body": [], "type": None, "language": set()})
+    found: dict[tuple, dict] = defaultdict(lambda: {"head": [], "body": [], "type": None, "language": set()})
     for part, table in (("head", head), ("body", body)):
         for i, var in enumerate(table["Var_Name"]):
-            m = messages[table["TCSOrder"][i], table["MessageOrder"][i]]
+            m = found[table["TCSOrder"][i], table["MessageOrder"][i]]
             packet = (table["Pac_Row"][i], table["Pac_ID"][i]) if part == "body" else None
             m[part].append((table["Var_Row"][i], var, table["Var_Len"][i], table["Var_Value"][i], packet))
             m["language"].add(table["Var_Language"][i])
             if part == "head":
                 m["type"] = table["MessageType"][i]
     vectors, unusable = [], []
-    for (step, order), m in sorted(messages.items()):
+    for (step, order), m in sorted(found.items()):
         rows, adapted, packets = [], [], defaultdict(list)
         try:
             for _, var, bits, text, packet in sorted(m["head"], key=lambda r: r[0]) + sorted(m["body"], key=lambda r: r[0]):
@@ -115,50 +184,52 @@ def read_database(data: bytes, name: str) -> dict:
         except (RowError, KeyError) as e:
             unusable.append({"step": step, "order": order, "reason": str(e)})
             continue
-        contradictions = contradiction(packets, rows, kind)
         if len(m["language"]) != 1:
             unusable.append({"step": step, "order": order, "reason": f"rows with several languages: {sorted(m['language'])}"})
             continue
         language = int(next(iter(m["language"])), 2)
-        data, length = assemble(rows)
-        if kind == "RADIO" and length % 8:
-            adapted.append(f"{-length % 8} padding bits added [SUBSET-026-V360, 8.4.4.5]")
-            length = len(data) * 8
-        vectors.append({"id": f"{name}#{step}.{order}", "kind": kind, "system_version": f"{language >> 4}.{language & 15}", "bit_length": length, "hex": data.hex(),
-                        "source": {"step": step, "message": order} | ({"contradictions": contradictions} if contradictions else {}),
-                        "adapted": adapted, "rows": [[r.name, r.bits, r.raw] for r in rows]})  # fmt: skip
+        vectors.append(vector(f"{name}#{step}.{order}", kind, f"{language >> 4}.{language & 15}", {"step": step, "message": order}, rows, packets, adapted))
     return {"id": name, "schema": FIXTURE_SCHEMA, "unusable": unusable, "srs": info["VersionSRS"][0], "vectors": vectors,
             "defaults": {"origin": "OFFICIAL_VECTOR", "plaintext": True, "authorisation": AUTHORISATION,
-                         "source": DOCUMENT | {"file": f"{name}.mdb", "sha256": hashlib.sha256(data).hexdigest()}}}  # fmt: skip
+                         "source": DOCUMENTS["3.2.0"] | {"file": f"{name}.mdb", "sha256": hashlib.sha256(data).hexdigest()}}}  # fmt: skip
 
 
-def databases(archive: str):
+def files(archive: str, suffix: str):
+    """Files with this suffix in a folder, a ZIP file, or ZIP files inside one."""
+    if Path(archive).is_dir():
+        for p in sorted(Path(archive).rglob("*" + suffix)):
+            yield p.read_bytes(), p.stem
+        return
     with zipfile.ZipFile(archive) as outer:
-        for inner in outer.namelist():
-            if inner.lower().endswith(".zip"):
-                with zipfile.ZipFile(io.BytesIO(outer.read(inner))) as z:
-                    for n in z.namelist():
-                        if n.lower().endswith(".mdb"):
-                            yield z.read(n), Path(n.replace("\\", "/")).stem
+        for n in outer.namelist():
+            if n.lower().endswith(suffix):
+                yield outer.read(n), Path(n.replace("\\", "/")).stem
+            elif n.lower().endswith(".zip"):
+                with zipfile.ZipFile(io.BytesIO(outer.read(n))) as z:
+                    for k in z.namelist():
+                        if k.lower().endswith(suffix):
+                            yield z.read(k), Path(k.replace("\\", "/")).stem
 
 
-def convert_archive(job: tuple[str, str]) -> list[dict]:
-    archive, out = job
-    summary = []
-    for data, name in databases(archive):
+def convert_file(job: tuple[bytes, str, str, str]) -> dict:
+    data, name, edition, out = job
+    if edition == "3.2.0":
         doc = read_database(data, name)
-        if "vectors" in doc:
-            (Path(out) / f"{name}.json").write_text(json.dumps(doc, separators=(",", ":")), encoding="utf-8")
-        summary.append({"id": name, "messages": len(doc.get("vectors", ())), "unusable": doc.get("unusable", []), "skipped": doc.get("skipped", "")})
-    return summary
+    else:
+        doc = read_document(text_of(data, SUFFIX[edition]), name, edition, hashlib.sha256(data).hexdigest())
+    if "vectors" in doc:
+        (Path(out) / f"{name}.json").write_text(json.dumps(doc, separators=(",", ":")), encoding="utf-8")
+    return {"id": name, "messages": len(doc.get("vectors", ())), "unusable": doc.get("unusable", []), "skipped": doc.get("skipped", "")}
 
 
-def convert(out: Path, archives: list[str]) -> int:
+def convert(out: Path, edition: str, archives: list[str]) -> int:
     out.mkdir(parents=True, exist_ok=True)
+    rows = []
     with ProcessPoolExecutor() as pool:
-        rows = [r for part in pool.map(convert_archive, [(a, str(out)) for a in archives]) for r in part]
+        for a in archives:  # one archive at a time, they are large
+            rows += pool.map(convert_file, ((data, name, edition, str(out)) for data, name in files(a, SUFFIX[edition])))
     (out / "_conversion.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
-    print(f"{len(rows)} databases, {sum(bool(r['skipped']) for r in rows)} not readable, {sum(r['messages'] for r in rows)} messages, "
+    print(f"{len(rows)} sequences, {sum(bool(r['skipped']) for r in rows)} not readable, {sum(r['messages'] for r in rows)} messages, "
           f"{sum(len(r['unusable']) for r in rows)} unusable messages")  # fmt: skip
     return 0
 
@@ -205,24 +276,29 @@ def verify(folder: Path, report: str | None) -> int:
 def features(f, r) -> set:
     """What a vector can demonstrate: parts of the definitions, or the reaction to a fault, version or length."""
     out = {(f.kind, r.system_version, str(r.verdict))} | {(str(i.severity), i.code, f.kind) for i in r.issues}
-    if not differences(r, f.rows):
-        out |= observed_parts(r)
+    if not differences(r, f.rows) and not r.unsupported:
+        out |= {(r.system_version, *x) for x in observed_parts(r) | observed_outcomes(r)}
+        variables = for_version(r.system_version).variables
         # and every special value or enumeration entry of the variables
-        out |= {(x.name, x.raw) for x in r.leaves() if x.raw is not None and x.valid and x.raw in schema.variables()[x.name].values}
+        out |= {(x.name, x.raw) for x in r.leaves() if x.raw is not None and x.valid and x.raw in variables[x.name].values}
         out |= {(x.name, x.raw) for x in r.leaves() if x.name == "NC_TRAIN" and x.valid}
     return out
 
 
 def features_of_file(path: Path) -> list[tuple]:
-    return [(f.id, len(f.data), f.data.hex(), features(f, decode_fixture(f))) for f in load_file(path) if not f.adapted or
-            all("padding" in a for a in f.adapted)]  # fmt: skip
+    return [(f.id, len(f.data), f.data.hex(), features(f, decode_fixture(f))) for f in load_file(path)
+            if not any("empty cell" in a for a in f.adapted)]  # fmt: skip
 
 
 def excerpt(folder: Path, out: Path) -> int:
-    """Choose few vectors that together show everything the whole collection shows (greedy cover, deterministic)."""
+    """Choose few vectors that together show everything the whole collection shows (greedy cover, deterministic).
+
+    Vectors that ``out`` already holds stay in it.
+    """
     with ProcessPoolExecutor() as pool:
         rows = [r for part in pool.map(features_of_file, sequences(folder), chunksize=8) for r in part]
-    missing, chosen = set().union(*(r[3] for r in rows)), []
+    chosen = [v["id"] for v in json.loads(out.read_text(encoding="utf-8"))["vectors"]] if out.exists() else []
+    missing = set().union(*(r[3] for r in rows)) - set().union(*(r[3] for r in rows if r[0] in set(chosen)))
     while missing:
         best = max(rows, key=lambda r: (len(r[3] & missing) / (r[1] + 60), r[0]))
         chosen.append(best[0])
@@ -234,10 +310,11 @@ def excerpt(folder: Path, out: Path) -> int:
         v = next(v for v in doc["vectors"] if v["id"] == c)
         v["source"] = {k: doc["defaults"]["source"][k] for k in ("file", "sha256")} | v["source"]
         vectors.append(v)
-    head = {"schema": FIXTURE_SCHEMA, "acknowledgement": "Source: European Union Agency for Railways, ERTMS test sequences SUBSET-076-6-3 version 3.2.0. "
+    edition = doc["defaults"]["source"]["edition"]
+    head = {"schema": FIXTURE_SCHEMA, "acknowledgement": f"Source: European Union Agency for Railways, ERTMS test sequences SUBSET-076-6-3 version {edition}. "
             "Reproduced in part under the general permission of the Agency (reproduction is authorised, provided the source is acknowledged). "
             "The rows are unchanged; the octets are their concatenation. Listed under 'adapted' is everything that was added.",
-            "defaults": {"origin": "OFFICIAL_VECTOR", "plaintext": True, "authorisation": AUTHORISATION, "source": DOCUMENT}}  # fmt: skip
+            "defaults": {"origin": "OFFICIAL_VECTOR", "plaintext": True, "authorisation": AUTHORISATION, "source": DOCUMENTS[edition]}}  # fmt: skip
     lines = ",\n".join(json.dumps(v, separators=(",", ":")) for v in vectors)
     out.write_text(json.dumps(head, indent=1)[:-2] + ',\n "vectors": [\n' + lines + "\n]}\n", encoding="utf-8")
     print(f"{len(vectors)} of {len(rows)} vectors, {out.stat().st_size} bytes")
@@ -249,6 +326,7 @@ def main() -> int:
     sub = p.add_subparsers(dest="command", required=True)
     c = sub.add_parser("convert")
     c.add_argument("folder", type=Path)
+    c.add_argument("--edition", choices=SUFFIX, required=True)
     c.add_argument("archives", nargs="+")
     v = sub.add_parser("verify")
     v.add_argument("folder", type=Path)
@@ -259,7 +337,7 @@ def main() -> int:
     a = p.parse_args()
     if a.command == "excerpt":
         return excerpt(a.folder, a.out)
-    return convert(a.folder, a.archives) if a.command == "convert" else verify(a.folder, a.report)
+    return convert(a.folder, a.edition, a.archives) if a.command == "convert" else verify(a.folder, a.report)
 
 
 if __name__ == "__main__":

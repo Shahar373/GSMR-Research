@@ -1,11 +1,8 @@
-"""EIRENE numbers: structure and meaning of the digits [EIRENE-SRS, 9], and the element that presents them [EIRENE-SRS, 11.5]."""
+"""EIRENE numbers: structure and meaning of the digits [EIRENE-SRS, 9]. ``uuie.py`` reads the element that presents them."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-
-from ..bits import BitReader
-from ..model import DecodeResult, Field, Issue, Severity
 
 SPEC = "EIRENE-SRS"
 
@@ -174,69 +171,3 @@ def route(short_code: str, cell: str, table: dict[tuple[str, str], str]) -> str 
     if short_code[:2] not in CELL_CODES or len(short_code) != 4:
         return None
     return table.get((cell, short_code)) or table.get((cell, short_code[:2] + "00"))
-
-
-def decode_functional_number(data: bytes) -> DecodeResult:
-    """User-user element that presents a functional number in call set-up [EIRENE-SRS, 11.5.5 and 11.5.6].
-
-    The unit of the inner length and the filler for an odd number of digits are not stated there; the document that defines
-    them ("Usage of the UUIE in the GSM-R environment") was not available. Octets are assumed, and a filler is reported.
-    """
-    r = BitReader(data)
-    fields: list[Field] = []
-    issues: list[Issue] = []
-
-    def issue(code, severity, start, length, detail, clause="11.5.5"):
-        issues.append(Issue(code, severity, start, length, detail, f"{SPEC}, {clause}"))
-
-    def octet(name, value_text, label, label_he, expected=None):
-        raw = r.read(8)
-        ok = expected is None or raw == expected
-        fields.append(Field(name, "variable", r.pos - 8, 8, raw, raw, "", value_text if ok else "unexpected value", ok, f"{SPEC}, 11.5.5", (), label, label_he))
-        if not ok:
-            issue("INVALID_VALUE", Severity.ERROR, r.pos - 8, 8, f"{name} is {raw}, expected {expected}")
-        return raw
-
-    number = None
-    if r.left < 40:
-        issue("TRUNCATED", Severity.ERROR, 0, r.left, "the element needs at least five octets")
-    else:
-        octet("Element identifier", "defined in GSM 04.08, not checked", "User-User information element identifier", "מזהה אלמנט המידע")
-        length = octet("Length", "octets that follow", "Length of the user-user contents", "אורך תוכן האלמנט")
-        if length != len(data) - 2:
-            issue("ELEMENT_LENGTH", Severity.ERROR, 8, 8, f"length {length}, but {len(data) - 2} octets follow")
-        discriminator = octet("Protocol discriminator", "user-specific", "User-User protocol discriminator", "מבחין הפרוטוקול", 0)
-        tag = octet("Tag", "presentation of functional identity", "Meaning of the contents", "משמעות התוכן", 5)
-        count = octet("Number length", "octets, unit assumed", "Length of the functional number", "אורך המספר הפונקציונלי")
-        if discriminator == 0 and tag == 5:
-            if count == 0 and r.left == 0:
-                issue("NO_NUMBER", Severity.INFO, 32, 8, "no functional number is available", "11.5.6")
-            if count * 8 != r.left:
-                issue("NUMBER_LENGTH", Severity.ERROR, 32, 8, f"{count} octets of digits stated, {r.left // 8} present")
-            start, n = r.pos, min(count, r.left // 8)
-            digits = "".join(f"{b & 15:X}{b >> 4:X}" for b in data[start // 8:start // 8 + n])  # digit 1 is in bits 1 to 4
-            if n:
-                bare = digits.removesuffix("F")
-                if bare != digits:
-                    issue("FILLER", Severity.WARNING, start + 8 * n - 8, 8, "F after an odd number of digits; the filler is not defined in the SRS")
-                ok = bare.isdecimal()
-                number = parse(bare, True) if ok else None
-                fields.append(Field("Functional number", "variable", start, 8 * n, int.from_bytes(data[start // 8:start // 8 + n], "big"), bare, "",
-                                    number.kind if number else "digit outside 0-9", ok, f"{SPEC}, 11.5.5", (), "International EIRENE number", "מספר EIRENE בין-לאומי"))  # fmt: skip
-                if not ok:
-                    issue("INVALID_VALUE", Severity.ERROR, start, 8 * n, "digit outside 0-9")
-                for problem in number.problems if number else ():
-                    issue("NUMBER_STRUCTURE", Severity.WARNING, start, 8 * n, problem, "9.6.4")
-                r.pos += 8 * n
-    if r.left:
-        fields.append(Field("(not parsed)", "unparsed", r.pos, r.left, valid=False, label="Could not be interpreted", label_he="לא ניתן לפענוח"))
-    return DecodeResult("GSM-R voice", "UUIE", "Presentation of a functional number", SPEC, "", bytes(data), len(data) * 8, fields, issues)
-
-
-def encode_functional_number(digits: str, element: int) -> bytes:
-    """Make a laboratory fixture for ``decode_functional_number``."""
-    if not (digits.isascii() and digits.isdecimal() or digits == ""):
-        raise ValueError("digits only")
-    d = digits + "F" * (len(digits) % 2)
-    number = bytes(int(d[i + 1] + d[i], 16) for i in range(0, len(d), 2))
-    return bytes([element, 3 + len(number), 0, 5, len(number)]) + number
