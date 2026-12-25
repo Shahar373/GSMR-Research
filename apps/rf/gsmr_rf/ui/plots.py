@@ -77,7 +77,7 @@ class SpectrumPlot(Plot):
         self.cursors = []
         for name in "AB":
             line = pg.InfiniteLine(angle=90, movable=True, pen=pg.mkPen(theme.CURSOR, width=1.5), hoverPen=pg.mkPen(theme.CURSOR, width=3), label=name,
-                                   labelOpts={"position": 0.94, "color": theme.CURSOR, "fill": theme.FIELD})  # fmt: skip
+                                   labelOpts={"position": 0.05, "color": theme.CURSOR, "fill": theme.FIELD})  # fmt: skip
             line.sigPositionChanged.connect(lambda *_: self.cursors_moved.emit())
             line.hide()
             self.view.addItem(line, ignoreBounds=True)

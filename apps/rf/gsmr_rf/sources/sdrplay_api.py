@@ -30,6 +30,7 @@ ERROR_NAMES = (
     "StopPending", "InvalidMode", "FailedVerification1", "FailedVerification2", "FailedVerification3", "FailedVerification4",
     "FailedVerification5", "FailedVerification6", "InvalidServiceVersion",
 )  # fmt: skip
+TEMPORARY_ERRORS = ("GainUpdateError", "RfUpdateError", "FsUpdateError")
 
 TUNER_A = 1
 IF_ZERO = 0

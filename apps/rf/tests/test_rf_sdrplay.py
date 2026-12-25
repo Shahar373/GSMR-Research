@@ -386,3 +386,29 @@ def test_gain_and_frequency_in_one_change(live, mock):
         for f in live.fresh(4, lambda f, c=center: f.meta.center_hz == c):
             assert f.measurements.peak_hz == pytest.approx(TONE, abs=30)
             assert f.measurements.peak_db == pytest.approx(20 - reduction, abs=0.2) and f.meta.gain_reduction_db == reduction
+
+
+def test_a_temporary_update_error_is_not_shown_to_the_user(live, mock):
+    live.do("start").fresh(2)
+    mock.fail("Update", 5, times=2)
+    live.do("set_receiver", ReceiverConfig(center_hz=100.5e6))
+    assert live.codes == [] and mock.dll.mock_tuned() == 100.5e6 and live.status.receiver.center_hz == 100.5e6
+
+
+def test_a_lasting_hardware_error_is_reported_at_once(live, mock):
+    live.do("start").fresh(2)
+    before = mock.calls("Update")
+    mock.fail("Update", 7)
+    live.do("set_receiver", ReceiverConfig(if_gain_reduction_db=50))
+    assert live.codes == ["UPDATE_FAILED"] and mock.calls("Update") == before + 1 and live.status.receiver.if_gain_reduction_db == 40
+
+
+def test_a_failed_acknowledgement_does_not_stop_the_measurement(live, mock):
+    live.do("start").fresh(1)
+    mock.fail("Update", 1)
+    mock.dll.mock_event(sdrplay_api.EVENT_OVERLOAD, 0)
+    live.until(lambda: "OVERLOAD" in live.codes)
+    live.fresh(3)
+    assert live.status.state is State.STREAMING
+    mock.fail("Update", 0)
+    live.until(lambda: mock.state("flags") == sdrplay_api.UPDATE_OVERLOAD_ACK)  # it was repeated

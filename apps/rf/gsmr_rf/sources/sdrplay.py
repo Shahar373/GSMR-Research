@@ -27,6 +27,7 @@ SAMPLE_RATES = (62_500, 125_000, 250_000, 500_000, 1_000_000, 2_000_000, 3_000_0
 SUPPORTED = {api.RSP1B_ID, api.RSP1A_ID}  # both are configured through the RSP1A structures
 STALL_S = 2.0
 SETTLE_S = 0.3
+UPDATE_ATTEMPTS = 5
 
 # Gain reduction in dB of each LNA state, from the tables in section 5 of the API specification: (below MHz, values).
 _LNA = {
@@ -100,7 +101,7 @@ class SdrplaySource:
         self._settling: StreamInfo | None = None  # samples are not used until the tuner reports the change
         self._settle_until = 0.0
         self._gain: tuple[ReceiverConfig, float] | None = None  # new gain, and until when to wait for the driver's flag
-        self._started = 0.0
+        self._acknowledge = False
         # written by the callback only
         self.received = self.lost = self.settling = self.calls = 0
         self.busy_ns = self.max_ns = 0
@@ -217,7 +218,7 @@ class SdrplaySource:
         if self._callbacks is None:
             nothing = api.STREAM_CALLBACK(lambda *_: None)
             self._callbacks = api.Callbacks(api.STREAM_CALLBACK(self._on_samples), nothing, api.EVENT_CALLBACK(self._on_event))
-        self._last_samples = self._started = time.perf_counter()
+        self._last_samples = time.perf_counter()
         self._lib.call("Init", self._selected.handle, C.byref(self._callbacks), None, code="INIT_FAILED")
         self._streaming = True
         self._read_gain()
@@ -282,7 +283,15 @@ class SdrplaySource:
         return new
 
     def _update(self, flags: int) -> None:
-        self._lib.call("Update", self._selected.handle, api.TUNER_A, flags, 0, code="UPDATE_FAILED")
+        """The specification does not say whether an update error can be temporary, so it is tried again for a short time."""
+        for left in reversed(range(UPDATE_ATTEMPTS)):
+            try:
+                self._lib.call("Update", self._selected.handle, api.TUNER_A, flags, 0, code="UPDATE_FAILED")
+                return
+            except RfError as e:
+                if not left or e.params["api_error"] not in api.TEMPORARY_ERRORS:
+                    raise
+            time.sleep(0.02)
 
     # ---- calls from the API thread: short, no waiting, no exceptions
     def _on_samples(self, i, q, params, n, reset, _context):
@@ -351,11 +360,14 @@ class SdrplaySource:
             if kind == "LOST":
                 raise RfError("DEVICE_LOST", f"reported by the API: {value}")
             if kind == "OVERLOAD":
-                self._update(api.UPDATE_OVERLOAD_ACK)  # the API sends the next message only after this
+                self._acknowledge = True
                 news.append(("OVERLOAD" if value else "OVERLOAD_ENDED", Severity.WARNING if value else Severity.INFO, {}))
             else:
                 log.error("callback failed: %s", value)
                 news.append(("CALLBACK_FAILED", Severity.ERROR, {"detail": value}))
+        if self._acknowledge:  # the API sends the next message only after this; a failure is no reason to stop measuring
+            error = self._lib.try_call("Update", self._selected.handle, api.TUNER_A, api.UPDATE_OVERLOAD_ACK, 0)
+            self._acknowledge = error != 0
         if self._streaming and time.perf_counter() - self._last_samples > STALL_S:
             raise RfError("DEVICE_LOST", f"no samples for {STALL_S:g} s")
         return news
@@ -373,6 +385,7 @@ class SdrplaySource:
                     log.warning("%s: %s", name, api.error_name(error))
         self._streaming, self.device = False, None
         self._events.clear()
+        self._acknowledge = False
         self.close()
 
     @property

@@ -42,8 +42,8 @@ class Mock:
         self.dll.mock_speed.argtypes = [ctypes.c_double]
         self.dll.mock_tuned.restype = ctypes.c_double
 
-    def fail(self, name, error=1):
-        self.dll.mock_fail(self.CALLS.index(name), error)
+    def fail(self, name, error=1, times=-1):
+        self.dll.mock_fail(self.CALLS.index(name), error, times)
 
     def calls(self, name):
         return self.dll.mock_calls(self.CALLS.index(name))

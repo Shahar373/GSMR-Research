@@ -53,7 +53,7 @@ enum { N_OPEN, N_CLOSE, N_LOCK, N_UNLOCK, N_LIST, N_SELECT, N_RELEASE, N_PARAMS,
 
 static struct {
     float version;
-    int plugged, hw, valid, busy, fail[N_CALLS], calls[N_CALLS], opened, locked, selected;
+    int plugged, hw, valid, busy, fail[N_CALLS], fail_left[N_CALLS], calls[N_CALLS], opened, locked, selected;
     int skip_samples, muted, event, event_value, count_before_decimation, ignore_rf_flag;
     double tone_hz, tone_db, noise_db, speed;
 } m = {.version = 3.15f, .plugged = 1, .hw = 6, .valid = 1, .tone_hz = 100.25e6, .tone_db = -20, .noise_db = -60, .speed = 1};
@@ -72,7 +72,7 @@ static Info info;
 
 static int call(int which) {
     m.calls[which]++;
-    if (m.fail[which]) return m.fail[which];
+    if (m.fail[which] && (m.fail_left[which] < 0 || m.fail_left[which]-- > 0)) return m.fail[which];
     return which == N_OPEN || m.opened ? OK : NO_SERVICE;
 }
 
@@ -213,7 +213,7 @@ EXPORT void mock_reset(void) {
     m.ignore_rf_flag = 0; m.tone_hz = 100.25e6; m.tone_db = -20; m.noise_db = -60; m.speed = 1;
 }
 EXPORT void mock_version(float v) { m.version = v; }
-EXPORT void mock_fail(int which, int error) { m.fail[which] = error; }
+EXPORT void mock_fail(int which, int error, int times) { m.fail[which] = error; m.fail_left[which] = times; } /* times < 0: always */
 EXPORT int mock_calls(int which) { return m.calls[which]; }
 EXPORT void mock_plug(int plugged) { m.plugged = plugged; }
 EXPORT void mock_device(int hw, int valid, int busy) { m.hw = hw; m.valid = valid; m.busy = busy; }
