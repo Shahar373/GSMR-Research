@@ -92,6 +92,7 @@ class EventModel(QAbstractTableModel):
         self.frozen = False
         self.frozen_at = 0  # number of the last event before the freeze
         self.cleared_at = 0  # events up to this number were cleared from the display
+        self.trimming = False  # rows leave because the buffer is full, not because the user moved the selection
         self._sort = (-1, False)
         self._scan = None
         self._resort = False
@@ -163,9 +164,9 @@ class EventModel(QAbstractTableModel):
     def _sort_rows(self):
         if self._scan is not None:
             return  # the scan sorts its own result
+        self.layoutAboutToBeChanged.emit()  # the selection makes its persistent indexes now, so read the list afterwards
         old = self.persistentIndexList()
         events = [self.rows[i.row()] if i.row() < len(self.rows) else None for i in old]
-        self.layoutAboutToBeChanged.emit()
         self.rows.sort(key=lambda e: e.no)
         self.rows.sort(key=self._key(), reverse=self._sort[1])
         wanted = {id(e) for e in events if e is not None}
@@ -263,9 +264,11 @@ class EventModel(QAbstractTableModel):
         while n < len(self.rows) and self.rows[n].no < first:
             n += 1
         if n:
+            self.trimming = True
             self.beginRemoveRows(QModelIndex(), 0, n - 1)
             del self.rows[:n]
             self.endRemoveRows()
+            self.trimming = False
 
     def _mark(self, _no: int):
         if self.filter.marked or self.filter.search:
@@ -438,6 +441,7 @@ class EventPanel(QWidget):
         self.buttons["export"].clicked.connect(self._export_menu)
         self.model.count_changed.connect(self._info)
         self.model.rowsInserted.connect(self._scroll)
+        self.model.rowsRemoved.connect(self._after_trim)
         self.model.modelReset.connect(self._after_reset)
         session.selected.connect(self._show_selected)
         for keys, action in ((QKeySequence.StandardKey.Copy, self.copy), (QKeySequence("Ctrl+B"), self.toggle_bookmark),
@@ -493,8 +497,16 @@ class EventPanel(QWidget):
         self._scroll()
         self._show_selected(self.session.current)
 
+    def _after_trim(self, *_):
+        """Qt moves the current row when its event leaves the buffer. The inspector keeps the event, so show no row instead."""
+        index = self.view.currentIndex()
+        if index.isValid() and self.model.rows[index.row()] is not self.session.current:
+            self._following = True
+            self.view.selectionModel().clear()
+            self._following = False
+
     def _current(self, index, _previous):
-        if index.isValid() and not self._following:
+        if index.isValid() and not self._following and not self.model.trimming:
             event = self.model.rows[index.row()]
             if self.session.mode == "REPLAY" and self.session.state != "RUNNING":
                 self.session.select(event)

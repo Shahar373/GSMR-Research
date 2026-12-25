@@ -1,0 +1,198 @@
+# Tests, builds and verifies the desktop application. It publishes nothing: results are artifacts of the run.
+name: Desktop application (Windows)
+
+on:
+  push:
+    branches: ["feature/desktop-analyzer-*"]
+    paths: ["apps/desktop/**", "docs/desktop/installation-*.md", "standards/requirements.json", ".github/workflows/desktop-windows.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  linux:
+    name: Linux tests and foundation regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Foundation checks without Qt
+        run: |
+          python -m pip install numpy==2.5.5 pytest==9.2.0
+          python tools/validate_repo.py
+          python -m pytest -q
+          python simulations/run_all.py --check
+      - name: Desktop tests
+        run: |
+          sudo apt-get update -q && sudo apt-get install -qy libegl1 libgl1 libxkbcommon0 libdbus-1-3 libfontconfig1
+          python -m pip install -r apps/desktop/requirements/dev.txt
+          python -m pytest -q apps/desktop/tests
+
+  build:
+    name: Windows tests and build
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Install packages
+        run: python -m pip install -r apps/desktop/requirements/dev.txt -r apps/desktop/requirements/build.txt
+      - name: Tests on Windows
+        env:
+          QT_QPA_PLATFORM: windows
+        run: python -m pytest -q apps/desktop/tests --durations=10
+      - name: Measurements
+        run: python apps/desktop/tools/benchmark.py --output benchmark-windows.json
+      - name: Inno Setup
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup --no-progress -y }
+          (Get-Item "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe").VersionInfo.ProductVersion
+      - name: Build
+        run: python apps/desktop/packaging/build.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          path: apps/desktop/dist/GSMR-Analyzer-Setup-*.exe
+          archive: false
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          path: apps/desktop/dist/GSMR-Analyzer-*-portable.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          path: apps/desktop/dist/SHA256SUMS.txt
+          archive: false
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: benchmark-windows
+          path: benchmark-windows.json
+          if-no-files-found: error
+
+  verify:
+    name: Start the packages without Python (${{ matrix.os }})
+    needs: build
+    # GitHub offers Windows Server machines, not Windows 10 or 11. They are fresh for each job.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      # No checkout and no setup-python: only the files that a user downloads.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          path: files
+          merge-multiple: true
+          skip-decompress: true
+      - name: Checksums
+        run: |
+          Get-ChildItem files -Recurse -File | Format-Table Name, Length
+          $lines = Get-Content files/SHA256SUMS.txt
+          if ($lines.Count -ne 2) { throw "two products expected" }
+          foreach ($line in $lines) {
+            $want, $name = $line -split "  "
+            if ((Get-FileHash "files/$name" -Algorithm SHA256).Hash -ne $want.ToUpper()) { throw "$name does not match" }
+            "$name OK, signature: $((Get-AuthenticodeSignature "files/$name").Status)"
+          }
+      - name: Portable package and installer
+        run: |
+          # Only Windows itself is on the path, so nothing of the developer tools on this machine can be used.
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          Get-ChildItem env: | Where-Object Name -match "python|QT_|java|^npm" | ForEach-Object { Remove-Item "env:$($_.Name)" }
+          foreach ($tool in "python", "py", "git", "docker") { if (Get-Command $tool -ErrorAction Ignore) { throw "$tool is still on the path" } }
+          & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -Command "Set-DisplayResolution -Width 1920 -Height 1080 -Force"
+          $global:LASTEXITCODE = 0
+
+          function Test-Application([string]$exe, [string]$name, [string]$scale = "1", [int]$minutes = 4) {
+            $out = "$PWD\results\$name"
+            $env:QT_SCALE_FACTOR = $scale
+            $p = Start-Process -FilePath $exe -ArgumentList "--self-test", "`"$out`"" -PassThru
+            if (-not $p.WaitForExit($minutes * 60000)) { $p.Kill(); throw "${name}: no end after $minutes minutes" }
+            Remove-Item env:QT_SCALE_FACTOR
+            if (-not (Test-Path "$out\report.json")) { throw "${name}: no report, exit code $($p.ExitCode)" }
+            $r = Get-Content "$out\report.json" -Raw | ConvertFrom-Json
+            "${name}: exit code $($p.ExitCode), packaged $($r.packaged), $($r.platform), ratio $($r.device_pixel_ratio), screen $($r.screen -join 'x')"
+            $r.steps | Format-Table name, ok, seconds
+            $r.steps | Where-Object { -not $_.ok } | ForEach-Object { $_.error }
+            if ($p.ExitCode -ne 0 -or -not $r.ok -or -not $r.packaged) { throw "$name failed" }
+          }
+
+          function Test-Window([string]$exe, [string]$data) {
+            # The ordinary start, without the self-test: a window appears and closes in the normal way.
+            $p = Start-Process -FilePath $exe -PassThru
+            $end = (Get-Date).AddSeconds(60)
+            while (-not $p.MainWindowHandle -and (Get-Date) -lt $end) { Start-Sleep -Milliseconds 300; $p.Refresh() }
+            "window: '$($p.MainWindowTitle)'"
+            if ($p.MainWindowTitle -notlike "*GSMR Analyzer*") { throw "no main window" }
+            Start-Sleep 3
+            $null = $p.CloseMainWindow()
+            if (-not $p.WaitForExit(30000)) { $p.Kill(); throw "the window did not close" }
+            if ($p.ExitCode -ne 0) { throw "exit code $($p.ExitCode)" }
+            foreach ($file in "history.sqlite3", "settings.sqlite3", "application.log") {
+              if (-not (Test-Path "$data\$file")) { throw "$data\$file is missing" }
+            }
+            Get-Content "$data\application.log"
+            if (Select-String "ERROR|CRITICAL" "$data\application.log") { throw "errors in the log" }
+          }
+
+          $zip = Get-Item files/*-portable.zip
+          $folder = "$env:RUNNER_TEMP\portable test בדיקה"
+          Expand-Archive $zip.FullName $folder
+          $exe = (Get-Item "$folder\*\GSMR-Analyzer.exe").FullName
+          Test-Application $exe "portable"
+          Test-Application $exe "portable-125" "1.25"
+          Test-Application $exe "portable-150" "1.5"
+          Test-Window $exe "$(Split-Path $exe)\data"
+          if (Test-Path "$env:LOCALAPPDATA\GSMRAnalyzer") { throw "the portable version wrote outside its folder" }
+
+          $setup = (Get-Item files/*Setup*.exe).FullName
+          $p = Start-Process $setup "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /LANG=he /LOG=`"$PWD\results\setup.log`"" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "setup ended with $($p.ExitCode)" }
+          $app = "$env:LOCALAPPDATA\Programs\GSMR Analyzer"
+          foreach ($file in "GSMR-Analyzer.exe", "INSTALLATION-HE.txt", "licenses\LGPL-3.0.txt") {
+            if (-not (Test-Path "$app\$file")) { throw "$file was not installed" }
+          }
+          if (Test-Path "$app\portable.txt") { throw "the installed version must not be portable" }
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\GSMR Analyzer\GSMR Analyzer.lnk")) { throw "no Start menu entry" }
+          Test-Application "$app\GSMR-Analyzer.exe" "installed"
+          Test-Window "$app\GSMR-Analyzer.exe" "$env:LOCALAPPDATA\GSMRAnalyzer"
+          # The same installer again, as an update.
+          $p = Start-Process $setup "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "the update ended with $($p.ExitCode)" }
+          $p = Start-Process "$app\unins000.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -PassThru -Wait
+          Start-Sleep 5
+          if (Test-Path "$app\GSMR-Analyzer.exe") { throw "the application was not removed" }
+          if (-not (Test-Path "$env:LOCALAPPDATA\GSMRAnalyzer\history.sqlite3")) { throw "the experiments were removed" }
+          "installed, started, updated and removed"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: verification-${{ matrix.os }}
+          path: results
