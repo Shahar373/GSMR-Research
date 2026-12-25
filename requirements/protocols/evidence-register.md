@@ -144,6 +144,7 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-rwy-026"></a>PDA-RWY-026 | Railway emergency calls have the shortest required set-up time in the EIRENE FRS (under 4 s); high priority group calls must be set up in under 5 s. | EIRENE FRS (FU-7100 series) v8.1.0 §3.4.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-rwy-027"></a>PDA-RWY-027 | Joining a shunting group is controlled by operational rules, not by technical means. | EIRENE SRS v16.1.0 §14.6.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-rwy-028"></a>PDA-RWY-028 | A train that enters the area of an emergency call after the warning stage must be given the same audible and visual indications. | EIRENE FRS (FU-7100 series) v8.1.0 §13.2.2.7 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-rwy-029"></a>PDA-RWY-029 | For cab radios, reception of broadcast voice calls and the text message service are mandatory for interoperability, although the network tables of the SRS rate VBS as M and the SMS teleservices as optional. | EIRENE FRS (FU-7100 series) v8.1.0 §4.2.1; EIRENE FRS (FU-7100 series) v8.1.0 §4.2.2; EIRENE SRS v16.1.0 §2.2.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 
 ## railway-numbering
 
@@ -182,6 +183,7 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-dat-014"></a>PDA-DAT-014 | Whether any operational GSM-R network meets the SUBSET-093 values. | none | UNKNOWN | NOT_TESTED | low | not applicable |
 | <a id="pda-dat-015"></a>PDA-DAT-015 | Movement authority transmission violation rate in circuit-switched mode: at most 0.01 per hour. | SUBSET-093 v4.0.0 §6.6.7.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-dat-016"></a>PDA-DAT-016 | Network registration delay in circuit-switched mode: at most 35 s in 99 % of cases. | SUBSET-093 v4.0.0 §6.6.7.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-dat-017"></a>PDA-DAT-017 | SUBSET-093 v4.0.0 requires the BS25 transparent bearer service for circuit mode. | SUBSET-093 v4.0.0 §6.2.1.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 
 ## etcs
 
@@ -208,11 +210,15 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-frm-002"></a>PDA-FRM-002 | The FRMCS service stratum is centred on the 3GPP Mission Critical (MCX) framework. | TS 103 764 v1.1.1 §4.2.1 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
 | <a id="pda-frm-003"></a>PDA-FRM-003 | An FRMCS transport domain includes a 5G core network. | AT-7800 v1.0.0 §6.3.6.4 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
 | <a id="pda-frm-004"></a>PDA-FRM-004 | FRMCS SRS 1.0.0 has functional areas still marked "to be completed". | AT-7800 v1.0.0 §8.2.2 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
-| <a id="pda-frm-005"></a>PDA-FRM-005 | Interworking between FRMCS and GSM-R has its own reference point (FSIWF), specified in ETSI TS 103 792. | TS 103 764 v1.1.1 §4.3.5 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
+| <a id="pda-frm-005"></a>PDA-FRM-005 | Interworking between FRMCS and GSM-R has its own reference point (FSIWF), specified in ETSI TS 103 792. | TS 103 764 v1.1.1 §4.3.5; TS 103 792 v1.1.1 §1 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
 | <a id="pda-frm-006"></a>PDA-FRM-006 | Over FRMCS, EuroRadio communication requires IPv6; support of IPv4 is for further study. | SUBSET-037-3 v4.0.0 §5.1.1.1.2 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
 | <a id="pda-frm-007"></a>PDA-FRM-007 | One FRMCS design goal is to decouple the strata so that they can evolve independently. | TS 103 764 v1.1.1 §4.2.0 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
 | <a id="pda-frm-008"></a>PDA-FRM-008 | ERA lists the FRMCS specifications in Appendix A with a note that they are not considered complete for tendering on-board equipment. | CCS TSI Appendix A index vweb page, consulted 2026-12-25 | VERIFIED_SECONDARY | SUPPORTED | medium | FRMCS |
 | <a id="pda-frm-009"></a>PDA-FRM-009 | The FRMCS system architecture does not specify procedures for moving between GSM-R and FRMCS. | TS 103 764 v1.1.1 §6.4.2 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
+| <a id="pda-frm-010"></a>PDA-FRM-010 | The FRMCS to GSM-R interworking specification covers four services: group call, emergency group call, point-to-point call and text messaging. | TS 103 792 v1.1.1 §1 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
+| <a id="pda-frm-011"></a>PDA-FRM-011 | In FRMCS to GSM-R interworking, end-to-end media encryption is not possible if the group call media is mixed centrally on the MCPTT side. | TS 103 792 v1.1.1 §7.2.7 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
+| <a id="pda-frm-012"></a>PDA-FRM-012 | TS 103 765-3 specifies an on-board procedure for the transition from GSM-R to FRMCS, started by a network transition trigger. | TS 103 765-3 v1.1.1 §7.1.4.1 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
+| <a id="pda-frm-013"></a>PDA-FRM-013 | The GSM-R to FRMCS transition procedure assumes that all running applications of a train are served by only one of the two systems at a given time. | TS 103 765-3 v1.1.1 §7.1.4.1 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
 
 ## security
 
@@ -243,6 +249,7 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-sec-023"></a>PDA-SEC-023 | FRMCS cybersecurity is layered: measures in the transport and service strata, with applications free to add their own. | TS 103 764 v1.1.1 §4.2.5 | VERIFIED_PRIMARY | SUPPORTED | high | FRMCS |
 | <a id="pda-sec-024"></a>PDA-SEC-024 | The application annex of SUBSET-146 covers on-line key management, ATO, and ETCS over FRMCS. It lists no ETCS over GSM-R case. | SUBSET-146 v4.0.0 §A.4 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-sec-025"></a>PDA-SEC-025 | On-line key management must use cipher suites that encrypt the payload, because safety keys are confidential. | SUBSET-146 v4.0.0 §A.2 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-sec-026"></a>PDA-SEC-026 | The Release 99 text requires A5/1 and unencrypted mode in mobiles, prohibits A5/2 and recommends A5/3. | TS 100 929 v8.6.0 §4.9 | VERIFIED_PRIMARY | SUPPORTED | high | R99 |
 
 ## release
 
@@ -256,6 +263,9 @@ The JSON also holds anchor phrases, assumptions and validation notes.
 | <a id="pda-rel-006"></a>PDA-REL-006 | EIRENE has four requirement categories: mandatory for interoperability (MI), mandatory (M), optional (O) and information (I). | EIRENE SRS v16.1.0 §1.3.4 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 | <a id="pda-rel-007"></a>PDA-REL-007 | "GSM-R release" has no single answer: the baseline mixes Release 99 texts, back-ported later change requests, a Release 4 core option and Release 4 packet radio references. | derived: PDA-REL-002, PDA-REL-003, PDA-REL-004, PDA-DAT-007 | DERIVED | SUPPORTED | high | railway profile |
 | <a id="pda-rel-008"></a>PDA-REL-008 | Generic specifications still define dedicated railway frequency bands in Release 19. | TS 145 001 v19.0.0 §9 | VERIFIED_PRIMARY | SUPPORTED | high | Rel-19 |
+| <a id="pda-rel-009"></a>PDA-REL-009 | For security-related network functions, TS 102 281 refers to TS 03.20 v8.6.0 of Release 1999. | TS 102 281 v3.1.1 §4.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
+| <a id="pda-rel-010"></a>PDA-REL-010 | Ciphering of group and broadcast calls is a later generic feature and is not part of the GSM-R baseline text. | derived: PDA-REL-009, PDA-ASC-009, PDA-LCH-014 | DERIVED | SUPPORTED | medium | railway profile |
+| <a id="pda-rel-011"></a>PDA-REL-011 | TS 102 281 applies the Release 7 extension of the group ID to the railway baseline. | TS 102 281 v3.1.1 §4.1 | VERIFIED_PRIMARY | SUPPORTED | high | railway profile |
 
 ## methodology
 

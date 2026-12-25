@@ -360,7 +360,7 @@ def render_catalog(catalog: dict[str, Any], register: dict[str, Any]) -> str:
         "holds the SHA-256 of every PDF. Do not edit by hand.",
         "",
         f"Retrieved {catalog['retrieved']}. Access levels: **TEXT_HELD** = the document text was available",
-        "(not that every page was read; only the clauses cited in the register were checked, and a blank *Cited* column means",
+        "(not that every page was read; only the clauses cited in the register were checked, and a blank *Cited* means",
         "none were); **WEB_PAGE_CONSULTED**; **CATALOGUE_ONLY** = title, edition and date checked on the publisher's page,",
         "body not read; **NOT_OBTAINED** = known to exist or cited elsewhere, not read.",
         "",

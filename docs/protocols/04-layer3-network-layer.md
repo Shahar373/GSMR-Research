@@ -113,9 +113,9 @@ tool, or dropped as faulty.
 
 | Topic | Change | Evidence |
 |---|---|---|
-| Group identity length | 1 to 6 digits in Rel-4 text, 1 to 8 digits in Rel-19 text | PDA-ASC-007 |
+| Group identity length | 1 to 6 digits in Rel-4 text, 1 to 8 digits in Rel-19 text. The longer form is also part of the railway baseline | PDA-ASC-007, PDA-REL-011 |
 | ASCI specifications | Still published for Release 19 | PDA-ASC-010 |
-| Ciphering of group calls | Specified in an annex to the security specification | PDA-ASC-009 |
+| Ciphering of group calls | A later annex to the security specification; not in the Release 99 text of the railway baseline | PDA-ASC-009, PDA-REL-010 |
 | Group call neighbour information | SI 10bis present in Rel-19, not in Rel-4 | PDA-SI-008 |
 
 ## Four different claims about a feature

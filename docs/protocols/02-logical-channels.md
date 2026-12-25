@@ -76,7 +76,8 @@ unacknowledged and A for acknowledged LAPDm (PDA-L2-015).
 ### Notification channel
 
 - Defined in the generic 3GPP channel specification for voice group and voice broadcast calls (PDA-LCH-007).
-- If a cell defines no NCH, mobiles assume VGCS is not available **in that cell** (PDA-LCH-011).
+- If a cell defines no NCH, mobiles assume VGCS is not available **in that cell** (PDA-LCH-011). The sentence is in the Rel-4 text and
+  was not found in the Release 99 edition.
 - When an NCH is present, SI 1 must be broadcast. SI 1 is otherwise required only for frequency hopping (PDA-LCH-012).
 - Notifications may also be sent on the PCH or the FACCH (PDA-LCH-013), so "no NCH message seen" is not "no group call".
 - For GSM-R interoperability, notification **with** channel description is required. Notification without it is not, and neither is
