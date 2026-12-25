@@ -1,0 +1,33 @@
+GSMR Analyzer: third-party software
+===================================
+
+The installed application contains the components below. The full licence texts are in the folder "licenses" beside
+GSMR-Analyzer.exe. When the application runs from source, they are in the installed Python packages.
+
+Component               Licence                                  Source
+---------               -------                                  ------
+Qt 6                    LGPL-3.0-only (also GPL and commercial)  https://download.qt.io/official_releases/qt/
+PySide6, Shiboken6      LGPL-3.0-only (also GPL and commercial)  https://download.qt.io/official_releases/QtForPython/
+Python                  PSF-2.0                                  https://www.python.org/downloads/source/
+NumPy                   BSD-3-Clause, with bundled components    https://github.com/numpy/numpy
+OpenBLAS (in NumPy)     BSD-3-Clause                             https://github.com/OpenMathLib/OpenBLAS
+PyQtGraph               MIT                                      https://github.com/pyqtgraph/pyqtgraph
+colorama                BSD-3-Clause                             https://github.com/tartley/colorama
+SQLite (in Python)      Public domain                            https://www.sqlite.org/
+PyInstaller bootloader  GPL-2.0-or-later with an exception that  https://github.com/pyinstaller/pyinstaller
+                        allows applications under any licence
+Microsoft Visual C++    Microsoft redistributable terms          Files supplied with Python and Qt
+runtime
+
+Qt and PySide6 under the LGPL
+-----------------------------
+Qt and PySide6 are used unmodified and are linked dynamically. Their libraries are separate files in the folder
+"_internal\PySide6" and "_internal\shiboken6". You may replace them with your own compatible builds. You may also modify
+these libraries and reverse engineer the application to debug such modifications. The exact versions are listed in
+"licenses\VERSIONS.txt"; the matching source code is available from the addresses above.
+
+Installer
+---------
+The installer was made with Inno Setup (https://jrsoftware.org/), under the Inno Setup License.
+
+Qt is a trademark of The Qt Company. Other names belong to their owners. No endorsement is implied.

@@ -1,0 +1,4 @@
+# Runtime of the desktop application. Needs Python 3.12 or later. Kept apart from the NumPy-only foundation (ADR-0004).
+numpy==2.5.5
+pyqtgraph==0.14.0
+PySide6-Essentials==6.12.1
