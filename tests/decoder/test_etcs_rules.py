@@ -126,7 +126,7 @@ VALUES = [
     ("M_VERSION", 0b0010010, None, "1.2", "", "not a valid version", False),
     ("NID_RADIO", 0x4412345678FFFFFF, None, "4412345678", "", "", True),
     ("NID_RADIO", 0x44A2345678FFFFFF, None, "44A2345678", "", "", False),
-    ("NID_OPERATIONAL", 0xFFFFFFFF, None, "", "", "no digits", True),
+    ("NID_OPERATIONAL", 0xFFFFFFFF, None, None, "", "spare value", False),
     ("X_TEXT", 0xE4, None, "ä", "", "", True),
     ("L_NVKRINT", 7, None, 300, "m", "", True),
     ("L_NVKRINT", 31, None, 2700, "m", "", True),

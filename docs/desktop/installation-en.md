@@ -1,19 +1,19 @@
-# Installing GSMR Analyzer 0.1.0 on Windows
+# Installing GSMR Analyzer 0.7.0 on Windows
 
-Desktop Preview. The application works offline and only on synthetic data that it generates itself. It does not receive radio and does not show real traffic.
+Desktop Preview. Offline ETCS examples and optional independent RF measurements. No radio payloads are decoded.
 
 ## Requirements
 
 - Windows 10 (version 1809 or later) or Windows 11, 64-bit.
-- About 250 MB of free disk space.
+- About 600 MB of free disk space.
 - Python, Git and Docker are not needed.
 
 ## Download
 
 1. Sign in to GitHub and open the Actions run that the pull request links to.
 2. Scroll to Artifacts and download one of these files:
-   - `GSMR-Analyzer-Setup-0.1.0-win64.exe`, the installer (recommended).
-   - `GSMR-Analyzer-0.1.0-win64-portable.zip`, the portable version.
+   - `GSMR-Analyzer-Setup-0.7.0-win64.exe`, the installer (recommended).
+   - `GSMR-Analyzer-0.7.0-win64-portable.zip`, the portable version.
 3. GitHub keeps the files for 90 days.
 
 ## Check the file (recommended)
@@ -21,7 +21,7 @@ Desktop Preview. The application works offline and only on synthetic data that i
 `SHA256SUMS.txt` is on the same page. Open PowerShell in the download folder and run:
 
 ```powershell
-Get-FileHash .\GSMR-Analyzer-Setup-0.1.0-win64.exe -Algorithm SHA256
+Get-FileHash .\GSMR-Analyzer-Setup-0.7.0-win64.exe -Algorithm SHA256
 ```
 
 The value must be the same as in the file. If it differs, delete the download and try again.
@@ -53,7 +53,7 @@ The value must be the same as in the file. If it differs, delete the download an
 | SIMULATION | Choose a scenario and press **Start** |
 | LAB LIVE | Press **Connect**, then **Start test producer** above the table. Fictional frames arrive through a file, as they would from a laboratory program. |
 | REPLAY | Choose an experiment and open it |
-| LIVE RF | Empty in this version. It has no driver for radio hardware and shows nothing else instead. |
+| LIVE RF | Separate RSP1B measurements. Install SDRplay API 3.15 first. |
 
 ## Where the data is
 

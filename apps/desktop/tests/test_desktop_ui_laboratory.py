@@ -117,6 +117,8 @@ def test_schedule_rejects_mismatch(tmp_path):
 
 
 def test_roundtrip_comparison(window, tmp_path, monkeypatch, qtbot):
+    from PySide6.QtWidgets import QMessageBox
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.Discard)
     from PySide6.QtWidgets import QFileDialog
     path = tmp_path / "roundtrip.csv"
     run = window.open_lab("etcs").run
@@ -167,3 +169,19 @@ def test_timed_replay(window, tmp_path, qtbot, monkeypatch):
         path.write_text(invalid)
         with pytest.raises(ValueError):
             RecordedRun(path, run.records)
+
+
+def test_replay_relocates_and_compares_fields(window, tmp_path, monkeypatch, qtbot):
+    from PySide6.QtWidgets import QFileDialog
+    from gsmr_analyzer.ui.schedule import content_id
+    run = window.open_lab("etcs").run
+    r = run.records[0]
+    path = tmp_path / "moved.csv"
+    path.write_text("index,sample,fixture,content_id,verdict,field_digest,last\n"
+                    f"0,99,{r.fixture_id},{content_id(r)},{r.decoded().verdict},{'0'*64},1\n")
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *args: (str(path), ""))
+    run.rate.setCurrentIndex(3)
+    run.feed.click()
+    qtbot.waitUntil(lambda: run.finished)
+    assert run.rows[0]["sample"] == 0
+    assert run.rows[0]["comparison"] == "CHANGED"

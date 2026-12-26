@@ -60,16 +60,22 @@ def power_spectrum(samples: np.ndarray, bins: int) -> np.ndarray:
 
 def quality(power_db: np.ndarray, span_hz: float) -> Quality:
     """Figures of a spectrum as a whole. They say nothing about what a signal carries."""
-    noise = float(np.percentile(power_db, 25))
+    # Estimate mean power in a noise-dominated spectrum. Reject isolated tones
+    # before averaging. This heuristic assumes fewer than half the bins are busy.
+    baseline = np.median(power_db)
+    background = power_db[power_db <= baseline + 12]
+    noise = float(10 * np.log10(np.mean(10 ** (background / 10))))
     peak = int(np.argmax(power_db))
     linear = 10 ** (power_db / 10)
     signal = np.maximum(linear - 10 ** (noise / 10), 0)
     signal[power_db < noise + 6] = 0
     width = 0.0
-    if signal.sum() > 0:
+    # Guard against isolated noise peaks. For exponential power the union
+    # bound across N bins is 0.001 with a known mean. Here it is estimated.
+    if signal.sum() > 0 and linear[peak] > 10 ** (noise / 10) * np.log(len(linear) / 0.001):
         share = np.cumsum(signal) / signal.sum()
         width = float((np.searchsorted(share, 0.995) - np.searchsorted(share, 0.005) + 1) * span_hz / len(power_db))
-    offset = (peak / (len(power_db) - 1) - 0.5) * span_hz
+    offset = (peak - len(power_db) // 2) * span_hz / len(power_db)
     return Quality(float(power_db[peak]), float(offset), noise, float(power_db[peak]) - noise, width)
 
 

@@ -29,18 +29,17 @@ CASES = [(i, c) for i, d in ITEMS.items() for c in d.get("cases", ())]
 def test_register_evidence_is_reproducible(item, case):
     """Every case of the register still shows the behaviour that the register describes."""
     x, o, c = run(case)
-    assert c.outcome != compare.IDENTICAL or adapter.unreported(x, o)
+    if item in {"S16-001", "S16-010"}:
+        assert c.outcome == compare.IDENTICAL
+    else:
+        assert c.outcome != compare.IDENTICAL or adapter.unreported(x, o)
 
 
-# ---- What the documents require and the decoder does not do yet. A correction turns these tests into XPASS, which fails:
-# then remove the mark and close the item in the register.
-@pytest.mark.xfail(strict=True, reason="S16-001: NID_OPERATIONAL FFFF FFFF is spare for X >= 2 [SUBSET-026-V360, 7.5.1.92]")
 @pytest.mark.parametrize("case", ITEMS["S16-001"]["cases"], ids=lambda c: c["version"])
 def test_spare_train_running_number_is_rejected(case):
     assert run(case)[1].verdict == "REJECTED"
 
 
-@pytest.mark.xfail(strict=True, reason="S16-010: NID_MN 901999 means FRMCS for X = 1 [SUBSET-026-V400, 6.5.1.5.34.2]")
 def test_frmcs_network_identity_is_named():
     (case,) = ITEMS["S16-010"]["cases"]
     (leaf,) = [q for q in run(case)[1].leaves if q.name == "NID_MN"]

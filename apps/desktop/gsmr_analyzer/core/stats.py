@@ -55,8 +55,12 @@ class Stats:
     def rate_series(self, last_s: int | None = None, until_s: int | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Seconds, events per second, and events per second that were not OK."""
         end = self.last_ms // 1000 if until_s is None else until_s
-        start = 0 if last_s is None else max(0, end - last_s)
-        x = np.arange(start, end + 1)
+        start = (self.first_ms or 0) // 1000 if last_s is None else max(0, end - last_s)
+        if end - start < 100_000:
+            x = np.arange(start, end + 1)
+        else:  # only the seconds with events and their neighbours; the line between them is zero
+            near = {s + d for s in self.per_second for d in (-1, 0, 1)}
+            x = np.array(sorted(s for s in near | {start, end} if start <= s <= end), np.int64)
         return x, np.array([self.per_second[int(s)] for s in x]), np.array([self.per_second_bad[int(s)] for s in x])
 
 

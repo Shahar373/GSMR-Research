@@ -1,6 +1,6 @@
 # GSMR Analyzer: desktop application
 
-Version 0.6.0, **Laboratory Preview**. Use Laboratory → ETCS fixture inspector to inspect the bundled examples, select fields or click bits. Use Laboratory → RF measurements for the RSP1B (vendor API 3.15 required). The LIVE RF selector opens the same separate measurement window. The main event table continues to show its original data source. No signal is passed into the offline decoder.
+Version 0.7.0, **Laboratory Preview**. Use Laboratory → ETCS fixture inspector to inspect the bundled examples, select fields or click bits. Use Laboratory → RF measurements for the RSP1B (vendor API 3.15 required). The LIVE RF selector opens the same separate measurement window. The main event table continues to show its original data source. No signal is passed into the offline decoder.
 
 **עברית** — בתפריט מעבדה פותחים את מפענח דוגמאות ETCS או את חלון מדידות הרדיו. בחירת שדה מדגישה את הביטים שלו. המדידות אינן מפוענחות כהודעות רכבת. נדרש אימות עם מקלט פיזי.
 
@@ -63,7 +63,7 @@ A simulator can append UTF-8 CSV lines under the header `index,sample,fixture`. 
 
 Open the ETCS inspector. RF measurements and Experiments reopen the existing companion windows. RF samples counts events with an eligible independent snapshot. Flagged counts such events with any of incomplete, clipping or overload set. Several events may share a frame. No device starts automatically.
 
-Export a run and choose the file under CSV → ETCS. Compared counts rows with an earlier verdict. CHANGED means that the current verdict differs from the CSV text. MATCH covers verdict only. Neither authenticates the file nor compares field values. Missing verdicts leave comparison blank. Waiting indicates that the next full row is pending. ERROR stops the schedule.
+Export a run and choose the file under CSV → ETCS. Compared counts rows with an earlier verdict. CHANGED means that the current verdict differs from the CSV text. For pre-0.7 files MATCH covers verdict only. Neither authenticates the file nor compares field values. Missing verdicts leave comparison blank. Waiting indicates that the next full row is pending. ERROR stops the schedule.
 
 **עברית** — בחלון הפענוח מופיעים מוני מדידות ואזהרות. בטעינת קובץ קודם, העמודה Replay משווה רק את החלטת המפענח לכל דוגמה. המדידות נלקחות מחדש.
 
@@ -76,3 +76,9 @@ Export CSV in the fixture inspector, then use Recorded timing to select a comple
 The reader checks the complete file before replacing the current table. It requires a final last=1 row, matching fixture IDs and indices, timezone-aware nondecreasing timestamps, gaps up to 24 hours, at most 10000 events, 4096 bytes per line and 16 MiB total. Use CSV → ETCS for an append-only source.
 
 **עברית** — ייצאו ריצה ל־CSV ובחרו ״תזמון מקורי״ כדי לשחזר את מרווחי הזמן בין האירועים. ההפעלה מתחילה מהאירוע הראשון. עמודת הזמן מציגה את זמן היעד. מדידות הרדיו נלקחות מחדש.
+
+## 0.7 integrated preview
+
+The [integration notes](integration-07.md) track S15, S16 and S17 against Desktop 0.6. The original research reports describe their 0.5 baseline.
+
+**עברית** — בייצוא חדש נשמרים מזהה התוכן וטביעת השדות. בטעינה חוזרת CHANGED מציין שינוי בהחלטה או בשדות. בקובץ ישן ללא טביעת שדות נבדקת רק ההחלטה. עמודת run_state מציינת ריצה מלאה, חלקית או שנעצרה בשגיאה. יש לייצא לפני איפוס, החלפת מסנן או סגירה.

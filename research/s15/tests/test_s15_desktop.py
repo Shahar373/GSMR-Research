@@ -59,19 +59,16 @@ def test_theory_of_the_quantile_floor(looks):
     assert float((power > floor + 6).mean()) == pytest.approx(no.false_signal_share(looks, 6), abs=0.004)
 
 
-@pytest.mark.xfail(strict=False, reason="S15-D-06: the noise floor is an uncorrected 25th percentile")
 @pytest.mark.parametrize("looks", [1, 4, 16])
 def test_desktop_noise_floor_is_the_mean_noise_level(quality, looks):
     assert quality(noise_spectrum(looks, 20_000), 1e6).noise_db == pytest.approx(0, abs=0.5)
 
 
-@pytest.mark.xfail(strict=False, reason="S15-D-06: pure noise passes for a wide signal when few periodograms are averaged")
 @pytest.mark.parametrize("looks", [1, 4])
 def test_desktop_reports_no_signal_in_pure_noise(quality, looks):
     assert quality(noise_spectrum(looks, 20_000), 1e6).occupied_hz < 0.1 * 1e6
 
 
-@pytest.mark.xfail(strict=False, reason="S15-D-07: offsets are spread over n - 1 instead of n bins")
 @pytest.mark.parametrize("index", [32, 63])
 def test_desktop_peak_offset_is_the_frequency_of_the_bin(quality, index):
     power = np.full(64, -90.0)

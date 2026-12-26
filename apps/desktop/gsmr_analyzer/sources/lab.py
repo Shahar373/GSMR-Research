@@ -29,6 +29,8 @@ FEED_NAME = "current.jsonl"
 LAB_SCENARIO = "LAB_FEED"
 SILENCE_S = 3.0
 MAX_LINE = 16_384
+MAX_AHEAD_US = 86_400 * 10**6  # a time stamp further in the future is an error of the producer
+MAX_GAP = 1_000_000
 MAX_READ = 1 << 18  # bytes per read; more stays in the file until the next one
 TEXT_FIELDS = ("session", "producer", "authorisation")
 
@@ -45,6 +47,8 @@ class LabFeedSource:
         self._position = 0  # end of the last complete line that was handled
         self._joined = False  # false until the first look at the file
         self._expected = None  # next number of the producer
+        self._gaps: set[int] = set()  # numbers that were counted as missing
+        self._accepted: dict[int, None] = {}  # the latest accepted numbers, in order
         self._start_us = 0
         self._no = 0
         self._last_t = 0
@@ -69,6 +73,8 @@ class LabFeedSource:
             if joining:
                 self._start_us = header["start_utc_us"]
             self.header, self._expected = header, None
+            self._gaps.clear()
+            self._accepted.clear()
             self.sessions.append({k: header[k][:500] for k in TEXT_FIELDS})
             # Old lines of a feed that ran before are not live, so join at the present end.
             self._position = len(first) if self._joined else self._last_line_end(size)
@@ -95,7 +101,8 @@ class LabFeedSource:
             raise SourceLost("LAB_HEADER")  # perhaps the producer is just writing it
         if header.get("version") != VERSION or header.get("origin") != Origin.LAB_GENERATED:
             raise SourceUnavailable("LAB_DECLARATION")
-        if not all(isinstance(header.get(k), str) and header[k].strip() for k in TEXT_FIELDS) or type(header.get("start_utc_us")) is not int:
+        if not all(isinstance(header.get(k), str) and header[k].strip() for k in TEXT_FIELDS) or type(header.get("start_utc_us")) is not int \
+                or not 0 <= header["start_utc_us"] < 1 << 62:
             raise SourceUnavailable("LAB_DECLARATION")
         if header.get("container") not in PARSERS:
             raise SourceUnavailable("LAB_CONTAINER", str(header.get("container"))[:60])
@@ -153,20 +160,31 @@ class LabFeedSource:
             elif isinstance(item, dict) and item.get("end") is True:
                 return True
             else:
-                batch.events.append(self._event(item, batch))
+                batch.events.append(self._event(item, batch, now_us))
                 self.delay_ms = (now_us - item["utc_us"]) / 1000
-        except (ValueError, TypeError, KeyError, RecursionError):
+        except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
             batch.rejected += 1
         return False
 
-    def _event(self, item: dict, batch: Batch) -> Event:
+    def _event(self, item: dict, batch: Batch, now_us: int) -> Event:
         number, stamp, raw = item["no"], item["utc_us"], bytes.fromhex(item["frame"])
-        if type(number) is not int or type(stamp) is not int or number < 0 or not 0 <= stamp < 1 << 62:
+        if type(number) is not int or type(stamp) is not int or number < 0 or not 0 <= stamp <= now_us + MAX_AHEAD_US:
             raise ValueError("number or time")
         # A frame that is refused below did arrive, so it is not missing.
-        if self._expected is not None and number > self._expected:
-            batch.missing += number - self._expected
-        self._expected = number + 1
+        if self._expected is None or number >= self._expected:
+            gap = 0 if self._expected is None else number - self._expected
+            if gap > MAX_GAP:
+                raise ValueError("number")
+            batch.missing += gap
+            if gap:
+                self._gaps = {n for n in self._gaps if n >= number - 10_000}
+                self._gaps.update(range(number - min(gap, 10_000), number))
+            self._expected = number + 1
+        elif number in self._gaps:  # late, not lost
+            self._gaps.remove(number)
+            batch.missing -= 1
+        elif number in self._accepted:
+            raise ValueError("repeated number")
         container = self.header["container"]
         decoded = PARSERS[container].parse(raw)
         values = {f.key: f.value for f in decoded.walk()}
@@ -180,6 +198,9 @@ class LabFeedSource:
         status = decoded.severity
         if status == "OK" and (m.key in ("LINK_RETRY", "LINK_LOST") or args.get("result") in ("REJECTED", "BUSY")):
             status = "WARNING"
+        self._accepted[number] = None
+        if len(self._accepted) > 10_000:
+            del self._accepted[next(iter(self._accepted))]
         self._no += 1
         self._last_t = max(self._last_t, (stamp - self._start_us) // 1000, 0)  # the order of arrival counts
         endpoint = args.get("endpoint") or args.get("group") or args.get("cell", "")

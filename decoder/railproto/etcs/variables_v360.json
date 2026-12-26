@@ -118,7 +118,7 @@
     "NID_MESSAGE": {"clause": "7.5.1.91", "bits": 8, "en": "Message identifier", "he": "מזהה ההודעה", "kind": "number", "step": 1, "unit": "", "max": 255},
     "NID_MN": {"clause": "7.5.1.91.1", "bits": 24, "en": "Identity of the GSM-R network to register with", "he": "מזהה רשת ה-GSM-R שבה יש להירשם", "kind": "digits"},
     "NID_NTC": {"clause": "7.5.1.98", "bits": 8, "en": "Identity of the national system", "he": "מזהה המערכת הלאומית", "kind": "number", "step": 1, "unit": "", "max": 255},
-    "NID_OPERATIONAL": {"clause": "7.5.1.92", "bits": 32, "en": "Train running number", "he": "מספר הרכבת", "kind": "digits"},
+    "NID_OPERATIONAL": {"clause": "7.5.1.92", "bits": 32, "en": "Train running number", "he": "מספר הרכבת", "kind": "digits", "spare": [[4294967295, 4294967295]]},
     "NID_PACKET": {"clause": "7.5.1.93", "bits": 8, "en": "Packet identifier", "he": "מזהה החבילה", "kind": "number", "step": 1, "unit": "", "max": 255},
     "NID_PRVLRBG": {"clause": "7.5.1.94", "bits": 24, "en": "Identity of the balise group before the LRBG", "he": "מזהה קבוצת הבליסות שלפני ה-LRBG", "kind": "balise_group", "values": {"16777215": "unknown"}},
     "NID_RADIO": {"clause": "7.5.1.95", "bits": 64, "en": "Radio subscriber number", "he": "מספר מנוי רדיו", "kind": "digits", "values": {"18446744073709551615": "use the number stored on board"}},

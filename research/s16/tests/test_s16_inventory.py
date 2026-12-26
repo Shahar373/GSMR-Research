@@ -12,8 +12,7 @@ ENTRIES = inventory.load()
 REPORT = report.build(ENTRIES)
 RESULTS = {r["entry"]: r for r in REPORT["results"]}
 BASELINE = json.loads((HOME / "data" / "report.json").read_text(encoding="utf-8"))
-KNOWN = {"subset-076-6-3-v400-excerpt.json::Subset-076-6-3_5170200_03_v400_SV21#66.6": "S16-009",
-         "subset-076-6-3-v400-excerpt.json::Subset-076-6-3_6060302_12_v400_SV30#46.4": "S16-010"}  # fmt: skip
+KNOWN = {"subset-076-6-3-v400-excerpt.json::Subset-076-6-3_5170200_03_v400_SV21#66.6": "S16-009"}  # fmt: skip
 
 
 def test_all_entries_are_audited():
@@ -33,7 +32,7 @@ def test_no_verdict_outside_the_admissible_set():
 
 def test_summary():
     s = REPORT["summary"]
-    assert s["class"] == {"AGREES": 910, "AGREES_FAULT": 66, "DECODER_DIFFERENCE": 2, "OPEN_RULE": 32, "SOURCE_CONTRADICTION": 67}
+    assert s["class"] == {"AGREES": 911, "AGREES_FAULT": 66, "DECODER_DIFFERENCE": 1, "OPEN_RULE": 32, "SOURCE_CONTRADICTION": 67}
     assert s["container"] == {"BALISE": 507, "LOOP": 42, "RADIO": 528}
     assert s["evidence"] == {"LABORATORY": 38, "PUBLISHED_ROWS": 1039}
     assert sum(n for k, n in s["expected_verdict"].items() if "|" in k) == 33
@@ -76,13 +75,15 @@ def test_register_names_existing_entries():
             assert any(i.startswith(f"{name}#{step}.") for i in ids), (d["id"], name, step)
 
 
-def test_run_equals_the_stored_run():
+def test_only_the_reviewed_frmcs_change_since_the_stored_run():
     """The stored digests are what the decoder did at the base commit. They are a baseline for changes, not an expectation.
     After an intended change of the decoder: read the changes, then ``python3 -m s16audit data``."""
     changes = report.compare_reports(BASELINE, REPORT)
-    assert changes["changes"] == []
+    assert changes["changes"] == [{
+        "occurrence_id": "SUBSET-076-6-3-V400/Subset-076-6-3_6060302_12_v400_SV30@a9e94d298698#46.4",
+        "change": "SAME_VERDICT_DIFFERENT_FIELDS", "levels": ["semantics"]}]
     assert BASELINE["reference"] == REPORT["reference"] and BASELINE["inputs"] == REPORT["inputs"]
-    assert BASELINE["summary"] == REPORT["summary"]
+    assert BASELINE["summary"]["observed_verdict"] == REPORT["summary"]["observed_verdict"]
 
 
 def test_run_comparison_finds_a_field_change_behind_an_equal_verdict():

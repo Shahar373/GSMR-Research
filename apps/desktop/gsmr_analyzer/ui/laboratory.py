@@ -58,6 +58,7 @@ class FixtureWindow(QMainWindow):
         self.tree = QTreeWidget()
         self.tree.setColumnCount(5)
         self.tree.setHeaderLabels(["Field", "Bits [start, end)", "Value", "Description", "Reference"])
+        self.tree.setColumnWidth(1, 158)
         self.tree.setColumnWidth(0, 260)
         self.tree.setColumnWidth(3, 275)
         self.bits = QPlainTextEdit()
@@ -85,6 +86,8 @@ class FixtureWindow(QMainWindow):
         from railproto.inspector import document
         f = self.samples[self.combo.currentIndex()]
         d = document(f)
+        self.tree.setHeaderLabels(["שדה", "טווח ביטים", "ערך", "תיאור", "מקור"] if tr.rtl else
+                                  ["Field", "Bits [start, end)", "Value", "Description", "Reference"])
         self.tree.clear()
         self.items = {}
         self.bits.setPlainText("".join(f"{b:08b}" for b in f.data)[:f.bit_length])
