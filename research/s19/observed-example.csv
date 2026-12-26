@@ -1,0 +1,5 @@
+case,state,mcc,mnc,lac,cell_id
+1,absent,,,,
+2,present,001,01,42,100
+3,present,001,01,42,100
+4,present,001,01,42,100

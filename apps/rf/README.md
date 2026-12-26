@@ -1,6 +1,6 @@
 # GSMR RF Measurement
 
-Real-time spectrum measurement for the SDRplay RSP1B on Windows x64: receive only, relative levels (dBFS), no decoding. Its place in the project is the proposed [ADR-0007](../../docs/decisions/ADR-0007-receive-only-rf-measurement.md).
+Real-time spectrum measurement for the SDRplay RSP1B on Windows x64: receive only, relative levels (dBFS), no decoding. Its place in the project is the lab scope of [ADR-0007](../../docs/decisions/ADR-0007-receive-only-rf-measurement.md).
 
 **No RSP1B was available during development.** The adapter was tested against a stand-in library that follows the published interface of SDRplay API 3.15. See the [hardware checklist](../../docs/rf-measurement/hardware-checklist-he.md) (Hebrew).
 

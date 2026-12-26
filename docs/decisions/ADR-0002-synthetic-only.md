@@ -4,6 +4,8 @@
 
 **Amended by:** [ADR-0006](ADR-0006-offline-application-decoder.md), accepted by the owner on 2026-12-25: an offline decoder for the plaintext application layer of ETCS. Everything else here is unchanged.
 
+**Lab exceptions, 2026-12-26:** [ADR-0007](ADR-0007-receive-only-rf-measurement.md) and [ADR-0008](ADR-0008-lab-broadcast.md) apply only to the approved isolated lab.
+
 **Context.** The project is limited to education and standards research. Railway radio is safety-relevant infrastructure.
 
 **Decision.**
