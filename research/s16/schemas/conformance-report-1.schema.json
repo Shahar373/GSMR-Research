@@ -1,0 +1,468 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "s16-conformance-report/1",
+ "type": "object",
+ "properties": {
+  "schema": {
+   "const": "s16-conformance-report/1"
+  },
+  "identity_scheme": {
+   "const": "fx1"
+  },
+  "subject": {
+   "type": "object",
+   "properties": {
+    "decoder": {
+     "type": "string"
+    },
+    "base_commit": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{40}$"
+    },
+    "tree_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   },
+   "required": [
+    "decoder",
+    "base_commit",
+    "tree_sha256"
+   ],
+   "additionalProperties": false
+  },
+  "reference": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^[0-9a-f]{64}$"
+   }
+  },
+  "inputs": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^[0-9a-f]{64}$"
+   }
+  },
+  "summary": {
+   "type": "object",
+   "properties": {
+    "entries": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "distinct_contents": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "distinct_occurrences": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "class": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "outcome": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "container": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "evidence": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "published_status": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "expected_verdict": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "observed_verdict": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "entries_with_unreported_rules": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "entries",
+    "distinct_contents",
+    "distinct_occurrences",
+    "class",
+    "outcome",
+    "container",
+    "evidence",
+    "published_status",
+    "expected_verdict",
+    "observed_verdict",
+    "entries_with_unreported_rules"
+   ],
+   "additionalProperties": false
+  },
+  "results": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "entry": {
+      "type": "string"
+     },
+     "content_id": {
+      "type": "string",
+      "pattern": "^fx1-[0-9a-f]{32}$"
+     },
+     "occurrence_id": {
+      "type": "string"
+     },
+     "evidence": {
+      "enum": [
+       "LABORATORY",
+       "PUBLISHED_ROWS"
+      ]
+     },
+     "container": {
+      "enum": [
+       "BALISE",
+       "LOOP",
+       "RADIO"
+      ]
+     },
+     "declared_version": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "applied_version": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "expected": {
+      "type": "object",
+      "properties": {
+       "verdicts": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "ACCEPTED",
+          "REJECTED",
+          "UNSUPPORTED"
+         ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+       },
+       "rules": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "certain_to": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "bit_length": {
+        "type": "integer",
+        "minimum": 0
+       }
+      },
+      "required": [
+       "verdicts",
+       "rules",
+       "certain_to",
+       "bit_length"
+      ],
+      "additionalProperties": false
+     },
+     "published": {
+      "type": "object",
+      "properties": {
+       "rows": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "status": {
+        "enum": [
+         "AGREE",
+         "AGREE_BEFORE_FAULT",
+         "CONTRADICT",
+         "NO_ROWS"
+        ]
+       },
+       "first_difference": {
+        "oneOf": [
+         {
+          "type": "null"
+         },
+         {
+          "type": "object",
+          "properties": {
+           "row": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "published": {
+            "type": "string"
+           },
+           "reference": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "row",
+           "published",
+           "reference"
+          ],
+          "additionalProperties": false
+         }
+        ]
+       },
+       "values_not_published": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      },
+      "required": [
+       "rows",
+       "status",
+       "first_difference",
+       "values_not_published"
+      ],
+      "additionalProperties": false
+     },
+     "recorded": {
+      "oneOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "properties": {
+         "verdict": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "admissible": {
+          "type": "boolean"
+         },
+         "values": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "wrong_values": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "verdict",
+         "admissible",
+         "values",
+         "wrong_values"
+        ],
+        "additionalProperties": false
+       }
+      ]
+     },
+     "observed": {
+      "type": "object",
+      "properties": {
+       "verdict": {
+        "enum": [
+         "ACCEPTED",
+         "REJECTED",
+         "UNSUPPORTED"
+        ]
+       },
+       "issues": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "digests": {
+        "type": "object",
+        "properties": {
+         "structure": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
+         },
+         "raw": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
+         },
+         "semantics": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
+         }
+        },
+        "required": [
+         "structure",
+         "raw",
+         "semantics"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "verdict",
+       "issues",
+       "digests"
+      ],
+      "additionalProperties": false
+     },
+     "outcome": {
+      "enum": [
+       "IDENTICAL",
+       "SAME_VERDICT_DIFFERENT_FIELDS",
+       "SAME_VERDICT_DIFFERENT_ISSUES",
+       "DIFFERENT_VERDICT"
+      ]
+     },
+     "class": {
+      "enum": [
+       "DECODER_DIFFERENCE",
+       "SOURCE_CONTRADICTION",
+       "OPEN_RULE",
+       "AGREES_FAULT",
+       "AGREES"
+      ]
+     },
+     "differences": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "level": {
+         "enum": [
+          "verdict",
+          "issues",
+          "structure",
+          "raw",
+          "semantics"
+         ]
+        },
+        "path": {
+         "type": "string"
+        },
+        "aspect": {
+         "enum": [
+          "missing",
+          "unexpected",
+          "offset",
+          "bits",
+          "raw",
+          "value",
+          "unit",
+          "valid",
+          "label",
+          "verdict",
+          "issue"
+         ]
+        },
+        "expected": {
+         "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+         ]
+        },
+        "actual": {
+         "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "level",
+        "path",
+        "aspect",
+        "expected",
+        "actual"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "unreported_rules": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "entry",
+     "content_id",
+     "occurrence_id",
+     "evidence",
+     "container",
+     "declared_version",
+     "applied_version",
+     "expected",
+     "published",
+     "recorded",
+     "observed",
+     "outcome",
+     "class",
+     "differences",
+     "unreported_rules"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "schema",
+  "identity_scheme",
+  "subject",
+  "reference",
+  "inputs",
+  "summary",
+  "results"
+ ],
+ "additionalProperties": false
+}

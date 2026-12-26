@@ -1,0 +1,29 @@
+rule,clause,admissible_verdicts,decoder_issue,official,laboratory,probes,unreported_official,unreported_laboratory,unreported_probes,rule_text
+SPARE_VALUE,3.16.1.1.1,REJECTED,INVALID_VALUE,16,1,3589,0,0,5,a spare value makes the message inconsistent
+LENGTH_PACKET,"7.5.1.49, 3.16.1.1",REJECTED,PACKET_LENGTH,32,2,2386,0,0,0,L_PACKET differs from the length of the packet content
+LENGTH_MESSAGE,8.4.4.2.1,REJECTED,MESSAGE_LENGTH,11,0,1944,0,0,0,L_MESSAGE differs from the length of the message
+INCOMPLETE,3.16.1.1,REJECTED,TRUNCATED,22,1,1903,0,0,0,the data ends inside an element
+PACKET_UNKNOWN,7.3.3.4,REJECTED,UNKNOWN_PACKET,37,1,2907,1,0,0,packet identifier without a definition counts as an invalid value
+PACKET_MISSING,"8.4.1.1, 3.16.1.1",REJECTED,PACKET_MISSING,8,1,149,0,0,14,a predefined packet of the message is absent
+PACKET_REPEATED,"8.4.1.4, 8.4.1.5",REJECTED,PACKET_REPEATED,3,0,634,0,0,0,at most one instance of a packet type for a direction
+END_MISSING,"8.4.2.1, 8.4.3.1",REJECTED,END_MISSING,4,0,1508,0,0,0,no packet 255
+DIRECTION,"8.4.2.1, 8.4.3.1",REJECTED,DIRECTION,2,0,10,0,0,0,a down link telegram has no defined content
+MEDIA,"8.4.2.1, 8.4.3.1",REJECTED,MEDIUM,4,0,2,0,0,0,Q_MEDIA contradicts the container
+MESSAGE_UNKNOWN,8.4.4.1.1,REJECTED or UNSUPPORTED,UNKNOWN_MESSAGE,4,1,1555,0,0,0,message identifier without a definition
+VERSION_NOT_VALID,7.5.1.79,REJECTED or UNSUPPORTED,VERSION_UNSUPPORTED,5,1,4,0,0,0,M_VERSION has a value that is printed as not valid
+VERSION_IGNORED,3.17.3.5,UNSUPPORTED,VERSION_UNSUPPORTED,14,1,3,0,0,0,information of this system version is to be ignored
+DIGIT_NOT_USED,"7.5.1.91.1, 7.5.1.95",ACCEPTED or REJECTED,INVALID_VALUE,0,0,49,0,0,0,"BCD digit A to E is printed as not used, not as spare"
+VALUE_UNDEFINED,7.5,ACCEPTED or REJECTED,none,3,0,33,3,0,33,no meaning is printed for the value
+PACKET_MEDIA,7.3.3.10,ACCEPTED or REJECTED,PACKET_MEDIUM,1,0,5259,0,0,134,the packet is not defined for this transmission medium
+PACKET_NOT_LISTED,8.4.4.4,ACCEPTED or REJECTED,PACKET_NOT_LISTED,5,0,7583,4,0,25,the packet is not listed for the message
+SENDER_CONFLICT,8.4.4.4.1,ACCEPTED or REJECTED,none,1,0,7,1,0,7,"no single sender, RBC or RIU, may send this combination"
+PACKET_VERSION,6.5.1.7,ACCEPTED or REJECTED,PACKET_VERSION,0,1,1368,0,0,21,the packet requires a higher Y of the system version
+PACKET_POSITION,8.4.2.3,ACCEPTED or REJECTED,PACKET_ORDER,1,0,19,0,0,0,the VBC marker is not the first packet
+ORDER,8.4.1.2,ACCEPTED or REJECTED,none,0,0,21,0,0,21,elements are not in the order of the message format
+IDENTITY_REPEATED,"8.4.1.4.2, .3, .5, .9",ACCEPTED or REJECTED,none,0,0,45,0,0,45,repeated packets must have different identities
+COMBINATION,"6.5.1.7.5, 6.5.2.4.4, 6.5.2.4.5",ACCEPTED or REJECTED,none,0,0,62,0,0,62,the packet needs or excludes another packet
+EDITION_CONFLICT,"6.5.1.5.14, .16, 6.5.1.6.6.5, 6.5.1.7.6",ACCEPTED or REJECTED,none,12,0,53,12,0,53,"V230 defines the element for X = 1, V360 and V400 withdraw, forbid or require it"
+ACK_NOT_ZERO,8.4.4.6.3,ACCEPTED or REJECTED,ACK_NOT_ALLOWED,1,0,7,0,0,0,message 39 has M_ACK = 0
+GROUP_POSITION,"7.5.1.81, 7.5.1.82",ACCEPTED or REJECTED,GROUP_POSITION,3,0,44,0,0,0,N_PIG is beyond N_TOTAL
+IDENTITY_MEDIA,"7.5.1.90.2, 7.5.1.99",ACCEPTED or REJECTED,none,2,0,435,2,0,435,the identity is reserved for another transmission medium
+GROUP_UNKNOWN,7.5.1.85,ACCEPTED or REJECTED,none,0,0,5,0,0,5,NID_BG 16383 is only for linking information
