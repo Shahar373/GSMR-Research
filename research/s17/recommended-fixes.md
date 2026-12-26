@@ -1,6 +1,6 @@
 # S17 recommended fixes
 
-No production file was changed. [proposed-fixes.patch](proposed-fixes.patch) is a prototype that was tested only in a copy of the base commit. It is meant as a starting point for S14, not for merging without review.
+No production file was changed. S17-11 is already corrected in `feature/desktop-analyzer-s14-v0.6`. The patch is for 0.5.0 and was not applied to 0.6. [proposed-fixes.patch](proposed-fixes.patch) is a prototype that was tested only in a copy of the base commit. It is meant as a starting point for S14, not for merging without review.
 
 ## Result of the prototype
 

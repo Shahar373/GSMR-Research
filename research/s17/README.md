@@ -123,4 +123,4 @@ The workflows of the repository do not run this suite with Qt. "Desktop applicat
 - Screen readers were not tested.
 - The RSP1B source was not started, as the assignment requires.
 - The longest run lasted 17 minutes. Behaviour over hours is not known.
-- A later branch, `feature/desktop-analyzer-s14-v0.6`, appeared during the work. The findings are about 0.5.0 and were not checked against it.
+- A later branch, `feature/desktop-analyzer-s14-v0.6`, appeared during the work. The findings are about 0.5.0. The tests were run once on `b6f48bc` of that branch: all 88 passing tests pass, and 32 of the 33 defect tests still fail (S17-11 is corrected). New functions of 0.6 were not reviewed.

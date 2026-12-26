@@ -4,6 +4,8 @@ Base commit `88c38680db7c0e9d963a059e91a76ec6501f8c50`. Paths without a folder a
 
 Every entry has at least one failing regression test in [test_s17_defects.py](tests/defects/test_s17_defects.py). Test names start with the number: S17-01 is `test_01_...`. How to run one: [README](README.md#reproduce).
 
+**Version 0.6.** The same tests were also run on `feature/desktop-analyzer-s14-v0.6` at `b6f48bc`. S17-11 is corrected there. All other defects are still present.
+
 ## Severity
 
 | Class | Meaning here | Entries |
@@ -45,7 +47,7 @@ The order inside a class is the order of user impact.
 
 ### S17-02: playback slows down with every row
 
-- **Effect.** At a requested 10 per second the window played 10.0 per second at 100 rows, 5.5 at 5,100 and 3.0 at 9,800. From about 2,000 to 4,000 rows one repaint takes more than the 100 ms between two events. One processor is then full and the window reacts only between repaints. No event is lost and the order stays right.
+- **Effect.** At a requested 10 per second the window played 10.0 per second at 100 rows, 5.5 at 5,100 and 3.0 at 9,800. In the long run with all windows open the speed fell from about 1,700 rows on, and 6,413 of 10,000 rows were played in 17 minutes. From about 2,000 to 4,000 rows one repaint takes more than the 100 ms between two events. One processor is then full and the window reacts only between repaints. No event is lost and the order stays right.
 - **Cause.** With the application's style sheet, `QTreeWidget` asks every row for its height again after each new row. The same table without the style sheet does not do this.
 - **Evidence.** [results/gui.json](results/gui.json), [performance report](performance-report.md#gui-playback). With `setUniformRowHeights(True)`, set only by the benchmark, a repaint costs about 5 ms at every size.
 

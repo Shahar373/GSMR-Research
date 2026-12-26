@@ -1,6 +1,6 @@
 # S17 performance report: Desktop Analyzer 0.5.0
 
-All figures are measurements unless a sentence says "estimate". Percentiles use the nearest-rank method. Raw data: [reader.json](results/reader.json), [gui.json](results/gui.json), [replay-clock.json](results/replay-clock.json).
+All figures are measurements unless a sentence says "estimate". Percentiles use the nearest-rank method. Raw data: [reader.json](results/reader.json), [gui.json](results/gui.json), [replay-clock.json](results/replay-clock.json), [soak.json](results/soak.json).
 
 | Environment | |
 |---|---|
@@ -115,7 +115,29 @@ See S17-03 in the [bug register](bug-register.md#s17-03-one-distant-time-stamp-m
 
 ## Long run
 
-Not finished yet. The result of `tools/soak.py` will be added here.
+One run of 17 minutes in real time, with nothing else running on the machine. In one program: the main window with its simulation, the RF window with its SIMULATION source, and playback at 10 per second of a schedule that another thread was still writing in random pieces.
+
+| Result | |
+|---|---|
+| Rows played in 17 minutes | **6,413 of 10,000** |
+| Lost / repeated / out of order among them | 0 / 0 / 0 |
+| Events of the main simulation / dropped | 7,784 / 0 |
+| Unhandled errors, warnings | 0, 0 |
+
+Each line covers the 30 s before it.
+
+| Time | Rows | Played per s | Interval p50 | p95 | p99 | CPU | Memory | Memory of the RF process |
+|---|---|---|---|---|---|---|---|---|
+| 0.5 min | 299 | 9.9 | 100 ms | 115 ms | 123 ms | 0.76 | 188 MB | 86 MB |
+| 1.5 min | 899 | 10.0 | 100 ms | 112 ms | 120 ms | 0.92 | 190 MB | 87 MB |
+| 3 min | 1,779 | 9.3 | 107 ms | 134 ms | 149 ms | 1.01 | 194 MB | 87 MB |
+| 6 min | 3,118 | 6.5 | 143 ms | 200 ms | 204 ms | 1.02 | 198 MB | 87 MB |
+| 10.5 min | 4,589 | 5.1 | 185 ms | 259 ms | 277 ms | 1.02 | 205 MB | 87 MB |
+| 16.5 min | 6,304 | 4.4 | 226 ms | 239 ms | 329 ms | 1.02 | 212 MB | 87 MB |
+
+- The speed fell below 10 per second from about 1,700 rows, earlier than in the window alone, because the other windows need processor time too.
+- Memory grew by 23 MB, in step with the rows of the table and the events of the main simulation. The RF process did not grow.
+- The end of the schedule was not reached, so a complete integrated run of 10,000 rows was not observed. The prototype was not tested in a long run.
 
 ## Windows and memory
 
