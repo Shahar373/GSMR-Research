@@ -140,3 +140,30 @@ def test_roundtrip_comparison(window, tmp_path, monkeypatch, qtbot):
         path.write_text(path.read_text(encoding="utf-8-sig").replace(first, "OTHER"))
     window.set_language("he")
     assert "שינויים" in run.metrics.text()
+
+
+def test_timed_replay(window, tmp_path, qtbot, monkeypatch):
+    from PySide6.QtWidgets import QFileDialog
+    from gsmr_analyzer.ui.schedule import RecordedRun
+    import pytest
+    run = window.open_lab("etcs").run
+    path = tmp_path / "timed.csv"
+    data = "index,sample,fixture,host_utc,last\n" + "".join(
+        f"{i},{i},{run.records[i].fixture_id},2026-01-01T00:00:00.{ms:03d}+00:00,{int(i==2)}\n"
+        for i, ms in enumerate([0, 500, 625]))
+    path.write_text(data)
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *a: (str(path), ""))
+    run.recorded.click()
+    qtbot.waitUntil(lambda: len(run.rows) == 1)
+    run.play.click()
+    qtbot.wait(550)
+    assert len(run.rows) == 1 and not run.rate.isEnabled()
+    run.play.click()
+    qtbot.waitUntil(lambda: run.finished, timeout=3000)
+    assert [x["scheduled_ms"] for x in run.rows] == [0, 500, 625]
+    run.clear.click()
+    assert run.rate.isEnabled() and run.timer.interval() == run.rate.currentData()
+    for invalid in (data.replace(".625", ".100"), data[:-2], data + "extra\n"):
+        path.write_text(invalid)
+        with pytest.raises(ValueError):
+            RecordedRun(path, run.records)

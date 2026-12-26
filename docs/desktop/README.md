@@ -1,6 +1,6 @@
 # GSMR Analyzer: desktop application
 
-Version 0.5.0, **Laboratory Preview**. Use Laboratory → ETCS fixture inspector to inspect the bundled examples, select fields or click bits. Use Laboratory → RF measurements for the RSP1B (vendor API 3.15 required). The LIVE RF selector opens the same separate measurement window. The main event table continues to show its original data source. No signal is passed into the offline decoder.
+Version 0.6.0, **Laboratory Preview**. Use Laboratory → ETCS fixture inspector to inspect the bundled examples, select fields or click bits. Use Laboratory → RF measurements for the RSP1B (vendor API 3.15 required). The LIVE RF selector opens the same separate measurement window. The main event table continues to show its original data source. No signal is passed into the offline decoder.
 
 **עברית** — בתפריט מעבדה פותחים את מפענח דוגמאות ETCS או את חלון מדידות הרדיו. בחירת שדה מדגישה את הביטים שלו. המדידות אינן מפוענחות כהודעות רכבת. נדרש אימות עם מקלט פיזי.
 
@@ -68,3 +68,11 @@ Export a run and choose the file under CSV → ETCS. Compared counts rows with a
 **עברית** — בחלון הפענוח מופיעים מוני מדידות ואזהרות. בטעינת קובץ קודם, העמודה Replay משווה רק את החלטת המפענח לכל דוגמה. המדידות נלקחות מחדש.
 
 [Independent work briefs](s14-handoff.md)
+
+## 0.6 recorded timing
+
+Export CSV in the fixture inspector, then use Recorded timing to select a completed desktop export from 0.4 onwards. The first event starts immediately. Later events use the gaps between host UTC stamps, including original pauses. Current playback pauses freeze the remaining wait. Step skips the wait for one event. Reset restores fixed speed. Timing is approximate and limited by UI load. The time column shows the target. RF snapshots and verdicts are measured again. The export uses atomic file replacement.
+
+The reader checks the complete file before replacing the current table. It requires a final last=1 row, matching fixture IDs and indices, timezone-aware nondecreasing timestamps, gaps up to 24 hours, at most 10000 events, 4096 bytes per line and 16 MiB total. Use CSV → ETCS for an append-only source.
+
+**עברית** — ייצאו ריצה ל־CSV ובחרו ״תזמון מקורי״ כדי לשחזר את מרווחי הזמן בין האירועים. ההפעלה מתחילה מהאירוע הראשון. עמודת הזמן מציגה את זמן היעד. מדידות הרדיו נלקחות מחדש.

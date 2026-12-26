@@ -1,15 +1,16 @@
 """Paced, local fixture playback. The display clock is independent of RF."""
 import csv
+import io
 import time
 from collections import Counter
 from datetime import datetime, timezone
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import Qt, QTimer, QSaveFile, QIODevice
 from PySide6.QtWidgets import (QComboBox, QFileDialog, QHBoxLayout, QLabel,
                                QMessageBox, QPushButton, QTreeWidget, QTreeWidgetItem,
                                QVBoxLayout, QWidget)
 from .lang import tr
-from .schedule import Schedule
+from .schedule import RecordedRun, Schedule
 
 
 def rf_snapshot(window, now):
@@ -49,6 +50,8 @@ class FixtureRun(QWidget):
         self.clear.clicked.connect(self.reset)
         self.feed = QPushButton("CSV → ETCS")
         self.feed.clicked.connect(self.attach)
+        self.recorded = QPushButton()
+        self.recorded.clicked.connect(lambda: self.attach(True))
         self.export = QPushButton("CSV")
         self.export.clicked.connect(self.save)
         self.rate = QComboBox()
@@ -67,7 +70,7 @@ class FixtureRun(QWidget):
         self.note.setTextFormat(Qt.PlainText)
         self.note.setWordWrap(True)
         controls = QHBoxLayout()
-        for w in (self.kind, self.rate, self.play, self.step, self.clear, self.feed, self.export, self.stats):
+        for w in (self.kind, self.rate, self.play, self.step, self.clear, self.feed, self.recorded, self.export, self.stats):
             controls.addWidget(w)
         controls.addStretch()
         self.events = QTreeWidget()
@@ -90,22 +93,34 @@ class FixtureRun(QWidget):
         tr.changed.connect(self.refresh)
         self.reset()
 
-    def attach(self):
+    def pause(self):
+        if self.timer.isActive() and isinstance(self.source, RecordedRun):
+            self.remaining = max(1, self.timer.remainingTime())
+        self.timer.stop()
+        self.refresh()
+
+    def attach(self, timed=False):
+        self.pause()
         path, _ = QFileDialog.getOpenFileName(self, "Fixture schedule", "", "CSV (*.csv)")
         if path:
             try:
-                source = Schedule(path, self.records)
-            except (OSError, ValueError) as exc:
+                source = (RecordedRun if timed else Schedule)(path, self.records)
+            except (OSError, ValueError, csv.Error, OverflowError) as exc:
                 QMessageBox.warning(self, "CSV", str(exc))
                 return
             self.reset()
             self.source = source
+            if timed:
+                self.rate.setEnabled(False)
+                self.remaining = source.delay()
             self.kind.setEnabled(False)
             self.toggle()
 
     def reset(self):
         self.timer.stop()
         self.source = None
+        self.rate.setEnabled(True)
+        self.timer.setInterval(self.rate.currentData())
         self.finished = False
         self.status = "ready"
         self.quality = Counter()
@@ -135,6 +150,10 @@ class FixtureRun(QWidget):
             self.note.setText(("בחירת דוגמאות מקובץ. מדידת הרדיו נפרדת." if tr.rtl else
                                "CSV selects bundled examples. RF is independent.") + " " + self.source.path.name)
 
+        self.recorded.setText("תזמון מקורי" if tr.rtl else "Recorded timing")
+        if isinstance(self.source, RecordedRun):
+            self.note.setText(("מרווחי זמן מקוריים · מדידות חדשות · " if tr.rtl else
+                               "Recorded intervals · fresh measurements · ") + self.source.path.name)
         self.rf.setText("מדידות RF" if tr.rtl else "RF measurements")
         self.results.setText("ניסויים" if tr.rtl else "Experiments")
         labels = {"ready": "מוכן", "waiting": "ממתין", "error": "שגיאה", "done": "הסתיים",
@@ -156,14 +175,17 @@ class FixtureRun(QWidget):
 
     def toggle(self):
         if self.timer.isActive():
-            self.timer.stop()
+            self.pause()
+        elif isinstance(self.source, RecordedRun):
+            self.deadline = time.monotonic() + self.remaining / 1000
+            self.timer.start(self.remaining)
         else:
             self.timer.start()
         self.refresh()
 
     def seek(self, item, previous=None):
         if item is not None:
-            self.timer.stop()
+            self.pause()
             self.viewer.combo.setCurrentIndex(item.data(0, Qt.UserRole))
             self.refresh()
 
@@ -193,7 +215,10 @@ class FixtureRun(QWidget):
         start = time.perf_counter_ns()
         result = r.decoded()
         elapsed = round((time.perf_counter_ns()-start)/1e6, 4)
-        row = dict(index=i, sample=r.no, scheduled_ms=i*1000, host_utc=datetime.fromtimestamp(now, timezone.utc).isoformat(),
+        scheduled = i * 1000
+        if isinstance(self.source, RecordedRun):
+            scheduled = (self.rows[-1]["scheduled_ms"] if i else 0) + self.source.events[i][2]
+        row = dict(index=i, sample=r.no, scheduled_ms=scheduled, host_utc=datetime.fromtimestamp(now, timezone.utc).isoformat(),
                    direction=r.direction if r.container == "RADIO" else "—", fixture=r.fixture_id,
                    origin=r.origin, verdict=str(result.verdict), decode_ms=elapsed, **snapshot)
         self.status = "running"
@@ -205,13 +230,18 @@ class FixtureRun(QWidget):
         self.quality["flag"] += int(any(snapshot.get(k) for k in ("rf_incomplete", "rf_clipping", "rf_overload")))
         self.rows.append(row)
         self.counts[row["verdict"]] += 1
-        item = QTreeWidgetItem([f"{i} s", row["direction"], r.fixture_id, row["verdict"], str(elapsed),
+        item = QTreeWidgetItem([f"{scheduled/1000:g} s", row["direction"], r.fixture_id, row["verdict"], str(elapsed),
                                 *[str(row.get(k, "—")) for k in ("rf_source", "band_dbfs", "rf_age_ms", "comparison")]])
         item.setData(0, Qt.UserRole, r.no)
         item.setToolTip(2, row["host_utc"]+" • "+r.origin)
         self.events.addTopLevelItem(item)
         self.events.scrollToBottom()
         self.viewer.combo.setCurrentIndex(r.no)
+        if isinstance(self.source, RecordedRun) and not self.source.last:
+            self.remaining = self.source.delay()
+            if self.timer.isActive():
+                self.deadline += self.source.events[i+1][2] / 1000
+                self.timer.start(max(1, round((self.deadline - time.monotonic()) * 1000)))
         if self.source and self.source.last:
             self.finished = True
             self.timer.stop()
@@ -220,7 +250,7 @@ class FixtureRun(QWidget):
         self.refresh()
 
     def save(self):
-        self.timer.stop()
+        self.pause()
         self.refresh()
         path, _ = QFileDialog.getSaveFileName(self, "CSV", "fixture-run.csv", "CSV (*.csv)")
         if path:
@@ -228,10 +258,16 @@ class FixtureRun(QWidget):
                 from pathlib import Path
                 if self.source and Path(path).exists() and self.source.path.samefile(path):
                     raise ValueError("Choose a different output file")
-                with open(path, "w", encoding="utf-8-sig", newline="") as f:
+                with io.StringIO(newline="") as f:
                     writer = csv.DictWriter(f, fieldnames=self.columns + ("last",))
                     writer.writeheader()
                     writer.writerows(dict(row, last=int(i == len(self.rows)-1)) for i, row in enumerate(self.rows))
+                    payload = f.getvalue().encode("utf-8-sig")
+                target = QSaveFile(path)
+                if not target.open(QIODevice.OpenModeFlag.WriteOnly):
+                    raise OSError(target.errorString())
+                if target.write(payload) != len(payload) or not target.commit():
+                    raise OSError(target.errorString())
 
-            except (OSError, ValueError) as exc:
+            except (OSError, ValueError, csv.Error, OverflowError) as exc:
                 QMessageBox.warning(self, "CSV", str(exc))
