@@ -196,3 +196,17 @@ def test_reset_clears_selection_without_seeking(window, qtbot):
     assert run.events.updatesEnabled() and not run.events.signalsBlocked()
     run.advance()
     assert run.events.currentItem() is run.events.topLevelItem(0)
+
+
+def test_engine_lab(window):
+    lab = window.open_lab("engines")
+    assert set(lab.examples) == {"ETCS · RADIO", "ETCS · BALISE", "ETCS · LOOP"}
+    assert "ACCEPTED" in lab.summary.text()
+    assert "03321234501" in [lab.tree.topLevelItem(i).text(1) for i in range(lab.tree.topLevelItemCount())]
+    lab.choice.setCurrentIndex(1)
+    assert lab.tree.topLevelItemCount() == 77 and lab.tree.topLevelItem(0).text(2) == "MATCH"
+    for i in range(2, lab.choice.count()):
+        lab.choice.setCurrentIndex(i)
+        assert lab.tree.topLevelItemCount() > 1
+    window.set_language("he")
+    assert "מעבדה" in lab.note.text()
