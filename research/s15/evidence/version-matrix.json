@@ -1,0 +1,25 @@
+{
+  "what": "All ten S2 experiments, run with tools/rf-dsp/run_experiments.py and compared with the committed results by research/s15/tools/compare_runs.py. 'large' counts differences above 1e-6 relative.",
+  "machine": "Linux x86-64 virtual machine, Intel Xeon 2.1 GHz with AVX-512; OpenBLAS of the PyPI wheels selects its SkylakeX kernels unless coretype is set",
+  "date": "2026-12-26",
+  "base": "88c38680db7c0e9d963a059e91a76ec6501f8c50",
+  "only_affected_values": "e08_multipath equalization/linear: errors, rate, ci_low, ci_high of the points listed",
+  "runs": [
+    {"python": "3.13", "numpy": "2.5.5", "scipy": "1.18.1", "openblas": "0.3.34", "coretype": null, "large": 0, "errors_10db": 12911, "errors_12db": 9152, "note": "the pinned manifest"},
+    {"python": "3.13", "numpy": "2.5.5", "scipy": "1.17.1", "openblas": "0.3.34", "coretype": null, "large": 0, "errors_10db": 12911, "errors_12db": 9152},
+    {"python": "3.12", "numpy": "2.5.5", "scipy": "1.18.1", "openblas": "0.3.34", "coretype": null, "large": 0, "errors_10db": 12911, "errors_12db": 9152},
+    {"python": "3.13", "numpy": "2.4.6", "scipy": "1.18.1", "openblas": "0.3.31", "coretype": null, "large": 4, "errors_10db": 12911, "errors_12db": 9158},
+    {"python": "3.13", "numpy": "2.3.5", "scipy": "1.18.1", "openblas": "0.3.30", "coretype": null, "large": 4, "errors_10db": 12911, "errors_12db": 9158},
+    {"python": "3.13", "numpy": "2.3.5", "scipy": "1.16.3", "openblas": "0.3.30", "coretype": null, "large": 4, "errors_10db": 12911, "errors_12db": 9158},
+    {"python": "3.12", "numpy": "2.2.6", "scipy": "1.16.3", "openblas": "0.3.29", "coretype": null, "large": 4, "errors_10db": 12911, "errors_12db": 9158},
+    {"python": "3.12", "numpy": "2.0.2", "scipy": "1.14.1", "openblas": "0.3.27", "coretype": null, "large": 4, "errors_10db": 12911, "errors_12db": 9158},
+    {"python": "3.13", "numpy": "2.5.5", "scipy": "1.18.1", "openblas": "0.3.34", "coretype": "Nehalem", "large": 4, "errors_10db": 12911, "errors_12db": 9158, "note": "pinned manifest, other processor kernels"},
+    {"python": "3.13", "numpy": "2.5.5", "scipy": "1.18.1", "openblas": "0.3.34", "coretype": "Sandybridge", "large": 8, "errors_10db": 12907, "errors_12db": 9158, "note": "pinned manifest, other processor kernels"}
+  ],
+  "with_tolerant_tie_rule": {
+    "what": "e08 alone, with argmax in rfdsplab.equalization replaced in memory by s15ref.interface.choose_max; no file of the laboratory was changed",
+    "runs": ["numpy 2.5.5", "numpy 2.5.5, coretype Sandybridge", "numpy 2.3.5", "numpy 2.0.2"],
+    "errors_linear_0_to_14db": [33805, 29275, 24883, 20677, 16843, 12907, 9158, 6249],
+    "identical_in_all_runs": true
+  }
+}

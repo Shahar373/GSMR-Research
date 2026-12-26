@@ -1,0 +1,942 @@
+{
+ "about": "Pairs of a printed label (first distinctive words, from the documents) and the label that the decoder under test shows. Each pair was read and judged equal in meaning in session S16, by one reviewer (an AI agent), not by a second one. A pair outside this list and without equal words is reported as a difference.",
+ "labels": {
+  "A_NVMAXREDADH1": {
+   "no maximum deceleration display target information csm": [
+    "no limit; show target information"
+   ],
+   "no maximum deceleration display time indication csm": [
+    "no limit; show time to indication"
+   ],
+   "no maximum deceleration no": [
+    "no limit; no additional display"
+   ]
+  },
+  "A_NVMAXREDADH2": {
+   "no maximum deceleration display target information csm": [
+    "no limit; show target information"
+   ],
+   "no maximum deceleration display time indication csm": [
+    "no limit; show time to indication"
+   ],
+   "no maximum deceleration no": [
+    "no limit; no additional display"
+   ]
+  },
+  "A_NVMAXREDADH3": {
+   "no maximum deceleration display target information csm": [
+    "no limit; show target information"
+   ],
+   "no maximum deceleration display time indication csm": [
+    "no limit; show time to indication"
+   ],
+   "no maximum deceleration no": [
+    "no limit; no additional display"
+   ]
+  },
+  "D_CYCLOC": {
+   "train not report cyclically": [
+    "no cyclic report"
+   ]
+  },
+  "D_LEVELTR": {
+   "now level transition performed": [
+    "now"
+   ]
+  },
+  "D_NVROLL": {
+   "infinity": [
+    "infinite"
+   ]
+  },
+  "D_NVSTFF": {
+   "infinity": [
+    "infinite"
+   ]
+  },
+  "D_REVERSE": {
+   "infinity": [
+    "infinite"
+   ]
+  },
+  "D_SR": {
+   "infinity": [
+    "infinite"
+   ]
+  },
+  "D_TEXTDISPLAY": {
+   "display text not distance": [
+    "not limited by distance"
+   ],
+   "no location sub condition": [
+    "no location condition"
+   ]
+  },
+  "D_VALIDNV": {
+   "now national values are": [
+    "now"
+   ]
+  },
+  "G_A": {
+   "non numerical value telling": [
+    "end of the gradient description"
+   ]
+  },
+  "L_MAMODE": {
+   "infinity": [
+    "infinite"
+   ]
+  },
+  "L_TEXTDISPLAY": {
+   "display text not distance": [
+    "not limited by distance"
+   ],
+   "no location sub condition": [
+    "no location condition"
+   ]
+  },
+  "M_AXLELOAD": {
+   "axle load above 40": [
+    "above 40 t"
+   ]
+  },
+  "M_CURRENT": {
+   "no restriction current consumption": [
+    "no restriction"
+   ]
+  },
+  "M_DUP": {
+   "no duplicates": [
+    "no duplicate"
+   ]
+  },
+  "M_ERROR": {
+   "balise group linking consistency": [
+    "linking consistency error"
+   ],
+   "double linking error 3.16.2.7.1": [
+    "double linking error"
+   ],
+   "double repositioning error 3.16.2.7.2": [
+    "double repositioning error"
+   ],
+   "odometer accuracy monitoring impairment": [
+    "odometer accuracy: impairment threshold reached"
+   ],
+   "odometer accuracy monitoring safety": [
+    "odometer accuracy: safety threshold reached"
+   ]
+  },
+  "M_LEVEL": {
+   "level 2 formerly level": [
+    "Level 2"
+   ],
+   "level 2 where train": [
+    "Level 2 with train position and integrity used for track occupancy (formerly Level 3)"
+   ],
+   "level ntc specified nid": [
+    "Level NTC"
+   ]
+  },
+  "M_LEVELTEXTDISPLAY": {
+   "display text not limited": [
+    "not limited by level"
+   ],
+   "level 2 formerly level": [
+    "Level 2"
+   ],
+   "level 2 where train": [
+    "Level 2 with train position and integrity used for track occupancy (formerly Level 3)"
+   ],
+   "level ntc specified nid": [
+    "Level NTC"
+   ],
+   "no level sub condition": [
+    "no level condition"
+   ]
+  },
+  "M_LEVELTR": {
+   "level 2 formerly level": [
+    "Level 2"
+   ],
+   "level 2 where train": [
+    "Level 2 with train position and integrity used for track occupancy (formerly Level 3)"
+   ],
+   "level ntc specified nid": [
+    "Level NTC"
+   ]
+  },
+  "M_LINEAXLELOADCAT": {
+   "": [
+    "A"
+   ]
+  },
+  "M_LOADINGGAUGE": {
+   "train does not fit": [
+    "no interoperable gauge"
+   ]
+  },
+  "M_LOC": {
+   "do not send position": [
+    "not at balise groups"
+   ],
+   "now position report sent": [
+    "now"
+   ]
+  },
+  "M_MCOUNT": {
+   "telegram fits all telegrams": [
+    "fits all telegrams of the group"
+   ],
+   "telegram never fits any": [
+    "never fits any message of the group"
+   ]
+  },
+  "M_MODE": {
+   "if reported level ntc": [
+    "National System if the level is NTC, otherwise Limited Supervision"
+   ]
+  },
+  "M_MODETEXTDISPLAY": {
+   "display text not limited": [
+    "not limited by mode"
+   ],
+   "no mode sub condition": [
+    "no mode condition"
+   ]
+  },
+  "M_NVCONTACT": {
+   "apply service brake": [
+    "service brake"
+   ]
+  },
+  "M_NVEBCL": {
+   "confidence level 50": [
+    "50 %"
+   ],
+   "confidence level 90": [
+    "90 %"
+   ],
+   "confidence level 99": [
+    "99 %"
+   ],
+   "confidence level 99.9": [
+    "99.9 %"
+   ],
+   "confidence level 99.99": [
+    "99.99 %"
+   ],
+   "confidence level 99.999": [
+    "99.999 %"
+   ],
+   "confidence level 99.9999": [
+    "99.9999 %"
+   ],
+   "confidence level 99.99999": [
+    "99.99999 %"
+   ],
+   "confidence level 99.999999": [
+    "99.999999 %"
+   ],
+   "confidence level 99.9999999": [
+    "99.9999999 %"
+   ]
+  },
+  "M_POSITION": {
+   "no more geographical position": [
+    "no more position calculation after this reference"
+   ]
+  },
+  "M_TRACKCOND": {
+   "air tightness initial state": [
+    "air tightness"
+   ],
+   "non stopping area initial": [
+    "non stopping area"
+   ],
+   "radio hole stop supervising": [
+    "radio hole"
+   ],
+   "sound horn initial state": [
+    "sound horn"
+   ],
+   "switch off eddy current brake emergency brake initial state eddy current brake emergency brake": [
+    "switch off eddy current brake for emergency brake"
+   ],
+   "switch off eddy current brake service brake initial state eddy current brake service brake": [
+    "switch off eddy current brake for service brake"
+   ],
+   "tunnel stopping area initial": [
+    "tunnel stopping area"
+   ]
+  },
+  "M_TRACKCONDBC": {
+   "air tightness initial state": [
+    "air tightness"
+   ],
+   "non stopping area initial": [
+    "non stopping area"
+   ],
+   "radio hole stop supervising": [
+    "radio hole"
+   ],
+   "sound horn initial state": [
+    "sound horn"
+   ],
+   "switch off eddy current brake emergency brake initial state eddy current brake emergency brake": [
+    "switch off eddy current brake for emergency brake"
+   ],
+   "switch off eddy current brake service brake initial state eddy current brake service brake": [
+    "switch off eddy current brake for service brake"
+   ],
+   "tunnel stopping area initial": [
+    "tunnel stopping area"
+   ]
+  },
+  "M_TRACTION": {
+   "15kv ac 16 2 3 hz max train current 1500a germany": [
+    "15 kV AC 16 2/3 Hz, 1500 A, Germany"
+   ],
+   "15kv ac 16 2 3 hz max train current 600a germany": [
+    "15 kV AC 16 2/3 Hz, 600 A, Germany"
+   ],
+   "15kv ac 16 2 3 hz max train current 780a germany": [
+    "15 kV AC 16 2/3 Hz, 780 A, Germany"
+   ],
+   "15kv ac 16 2 3 hz max train current 900a germany": [
+    "15 kV AC 16 2/3 Hz, 900 A, Germany"
+   ],
+   "line not fitted any": [
+    "line without traction system"
+   ],
+   "non interoperable value not spare value": [
+    "non-interoperable value"
+   ]
+  },
+  "M_VOLTAGE": {
+   "line not fitted any": [
+    "no traction system"
+   ]
+  },
+  "NC_CDDIFF": {
+   "specific ssp applicable cant deficiency 100 mm": [
+    "100 mm"
+   ],
+   "specific ssp applicable cant deficiency 130 mm": [
+    "130 mm"
+   ],
+   "specific ssp applicable cant deficiency 150 mm": [
+    "150 mm"
+   ],
+   "specific ssp applicable cant deficiency 165 mm": [
+    "165 mm"
+   ],
+   "specific ssp applicable cant deficiency 180 mm": [
+    "180 mm"
+   ],
+   "specific ssp applicable cant deficiency 210 mm": [
+    "210 mm"
+   ],
+   "specific ssp applicable cant deficiency 225 mm": [
+    "225 mm"
+   ],
+   "specific ssp applicable cant deficiency 245 mm": [
+    "245 mm"
+   ],
+   "specific ssp applicable cant deficiency 275 mm": [
+    "275 mm"
+   ],
+   "specific ssp applicable cant deficiency 300 mm": [
+    "300 mm"
+   ],
+   "specific ssp applicable cant deficiency 80 mm": [
+    "80 mm"
+   ]
+  },
+  "NC_CDTRAIN": {
+   "cant deficiency 100 mm": [
+    "100 mm"
+   ],
+   "cant deficiency 130 mm": [
+    "130 mm"
+   ],
+   "cant deficiency 150 mm": [
+    "150 mm"
+   ],
+   "cant deficiency 165 mm": [
+    "165 mm"
+   ],
+   "cant deficiency 180 mm": [
+    "180 mm"
+   ],
+   "cant deficiency 210 mm": [
+    "210 mm"
+   ],
+   "cant deficiency 225 mm": [
+    "225 mm"
+   ],
+   "cant deficiency 245 mm": [
+    "245 mm"
+   ],
+   "cant deficiency 275 mm": [
+    "275 mm"
+   ],
+   "cant deficiency 300 mm": [
+    "300 mm"
+   ],
+   "cant deficiency 80 mm": [
+    "80 mm"
+   ]
+  },
+  "NC_DIFF": {
+   "specific ssp applicable cant deficiency 100 mm": [
+    "cant deficiency 100 mm"
+   ],
+   "specific ssp applicable cant deficiency 130 mm": [
+    "cant deficiency 130 mm"
+   ],
+   "specific ssp applicable cant deficiency 150 mm": [
+    "cant deficiency 150 mm"
+   ],
+   "specific ssp applicable cant deficiency 165 mm": [
+    "cant deficiency 165 mm"
+   ],
+   "specific ssp applicable cant deficiency 180 mm": [
+    "cant deficiency 180 mm"
+   ],
+   "specific ssp applicable cant deficiency 210 mm": [
+    "cant deficiency 210 mm"
+   ],
+   "specific ssp applicable cant deficiency 225 mm": [
+    "cant deficiency 225 mm"
+   ],
+   "specific ssp applicable cant deficiency 245 mm": [
+    "cant deficiency 245 mm"
+   ],
+   "specific ssp applicable cant deficiency 275 mm": [
+    "cant deficiency 275 mm"
+   ],
+   "specific ssp applicable cant deficiency 300 mm": [
+    "cant deficiency 300 mm"
+   ],
+   "specific ssp applicable cant deficiency 80 mm": [
+    "cant deficiency 80 mm"
+   ],
+   "specific ssp applicable freight train braked g position": [
+    "freight train, G position"
+   ],
+   "specific ssp applicable freight train braked p position": [
+    "freight train, P position"
+   ],
+   "specific ssp applicable passenger": [
+    "passenger train"
+   ]
+  },
+  "NC_TRAIN": {
+   "cant deficiency 275 mm cant deficiency 80 mm cant deficiency 100 mm cant deficiency 130 mm cant deficiency 150 mm cant deficiency 165 mm cant deficiency 180 mm cant deficiency 225 mm cant deficiency 300 mm freight train braked p freight train braked g passenger train cant deficiency 245 mm cant deficiency 210 mm": [
+    "cant deficiency 275 mm; cant deficiency 80 mm; cant deficiency 100 mm; cant deficiency 130 mm; cant deficiency 150 mm; cant deficiency 165 mm; cant deficiency 180 mm; cant deficiency 225 mm; cant deficiency 300 mm; freight train, P position; freight train, G position; passenger train; cant deficiency 245 mm; cant deficiency 210 mm"
+   ],
+   "freight train braked g": [
+    "freight train, G position"
+   ],
+   "freight train braked p": [
+    "freight train, P position"
+   ],
+   "freight train braked p freight train braked g": [
+    "freight train, P position; freight train, G position"
+   ]
+  },
+  "NID_BG": {
+   "identity unknown only used": [
+    "unknown (linking information only)"
+   ]
+  },
+  "NID_RADIO": {
+   "use short number stored": [
+    "use the number stored on board"
+   ]
+  },
+  "NID_TSR": {
+   "non revocable speed restriction": [
+    "non-revocable"
+   ]
+  },
+  "Q_CONFTEXTDISPLAY": {
+   "driver acknowledgement additional condition": [
+    "acknowledgement is an additional end condition"
+   ],
+   "driver acknowledgement always ends": [
+    "acknowledgement always ends the display"
+   ]
+  },
+  "Q_DANGERPOINT": {
+   "danger point information follow": [
+    "danger point information follows"
+   ]
+  },
+  "Q_DIFF": {
+   "cant deficiency specific category": [
+    "cant deficiency category"
+   ],
+   "other specific category does": [
+    "other category, does not replace the cant deficiency profile"
+   ],
+   "other specific category replaces": [
+    "other category, replaces the cant deficiency profile"
+   ]
+  },
+  "Q_EMERGENCYSTOP": {
+   "conditional emergency stop accepted": [
+    "conditional stop accepted"
+   ],
+   "conditional emergency stop accepted no update current eoa loa": [
+    "conditional stop accepted, end of authority unchanged"
+   ],
+   "conditional emergency stop accepted update current eoa loa": [
+    "conditional stop accepted, end of authority updated"
+   ],
+   "conditional emergency stop rejected": [
+    "conditional stop rejected",
+    "conditional stop rejected, location already passed"
+   ],
+   "not relevant unconditional emergency": [
+    "not relevant (unconditional stop)"
+   ]
+  },
+  "Q_ENDTIMER": {
+   "end section timer information": [
+    "end section timer follows"
+   ]
+  },
+  "Q_FRONT": {
+   "train length delay validity": [
+    "train length delay"
+   ]
+  },
+  "Q_INTEGRITY": {
+   "no train integrity information": [
+    "no information"
+   ],
+   "train integrity confirmed driver": [
+    "confirmed by driver"
+   ],
+   "train integrity confirmed external": [
+    "confirmed by external source"
+   ],
+   "train integrity confirmed integrity": [
+    "confirmed by monitoring device"
+   ],
+   "train integrity lost": [
+    "integrity lost"
+   ]
+  },
+  "Q_LINKORIENTATION": {
+   "balise group seen train nominal direction": [
+    "nominal"
+   ],
+   "balise group seen train reverse direction": [
+    "reverse"
+   ]
+  },
+  "Q_LINKREACTION": {
+   "apply service brake": [
+    "service brake"
+   ]
+  },
+  "Q_LXSTATUS": {
+   "lx not protected": [
+    "not protected"
+   ],
+   "lx protected": [
+    "protected"
+   ]
+  },
+  "Q_MAMODE": {
+   "beginning mode profile considered": [
+    "start of the mode profile is a temporary supervised location",
+    "start of the mode profile is the supervised location"
+   ],
+   "derive svl from ma": [
+    "supervised location from the authority"
+   ],
+   "no temporary svl considered": [
+    "no temporary supervised location"
+   ]
+  },
+  "Q_MARQSTREASON": {
+   "start selected driver taf up level 2": [
+    "start selected by driver; track ahead free up to the level 2 transition",
+    "start selected by driver; track ahead free up to the level 2/3 transition"
+   ],
+   "start selected driver time before reaching perturbation": [
+    "start selected by driver; perturbation location timer"
+   ],
+   "start selected driver time before reaching perturbation taf up level 2": [
+    "start selected by driver; perturbation location timer; track ahead free up to the level 2 transition",
+    "start selected by driver; perturbation location timer; track ahead free up to the level 2/3 transition"
+   ],
+   "start selected driver time before reaching perturbation time before section timer": [
+    "start selected by driver; perturbation location timer; section or speed timer about to expire"
+   ],
+   "start selected driver time before reaching perturbation time before section timer taf up level 2": [
+    "start selected by driver; perturbation location timer; section or speed timer about to expire; track ahead free up to the level 2 transition",
+    "start selected by driver; perturbation location timer; section or speed timer about to expire; track ahead free up to the level 2/3 transition"
+   ],
+   "start selected driver time before reaching perturbation time before section timer track description deleted": [
+    "start selected by driver; perturbation location timer; section or speed timer about to expire; track description deleted"
+   ],
+   "start selected driver time before reaching perturbation time before section timer track description deleted taf up level 2": [
+    "start selected by driver; perturbation location timer; section or speed timer about to expire; track description deleted; track ahead free up to the level 2 transition",
+    "start selected by driver; perturbation location timer; section or speed timer about to expire; track description deleted; track ahead free up to the level 2/3 transition"
+   ],
+   "start selected driver time before reaching perturbation track description deleted": [
+    "start selected by driver; perturbation location timer; track description deleted"
+   ],
+   "start selected driver time before reaching perturbation track description deleted taf up level 2": [
+    "start selected by driver; perturbation location timer; track description deleted; track ahead free up to the level 2 transition",
+    "start selected by driver; perturbation location timer; track description deleted; track ahead free up to the level 2/3 transition"
+   ],
+   "start selected driver time before section timer": [
+    "start selected by driver; section or speed timer about to expire"
+   ],
+   "start selected driver time before section timer taf up level 2": [
+    "start selected by driver; section or speed timer about to expire; track ahead free up to the level 2 transition",
+    "start selected by driver; section or speed timer about to expire; track ahead free up to the level 2/3 transition"
+   ],
+   "start selected driver time before section timer track description deleted": [
+    "start selected by driver; section or speed timer about to expire; track description deleted"
+   ],
+   "start selected driver time before section timer track description deleted taf up level 2": [
+    "start selected by driver; section or speed timer about to expire; track description deleted; track ahead free up to the level 2 transition",
+    "start selected by driver; section or speed timer about to expire; track description deleted; track ahead free up to the level 2/3 transition"
+   ],
+   "start selected driver track description deleted taf up level 2": [
+    "start selected by driver; track description deleted; track ahead free up to the level 2 transition",
+    "start selected by driver; track description deleted; track ahead free up to the level 2/3 transition"
+   ],
+   "taf up level 2": [
+    "track ahead free up to the level 2 transition",
+    "track ahead free up to the level 2/3 transition"
+   ],
+   "time before reaching perturbation": [
+    "perturbation location timer"
+   ],
+   "time before reaching perturbation taf up level 2": [
+    "perturbation location timer; track ahead free up to the level 2 transition",
+    "perturbation location timer; track ahead free up to the level 2/3 transition"
+   ],
+   "time before reaching perturbation time before section timer": [
+    "perturbation location timer; section or speed timer about to expire"
+   ],
+   "time before reaching perturbation time before section timer taf up level 2": [
+    "perturbation location timer; section or speed timer about to expire; track ahead free up to the level 2 transition",
+    "perturbation location timer; section or speed timer about to expire; track ahead free up to the level 2/3 transition"
+   ],
+   "time before reaching perturbation time before section timer track description deleted": [
+    "perturbation location timer; section or speed timer about to expire; track description deleted"
+   ],
+   "time before reaching perturbation time before section timer track description deleted taf up level 2": [
+    "perturbation location timer; section or speed timer about to expire; track description deleted; track ahead free up to the level 2 transition",
+    "perturbation location timer; section or speed timer about to expire; track description deleted; track ahead free up to the level 2/3 transition"
+   ],
+   "time before reaching perturbation track description deleted": [
+    "perturbation location timer; track description deleted"
+   ],
+   "time before reaching perturbation track description deleted taf up level 2": [
+    "perturbation location timer; track description deleted; track ahead free up to the level 2 transition",
+    "perturbation location timer; track description deleted; track ahead free up to the level 2/3 transition"
+   ],
+   "time before section timer": [
+    "section or speed timer about to expire"
+   ],
+   "time before section timer taf up level 2": [
+    "section or speed timer about to expire; track ahead free up to the level 2 transition",
+    "section or speed timer about to expire; track ahead free up to the level 2/3 transition"
+   ],
+   "time before section timer track description deleted": [
+    "section or speed timer about to expire; track description deleted"
+   ],
+   "time before section timer track description deleted taf up level 2": [
+    "section or speed timer about to expire; track description deleted; track ahead free up to the level 2 transition",
+    "section or speed timer about to expire; track description deleted; track ahead free up to the level 2/3 transition"
+   ],
+   "track description deleted taf up level 2": [
+    "track description deleted; track ahead free up to the level 2 transition",
+    "track description deleted; track ahead free up to the level 2/3 transition"
+   ]
+  },
+  "Q_MPOSITION": {
+   "opposite counting downwards if": [
+    "opposite"
+   ],
+   "same counting upwards if": [
+    "same"
+   ]
+  },
+  "Q_NEWCOUNTRY": {
+   "not same country railway": [
+    "other country, NID_C follows"
+   ],
+   "same country railway administration": [
+    "same country, no NID_C"
+   ]
+  },
+  "Q_NVEMRRLS": {
+   "revoke emergency brake command": [
+    "at standstill"
+   ],
+   "revoke emergency brake command at standstill": [
+    "at standstill"
+   ],
+   "revoke emergency brake command when permitted speed supervision limit no longer exceeded": [
+    "when the permitted speed is no longer exceeded"
+   ]
+  },
+  "Q_NVKINT": {
+   "integrated correction factors follow": [
+    "factors follow"
+   ],
+   "no integrated correction factors": [
+    "no factors"
+   ]
+  },
+  "Q_OVERLAP": {
+   "overlap information follow": [
+    "overlap information follows"
+   ]
+  },
+  "Q_PBDSR": {
+   "eb intervention requested": [
+    "emergency brake"
+   ],
+   "sb intervention requested": [
+    "service brake"
+   ]
+  },
+  "Q_PLATFORM": {
+   "platform both sides": [
+    "both sides"
+   ],
+   "platform left side": [
+    "left side"
+   ],
+   "platform right side": [
+    "right side"
+   ]
+  },
+  "Q_RBC": {
+   "establish communication session": [
+    "establish session"
+   ],
+   "terminate communication session": [
+    "terminate session"
+   ]
+  },
+  "Q_RIU": {
+   "establish communication session": [
+    "establish session"
+   ],
+   "terminate communication session": [
+    "terminate session"
+   ]
+  },
+  "Q_SAFECONSISTLENGTH": {
+   "no safe consist length": [
+    "no"
+   ],
+   "safe consist length information": [
+    "yes"
+   ]
+  },
+  "Q_SCALE": {
+   "1 m scale": [
+    "1 m"
+   ],
+   "10 cm scale": [
+    "10 cm"
+   ],
+   "10 m scale": [
+    "10 m"
+   ]
+  },
+  "Q_SECTIONTIMER": {
+   "no section timer information": [
+    "no section timer"
+   ],
+   "section timer information follow": [
+    "section timer follows"
+   ]
+  },
+  "Q_SLEEPSESSION": {
+   "execute session establishment order": [
+    "execute"
+   ],
+   "execute session establishment termination": [
+    "execute"
+   ],
+   "ignore session establishment order": [
+    "ignore"
+   ],
+   "ignore session establishment termination": [
+    "ignore"
+   ]
+  },
+  "Q_SSCODE": {
+   "code reserved test purposes": [
+    "reserved for test"
+   ]
+  },
+  "Q_STATUSLRBG": {
+   "invalid train position referred": [
+    "invalid position, referred to an LRBG"
+   ],
+   "no train position referred": [
+    "no position referred to an LRBG"
+   ],
+   "valid train position referred": [
+    "valid position, referred to an LRBG"
+   ]
+  },
+  "Q_SUITABILITY": {
+   "max axle load": [
+    "axle load"
+   ]
+  },
+  "Q_TEXTCONFIRM": {
+   "apply service brake if": [
+    "service brake if not confirmed at the end condition"
+   ],
+   "confirmation required command application emergency brake when display end condition fulfilled unless text already been acknowledged": [
+    "confirmation required, else emergency brake"
+   ],
+   "confirmation required command application service brake when display end condition fulfilled unless text already been acknowledged": [
+    "confirmation required, else service brake"
+   ],
+   "continue display until confirmed": [
+    "shown until confirmed"
+   ],
+   "no confirmation required": [
+    "no confirmation"
+   ]
+  },
+  "Q_TEXTDISPLAY": {
+   "no display soon until": [
+    "one event is enough"
+   ],
+   "yes display soon until": [
+    "all events are needed"
+   ]
+  },
+  "Q_TEXTREPORT": {
+   "driver acknowledgement report required": [
+    "report required"
+   ],
+   "no driver acknowledgement report": [
+    "no report"
+   ]
+  },
+  "Q_TRACKDEL": {
+   "no track description deleted": [
+    "no"
+   ],
+   "track description deleted": [
+    "yes"
+   ]
+  },
+  "Q_TRACKINIT": {
+   "no initial states resumed": [
+    "profile follows"
+   ]
+  },
+  "Q_UPDOWN": {
+   "down link telegram": [
+    "down link, train to track"
+   ],
+   "up link telegram": [
+    "up link, track to train"
+   ]
+  },
+  "Q_VBCO": {
+   "remove virtual balise cover": [
+    "remove cover"
+   ],
+   "set virtual balise cover": [
+    "set cover"
+   ]
+  },
+  "T_CYCLOC": {
+   "infinity": [
+    "infinite"
+   ]
+  },
+  "T_EMA": {
+   "infinity": [
+    "infinite"
+   ]
+  },
+  "T_ENDTIMER": {
+   "infinity": [
+    "infinite"
+   ]
+  },
+  "T_MAR": {
+   "no ma request triggering": [
+    "no request for this reason"
+   ]
+  },
+  "T_NVCONTACT": {
+   "infinity": [
+    "infinite"
+   ]
+  },
+  "T_OL": {
+   "infinity": [
+    "infinite"
+   ]
+  },
+  "T_SECTIONTIMER": {
+   "infinity": [
+    "infinite"
+   ]
+  },
+  "T_TEXTDISPLAY": {
+   "display text not limited": [
+    "not limited by time"
+   ],
+   "no time sub condition": [
+    "no time condition"
+   ]
+  },
+  "T_TIMEOUTRQST": {
+   "no ma request triggering": [
+    "no request for this reason"
+   ]
+  },
+  "V_MAMODE": {
+   "use national speed value": [
+    "national value of the mode"
+   ]
+  },
+  "V_RELEASEDP": {
+   "use national value": [
+    "national value"
+   ],
+   "use onboard calculated release": [
+    "calculated on board"
+   ]
+  },
+  "V_RELEASEOL": {
+   "use national value": [
+    "national value"
+   ],
+   "use onboard calculated release": [
+    "calculated on board"
+   ]
+  },
+  "V_STATIC": {
+   "non numerical value telling": [
+    "end of the static speed profile"
+   ]
+  }
+ }
+}

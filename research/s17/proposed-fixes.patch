@@ -1,0 +1,337 @@
+diff --git a/.github/workflows/desktop-windows.yml b/.github/workflows/desktop-windows.yml
+index 91d53d8..3609f43 100644
+--- a/.github/workflows/desktop-windows.yml
++++ b/.github/workflows/desktop-windows.yml
+@@ -4,7 +4,7 @@ name: Desktop application (Windows)
+ on:
+   push:
+     branches: ["feature/desktop-analyzer-*"]
+-    paths: ["apps/desktop/**", "docs/desktop/installation-*.md", "standards/requirements.json", ".github/workflows/desktop-windows.yml"]
++    paths: ["apps/desktop/**", "apps/rf/**", "decoder/**", "simulations/rf-dsp/**", "docs/desktop/installation-*.md", "standards/requirements.json", ".github/workflows/desktop-windows.yml"]
+   workflow_dispatch:
+ 
+ permissions:
+diff --git a/apps/desktop/gsmr_analyzer/core/stats.py b/apps/desktop/gsmr_analyzer/core/stats.py
+index 82ccec5..1be44af 100644
+--- a/apps/desktop/gsmr_analyzer/core/stats.py
++++ b/apps/desktop/gsmr_analyzer/core/stats.py
+@@ -55,8 +55,12 @@ class Stats:
+     def rate_series(self, last_s: int | None = None, until_s: int | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+         """Seconds, events per second, and events per second that were not OK."""
+         end = self.last_ms // 1000 if until_s is None else until_s
+-        start = 0 if last_s is None else max(0, end - last_s)
+-        x = np.arange(start, end + 1)
++        start = (self.first_ms or 0) // 1000 if last_s is None else max(0, end - last_s)
++        if end - start < 100_000:
++            x = np.arange(start, end + 1)
++        else:  # only the seconds with events and their neighbours; the line between them is zero
++            near = {s + d for s in self.per_second for d in (-1, 0, 1)}
++            x = np.array(sorted(s for s in near | {start, end} if start <= s <= end), np.int64)
+         return x, np.array([self.per_second[int(s)] for s in x]), np.array([self.per_second_bad[int(s)] for s in x])
+ 
+ 
+diff --git a/apps/desktop/gsmr_analyzer/sources/lab.py b/apps/desktop/gsmr_analyzer/sources/lab.py
+index 618eafb..c5c0943 100644
+--- a/apps/desktop/gsmr_analyzer/sources/lab.py
++++ b/apps/desktop/gsmr_analyzer/sources/lab.py
+@@ -29,6 +29,8 @@ FEED_NAME = "current.jsonl"
+ LAB_SCENARIO = "LAB_FEED"
+ SILENCE_S = 3.0
+ MAX_LINE = 16_384
++MAX_AHEAD_US = 86_400 * 10**6  # a time stamp further in the future is an error of the producer
++MAX_GAP = 1_000_000
+ MAX_READ = 1 << 18  # bytes per read; more stays in the file until the next one
+ TEXT_FIELDS = ("session", "producer", "authorisation")
+ 
+@@ -45,6 +47,8 @@ class LabFeedSource:
+         self._position = 0  # end of the last complete line that was handled
+         self._joined = False  # false until the first look at the file
+         self._expected = None  # next number of the producer
++        self._gaps: set[int] = set()  # numbers that were counted as missing
++        self._accepted: dict[int, None] = {}  # the latest accepted numbers, in order
+         self._start_us = 0
+         self._no = 0
+         self._last_t = 0
+@@ -69,6 +73,8 @@ class LabFeedSource:
+             if joining:
+                 self._start_us = header["start_utc_us"]
+             self.header, self._expected = header, None
++            self._gaps.clear()
++            self._accepted.clear()
+             self.sessions.append({k: header[k][:500] for k in TEXT_FIELDS})
+             # Old lines of a feed that ran before are not live, so join at the present end.
+             self._position = len(first) if self._joined else self._last_line_end(size)
+@@ -95,7 +101,8 @@ class LabFeedSource:
+             raise SourceLost("LAB_HEADER")  # perhaps the producer is just writing it
+         if header.get("version") != VERSION or header.get("origin") != Origin.LAB_GENERATED:
+             raise SourceUnavailable("LAB_DECLARATION")
+-        if not all(isinstance(header.get(k), str) and header[k].strip() for k in TEXT_FIELDS) or type(header.get("start_utc_us")) is not int:
++        if not all(isinstance(header.get(k), str) and header[k].strip() for k in TEXT_FIELDS) or type(header.get("start_utc_us")) is not int \
++                or not 0 <= header["start_utc_us"] < 1 << 62:
+             raise SourceUnavailable("LAB_DECLARATION")
+         if header.get("container") not in PARSERS:
+             raise SourceUnavailable("LAB_CONTAINER", str(header.get("container"))[:60])
+@@ -153,20 +160,29 @@ class LabFeedSource:
+             elif isinstance(item, dict) and item.get("end") is True:
+                 return True
+             else:
+-                batch.events.append(self._event(item, batch))
++                batch.events.append(self._event(item, batch, now_us))
+                 self.delay_ms = (now_us - item["utc_us"]) / 1000
+-        except (ValueError, TypeError, KeyError, RecursionError):
++        except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
+             batch.rejected += 1
+         return False
+ 
+-    def _event(self, item: dict, batch: Batch) -> Event:
++    def _event(self, item: dict, batch: Batch, now_us: int) -> Event:
+         number, stamp, raw = item["no"], item["utc_us"], bytes.fromhex(item["frame"])
+-        if type(number) is not int or type(stamp) is not int or number < 0 or not 0 <= stamp < 1 << 62:
++        if type(number) is not int or type(stamp) is not int or number < 0 or not 0 <= stamp <= now_us + MAX_AHEAD_US:
+             raise ValueError("number or time")
+         # A frame that is refused below did arrive, so it is not missing.
+-        if self._expected is not None and number > self._expected:
+-            batch.missing += number - self._expected
+-        self._expected = number + 1
++        if self._expected is None or number >= self._expected:
++            gap = 0 if self._expected is None else number - self._expected
++            if gap > MAX_GAP:
++                raise ValueError("number")
++            batch.missing += gap
++            self._gaps.update(range(number - min(gap, 10_000), number))
++            self._expected = number + 1
++        elif number in self._gaps:  # late, not lost
++            self._gaps.remove(number)
++            batch.missing -= 1
++        elif number in self._accepted:
++            raise ValueError("repeated number")
+         container = self.header["container"]
+         decoded = PARSERS[container].parse(raw)
+         values = {f.key: f.value for f in decoded.walk()}
+@@ -180,6 +196,9 @@ class LabFeedSource:
+         status = decoded.severity
+         if status == "OK" and (m.key in ("LINK_RETRY", "LINK_LOST") or args.get("result") in ("REJECTED", "BUSY")):
+             status = "WARNING"
++        self._accepted[number] = None
++        if len(self._accepted) > 10_000:
++            del self._accepted[next(iter(self._accepted))]
+         self._no += 1
+         self._last_t = max(self._last_t, (stamp - self._start_us) // 1000, 0)  # the order of arrival counts
+         endpoint = args.get("endpoint") or args.get("group") or args.get("cell", "")
+diff --git a/apps/desktop/gsmr_analyzer/ui/fixture_run.py b/apps/desktop/gsmr_analyzer/ui/fixture_run.py
+index f0ffb1f..2ff283f 100644
+--- a/apps/desktop/gsmr_analyzer/ui/fixture_run.py
++++ b/apps/desktop/gsmr_analyzer/ui/fixture_run.py
+@@ -8,6 +8,7 @@ from PySide6.QtCore import Qt, QTimer
+ from PySide6.QtWidgets import (QComboBox, QFileDialog, QHBoxLayout, QLabel,
+                                QMessageBox, QPushButton, QTreeWidget, QTreeWidgetItem,
+                                QVBoxLayout, QWidget)
++from ..core.export import _atomic
+ from .lang import tr
+ from .schedule import Schedule
+ 
+@@ -25,12 +26,15 @@ def rf_snapshot(window, now):
+         return {}
+     return dict(rf_source=str(m.source), rf_age_ms=round(age*1000, 2),
+                 band_dbfs=round(frame.measurements.total_power_db, 2),
+-                rf_incomplete=m.incomplete, rf_clipping=m.clipping, rf_overload=m.overload)
++                rf_incomplete=m.incomplete, rf_clipping=m.clipping, rf_overload=m.overload,
++                rf_sequence=getattr(m, "sequence", ""), rf_center_hz=getattr(m, "center_hz", ""), rf_sample_rate=getattr(m, "sample_rate", ""),
++                rf_gain_reduction_db=getattr(m, "gain_reduction_db", ""), rf_lna_state=getattr(m, "lna_state", ""))
+ 
+ 
+ class FixtureRun(QWidget):
+     columns = ("index", "sample", "scheduled_ms", "host_utc", "direction", "fixture", "origin", "verdict",
+-               "decode_ms", "rf_source", "rf_age_ms", "band_dbfs", "rf_incomplete", "rf_clipping", "rf_overload", "comparison")
++               "decode_ms", "rf_source", "rf_age_ms", "band_dbfs", "rf_incomplete", "rf_clipping", "rf_overload", "comparison",
++               "rf_sequence", "rf_center_hz", "rf_sample_rate", "rf_gain_reduction_db", "rf_lna_state")
+ 
+     def __init__(self, inspector, windows):
+         super().__init__()
+@@ -72,6 +76,7 @@ class FixtureRun(QWidget):
+         controls.addStretch()
+         self.events = QTreeWidget()
+         self.events.setRootIsDecorated(False)
++        self.events.setUniformRowHeights(True)  # otherwise the style sheet makes Qt measure every row again for each new one
+         self.events.setHeaderLabels(["t (lab)", "Dir", "Fixture", "Verdict", "Parse ms", "RF source", "Band dBFS", "Age ms", "Replay"])
+         for i, width in enumerate((74, 48, 280, 118, 88, 108, 96, 80)):
+             self.events.setColumnWidth(i, width)
+@@ -134,6 +139,8 @@ class FixtureRun(QWidget):
+             self.stats.setText(f"CSV · {len(self.rows)}" + (" · END" if done else ""))
+             self.note.setText(("בחירת דוגמאות מקובץ. מדידת הרדיו נפרדת." if tr.rtl else
+                                "CSV selects bundled examples. RF is independent.") + " " + self.source.path.name)
++            if self.source.partial:
++                self.note.setText(self.note.text() + (" · השורה האחרונה אינה מסתיימת בסוף שורה" if tr.rtl else " · the last row has no line end yet"))
+ 
+         self.rf.setText("מדידות RF" if tr.rtl else "RF measurements")
+         self.results.setText("ניסויים" if tr.rtl else "Experiments")
+@@ -193,7 +200,7 @@ class FixtureRun(QWidget):
+         start = time.perf_counter_ns()
+         result = r.decoded()
+         elapsed = round((time.perf_counter_ns()-start)/1e6, 4)
+-        row = dict(index=i, sample=r.no, scheduled_ms=i*1000, host_utc=datetime.fromtimestamp(now, timezone.utc).isoformat(),
++        row = dict(index=i, sample=r.no, scheduled_ms=i*1000, host_utc=datetime.fromtimestamp(now, timezone.utc).isoformat(timespec="microseconds"),
+                    direction=r.direction if r.container == "RADIO" else "—", fixture=r.fixture_id,
+                    origin=r.origin, verdict=str(result.verdict), decode_ms=elapsed, **snapshot)
+         self.status = "running"
+@@ -210,6 +217,9 @@ class FixtureRun(QWidget):
+         item.setData(0, Qt.UserRole, r.no)
+         item.setToolTip(2, row["host_utc"]+" • "+r.origin)
+         self.events.addTopLevelItem(item)
++        self.events.blockSignals(True)  # the current row follows the playback, so that the keyboard focus does not choose row 0
++        self.events.setCurrentItem(item)
++        self.events.blockSignals(False)
+         self.events.scrollToBottom()
+         self.viewer.combo.setCurrentIndex(r.no)
+         if self.source and self.source.last:
+@@ -228,10 +238,15 @@ class FixtureRun(QWidget):
+                 from pathlib import Path
+                 if self.source and Path(path).exists() and self.source.path.samefile(path):
+                     raise ValueError("Choose a different output file")
+-                with open(path, "w", encoding="utf-8-sig", newline="") as f:
+-                    writer = csv.DictWriter(f, fieldnames=self.columns + ("last",))
++                complete = self.finished if self.source else len(self.rows) >= len(self.queue)
++                state = "error" if self.status == "error" else "complete" if complete else "partial"
++
++                def write(f):
++                    writer = csv.DictWriter(f, fieldnames=self.columns + ("run_state", "last"))
+                     writer.writeheader()
+-                    writer.writerows(dict(row, last=int(i == len(self.rows)-1)) for i, row in enumerate(self.rows))
++                    writer.writerows(dict(row, run_state=state, last=int(i == len(self.rows)-1)) for i, row in enumerate(self.rows))
++
++                _atomic(Path(path), write, encoding="utf-8-sig", newline="")
+ 
+             except (OSError, ValueError) as exc:
+                 QMessageBox.warning(self, "CSV", str(exc))
+diff --git a/apps/desktop/gsmr_analyzer/ui/schedule.py b/apps/desktop/gsmr_analyzer/ui/schedule.py
+index d0f3f1f..360c410 100644
+--- a/apps/desktop/gsmr_analyzer/ui/schedule.py
++++ b/apps/desktop/gsmr_analyzer/ui/schedule.py
+@@ -1,5 +1,6 @@
+ """Local, append-only schedule for selecting packaged test cases."""
+ import csv
++import os
+ from pathlib import Path
+ 
+ 
+@@ -14,23 +15,46 @@ class Schedule:
+         self.last = False
+         self.expected = None
+         self.identity = None
++        self.before = b""  # the line before ``offset``, to notice a file that was written anew in place
++        self.partial = False  # bytes without a line end are waiting
++        self.absent = 0  # polls in a row in which the file could not be read
+ 
+     def poll(self):
+         if self.last:
+             raise StopIteration
++        try:
++            line = self._next_line()
++            self.absent = 0
++        except OSError:  # another program holds or replaces the file at this moment
++            self.absent += 1
++            if self.absent > 50:
++                raise
++            return None
++        if len(line) > 4096:
++            raise ValueError("Schedule row too long")
++        self.partial = bool(line) and not line.endswith(b"\n")
++        if self.partial or not line:
++            return None
++        try:
++            return self._take(line)
++        except (ValueError, csv.Error) as exc:
++            raise ValueError(f"Row {self.sequence}: {exc}") from exc
++
++    def _next_line(self):
+         with self.path.open("rb") as stream:
+-            stat = self.path.stat()
++            stat = os.fstat(stream.fileno())
+             identity = (stat.st_dev, stat.st_ino)
+             if self.identity not in (None, identity) or stat.st_size < self.offset:
+                 raise ValueError("Schedule replaced or truncated")
+             self.identity = identity
+-            stream.seek(self.offset)
+-            line = stream.readline(4097)
+-        if len(line) > 4096:
+-            raise ValueError("Schedule row too long")
+-        if not line.endswith(b"\n"):
+-            return None
++            stream.seek(self.offset - len(self.before))
++            if stream.read(len(self.before)) != self.before:
++                raise ValueError("Schedule replaced or truncated")
++            return stream.readline(4097)
++
++    def _take(self, line):
+         self.offset += len(line)
++        self.before = line
+         if line.strip() == b"END":
+             raise StopIteration
+         fields = next(csv.reader([line.decode("utf-8-sig")], strict=True), [])
+@@ -39,9 +63,13 @@ class Schedule:
+                 raise ValueError("Expected index,sample,fixture")
+             self.header = fields
+             return None
+-        row = dict(zip(self.header, fields, strict=True))
++        if len(fields) != len(self.header):
++            raise ValueError(f"{len(fields)} columns instead of {len(self.header)}")
++        row = dict(zip(self.header, fields))
+         if row["index"] != str(self.sequence) or self.sequence >= 10000:
+             raise ValueError("Unexpected index or 10000 row limit")
++        if not (row["sample"].isascii() and row["sample"].isdigit()):
++            raise ValueError("The sample is not a number")
+         n = int(row["sample"])
+         if not 0 <= n < len(self.records) or self.records[n].fixture_id != row["fixture"]:
+             raise ValueError("Fixture mismatch")
+diff --git a/apps/desktop/gsmr_analyzer/ui/timeline.py b/apps/desktop/gsmr_analyzer/ui/timeline.py
+index e23f6e6..9766c8e 100644
+--- a/apps/desktop/gsmr_analyzer/ui/timeline.py
++++ b/apps/desktop/gsmr_analyzer/ui/timeline.py
+@@ -165,7 +165,7 @@ class ReplayBar(QWidget):
+         self._icons = theme.icon("play"), theme.icon("pause")
+         self.slider = QSlider(Qt.Orientation.Horizontal)
+         self.slider.setMinimumWidth(60)
+-        self.slider.valueChanged.connect(lambda v: self._quiet or session.seek(v))
++        self.slider.valueChanged.connect(lambda v: self._quiet or session.seek(session.span[0] + v * self._unit))
+         row.addWidget(self.slider, 1)
+         self.time = QLineEdit()
+         self.time.setFont(theme.mono_font())
+@@ -180,6 +180,7 @@ class ReplayBar(QWidget):
+         for w in (self.time, self.total, self.speed):
+             row.addWidget(w)
+         self._quiet = False
++        self._unit = 1  # ms per step of the slider, which has 31 bits
+         session.state_changed.connect(self.load)
+         session.time_changed.connect(self._time)
+         tr.changed.connect(self.retranslate)
+@@ -197,8 +198,10 @@ class ReplayBar(QWidget):
+     def load(self):
+         self._quiet = True
+         first, last = self.session.span
+-        self.slider.setRange(first, max(last, first))
+-        self.slider.setPageStep(max(1, (last - first) // 20))
++        length = max(last - first, 0)
++        self._unit = length // 1_000_000_000 + 1
++        self.slider.setRange(0, length // self._unit)
++        self.slider.setPageStep(max(1, length // self._unit // 20))
+         self.total.setText(f"/ {format_time(last)}")
+         self.speed.setCurrentIndex(SPEEDS.index(self.session.speed))
+         self.buttons["play"].setIcon(self._icons[self.session.state == RUNNING])
+@@ -209,7 +212,7 @@ class ReplayBar(QWidget):
+         if self.session.live:
+             return
+         self._quiet = True
+-        self.slider.setValue(int(t))
++        self.slider.setValue(int(t - self.session.span[0]) // self._unit)
+         if not self.time.hasFocus() or self.session.state == RUNNING:
+             self.time.setText(format_time(t))
+         self._quiet = False
+diff --git a/apps/desktop/requirements/runtime.txt b/apps/desktop/requirements/runtime.txt
+index cec47cb..14f7ac5 100644
+--- a/apps/desktop/requirements/runtime.txt
++++ b/apps/desktop/requirements/runtime.txt
+@@ -2,3 +2,4 @@
+ numpy==2.5.5
+ pyqtgraph==0.14.0
+ PySide6-Essentials==6.12.1
++colorama==0.4.6
