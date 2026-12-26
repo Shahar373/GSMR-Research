@@ -1,0 +1,130 @@
+{
+ "config": {
+  "amplifier_backoff_db": 1.0,
+  "obw_bt_values": [
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.5,
+   0.6,
+   0.7
+  ],
+  "rrc_rolloff": 0.35,
+  "seed": 20260102,
+  "sps": 16,
+  "symbols": 120000
+ },
+ "experiment": "e02_spectra",
+ "figures": [
+  {
+   "assumptions": "Smooth curves are exact (closed form or autocorrelation method); faint trace is a Welch estimate for MSK from 120000 random symbols, visible down to its window floor.",
+   "experiment": "e02_spectra",
+   "shows": "At equal bit rate, MSK has a wider main lobe than QPSK but its side lobes fall as f\u207b\u2074 instead of f\u207b\u00b2. Gaussian pre-filtering pushes the side lobes far down; the smaller BT, the narrower the skirt.",
+   "slug": "fig05_spectral_comparison",
+   "status": "ANALYTICALLY_VERIFIED",
+   "title": "Gaussian filtering removes the slow side-lobe decay of MSK and QPSK"
+  },
+  {
+   "assumptions": "Exact CPM spectrum, h = 0.5, independent equiprobable data; symmetric power definition of RR No. 1.153.",
+   "experiment": "e02_spectra",
+   "shows": "Occupied bandwidth against BT for three power fractions. Markers are independent published 99 % values; the agreement validates both the pulse definition and the spectrum computation.",
+   "slug": "fig06_occupied_bandwidth",
+   "status": "REFERENCE_VERIFIED",
+   "title": "Computed GMSK bandwidth agrees with two published tables"
+  },
+  {
+   "assumptions": "Rapp AM/AM model, smoothness 2, no AM/PM, no memory; RRC roll-off 0.35; 120000 symbols; Welch estimate with Blackman-Harris window.",
+   "experiment": "e02_spectra",
+   "shows": "Compression acts on envelope variations. Filtered QPSK has them, so its shoulders rise; GMSK has none, so its two traces coincide. This is the main engineering case for constant-envelope modulation.",
+   "slug": "fig07_spectral_regrowth",
+   "status": "SIMULATION_VERIFIED",
+   "title": "A saturating amplifier widens filtered QPSK but leaves GMSK unchanged"
+  },
+  {
+   "assumptions": "Ideal rectangular receive filters of width 1/T, as in Murota & Hirade Fig. 4; ideal transmitters.",
+   "experiment": "e02_spectra",
+   "shows": "Power falling into a neighbouring channel's receive band, against carrier spacing. It quantifies the trade: a lower BT allows denser channels at the price of intersymbol interference.",
+   "slug": "fig08_adjacent_channel",
+   "status": "ANALYTICALLY_VERIFIED",
+   "title": "Tighter filtering buys closer channel spacing"
+  }
+ ],
+ "results": {
+  "acpr_at_1p5_db": {
+   "GMSK, BT = 0.2": -74.42016586561473,
+   "GMSK, BT = 0.3": -54.83166194141239,
+   "GMSK, BT = 0.5": -41.10571577008066,
+   "MSK": -29.51490593643582
+  },
+  "msk_welch_vs_theory_main_lobe_rms_db": 0.1627435471873687,
+  "occupied_bandwidth_ft": {
+   "gmsk": {
+    "0.15": {
+     "0.9": 0.45335061271363297,
+     "0.99": 0.6980301329120725,
+     "0.999": 0.8796151108238472
+    },
+    "0.2": {
+     "0.9": 0.5139643524972626,
+     "0.99": 0.7865999780551369,
+     "0.999": 0.9847871707657736
+    },
+    "0.25": {
+     "0.9": 0.5619698131024706,
+     "0.99": 0.8552797777520116,
+     "0.999": 1.063373768451299
+    },
+    "0.3": {
+     "0.9": 0.6001037432589768,
+     "0.99": 0.9088245983711418,
+     "0.999": 1.1241976163696332
+    },
+    "0.35": {
+     "0.9": 0.6303187300843787,
+     "0.99": 0.9505864061317042,
+     "0.999": 1.1738547848179763
+    },
+    "0.4": {
+     "0.9": 0.6542330912827279,
+     "0.99": 0.983268118096444,
+     "0.999": 1.217140804925474
+    },
+    "0.5": {
+     "0.9": 0.688364289222289,
+     "0.99": 1.029703922798776,
+     "0.999": 1.3029855536663515
+    },
+    "0.6": {
+     "0.9": 0.710494539268966,
+     "0.99": 1.0602509179511295,
+     "0.999": 1.665701241850722
+    },
+    "0.7": {
+     "0.9": 0.7254095228552164,
+     "0.99": 1.0815990521675367,
+     "0.999": 1.8030364563074095
+    }
+   },
+   "msk": {
+    "0.9": 0.7767178986153708,
+    "0.95": 0.9114246970180001,
+    "0.99": 1.181814652605211,
+    "0.998": 2.066920335176187,
+    "0.999": 2.735389894088044
+   }
+  },
+  "regrowth_db": {
+   "GMSK, BT = 0.3": {
+    "amplified": -54.585343469304945,
+    "linear": -54.585343469304945
+   },
+   "QPSK, RRC filtered": {
+    "amplified": -29.062281589879042,
+    "linear": -74.943597539692
+   }
+  }
+ }
+}

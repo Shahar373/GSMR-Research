@@ -1,0 +1,5 @@
+{"seed": 20260106, "speeds_kmh": [0, 30, 80, 120, 160, 200, 250, 300, 350, 400], "carriers_hz": [400000000.0, 1000000000.0, 2000000000.0],
+ "reference_carrier_hz": 1000000000.0, "symbol_rate_hz": 100000.0, "frame_s": 0.0005, "lateral_m": 20.0, "flyby_speeds_kmh": [120, 250, 400],
+ "measure_s": 3.0, "decide_s": 1.0, "execute_s": 0.5, "attempts": 1, "spacing_m": 5000.0, "exponent": 3.0, "shadow_sigma_db": 4.0,
+ "decorrelation_m": 50.0, "hysteresis_db": [0, 1, 2, 3, 4, 6], "filter_s": 1.0, "dwell_s": 0.5, "step_s": 0.1,
+ "cell_change_speeds_kmh": [80, 200, 400], "cell_change_trials": 150}

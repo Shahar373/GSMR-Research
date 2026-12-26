@@ -72,7 +72,7 @@ Reading the diagram: voice and circuit data go BTS, BSC, MSC. Packet data leaves
 | **PCU** | Packet scheduling and radio link control for GPRS and EDGE | GSM |
 | **MSC / VLR** | Call control, mobility, local subscriber data. As anchor or relay MSC it runs group calls | GSM, extended by ASCI |
 | **CS media gateway** | Carries and mixes speech when the core is split as in Release 4 [TS-103066] | GSM Release 4 |
-| **HLR** | Permanent subscriber data, location, supplementary services. Stores Follow Me registrations | GSM |
+| **HLR** | Permanent subscriber data, location, supplementary services. May also hold the Follow Me data, which the standard allows in another node as well [TS-123094, 3] | GSM |
 | **AuC** | Creates authentication data from the subscriber key | GSM |
 | **EIR** | Checks equipment identities | GSM |
 | **GCR** | Group call register: for each group and area it gives the cells, dispatchers, priority and relay MSCs | ASCI. Its implementation and interface are deliberately not standardised [TS-100933, 5.1] |
@@ -83,7 +83,7 @@ Reading the diagram: voice and circuit data go BTS, BSC, MSC. Packet data leaves
 
 ## Core network generations
 
-The core follows Release 99 or Release 4, the radio part Release 99 [EIRENE-SRS, 2.8.1, 2.8.3].
+The core follows Release 99 or Release 4, the radio part Release 99 [EIRENE-SRS, 2.8.1, 2.8.3]. One exception: for ETCS in packet mode the GPRS functions must follow at least the **Release 4** radio access network [TS-103328, 4.3], which the SRS makes MI [EIRENE-SRS, 2.11.3].
 
 - **Release 99 core:** each MSC switches both signalling and speech.
 - **Release 4 core:** an MSC server handles signalling and controls one or more CS media gateways, over the Mc, Nc and Nb reference points [TS-103066, 5.2].
@@ -119,7 +119,7 @@ Three consequences:
 
 ## Dispatcher interface
 
-Controllers connect through ISDN or, on newer systems, SIP. For SIP the ETSI profile [TS-103389] covers basic calls, hold, priority, group call control and user-to-user information. Ending a group call from the controller side uses the DTMF sequence `***`; `###` and `#**` unmute and mute the dispatcher [EIRENE-SRS, 3.7, 3.8].
+Controllers connect through ISDN or, on newer systems, SIP. For SIP the ETSI profile [TS-103389] covers basic calls, hold, priority, group call control and user-to-user information. Ending a group call from the controller side uses the DTMF sequence `***`, or an explicit SIP message. The message is forbidden where any Release 99 core takes part (M). `###` and `#**` switch the **downlink of the talking mobile** on and off, so that the talker can hear the dispatcher; all other listeners hear the dispatcher in any case [EIRENE-SRS, 3.7, 3.8], [TS-100933, 4.2.2.1].
 
 ## What was not examined
 

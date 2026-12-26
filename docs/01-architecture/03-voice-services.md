@@ -13,7 +13,8 @@ The letters are those of EIRENE: MI (interoperability), M, O.
 | Short messages | O | same | GSM |
 | Priority and pre-emption, eMLPP | MI | [EIRENE-SRS, Table 2-3] | ASCI |
 | User-to-user signalling 1, USSD, Follow Me, multi-party, hold, waiting, line identification | MI | same | GSM |
-| Functional addressing, location dependent addressing, shunting mode, multi-driver calls, railway emergency call | MI | [EIRENE-SRS, Table 2-4] | Railway |
+| Functional addressing, location dependent addressing, multi-driver calls, railway emergency call | MI | [EIRENE-SRS, Table 2-4] | Railway |
+| Shunting mode | MI in the SRS, O in the FRS ([DISC-22](../00-foundation/discrepancies.md)) | [EIRENE-SRS, Table 2-4], [EIRENE-FRS, 2.5.2] | Railway |
 | Enhanced railway emergency call, eREC | O | same | Railway |
 
 Speech in group and broadcast calls uses full or half rate; EIRENE states that AMR is not suitable for them [EIRENE-SRS, 2.3.2].
@@ -95,7 +96,7 @@ A railway emergency call is a VGCS call with the highest priority to a predefine
 |---|---|
 | 0 | Railway emergency calls |
 | 1 | Control-command, safety (ETCS) |
-| 2 | Public emergency and high-priority group calls |
+| 2 | Public emergency, high-priority calls, and group calls between drivers of one area **started by a driver** (started by a controller: level 3) |
 | 3 | Railway operation, and control-command information |
 | 4 | Railway information and all other calls |
 

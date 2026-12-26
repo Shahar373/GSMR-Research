@@ -1,0 +1,10 @@
+{"seed": 20260110, "carrier_hz": 1000000000.0, "distance_m": 5000.0, "h_base_m": 30.0, "h_mobile_m": 4.0,
+ "base": {"tx_power_dbm": 40.0, "tx_gain_dbi": 15.0, "rx_gain_dbi": 0.0, "path_loss_db": 100.0, "bandwidth_hz": 100000.0, "noise_figure_db": 6.0,
+          "required_snr_db": 10.0, "tx_feeder_loss_db": 3.0, "rx_feeder_loss_db": 2.0, "fading_margin_db": 20.0, "shadowing_margin_db": 9.9, "interference_margin_db": 3.0},
+ "scenarios": [
+  {"name": "Roof antenna, one branch", "changes": {}},
+  {"name": "Roof antenna, two branches", "changes": {"fading_margin_db": 10.0}},
+  {"name": "Roof antenna, +3 dB transmit power", "changes": {"tx_power_dbm": 43.0}},
+  {"name": "Inside carriage, plain glass", "changes": {"penetration_loss_db": 10.0, "rx_feeder_loss_db": 0.0}},
+  {"name": "Inside carriage, coated glass", "changes": {"penetration_loss_db": 28.0, "rx_feeder_loss_db": 0.0}}],
+ "shadow_sigma_db": 6.0, "exponent": 3.0, "coverage_trials": 200000, "convergence_probability": 0.001, "convergence_trials": 1000000, "coverage_check_repeats": 2000}

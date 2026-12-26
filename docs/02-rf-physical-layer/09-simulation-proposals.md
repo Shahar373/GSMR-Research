@@ -10,9 +10,10 @@ All simulations use generated waveforms and fictional parameters. None accepts r
 |---|---|---|
 | Timing and numbering | Are the durations and channel numbers consistent? | Exact fractions, SRS formula |
 | GMSK modulator | How wide is the signal? What does BT = 0.3 cost? | Transmit mask, MSK limit |
-| Encoders and interleavers | Block sizes, burst distribution, free distance | Specified block sizes |
-| Rayleigh and Rice channel | Fade rate and duration against speed | Closed-form theory |
-| Interleaver toy model | When does interleaving help? | Trend only |
+| Encoders and interleavers | Block sizes, burst distribution, free distance | A second implementation typed from the equations of 05.03 |
+| Rayleigh and Rice channel | Fade rate and duration against speed; share and shift of a direct ray | Closed-form theory |
+| Interleaver toy model | When does interleaving help? | Trend only; agrees in direction with 05.05, Table 2 |
+| Coverage by 100 m interval | Does the usual shadow margin meet the EIRENE rule? | Limits of full and no correlation |
 | Fictional link budget | Sensitivity of range to assumptions | Worked example in GSM 03.30 |
 
 ## Proposed for a later, separately approved step

@@ -1,0 +1,8 @@
+{
+  "specification": "SUBSET-026-V400, chapter 6: further differences for 2.2",
+  "variables": {
+    "M_MODE": {"clause": "6.5.2.3.6.1", "values": {"0": "Full Supervision", "1": "On Sight", "2": "Staff Responsible", "3": "Shunting", "4": "Unfitted", "5": "Sleeping", "6": "Stand By", "7": "Trip", "8": "Post Trip", "9": "System Failure", "10": "Isolation", "11": "Non Leading", "12": "Limited Supervision", "13": "National System", "14": "Reversing", "15": "Passive Shunting", "16": "Automatic Driving"}, "spare": [[17, 31]]},
+    "M_MODETEXTDISPLAY": {"clause": "6.5.2.3.6.2", "values": {"0": "Full Supervision", "1": "On Sight", "2": "Staff Responsible", "3": "Automatic Driving", "4": "Unfitted", "6": "Stand By", "7": "Trip", "8": "Post Trip", "12": "Limited Supervision", "14": "Reversing", "15": "no mode condition"}, "spare": [[5, 5], [9, 11], [13, 13]]},
+    "V_TRAIN": {"clause": "6.5.1.5.35.2", "values": {}, "spare": [[121, 127]]}
+  }
+}

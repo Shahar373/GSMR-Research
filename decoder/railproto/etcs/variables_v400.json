@@ -1,0 +1,43 @@
+{
+  "specification": "SUBSET-026-V400: differences from issue 3.6.0",
+  "withdrawn": [
+    "Q_LENGTH",
+    "Q_STATUS"
+  ],
+  "variables": {
+    "D_LOOP": {"values": {}},
+    "D_LRBG": {"values": {"32767": "unknown or greater than 327.660 km"}},
+    "D_TEXTDISPLAY": {"values": {"32767": "no location condition"}},
+    "L_CONSISTFRONTENGINEMAX": {"clause": "7.5.1.42.1", "bits": 12, "en": "Maximum length of the consist in front of the engine", "he": "אורך הרכב לפני הקטר, מרבי", "kind": "number", "step": 1, "unit": "m", "max": 4095},
+    "L_CONSISTFRONTENGINEMIN": {"clause": "7.5.1.42.2", "bits": 12, "en": "Minimum length of the consist in front of the engine", "he": "אורך הרכב לפני הקטר, מזערי", "kind": "number", "step": 1, "unit": "m", "max": 4095},
+    "L_CONSISTFRONTENGINENOM": {"clause": "7.5.1.42.3", "bits": 12, "en": "Nominal length of the consist in front of the engine", "he": "אורך הרכב לפני הקטר, נומינלי", "kind": "number", "step": 1, "unit": "m", "max": 4095},
+    "L_CONSISTREARENGINEMAX": {"clause": "7.5.1.42.4", "bits": 12, "en": "Maximum length of the consist in rear of the engine", "he": "אורך הרכב מאחורי הקטר, מרבי", "kind": "number", "step": 1, "unit": "m", "max": 4095},
+    "L_CONSISTREARENGINEMIN": {"clause": "7.5.1.42.5", "bits": 12, "en": "Minimum length of the consist in rear of the engine", "he": "אורך הרכב מאחורי הקטר, מזערי", "kind": "number", "step": 1, "unit": "m", "max": 4095},
+    "L_CONSISTREARENGINENOM": {"clause": "7.5.1.42.6", "bits": 12, "en": "Nominal length of the consist in rear of the engine", "he": "אורך הרכב מאחורי הקטר, נומינלי", "kind": "number", "step": 1, "unit": "m", "max": 4095},
+    "L_DOUBTOVER": {"values": {"32767": "unknown or greater than 327.660 km"}},
+    "L_DOUBTUNDER": {"values": {"32767": "unknown or greater than 327.660 km"}},
+    "L_LOOP": {"values": {}},
+    "L_TEXTDISPLAY": {"values": {"32767": "no location condition"}},
+    "L_TRAININT": {"en": "Confirmed train length", "he": "אורך הרכבת המאושר"},
+    "M_ERROR": {"values": {"0": "linking consistency error", "1": "linked balise group message consistency error", "2": "unlinked balise group message consistency error", "3": "radio message consistency error", "4": "radio sequence error", "5": "safe radio connection error", "6": "safety critical fault", "7": "double linking error", "8": "double repositioning error", "9": "odometer accuracy: impairment threshold reached", "10": "odometer accuracy: safety threshold reached"}, "spare": [[11, 255]]},
+    "M_LEVEL": {"values": {"0": "Level 0", "1": "Level NTC", "2": "Level 1", "3": "Level 2"}, "spare": [[4, 7]]},
+    "M_LEVELTEXTDISPLAY": {"values": {"0": "Level 0", "1": "Level NTC", "2": "Level 1", "3": "Level 2", "4": "no level condition"}, "spare": [[5, 7]]},
+    "M_LEVELTR": {"values": {"0": "Level 0", "1": "Level NTC", "2": "Level 1", "3": "Level 2"}, "spare": [[4, 7]]},
+    "M_LINEAXLELOADCAT": {"clause": "7.5.1.67.2", "bits": 16, "en": "Axle load categories permitted on the line", "he": "קטגוריות עומס הסרן המותרות בקו", "kind": "bitset", "values": {"0": "A", "1": "HS17", "2": "B1", "3": "B2", "4": "C2", "5": "C3", "6": "C4", "7": "D2", "8": "D3", "9": "D4", "10": "D4XL", "11": "E4", "12": "E5"}, "spare": [[13, 15]]},
+    "M_MODE": {"bits": 5, "values": {"0": "Full Supervision", "1": "On Sight", "2": "Staff Responsible", "3": "Shunting", "4": "Unfitted", "5": "Sleeping", "6": "Stand By", "7": "Trip", "8": "Post Trip", "9": "System Failure", "10": "Isolation", "11": "Non Leading", "12": "Limited Supervision", "13": "National System", "14": "Reversing", "15": "Passive Shunting", "16": "Automatic Driving", "17": "Supervised Manoeuvre"}, "spare": [[18, 31]]},
+    "M_MODETEXTDISPLAY": {"values": {"0": "Full Supervision", "1": "On Sight", "2": "Staff Responsible", "3": "Automatic Driving", "4": "Unfitted", "5": "Supervised Manoeuvre", "6": "Stand By", "7": "Trip", "8": "Post Trip", "12": "Limited Supervision", "14": "Reversing", "15": "no mode condition"}, "spare": [[9, 11], [13, 13]]},
+    "M_VERSION": {"spare": [[18, 31], [36, 47]]},
+    "NID_LTRBG": {"en": "Identity of the balise group at the level 2 transition", "he": "מזהה קבוצת הבליסות בנקודת המעבר לרמה 2"},
+    "Q_DESK": {"clause": "7.5.1.102.2", "bits": 1, "en": "Whether a desk of the engine is open", "he": "האם עמדת נהיגה פתוחה", "kind": "enum", "values": {"0": "desks are closed", "1": "a desk is open"}},
+    "Q_INTEGRITY": {"clause": "7.5.1.112", "bits": 2, "en": "Train integrity status", "he": "מצב שלמות הרכבת", "kind": "enum", "values": {"0": "no information", "1": "confirmed by external source", "2": "confirmed by driver", "3": "integrity lost"}},
+    "Q_MAMODE": {"values": {"0": "no temporary supervised location", "1": "start of the mode profile is a temporary supervised location"}},
+    "Q_MARQSTREASON": {"values": {"0": "start selected by driver", "1": "perturbation location timer", "2": "section or speed timer about to expire", "3": "track description deleted", "4": "track ahead free up to the level 2 transition"}},
+    "Q_NETWORKTYPE": {"clause": "7.5.1.120.1", "bits": 2, "en": "Radio systems the trackside is fitted with", "he": "מערכות הרדיו שבהן מצוידת המסילה", "kind": "enum", "values": {"0": "FRMCS", "1": "FRMCS and GSM-R", "2": "GSM-R"}, "spare": [[3, 3]]},
+    "Q_SAFECONSISTLENGTH": {"clause": "7.5.1.112.1", "bits": 1, "en": "Whether the safe consist length is available", "he": "האם אורך הרכב הבטוח זמין", "kind": "enum", "values": {"0": "no", "1": "yes"}},
+    "Q_STATUSLRBG": {"clause": "7.5.1.134", "bits": 2, "en": "Status of the start of mission position in relation to the LRBG", "he": "מצב המיקום בתחילת הנסיעה ביחס ל-LRBG", "kind": "enum", "values": {"0": "invalid position, referred to an LRBG", "1": "valid position, referred to an LRBG", "2": "no position referred to an LRBG"}, "spare": [[3, 3]]},
+    "T_TEXTDISPLAY": {"values": {"1023": "no time condition"}},
+    "T_VBC": {"step": 24, "unit": "h"},
+    "V_SM": {"clause": "7.5.1.170.1", "bits": 7, "en": "Speed limit in Supervised Manoeuvre", "he": "הגבלת מהירות בתמרון מפוקח", "kind": "number", "step": 5, "unit": "km/h", "max": 120, "spare": [[121, 127]]},
+    "V_TRAIN": {"values": {"127": "standstill"}, "spare": [[121, 126]]}
+  }
+}

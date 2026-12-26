@@ -1,0 +1,249 @@
+{
+ "about": "Facts that the table extraction cannot read, or that the documents print outside a variable table. Each entry was checked in the document by hand. An entry adds to or overrides the extracted definition for the versions given.",
+ "define": {
+  "Q_NVSRBKTRG": {
+   "edition": "V360",
+   "versions": "1.0-1.1",
+   "clause": "6.5.1.5.4",
+   "bits": 1,
+   "values": [
+    [
+     "range",
+     0,
+     0,
+     "defined",
+     [
+      "no"
+     ]
+    ],
+    [
+     "range",
+     1,
+     1,
+     "defined",
+     [
+      "yes"
+     ]
+    ]
+   ],
+   "reason": "V360 lists the variable with 1 bit in the packet table and prints no definition for it. V400 uses the name Q_NVSBTSMPERM at the same place. [7.3.2.8] gives the meaning of one-bit variables."
+  }
+ },
+ "variables": {
+  "T_CYCRQST": [
+   {
+    "versions": "2.2-3.0",
+    "bits": 8,
+    "values": [
+     [
+      "range",
+      255,
+      255,
+      "defined",
+      [
+       "no",
+       "repetition"
+      ]
+     ]
+    ],
+    "reason": "V400 prints no length for this variable. The packet table 7.4.2.14 has 8 bits."
+   }
+  ],
+  "V_REVERSE": [
+   {
+    "versions": "2.2-3.0",
+    "bits": 7,
+    "values": [
+     [
+      "range",
+      121,
+      127,
+      "spare",
+      []
+     ]
+    ],
+    "reason": "V400 prints no length for this variable. The packet table 7.4.2.35 has 7 bits."
+   }
+  ],
+  "M_NVAVADH": [
+   {
+    "versions": "1.0-3.0",
+    "values": [
+     [
+      "range",
+      21,
+      31,
+      "spare",
+      []
+     ]
+    ],
+    "reason": "The spare range is printed as 1.05 to 1.55 in units of the variable, resolution 0.05."
+   }
+  ],
+  "NC_TRAIN": [
+   {
+    "versions": "2.0-3.0",
+    "values": [
+     [
+      "mask",
+      "xxxxxxxxxxx1xxx",
+      "spare",
+      []
+     ]
+    ],
+    "reason": "The pattern of bit 3 is printed with 14 places instead of 15."
+   },
+   {
+    "versions": "1.0-1.1",
+    "values": [
+     [
+      "mask",
+      "xxxxxxxxxxx1xxx",
+      "defined",
+      [
+       "cant",
+       "deficiency",
+       "130",
+       "mm"
+      ]
+     ]
+    ],
+    "reason": "The pattern of bit 3 is printed with 14 places instead of 15."
+   }
+  ],
+  "NID_MN": [
+   {
+    "versions": "1.0-1.1",
+    "values": [
+     [
+      "range",
+      9443737,
+      9443737,
+      "defined",
+      [
+       "frmcs"
+      ]
+     ]
+    ],
+    "reason": "V400 6.5.1.5.34.2 adds the value 901999 (BCD) for X = 1. V360 does not have it."
+   }
+  ],
+  "M_VERSION": [
+   {
+    "versions": "1.0-2.1",
+    "replace": true,
+    "values": [
+     [
+      "range",
+      0,
+      15,
+      "previous",
+      []
+     ],
+     [
+      "range",
+      18,
+      31,
+      "not_valid",
+      []
+     ]
+    ],
+    "reason": "7.5.1.79 of V360: X = 0 previous versions, 1.2 to 1.15 not valid, 2.2 and higher reserved and valid."
+   },
+   {
+    "versions": "2.2-3.0",
+    "replace": true,
+    "values": [
+     [
+      "range",
+      0,
+      15,
+      "previous",
+      []
+     ],
+     [
+      "range",
+      18,
+      31,
+      "not_valid",
+      []
+     ],
+     [
+      "range",
+      36,
+      47,
+      "not_valid",
+      []
+     ]
+    ],
+    "reason": "7.5.1.79 of V400: X = 0 previous versions, 1.2 to 1.15 and 2.4 to 2.15 not valid, 3.1 and higher reserved and valid."
+   }
+  ],
+  "N_PIG": [
+   {
+    "versions": "1.0-3.0",
+    "replace": true,
+    "values": [],
+    "reason": "The table prints the first and the last value as examples of a count. All eight values are defined."
+   }
+  ],
+  "N_TOTAL": [
+   {
+    "versions": "1.0-3.0",
+    "replace": true,
+    "values": [],
+    "reason": "The table prints the first and the last value as examples of a count. All eight values are defined."
+   }
+  ],
+  "Q_NVEMRRLS": [
+   {
+    "versions": "1.0-2.1",
+    "values": [
+     [
+      "range",
+      1,
+      1,
+      "defined",
+      [
+       "revoke",
+       "emergency",
+       "brake",
+       "command",
+       "when",
+       "permitted",
+       "speed",
+       "supervision",
+       "limit",
+       "no",
+       "longer",
+       "exceeded"
+      ]
+     ]
+    ],
+    "reason": "The table continues after a page break in V360, so the extraction loses the second value. Read by hand in 7.5.1.123 of the PDF text."
+   }
+  ],
+  "Q_SSCODE": [
+   {
+    "versions": "1.0-3.0",
+    "kind": "identity",
+    "reason": "The variable is a code number from 0 to 14. Only 15 has a printed label."
+   }
+  ],
+  "M_AXLELOAD": [
+   {
+    "versions": "1.0-1.1",
+    "values": [
+     [
+      "range",
+      81,
+      125,
+      "spare",
+      []
+     ]
+    ],
+    "reason": "The table prints the spare range as two rows with dots between them."
+   }
+  ]
+ }
+}

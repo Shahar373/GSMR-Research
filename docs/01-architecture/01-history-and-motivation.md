@@ -16,7 +16,7 @@ Mandating one radio bearer is what makes GSM-R part of ERTMS, together with ETCS
 | 1993 | UIC decides to base the new system on GSM. The alternative was TETRA; GSM had the advantage of being deployed since 1991/92 | Date: `VERIFIED_PRIMARY` [TR-145050, 10]. Reason: `VERIFIED_SECONDARY` [WELTE-EP11-SLIDES] |
 | 1992 | EIRENE project starts, to write the railway requirements | `VERIFIED_SECONDARY` [WELTE-EP11-SLIDES] |
 | 1995 | CEPT recommends the 900 MHz railway frequencies in T/R 25-09 | `VERIFIED_PRIMARY` for the statement [TR-145050, 10]; the recommendation itself was not read |
-| 1995-2000 | MORANE validates the concept with trial networks in France, Germany and Italy | `VERIFIED_SECONDARY` [WELTE-EP11-SLIDES], [ITU-R-M2418] |
+| 1995-2000 | MORANE validates the concept in three trial deployments, led by French, Italian and German railways | `VERIFIED_SECONDARY` [WELTE-EP11-SLIDES] |
 | 1997 | Railways sign a memorandum of understanding to stop investing in analogue systems; an Agreement on Implementation follows | `VERIFIED_SECONDARY`; numbers of signatories conflict, [DISC-02](../00-foundation/discrepancies.md) |
 | 2000 | EIRENE and MORANE specifications finalised | `VERIFIED_SECONDARY` [ITU-R-M2418], [WELTE-EP11-SLIDES] |
 | 2010-2015 | Interference from public networks at 900 MHz leads to improved receiver specifications | `VERIFIED_PRIMARY` [TS-10293301]; background [ECC-REP-162], [ERA-INTERF] |
@@ -44,7 +44,7 @@ The arguments below are the usual ones. The first is documented; the others are 
 | Reach "the driver of train X", not a phone number | Functional addressing [EIRENE-SRS, 11.3] | Registration of functional numbers, translation in the network |
 | Reach "the controller for this place" | Location dependent addressing [EIRENE-SRS, 11.7] | Short codes routed by the cell of the caller |
 | Work at speed | Mobiles work from 0 to 500 km/h [EIRENE-FRS, 4.1.4] | Fast handover, overlapping cells, equaliser margin |
-| Never lose train control silently | QoS limits for the ETCS bearer [SUBSET-093-V2, 6.3] | Higher field strength, redundancy, supervision in the ETCS application |
+| Never lose train control silently | QoS limits for the ETCS bearer [SUBSET-093-V4, 6.6] | Higher field strength, redundancy, supervision in the ETCS application |
 | Work abroad | Interconnection, roaming and border crossing [EIRENE-SRS, 17] | Common numbering plan, common band, mandatory options |
 
 Continue with the [network architecture](02-network-architecture.md).

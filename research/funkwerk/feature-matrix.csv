@@ -1,0 +1,15 @@
+feature_id,feature,standard_defined,standard_reference,supported_by_product,product_reference,optional_or_customer_specific,confirmed_for_israel_by_public_document,israel_note,evidence_ids,confidence
+FT-01,Point-to-point call between driver and controller,YES,EIRENE FRS 5.2.2,YES,CR26P with control units,standard,NO,"Railway radio in general is documented, this function over GSM-R is not",STD-E001 FW-E012 ISR-E054,HIGH
+FT-02,Calls to other drivers in the area (group call),YES,EIRENE FRS 5.2.2,YES,MT5E with ASCI; hard key 'train to train call',standard,NO,,STD-E001 FW-E015 FW-E006 ISR-E054,HIGH
+FT-03,Railway emergency call,YES,EIRENE FRS 13,YES,Dedicated hard key on all listed panels,standard,NO,No public Israeli document describes it,STD-E006 FW-E006 FW-E010 ISR-E054,HIGH
+FT-04,Calls to train staff,YES,EIRENE FRS 5.2.2.38,YES,Hard key 'call to conductor',standard,NO,In early 2020 driver-guard communication used a separate PTT system,STD-E001 FW-E006 ISR-E055,HIGH
+FT-05,Communication between drivers of one train,YES,EIRENE FRS 5.2.2.26,NOT CONFIRMED,No product page read states it by name,unknown,NO,,STD-E008,MEDIUM
+FT-06,Functional addressing,YES,EIRENE FRS 11.2,YES,MT5E software,"standard, network dependent",NO,,STD-E005 FW-E015 ISR-E054,HIGH
+FT-07,Location-dependent addressing,YES,EIRENE FRS 11.4,YES,MT5E software,"standard, network dependent",NO,,STD-E005 FW-E015 ISR-E054,HIGH
+FT-08,Shunting mode,YES,EIRENE FRS 14,YES,"CR26S, MTRS1 described for shunting radio",standard,NO,,STD-E008 FW-E013 FW-E017,MEDIUM
+FT-09,Public address and intercom link,YES (application level),EIRENE FRS 5.2.1; UIC 568,YES,UIC26 / UIC modules,optional or variant dependent,NO,,STD-E001 FW-E012 FW-E017,HIGH
+FT-10,Text messages,YES,EIRENE FRS 5.2.1,YES,MT5E and MT6E short message services,standard,NO,,STD-E001 FW-E016,MEDIUM
+FT-11,Analogue radio in the same unit (dual mode),NO,national legacy systems,YES,"ARM26C, RMA26S, MTRS1+A",optional,NO,ISR keeps VHF as voice backup; no document says it is inside the GSM-R cab radio,FW-E013 ISR-E017,HIGH
+FT-12,ETCS data bearer,YES,"EIRENE FRS 16, SRS 16","YES, by other products","EDOR 5E, RIU-ETCS 5E",separate equipment,"YES (function), NO (make)",ISR documents that ERTMS uses GSM-R as the link to trains,STD-E003 STD-E004 STD-E007 FW-E014 ISR-E042,HIGH
+FT-13,4G/5G extension or FRMCS upgrade,outside EIRENE; FRMCS specifications,UIC FRMCS,YES,"NR26-1, MT18, FGW",optional,NO,Only an LTE-R budgeting intention was reported in 2022,FW-E019 FW-E020 ISR-E051 ISR-E052,MEDIUM
+FT-14,Colour driver display with fixed emergency key and handset,YES,EIRENE FRS 5.4,YES,"MMIC, MMIT, MMIL, MMIIB",panel choice is customer specific,PARTIAL: parts list only,"MMIC, CR26 and handset are in the TRAXX parts list; the delivered configuration is not documented",STD-E002 FW-E006 FW-E008 ISR-E065 ISR-E067,HIGH

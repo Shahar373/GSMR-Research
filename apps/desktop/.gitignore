@@ -1,0 +1,5 @@
+build/
+dist/
+*.spec.bak
+selftest-output/
+*.sqlite3

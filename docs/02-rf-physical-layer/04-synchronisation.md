@@ -9,7 +9,7 @@
 | 3. Distance | Access burst measured by the BTS | Timing advance |
 | 4. Tracking | Training sequence of every burst | Small corrections |
 
-The SCH carries a reduced frame number in the parts T1, T2 and T3. The full number is [TS-100912]
+The SCH carries a reduced frame number in the parts T1, T2 and T3', from which T3 = 10 T3' + 1 follows. The full number is [TS-100912, 4]
 
 $$FN = 51\,\big((T3 - T2) \bmod 26\big) + T3 + 51\cdot 26\cdot T1$$
 

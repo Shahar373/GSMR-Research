@@ -35,11 +35,13 @@ $$P_{rx} = \underbrace{P_{tx} - L_{feeder} + G_{ant}}_{EIRP} - L_{path} - M_{sha
 
 The shadow margin for probability $p$ and deviation $\sigma$ is $M = \sigma\,Q^{-1}(1-p)$. For 95 % and $\sigma$ = 6 dB, M = 9.9 dB.
 
+**This margin does not meet the EIRENE requirement.** It gives 95 % as an *average over all places*, the public-network meaning. Shadowing changes slowly along the track, so its bad places cluster in some intervals. With this margin and the decorrelation distances measured by He et al. (22 m near the mast, 96 m farther away) [HE-2013-WCNC], 28 % and 16 % of the 100 m intervals stay below 95 % `DERIVED`, `interval_shortfall` in [rf_math.py](../../simulations/gsmr_lab/rf_math.py). A plan has to use a larger margin, and measurements have to confirm it interval by interval.
+
 Path loss: the Hata model with the open-area corrections of [TR-101362, Annex B]. Our implementation matches the document's own example (143 dB corresponds to about 30.7 km).
 
 ### Fictional example
 
-**Invented laboratory parameters:** EIRP 57 dBm, mast 30 m, antenna on the train 4 m, σ = 6 dB, quasi-open terrain. This describes no real line.
+**Invented laboratory parameters:** EIRP 57 dBm, mast 30 m, antenna on the train 4 m, σ = 6 dB, quasi-open terrain. This describes no real line. The ranges use the simple margin above, so they are **upper limits** and do not show compliance with EIRENE. The Hata model is stated for 1 to 20 km [TR-101362, Annex B.1]; 23.8 km is an extrapolation.
 
 | Level required | Largest median path loss | Range | Range if the model is 15 dB too optimistic |
 |---|---|---|---|
@@ -51,7 +53,7 @@ Lessons:
 
 - Model uncertainty matters far more than the 3 dB steps between requirements. The 15 dB is taken from the viaduct experience reported by He et al. ([chapter 6](06-channel-and-mobility.md)) and is applied here in the unfavourable direction, which that source does not state.
 - Real railway cells are often shorter than such ranges, because of terrain, handover overlap, redundancy and capacity. SUBSET-093 uses 2 km cells in an example [SUBSET-093-V2, Annex B].
-- The **uplink** has to be calculated separately: cab radios transmit at most 8 W (class 2) and handhelds 2 W (class 4) [EIRENE-SRS, Table 4-2], much less than a BTS.
+- The **uplink** has to be calculated separately: cab radios transmit at most 8 W (class 2) and handhelds 2 W (class 4) [EIRENE-SRS, Table 4-2]. Whether the uplink limits the cell depends on the base station: GSM 03.30 balances an 8 W mobile with a 16 W base station [TR-101362, Annex A.2].
 
 ## Interference ratios
 
@@ -62,9 +64,9 @@ Minimum ratios at which reference performance must still be met [TS-100910, 6.3]
 | Co-channel | 0 | 9 dB |
 | Adjacent, first | 200 kHz | −9 dB |
 | Adjacent, second | 400 kHz | −41 dB |
-| Adjacent, third | 600 kHz | −49 dB |
+| Adjacent, third | 600 kHz | −49 dB, for information only; not tested |
 
-Negative values mean that the interferer may be stronger than the wanted signal.
+The ratios apply to a wanted signal 20 dB above the reference sensitivity. Negative values mean that the interferer may be stronger than the wanted signal.
 
 **Co-channel** interference comes from frequency reuse. A line is a one-dimensional network: only two cells at the first reuse distance matter, instead of six in a plane. For equal powers and path loss exponent $n$, with cell radius $R$ and reuse distance $D$,
 

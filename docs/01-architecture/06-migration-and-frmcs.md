@@ -57,9 +57,9 @@ Requirement examples for FRMCS transport [TS-122289]: voice ≤ 100 ms at 99.9 %
 ## Coexistence
 
 - **Spectrum.** GSM-R and FRMCS must run in parallel for years [ECC-REP-294]. CEPT provides 874.4-880/919.4-925 MHz, where both share, and 1900-1910 MHz.
-- **Interworking.** A function connects the two for group, point-to-point and text communication [TS-103792].
+- **Interworking.** A function connects the two for group, point-to-point and text communication [TS-103792]. The document covers GSM-R with a **Release 4** core only [TS-103792, 1]; a network with a Release 99 core is outside its scope.
 - **On-board transition.** What a train does when it moves between a GSM-R and an FRMCS area is **not specified** in the architecture document, which says so itself [TS-103764, 6.4.2]. This is a real gap and is tracked as RQ-7-06.
 
 ## Status on 2026-12-25
 
-The FRMCS v1 documents are published but, according to ERA, not complete for tendering [ERA-CCS-APPENDIX-A]. UIC plans a first edition for a CCS TSI in 2027, and validation in MORANE-2, started in December 2024 for 34 months [UIC-FRMCS-PAGE]. Anything written here about FRMCS can change soon; re-check before use.
+The FRMCS v1 documents are published. ERA does not consider three of them (the functional and system requirements and the on-board FRS) complete for tendering **on-board** equipment. The two interface documents (FFFIS and FIS) must already be implemented in full by ETCS and ATO on-board equipment [ERA-CCS-APPENDIX-A, notes 8 and 9]. UIC plans a first edition for a CCS TSI in 2027, and validation in MORANE-2, started in December 2024 for 34 months [UIC-FRMCS-PAGE]. Anything written here about FRMCS can change soon; re-check before use.

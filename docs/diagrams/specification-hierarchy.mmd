@@ -2,7 +2,7 @@ flowchart TB
     TSI["CCS TSI<br/>Regulation (EU) 2023/1695"] --> APPA["ERA list<br/>Appendix A"]
     APPA --> FRS["EIRENE FRS 8.1.0<br/>functions"]
     APPA --> SRS["EIRENE SRS 16.1.0<br/>system"]
-    APPA --> SUB["UNISIG SUBSETs<br/>037, 093, 146"]
+    APPA --> SUB["UNISIG SUBSETs<br/>037, 146"]
     APPA --> FR["FRMCS V1 set"]
     FRS --> SRS
     SRS --> EN["EN 301 515<br/>Release 99 selection"]
@@ -10,6 +10,6 @@ flowchart TB
     SRS --> OPT["ETSI TS 103 169, 103 328,<br/>103 389, 103 066, 103 147, 102 933"]
     SRS --> MOR["MORANE FFFIS / FIS / FFFS"]
     SUB --> MOR
-    EN --> GSM["3GPP / ETSI Release 1999<br/>GSM 02 to 12 series"]
+    EN --> GSM["3GPP / ETSI Release 1999<br/>GSM 02 to 12, 3GPP 22 to 29"]
     TS281 --> GSM
     TS281 --> LATER["Individual CRs from<br/>Release 4 to Release 13"]

@@ -1,0 +1,65 @@
+{
+ "environment": {
+  "application": "0.5.0",
+  "last_commit_of_production_code": "88c38680db7c0e9d963a059e91a76ec6501f8c50",
+  "python": "3.12.3",
+  "system": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "processor": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "logical_processors": 4,
+  "qt_platform": "offscreen",
+  "packages": {
+   "PySide6-Essentials": "6.12.1",
+   "numpy": "2.5.5",
+   "pyqtgraph": "0.14.0"
+  },
+  "utc": "2026-12-26T11:05:21Z"
+ },
+ "cases": [
+  {
+   "last_event": "0 days",
+   "seconds_on_the_axis": 0,
+   "longest_stop_ms": 99.8352,
+   "measured_s": 1.2307,
+   "errors": [],
+   "number_of_errors": 0
+  },
+  {
+   "last_event": "1 days",
+   "seconds_on_the_axis": 86400,
+   "longest_stop_ms": 215.0328,
+   "measured_s": 1.2579,
+   "errors": [],
+   "number_of_errors": 0
+  },
+  {
+   "last_event": "10 days",
+   "seconds_on_the_axis": 864000,
+   "longest_stop_ms": 1275.6263,
+   "measured_s": 1.7498,
+   "errors": [],
+   "number_of_errors": 0
+  },
+  {
+   "last_event": "40 days",
+   "seconds_on_the_axis": 3456000,
+   "longest_stop_ms": 5328.9486,
+   "measured_s": 7.0194,
+   "errors": [
+    "OverflowError: ",
+    "OverflowError: "
+   ],
+   "number_of_errors": 3
+  },
+  {
+   "last_event": "start_utc_us = 0",
+   "seconds_on_the_axis": 1798283121,
+   "longest_stop_ms": 40.9634,
+   "measured_s": 1.2111,
+   "errors": [
+    "OverflowError: ",
+    "MemoryError: Unable to allocate 13.4 GiB for an array with shape (1798283124,) and data type int64"
+   ],
+   "number_of_errors": 5
+  }
+ ]
+}

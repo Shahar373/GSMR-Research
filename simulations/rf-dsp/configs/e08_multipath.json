@@ -1,0 +1,8 @@
+{"seed": 20260108, "span_hz": 1000000.0,
+ "profiles": [
+  {"name": "Open track", "direct": true, "delays_us": [0, 0.15, 0.35], "powers_db": [0, -12, -20]},
+  {"name": "Deep cutting", "direct": false, "delays_us": [0, 0.1, 0.25, 0.5, 0.9], "powers_db": [0, -3, -6, -11, -18]},
+  {"name": "Dense urban", "direct": false, "delays_us": [0, 0.4, 0.9, 1.6, 2.6, 4.2], "powers_db": [-1, 0, -3, -6, -9, -14]},
+  {"name": "Distant hillside", "direct": false, "delays_us": [0, 0.3, 0.8, 12, 13.5], "powers_db": [0, -4, -9, -8, -13]}],
+ "isi_channel": [0.6, 1.0, 0.6], "equalizer_taps": 21, "display_ebn0_db": 12, "ebn0_db": [0, 2, 4, 6, 8, 10, 12, 14],
+ "min_errors": 300, "max_bits": 1000000, "pilot_lengths": [8, 12, 16, 24, 32, 64, 128], "pilot_snr_db": 10, "pilot_trials": 1500}

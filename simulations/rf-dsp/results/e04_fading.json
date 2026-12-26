@@ -1,0 +1,139 @@
+{
+ "config": {
+  "carrier_hz": 1000000000.0,
+  "crossing_levels_db": [
+   -25,
+   -20,
+   -15,
+   -10,
+   -5,
+   0,
+   4
+  ],
+  "display_s": 0.2,
+  "display_speeds_kmh": [
+   30,
+   300
+  ],
+  "nakagami_m": [
+   0.5,
+   1,
+   4
+  ],
+  "process_rate_hz": 10000.0,
+  "rician_k_db": [
+   0,
+   6,
+   12
+  ],
+  "samples": 200000,
+  "seed": 20260104,
+  "statistics_doppler_hz": 100,
+  "statistics_records": 48,
+  "statistics_samples": 65536,
+  "zheng_xiao_trials": 4000
+ },
+ "experiment": "e04_fading",
+ "figures": [
+  {
+   "assumptions": "Unit mean power; 200,000 independent samples per curve; histograms are simulation, lines are closed forms.",
+   "experiment": "e04_fading",
+   "shows": "Rayleigh fading (no direct path) spreads down to zero. Rising Rician K or Nakagami m concentrates the envelope near its rms value, so deep fades become rare.",
+   "slug": "fig12_fading_distributions",
+   "status": "SIMULATION_VERIFIED",
+   "title": "A stronger direct path narrows the envelope distribution"
+  },
+  {
+   "assumptions": "Isotropic scattering, classical Doppler spectrum, laboratory carrier 1 GHz.",
+   "experiment": "e04_fading",
+   "shows": "Rayleigh envelopes for a slow and a fast terminal. The depth statistics are identical; only the time scale changes. Fast movement gives many short fades and slow movement a few long ones.",
+   "slug": "fig13_fading_envelopes",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Speed compresses the same fading pattern in time"
+  },
+  {
+   "assumptions": "48 records of 65,536 samples, f_d = 100 Hz; sum-of-sinusoids result averaged over 4,000 trials (Zheng & Xiao 2003).",
+   "experiment": "e04_fading",
+   "shows": "Left: the correlation of the channel gain falls to one half after 0.24/f_d, which defines a coherence time. Right: isotropic scattering concentrates power near the extreme Doppler shifts.",
+   "slug": "fig14_doppler_correlation",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Two independent fading generators reproduce the classical statistics"
+  },
+  {
+   "assumptions": "Rayleigh fading with classical spectrum; 315 s of simulated channel at f_d = 100 Hz sampled at 10 kHz.",
+   "experiment": "e04_fading",
+   "shows": "How often the envelope crosses a threshold and how long it stays below it, both normalised by maximum Doppler shift. These set the interleaver depth and frame length a link needs.",
+   "slug": "fig15_fade_rate_duration",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Fade rate and fade length follow the Rice formulas"
+  }
+ ],
+ "results": {
+  "acf_rms_error": {
+   "spectral": 0.004617120931713158,
+   "zheng_xiao": 0.02143176650994131
+  },
+  "crossings": [
+   {
+    "afd_measured": 0.0002306555423122765,
+    "afd_theory": 0.00022469682025558503,
+    "lcr_measured": 13.335545857747396,
+    "lcr_theory": 14.051302207462529,
+    "level_db": -25.0
+   },
+   {
+    "afd_measured": 0.0004006118994922536,
+    "afd_theory": 0.00040094365749734234,
+    "lcr_measured": 24.417241414388023,
+    "lcr_theory": 24.816869065693858,
+    "level_db": -20.0
+   },
+   {
+    "afd_measured": 0.0007133597301657134,
+    "afd_theory": 0.0007207671087378856,
+    "lcr_measured": 43.35403442382813,
+    "lcr_theory": 43.18732817099816,
+    "level_db": -15.0
+   },
+   {
+    "afd_measured": 0.001312251434672361,
+    "afd_theory": 0.0013268008188369223,
+    "lcr_measured": 71.45881652832031,
+    "lcr_theory": 71.72333677594519,
+    "level_db": -10.0
+   },
+   {
+    "afd_measured": 0.0026037215882877616,
+    "afd_theory": 0.0026386762461593307,
+    "lcr_measured": 103.35604349772136,
+    "lcr_theory": 102.74340638969214,
+    "level_db": -5.0
+   },
+   {
+    "afd_measured": 0.0067782894286691755,
+    "afd_theory": 0.0068549527101779495,
+    "lcr_measured": 92.91966756184897,
+    "lcr_theory": 92.2137008895789,
+    "level_db": 0.0
+   },
+   {
+    "afd_measured": 0.028177561975405035,
+    "afd_theory": 0.02851475260650493,
+    "lcr_measured": 32.57115681966146,
+    "lcr_theory": 32.2248955092129,
+    "level_db": 4.0
+   }
+  ],
+  "ks_pvalues": {
+   "nakagami_0.5": 0.06606969268118779,
+   "nakagami_1": 0.904239333122684,
+   "nakagami_4": 0.7369102938474857,
+   "rayleigh": 0.11635646846737335
+  },
+  "rician_k_estimate_db": {
+   "0": -0.04953380918433997,
+   "12": 11.994900555316113,
+   "6": 6.010006968421555
+  }
+ }
+}

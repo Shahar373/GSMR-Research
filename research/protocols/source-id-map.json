@@ -1,0 +1,1332 @@
+{
+ "schema": "source-id-map/1",
+ "foundation_catalogue": {
+  "path": "standards/catalog.json",
+  "commit": "a29468d",
+  "entries": 192
+ },
+ "s3_catalogue": {
+  "path": "research/protocols/source-catalog.json",
+  "entries": 196
+ },
+ "relations": {
+  "SAME_FILE": "Both catalogues record the same SHA-256. The identifiers are interchangeable.",
+  "SAME_EDITION": "Same document and edition by number and version, but at least one side records no hash.",
+  "SAME_DOCUMENT": "Same document, but at least one side records no edition. Settle the edition before moving a citation.",
+  "OTHER_EDITION": "Same document number, different edition. **Not interchangeable**: compare before moving a citation.",
+  "RENUMBERED": "Same specification under its GSM number and its later 3GPP number. **Not interchangeable.**"
+ },
+ "links": [
+  {
+   "foundation_id": "EIRENE-FRS",
+   "s3_id": "UIC-EIRENE-FRS-8.1.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "EIRENE-SRS",
+   "s3_id": "UIC-EIRENE-SRS-16.1.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "EN-301515",
+   "s3_id": "ETSI-EN-301515-3.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "FRMCS-FFFIS-7950",
+   "s3_id": "UIC-FFFIS-7950-1.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "FRMCS-FRS-7120",
+   "s3_id": "UIC-FU-7120-1.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "FRMCS-SRS-7800",
+   "s3_id": "UIC-AT-7800-1.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "MORANE-A11T6001",
+   "s3_id": "UIC-A11T6001-14.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "MORANE-E10T6001",
+   "s3_id": "UIC-E10T6001-4.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "MORANE-E12T6001",
+   "s3_id": "UIC-E12T6001-5.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "MORANE-F10T6001",
+   "s3_id": "UIC-F10T6001-4",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "MORANE-F10T6002",
+   "s3_id": "UIC-F10T6002-5",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "MORANE-F10T6003",
+   "s3_id": "UIC-F10T6003-4",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "MORANE-F12T6001",
+   "s3_id": "UIC-F12T6001-3",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "MORANE-F12T6002",
+   "s3_id": "UIC-F12T6002-5",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "MORANE-F12T6003",
+   "s3_id": "MORANE-F12T6003-4",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "MORANE-P38T9001",
+   "s3_id": "UIC-P38T9001-6.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "SUBSET-037-1",
+   "s3_id": "UNISIG-SUBSET-037-1-4.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "SUBSET-037-2",
+   "s3_id": "UNISIG-SUBSET-037-2-4.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "SUBSET-037-3",
+   "s3_id": "UNISIG-SUBSET-037-3-4.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "SUBSET-093-V2",
+   "s3_id": "UNISIG-SUBSET-093-2.3.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "SUBSET-146",
+   "s3_id": "UNISIG-SUBSET-146-4.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TR-102627",
+   "s3_id": "ETSI-TR-102627-1.1.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TR-103134",
+   "s3_id": "ETSI-TR-103134-1.1.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TR-103459",
+   "s3_id": "ETSI-TR-103459-1.2.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-100573",
+   "s3_id": "ETSI-TS-100573-8.9.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-100908",
+   "s3_id": "ETSI-TS-100908-8.11.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-100925",
+   "s3_id": "ETSI-TS-100925-8.2.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-100926",
+   "s3_id": "ETSI-TS-100926-8.2.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-100929",
+   "s3_id": "ETSI-TS-100929-8.6.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-100930",
+   "s3_id": "ETSI-TS-100930-8.7.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-100933",
+   "s3_id": "ETSI-TS-100933-8.6.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-100934",
+   "s3_id": "ETSI-TS-100934-8.5.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-100938",
+   "s3_id": "ETSI-TS-100938-8.4.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-100948",
+   "s3_id": "ETSI-TS-100948-8.1.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-100949",
+   "s3_id": "ETSI-TS-100949-8.1.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-101503",
+   "s3_id": "ETSI-TS-101503-8.27.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-102281",
+   "s3_id": "ETSI-TS-102281-3.1.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-102610",
+   "s3_id": "ETSI-TS-102610-1.3.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-103066",
+   "s3_id": "ETSI-TS-103066-1.1.2",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-103169",
+   "s3_id": "ETSI-TS-103169-1.1.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-103328",
+   "s3_id": "ETSI-TS-103328-1.2.2",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-103389",
+   "s3_id": "ETSI-TS-103389-3.4.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-103764",
+   "s3_id": "ETSI-TS-103764-1.1.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-10376501",
+   "s3_id": "ETSI-TS-10376501-1.1.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-10376502",
+   "s3_id": "ETSI-TS-10376502-1.1.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-10376503",
+   "s3_id": "ETSI-TS-10376503-1.1.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-10376504",
+   "s3_id": "ETSI-TS-10376504-1.1.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-10376505",
+   "s3_id": "ETSI-TS-10376505-1.1.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-103792",
+   "s3_id": "ETSI-TS-103792-1.1.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-122002",
+   "s3_id": "ETSI-TS-122002-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-122016",
+   "s3_id": "ETSI-TS-122016-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-122067",
+   "s3_id": "ETSI-TS-122067-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-122087",
+   "s3_id": "ETSI-TS-122087-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-122289",
+   "s3_id": "ETSI-TS-122289-19.0.1",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-123002",
+   "s3_id": "ETSI-TS-123002-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-123003",
+   "s3_id": "ETSI-TS-123003-19.8.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-123060",
+   "s3_id": "ETSI-TS-123060-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-123067",
+   "s3_id": "ETSI-TS-123067-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-123122",
+   "s3_id": "ETSI-TS-123122-19.7.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-124007",
+   "s3_id": "ETSI-TS-124007-19.5.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-124008",
+   "s3_id": "ETSI-TS-124008-19.5.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-124010",
+   "s3_id": "ETSI-TS-124010-19.1.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-124011",
+   "s3_id": "ETSI-TS-124011-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-124067",
+   "s3_id": "ETSI-TS-124067-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-124087",
+   "s3_id": "ETSI-TS-124087-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-142009",
+   "s3_id": "ETSI-TS-142009-4.1.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-142068",
+   "s3_id": "ETSI-TS-142068-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-142069",
+   "s3_id": "ETSI-TS-142069-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-143020",
+   "s3_id": "ETSI-TS-143020-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-143051",
+   "s3_id": "ETSI-TS-143051-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-143064",
+   "s3_id": "ETSI-TS-143064-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-143068",
+   "s3_id": "ETSI-TS-143068-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-143069",
+   "s3_id": "ETSI-TS-143069-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-144003",
+   "s3_id": "ETSI-TS-144003-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-144004",
+   "s3_id": "ETSI-TS-144004-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-144005",
+   "s3_id": "ETSI-TS-144005-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-144006",
+   "s3_id": "ETSI-TS-144006-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-144018",
+   "s3_id": "ETSI-TS-144018-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-144060",
+   "s3_id": "ETSI-TS-144060-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-144064",
+   "s3_id": "ETSI-TS-144064-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-144068",
+   "s3_id": "ETSI-TS-144068-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-144069",
+   "s3_id": "ETSI-TS-144069-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-145001",
+   "s3_id": "ETSI-TS-145001-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-145002",
+   "s3_id": "ETSI-TS-145002-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-145008",
+   "s3_id": "ETSI-TS-145008-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-148008",
+   "s3_id": "ETSI-TS-148008-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "TS-148020",
+   "s3_id": "ETSI-TS-148020-19.0.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "UIC-O-2475",
+   "s3_id": "UIC-O2475-3.0",
+   "relation": "SAME_FILE",
+   "basis": "SHA-256"
+  },
+  {
+   "foundation_id": "SUBSET-093-V4",
+   "s3_id": "UNISIG-SUBSET-093-4.0.0",
+   "relation": "SAME_EDITION",
+   "basis": "Document number and version"
+  },
+  {
+   "foundation_id": "UIC-O-2475-V4",
+   "s3_id": "UIC-O2475-4.0.0",
+   "relation": "SAME_EDITION",
+   "basis": "Document number and version"
+  },
+  {
+   "foundation_id": "EN-50159",
+   "s3_id": "CENELEC-EN-50159",
+   "relation": "SAME_DOCUMENT",
+   "basis": "Same standard; neither side read it"
+  },
+  {
+   "foundation_id": "ERA-CCS-APPENDIX-A",
+   "s3_id": "ERA-CCS-TSI-APPENDIX-A",
+   "relation": "SAME_DOCUMENT",
+   "basis": "Same ERA web page"
+  },
+  {
+   "foundation_id": "EU-2023-1695",
+   "s3_id": "EU-CCS-TSI-2023-1695",
+   "relation": "SAME_DOCUMENT",
+   "basis": "Same legal act; neither side read it"
+  },
+  {
+   "foundation_id": "TS-103368",
+   "s3_id": "ETSI-TS-103368-1.2.1",
+   "relation": "SAME_DOCUMENT",
+   "basis": "no edition recorded and 1.2.1"
+  },
+  {
+   "foundation_id": "EIRENE-FRS-8.0.0",
+   "s3_id": "UIC-EIRENE-FRS-8.1.0",
+   "relation": "OTHER_EDITION",
+   "basis": "8.0.0 and 8.1.0"
+  },
+  {
+   "foundation_id": "EIRENE-SRS-16.0.0",
+   "s3_id": "UIC-EIRENE-SRS-16.1.0",
+   "relation": "OTHER_EDITION",
+   "basis": "16.0.0 and 16.1.0"
+  },
+  {
+   "foundation_id": "FRMCS-SRS-7800",
+   "s3_id": "UIC-AT-7800-2",
+   "relation": "OTHER_EDITION",
+   "basis": "1.0.0 and 2.1.0"
+  },
+  {
+   "foundation_id": "SUBSET-037-V2",
+   "s3_id": "UNISIG-SUBSET-037-1-4.0.0",
+   "relation": "OTHER_EDITION",
+   "basis": "Edition 4.0.0 is split into parts; part 3 covers FRMCS only"
+  },
+  {
+   "foundation_id": "SUBSET-037-V2",
+   "s3_id": "UNISIG-SUBSET-037-2-4.0.0",
+   "relation": "OTHER_EDITION",
+   "basis": "Edition 4.0.0 is split into parts; part 3 covers FRMCS only"
+  },
+  {
+   "foundation_id": "SUBSET-093-V2",
+   "s3_id": "UNISIG-SUBSET-093-4.0.0",
+   "relation": "OTHER_EDITION",
+   "basis": "2.3.0 and 4.0.0"
+  },
+  {
+   "foundation_id": "SUBSET-093-V4",
+   "s3_id": "UNISIG-SUBSET-093-2.3.0",
+   "relation": "OTHER_EDITION",
+   "basis": "4.0.0 and 2.3.0"
+  },
+  {
+   "foundation_id": "TS-122002",
+   "s3_id": "ETSI-TS-122002-3.6.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 3.6.0"
+  },
+  {
+   "foundation_id": "TS-122002",
+   "s3_id": "ETSI-TS-122002-4.2.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.2.0"
+  },
+  {
+   "foundation_id": "TS-122016",
+   "s3_id": "ETSI-TS-122016-4.2.1",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.2.1"
+  },
+  {
+   "foundation_id": "TS-122067",
+   "s3_id": "ETSI-TS-122067-3.0.1",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 3.0.1"
+  },
+  {
+   "foundation_id": "TS-122067",
+   "s3_id": "ETSI-TS-122067-4.1.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.1.0"
+  },
+  {
+   "foundation_id": "TS-122087",
+   "s3_id": "ETSI-TS-122087-3.1.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 3.1.0"
+  },
+  {
+   "foundation_id": "TS-122087",
+   "s3_id": "ETSI-TS-122087-4.0.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.0.0"
+  },
+  {
+   "foundation_id": "TS-123002",
+   "s3_id": "ETSI-TS-123002-4.8.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.8.0"
+  },
+  {
+   "foundation_id": "TS-123003",
+   "s3_id": "ETSI-TS-123003-4.9.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.8.0 and 4.9.0"
+  },
+  {
+   "foundation_id": "TS-123060",
+   "s3_id": "ETSI-TS-123060-3.17.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 3.17.0"
+  },
+  {
+   "foundation_id": "TS-123060",
+   "s3_id": "ETSI-TS-123060-4.11.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.11.0"
+  },
+  {
+   "foundation_id": "TS-123067",
+   "s3_id": "ETSI-TS-123067-3.3.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 3.3.0"
+  },
+  {
+   "foundation_id": "TS-123067",
+   "s3_id": "ETSI-TS-123067-4.1.1",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.1.1"
+  },
+  {
+   "foundation_id": "TS-123122",
+   "s3_id": "ETSI-TS-123122-4.4.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.7.0 and 4.4.0"
+  },
+  {
+   "foundation_id": "TS-124007",
+   "s3_id": "ETSI-TS-124007-4.4.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.5.0 and 4.4.0"
+  },
+  {
+   "foundation_id": "TS-124008",
+   "s3_id": "ETSI-TS-124008-3.20.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.5.0 and 3.20.0"
+  },
+  {
+   "foundation_id": "TS-124008",
+   "s3_id": "ETSI-TS-124008-4.17.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.5.0 and 4.17.0"
+  },
+  {
+   "foundation_id": "TS-124010",
+   "s3_id": "ETSI-TS-124010-4.2.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.1.0 and 4.2.0"
+  },
+  {
+   "foundation_id": "TS-124011",
+   "s3_id": "ETSI-TS-124011-4.1.1",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.1.1"
+  },
+  {
+   "foundation_id": "TS-124067",
+   "s3_id": "ETSI-TS-124067-4.1.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.1.0"
+  },
+  {
+   "foundation_id": "TS-124087",
+   "s3_id": "ETSI-TS-124087-4.0.1",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.0.1"
+  },
+  {
+   "foundation_id": "TS-129002",
+   "s3_id": "ETSI-TS-129002-4.18.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.1.0 and 4.18.0"
+  },
+  {
+   "foundation_id": "TS-142068",
+   "s3_id": "ETSI-TS-142068-4.2.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.2.0"
+  },
+  {
+   "foundation_id": "TS-142069",
+   "s3_id": "ETSI-TS-142069-4.2.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.2.0"
+  },
+  {
+   "foundation_id": "TS-143020",
+   "s3_id": "ETSI-TS-143020-4.5.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.5.0"
+  },
+  {
+   "foundation_id": "TS-143064",
+   "s3_id": "ETSI-TS-143064-4.5.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.5.0"
+  },
+  {
+   "foundation_id": "TS-143068",
+   "s3_id": "ETSI-TS-143068-4.6.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.6.0"
+  },
+  {
+   "foundation_id": "TS-143069",
+   "s3_id": "ETSI-TS-143069-4.5.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.5.0"
+  },
+  {
+   "foundation_id": "TS-144003",
+   "s3_id": "ETSI-TS-144003-4.0.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.0.0"
+  },
+  {
+   "foundation_id": "TS-144004",
+   "s3_id": "ETSI-TS-144004-4.2.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.2.0"
+  },
+  {
+   "foundation_id": "TS-144005",
+   "s3_id": "ETSI-TS-144005-4.0.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.0.0"
+  },
+  {
+   "foundation_id": "TS-144006",
+   "s3_id": "ETSI-TS-144006-4.3.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.3.0"
+  },
+  {
+   "foundation_id": "TS-144018",
+   "s3_id": "ETSI-TS-144018-4.23.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.23.0"
+  },
+  {
+   "foundation_id": "TS-144060",
+   "s3_id": "ETSI-TS-144060-4.23.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.23.0"
+  },
+  {
+   "foundation_id": "TS-144064",
+   "s3_id": "ETSI-TS-144064-4.4.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.4.0"
+  },
+  {
+   "foundation_id": "TS-144068",
+   "s3_id": "ETSI-TS-144068-4.3.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.3.0"
+  },
+  {
+   "foundation_id": "TS-144069",
+   "s3_id": "ETSI-TS-144069-4.3.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.3.0"
+  },
+  {
+   "foundation_id": "TS-145001",
+   "s3_id": "ETSI-TS-145001-4.5.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.5.0"
+  },
+  {
+   "foundation_id": "TS-145002",
+   "s3_id": "ETSI-TS-145002-4.8.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.8.0"
+  },
+  {
+   "foundation_id": "TS-145008",
+   "s3_id": "ETSI-TS-145008-4.19.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.19.0"
+  },
+  {
+   "foundation_id": "TS-148008",
+   "s3_id": "ETSI-TS-148008-4.10.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.10.0"
+  },
+  {
+   "foundation_id": "TS-148020",
+   "s3_id": "ETSI-TS-148020-4.1.0",
+   "relation": "OTHER_EDITION",
+   "basis": "19.0.0 and 4.1.0"
+  },
+  {
+   "foundation_id": "UIC-O-2475",
+   "s3_id": "UIC-O2475-4.0.0",
+   "relation": "OTHER_EDITION",
+   "basis": "3.0 and 4.0.0"
+  },
+  {
+   "foundation_id": "UIC-O-2475-V4",
+   "s3_id": "UIC-O2475-3.0",
+   "relation": "OTHER_EDITION",
+   "basis": "4.0.0 and 3.0"
+  },
+  {
+   "foundation_id": "UIC-O-3001-4",
+   "s3_id": "UIC-O3001-4-2.0.0",
+   "relation": "OTHER_EDITION",
+   "basis": "1.2.0 and 2.0.0"
+  },
+  {
+   "foundation_id": "TS-100573",
+   "s3_id": "ETSI-TS-145001-19.0.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 573 and TS 145 001"
+  },
+  {
+   "foundation_id": "TS-100573",
+   "s3_id": "ETSI-TS-145001-4.5.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 573 and TS 145 001"
+  },
+  {
+   "foundation_id": "TS-100590",
+   "s3_id": "ETSI-TS-148008-19.0.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 590 and TS 148 008"
+  },
+  {
+   "foundation_id": "TS-100590",
+   "s3_id": "ETSI-TS-148008-4.10.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 590 and TS 148 008"
+  },
+  {
+   "foundation_id": "TS-100908",
+   "s3_id": "ETSI-TS-145002-19.0.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 908 and TS 145 002"
+  },
+  {
+   "foundation_id": "TS-100908",
+   "s3_id": "ETSI-TS-145002-4.8.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 908 and TS 145 002"
+  },
+  {
+   "foundation_id": "TS-100911",
+   "s3_id": "ETSI-TS-145008-19.0.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 911 and TS 145 008"
+  },
+  {
+   "foundation_id": "TS-100911",
+   "s3_id": "ETSI-TS-145008-4.19.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 911 and TS 145 008"
+  },
+  {
+   "foundation_id": "TS-100925",
+   "s3_id": "ETSI-TS-142068-19.0.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 925 and TS 142 068"
+  },
+  {
+   "foundation_id": "TS-100925",
+   "s3_id": "ETSI-TS-142068-4.2.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 925 and TS 142 068"
+  },
+  {
+   "foundation_id": "TS-100926",
+   "s3_id": "ETSI-TS-142069-19.0.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 926 and TS 142 069"
+  },
+  {
+   "foundation_id": "TS-100926",
+   "s3_id": "ETSI-TS-142069-4.2.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 926 and TS 142 069"
+  },
+  {
+   "foundation_id": "TS-100929",
+   "s3_id": "ETSI-TS-143020-19.0.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 929 and TS 143 020"
+  },
+  {
+   "foundation_id": "TS-100929",
+   "s3_id": "ETSI-TS-143020-4.5.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 929 and TS 143 020"
+  },
+  {
+   "foundation_id": "TS-100930",
+   "s3_id": "ETSI-TS-143022-19.1.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 930 and TS 143 022"
+  },
+  {
+   "foundation_id": "TS-100930",
+   "s3_id": "ETSI-TS-143022-4.6.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 930 and TS 143 022"
+  },
+  {
+   "foundation_id": "TS-100933",
+   "s3_id": "ETSI-TS-143068-19.0.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 933 and TS 143 068"
+  },
+  {
+   "foundation_id": "TS-100933",
+   "s3_id": "ETSI-TS-143068-4.6.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 933 and TS 143 068"
+  },
+  {
+   "foundation_id": "TS-100934",
+   "s3_id": "ETSI-TS-143069-19.0.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 934 and TS 143 069"
+  },
+  {
+   "foundation_id": "TS-100934",
+   "s3_id": "ETSI-TS-143069-4.5.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 934 and TS 143 069"
+  },
+  {
+   "foundation_id": "TS-100938",
+   "s3_id": "ETSI-TS-144006-19.0.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 938 and TS 144 006"
+  },
+  {
+   "foundation_id": "TS-100938",
+   "s3_id": "ETSI-TS-144006-4.3.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 938 and TS 144 006"
+  },
+  {
+   "foundation_id": "TS-100948",
+   "s3_id": "ETSI-TS-144068-19.0.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 948 and TS 144 068"
+  },
+  {
+   "foundation_id": "TS-100948",
+   "s3_id": "ETSI-TS-144068-4.3.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 948 and TS 144 068"
+  },
+  {
+   "foundation_id": "TS-100949",
+   "s3_id": "ETSI-TS-144069-19.0.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 949 and TS 144 069"
+  },
+  {
+   "foundation_id": "TS-100949",
+   "s3_id": "ETSI-TS-144069-4.3.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 100 949 and TS 144 069"
+  },
+  {
+   "foundation_id": "TS-101503",
+   "s3_id": "ETSI-TS-144018-19.0.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 101 503 and TS 144 018"
+  },
+  {
+   "foundation_id": "TS-101503",
+   "s3_id": "ETSI-TS-144018-4.23.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 101 503 and TS 144 018"
+  },
+  {
+   "foundation_id": "TS-124007",
+   "s3_id": "ETSI-TS-100939-7.3.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 124 007 and TS 100 939"
+  },
+  {
+   "foundation_id": "TS-124008",
+   "s3_id": "ETSI-TS-100940-7.21.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 124 008 and TS 100 940"
+  },
+  {
+   "foundation_id": "TS-124010",
+   "s3_id": "ETSI-TS-100941-7.1.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 124 010 and TS 100 941"
+  },
+  {
+   "foundation_id": "TS-124011",
+   "s3_id": "ETSI-TS-100942-7.1.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 124 011 and TS 100 942"
+  },
+  {
+   "foundation_id": "TS-142009",
+   "s3_id": "ETSI-TS-100920-8.1.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 142 009 and TS 100 920"
+  },
+  {
+   "foundation_id": "TS-142068",
+   "s3_id": "ETSI-TS-100925-8.2.1",
+   "relation": "RENUMBERED",
+   "basis": "TS 142 068 and TS 100 925"
+  },
+  {
+   "foundation_id": "TS-142069",
+   "s3_id": "ETSI-TS-100926-8.2.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 142 069 and TS 100 926"
+  },
+  {
+   "foundation_id": "TS-143020",
+   "s3_id": "ETSI-TS-100929-8.6.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 143 020 and TS 100 929"
+  },
+  {
+   "foundation_id": "TS-143064",
+   "s3_id": "ETSI-TS-101350-8.12.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 143 064 and TS 101 350"
+  },
+  {
+   "foundation_id": "TS-143068",
+   "s3_id": "ETSI-TS-100933-8.6.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 143 068 and TS 100 933"
+  },
+  {
+   "foundation_id": "TS-143069",
+   "s3_id": "ETSI-TS-100934-8.5.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 143 069 and TS 100 934"
+  },
+  {
+   "foundation_id": "TS-144004",
+   "s3_id": "ETSI-TS-100936-8.1.2",
+   "relation": "RENUMBERED",
+   "basis": "TS 144 004 and TS 100 936"
+  },
+  {
+   "foundation_id": "TS-144005",
+   "s3_id": "ETSI-TS-100937-8.0.2",
+   "relation": "RENUMBERED",
+   "basis": "TS 144 005 and TS 100 937"
+  },
+  {
+   "foundation_id": "TS-144006",
+   "s3_id": "ETSI-TS-100938-8.4.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 144 006 and TS 100 938"
+  },
+  {
+   "foundation_id": "TS-144018",
+   "s3_id": "ETSI-TS-101503-8.27.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 144 018 and TS 101 503"
+  },
+  {
+   "foundation_id": "TS-144060",
+   "s3_id": "ETSI-TS-101349-8.27.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 144 060 and TS 101 349"
+  },
+  {
+   "foundation_id": "TS-144064",
+   "s3_id": "ETSI-TS-101351-8.7.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 144 064 and TS 101 351"
+  },
+  {
+   "foundation_id": "TS-144068",
+   "s3_id": "ETSI-TS-100948-8.1.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 144 068 and TS 100 948"
+  },
+  {
+   "foundation_id": "TS-144069",
+   "s3_id": "ETSI-TS-100949-8.1.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 144 069 and TS 100 949"
+  },
+  {
+   "foundation_id": "TS-145001",
+   "s3_id": "ETSI-TS-100573-8.9.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 145 001 and TS 100 573"
+  },
+  {
+   "foundation_id": "TS-145002",
+   "s3_id": "ETSI-TS-100908-8.11.0",
+   "relation": "RENUMBERED",
+   "basis": "TS 145 002 and TS 100 908"
+  }
+ ],
+ "foundation_only": [
+  "CEPT-REP-74",
+  "CEPT-REP-90",
+  "CEPT-TR-25-09",
+  "ECC-DEC-20-02",
+  "ECC-REP-162",
+  "ECC-REP-229",
+  "ECC-REP-294",
+  "ECC-REP-318",
+  "EEIG-04E117",
+  "EN-30039201",
+  "EN-30039202",
+  "ERA-INTERF",
+  "EU-2021-1730",
+  "FRMCS-FIS-7970",
+  "HE-2013-TAP",
+  "HE-2013-WCNC",
+  "ITU-R-M2418",
+  "ITU-R-M2442",
+  "ITU-R-M2442-0",
+  "MORANE-F12T7003",
+  "SUBSET-148",
+  "TR-101362",
+  "TR-102398",
+  "TR-103554",
+  "TR-103768",
+  "TR-103791",
+  "TR-121905",
+  "TR-122989",
+  "TR-145050",
+  "TR-145903",
+  "TR-145914",
+  "TR-145926",
+  "TS-100909",
+  "TS-100910",
+  "TS-100912",
+  "TS-100959",
+  "TS-101087",
+  "TS-10236101",
+  "TS-10236102",
+  "TS-10236103",
+  "TS-10236104",
+  "TS-10293201",
+  "TS-10293301",
+  "TS-10293302",
+  "TS-103147",
+  "TS-103793",
+  "TS-122034",
+  "TS-122060",
+  "TS-123009",
+  "TS-123012",
+  "TS-123014",
+  "TS-123018",
+  "TS-123094",
+  "TS-123236",
+  "TS-124030",
+  "TS-126071",
+  "TS-127001",
+  "TS-133102",
+  "TS-138104",
+  "TS-141101",
+  "TS-142033",
+  "TS-143005",
+  "TS-143013",
+  "TS-143045",
+  "TS-143050",
+  "TS-143059",
+  "TS-144001",
+  "TS-145003",
+  "TS-145004",
+  "TS-145005",
+  "TS-145009",
+  "TS-145010",
+  "TS-146001",
+  "TS-146010",
+  "TS-148002",
+  "TS-148006",
+  "TS-148016",
+  "TS-148018",
+  "TS-148058",
+  "TS-148060",
+  "TS-151010-1",
+  "TS-155205",
+  "UIC-FRMCS-PAGE",
+  "UIC-O-2875",
+  "UIC-O-8300",
+  "UIC-O-8350",
+  "UIC-O-8664",
+  "UIC-O-8736",
+  "WELTE-EP11-SLIDES",
+  "WELTE-EP11-VIDEO",
+  "ZHOU-2014-RADIOENG"
+ ],
+ "s3_only": [
+  "ERA-CCS-TSI-GUIDE-INFORMATIVE",
+  "ETSI-TS-100922-8.0.0",
+  "ETSI-TS-100945-8.3.0",
+  "ETSI-TS-101038-7.0.0",
+  "ETSI-TS-122004-3.3.0",
+  "ETSI-TS-122011-19.7.0",
+  "ETSI-TS-122011-4.8.0",
+  "ETSI-TS-122038-4.3.0",
+  "ETSI-TS-122090-3.1.0",
+  "ETSI-TS-122094-3.1.0",
+  "ETSI-TS-122101-4.10.0",
+  "ETSI-TS-122280-19.7.0",
+  "ETSI-TS-123040-19.0.0",
+  "ETSI-TS-123040-4.10.0",
+  "ETSI-TS-123087-19.0.0",
+  "ETSI-TS-123087-3.1.0",
+  "ETSI-TS-123087-4.0.0",
+  "ETSI-TS-124022-19.0.0",
+  "ETSI-TS-124022-3.5.0",
+  "ETSI-TS-124022-4.1.0",
+  "ETSI-TS-124080-19.4.0",
+  "ETSI-TS-124080-4.4.0",
+  "ETSI-TS-133210-19.3.0",
+  "ETSI-TS-143010-19.0.0",
+  "ETSI-TS-143010-4.2.0",
+  "ETSI-TS-144021-19.0.0",
+  "ETSI-TS-144021-4.1.0",
+  "ETSI-TS-151011-4.15.0",
+  "ITU-T-E.164",
+  "ITU-T-E.212",
+  "ITU-T-Q.920",
+  "ITU-T-Q.921",
+  "ITU-T-Q.931",
+  "ITU-T-Q.955.3",
+  "ITU-T-V.110",
+  "ITU-T-X.224",
+  "UIC-O3001-1-2.0.0",
+  "UIC-O3001-2-1.1.0",
+  "UIC-O3001-3-1.1.0",
+  "UIC-O3001-3-2.0.0",
+  "UIC-O3001-5-1.0.0",
+  "UNISIG-SUBSET-023-4.0.0",
+  "UNISIG-SUBSET-026-2-4.0.0",
+  "UNISIG-SUBSET-038-4.0.0",
+  "UNISIG-SUBSET-041-4.0.0",
+  "UNISIG-SUBSET-137-4.0.0"
+ ]
+}

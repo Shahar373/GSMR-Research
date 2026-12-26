@@ -1,0 +1,2 @@
+{"seed": 20260103, "min_errors": 400, "max_bits": 4000000, "min_theory_ber": 2e-05, "ebn0_db": [0, 2, 4, 6, 8, 10, 12],
+ "cpm_sps": 4, "cpm_ebn0_db": [0, 2, 4, 6, 7, 8, 9], "cpm_max_bits": 800000, "rrc_rolloff": 0.35}

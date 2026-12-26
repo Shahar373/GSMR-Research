@@ -1,0 +1,453 @@
+{
+ "config": {
+  "display_ebn0_db": 12,
+  "ebn0_db": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14
+  ],
+  "equalizer_taps": 21,
+  "isi_channel": [
+   0.6,
+   1.0,
+   0.6
+  ],
+  "max_bits": 1000000,
+  "min_errors": 300,
+  "pilot_lengths": [
+   8,
+   12,
+   16,
+   24,
+   32,
+   64,
+   128
+  ],
+  "pilot_snr_db": 10,
+  "pilot_trials": 1500,
+  "profiles": [
+   {
+    "delays_us": [
+     0,
+     0.15,
+     0.35
+    ],
+    "direct": true,
+    "name": "Open track",
+    "powers_db": [
+     0,
+     -12,
+     -20
+    ]
+   },
+   {
+    "delays_us": [
+     0,
+     0.1,
+     0.25,
+     0.5,
+     0.9
+    ],
+    "direct": false,
+    "name": "Deep cutting",
+    "powers_db": [
+     0,
+     -3,
+     -6,
+     -11,
+     -18
+    ]
+   },
+   {
+    "delays_us": [
+     0,
+     0.4,
+     0.9,
+     1.6,
+     2.6,
+     4.2
+    ],
+    "direct": false,
+    "name": "Dense urban",
+    "powers_db": [
+     -1,
+     0,
+     -3,
+     -6,
+     -9,
+     -14
+    ]
+   },
+   {
+    "delays_us": [
+     0,
+     0.3,
+     0.8,
+     12,
+     13.5
+    ],
+    "direct": false,
+    "name": "Distant hillside",
+    "powers_db": [
+     0,
+     -4,
+     -9,
+     -8,
+     -13
+    ]
+   }
+  ],
+  "seed": 20260108,
+  "span_hz": 1000000.0
+ },
+ "experiment": "e08_multipath",
+ "figures": [
+  {
+   "assumptions": "Invented tap sets with qualitative resemblance to open, cutting, urban and distant-hill situations; not taken from any standard or measurement.",
+   "experiment": "e08_multipath",
+   "shows": "Mean power-delay profiles of four fictional environments. Dotted line: mean excess delay. Shaded band: one rms delay spread each side. A weak but late echo dominates the rms value.",
+   "slug": "fig29_impulse_responses",
+   "status": "ANALYTICALLY_VERIFIED",
+   "title": "Terrain sets the delay spread: nearly none in the open, microseconds with distant reflectors"
+  },
+  {
+   "assumptions": "Uncorrelated scattering; Rayleigh taps, with a fixed first tap in the open profile.",
+   "experiment": "e08_multipath",
+   "shows": "Left: one random transfer function per environment. Right: correlation between two frequencies. The hillside profile has the largest rms delay spread, yet its weak late echo only ripples the correlation: at the 90 % level it is the narrowest, at the 50 % level the urban profile is narrower. State the correlation level with every coherence bandwidth.",
+   "slug": "fig30_frequency_selectivity",
+   "status": "ANALYTICALLY_VERIFIED",
+   "title": "Delay spread alone does not fix the coherence bandwidth"
+  },
+  {
+   "assumptions": "Static symbol-spaced channel [0.6, 1.0, 0.6] (normalised), perfectly known; BPSK; up to 1e+06 bits per point; 95 % bars treat errors as independent.",
+   "experiment": "e08_multipath",
+   "shows": "A channel with a spectral null inside the band. A linear equaliser cannot restore the null without amplifying noise; the sequence detector uses the echo energy instead. This is why narrowband mobile receivers favour trellis equalisers.",
+   "slug": "fig31_equalization",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Sequence detection recovers most of the loss that linear equalisation cannot"
+  },
+  {
+   "assumptions": "3-tap static channel, 10 dB SNR, independent random \u00b11 pilots for each of 1500 trials. No standard sequence is used.",
+   "experiment": "e08_multipath",
+   "shows": "Mean squared error of a least-squares channel estimate. Random pilots approach the ideal white-pilot bound only when long, which is why practical systems use designed sequences.",
+   "slug": "fig32_channel_estimation",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Longer pilots give a proportionally smaller channel estimation error"
+  }
+ ],
+ "results": {
+  "equalization": {
+   "linear": [
+    {
+     "ci_high": 0.19392216800559858,
+     "ci_low": 0.19023570755779984,
+     "confidence": 0.95,
+     "ebn0_db": 0,
+     "errors": 33805,
+     "rate": 0.19207386363636364,
+     "trials": 176000
+    },
+    {
+     "ci_high": 0.16808328122716998,
+     "ci_low": 0.16459817117343967,
+     "confidence": 0.95,
+     "ebn0_db": 2,
+     "errors": 29275,
+     "rate": 0.16633522727272726,
+     "trials": 176000
+    },
+    {
+     "ci_high": 0.14301717672577927,
+     "ci_low": 0.13975600904256588,
+     "confidence": 0.95,
+     "ebn0_db": 4,
+     "errors": 24883,
+     "rate": 0.1413806818181818,
+     "trials": 176000
+    },
+    {
+     "ci_high": 0.11899642081533793,
+     "ci_low": 0.11598210059883361,
+     "confidence": 0.95,
+     "ebn0_db": 6,
+     "errors": 20677,
+     "rate": 0.11748295454545454,
+     "trials": 176000
+    },
+    {
+     "ci_high": 0.09708273521712221,
+     "ci_low": 0.09432832578699724,
+     "confidence": 0.95,
+     "ebn0_db": 8,
+     "errors": 16843,
+     "rate": 0.09569886363636364,
+     "trials": 176000
+    },
+    {
+     "ci_high": 0.074585904312521,
+     "ci_low": 0.07214408023406182,
+     "confidence": 0.95,
+     "ebn0_db": 10,
+     "errors": 12911,
+     "rate": 0.07335795454545455,
+     "trials": 176000
+    },
+    {
+     "ci_high": 0.053047527112579054,
+     "ci_low": 0.05096726089583769,
+     "confidence": 0.95,
+     "ebn0_db": 12,
+     "errors": 9152,
+     "rate": 0.052,
+     "trials": 176000
+    },
+    {
+     "ci_high": 0.03638075939538404,
+     "ci_low": 0.03464594776747254,
+     "confidence": 0.95,
+     "ebn0_db": 14,
+     "errors": 6249,
+     "rate": 0.03550568181818182,
+     "trials": 176000
+    }
+   ],
+   "mlse": [
+    {
+     "ci_high": 0.19337147986673844,
+     "ci_low": 0.18980824789950587,
+     "confidence": 0.95,
+     "ebn0_db": 0,
+     "errors": 36018,
+     "rate": 0.19158510638297874,
+     "trials": 188000
+    },
+    {
+     "ci_high": 0.14220729046310343,
+     "ci_low": 0.1390591186841443,
+     "confidence": 0.95,
+     "ebn0_db": 2,
+     "errors": 26438,
+     "rate": 0.14062765957446807,
+     "trials": 188000
+    },
+    {
+     "ci_high": 0.08472208995584575,
+     "ci_low": 0.08221630341491856,
+     "confidence": 0.95,
+     "ebn0_db": 4,
+     "errors": 15691,
+     "rate": 0.08346276595744681,
+     "trials": 188000
+    },
+    {
+     "ci_high": 0.034522372239686856,
+     "ci_low": 0.03288566439667995,
+     "confidence": 0.95,
+     "ebn0_db": 6,
+     "errors": 6335,
+     "rate": 0.0336968085106383,
+     "trials": 188000
+    },
+    {
+     "ci_high": 0.006687726002570612,
+     "ci_low": 0.005965921598348096,
+     "confidence": 0.95,
+     "ebn0_db": 8,
+     "errors": 1188,
+     "rate": 0.006319148936170213,
+     "trials": 188000
+    },
+    {
+     "ci_high": 0.0007301005934985798,
+     "ci_low": 0.0005942626190774022,
+     "confidence": 0.95,
+     "ebn0_db": 10,
+     "errors": 372,
+     "rate": 0.0006595744680851064,
+     "trials": 564000
+    },
+    {
+     "ci_high": 1.5146048071651693e-05,
+     "ci_low": 3.6483866876768854e-06,
+     "confidence": 0.95,
+     "ebn0_db": 12,
+     "errors": 9,
+     "rate": 7.978723404255319e-06,
+     "trials": 1128000
+    },
+    {
+     "ci_high": 3.2702778566314275e-06,
+     "ci_low": 0.0,
+     "confidence": 0.95,
+     "ebn0_db": 14,
+     "errors": 0,
+     "rate": 0.0,
+     "trials": 1128000
+    }
+   ],
+   "none": [
+    {
+     "ci_high": 0.2203589108288929,
+     "ci_low": 0.21661785859325833,
+     "confidence": 0.95,
+     "ebn0_db": 0,
+     "errors": 41075,
+     "rate": 0.21848404255319148,
+     "trials": 188000
+    },
+    {
+     "ci_high": 0.19757759098329294,
+     "ci_low": 0.1939849860415201,
+     "confidence": 0.95,
+     "ebn0_db": 2,
+     "errors": 36806,
+     "rate": 0.19577659574468084,
+     "trials": 188000
+    },
+    {
+     "ci_high": 0.18091133366856144,
+     "ci_low": 0.17743899039224237,
+     "confidence": 0.95,
+     "ebn0_db": 4,
+     "errors": 33684,
+     "rate": 0.17917021276595746,
+     "trials": 188000
+    },
+    {
+     "ci_high": 0.17503788630765055,
+     "ci_low": 0.1716104908844271,
+     "confidence": 0.95,
+     "ebn0_db": 6,
+     "errors": 32584,
+     "rate": 0.1733191489361702,
+     "trials": 188000
+    },
+    {
+     "ci_high": 0.1798595038386846,
+     "ci_low": 0.17639510791745544,
+     "confidence": 0.95,
+     "ebn0_db": 8,
+     "errors": 33487,
+     "rate": 0.1781223404255319,
+     "trials": 188000
+    },
+    {
+     "ci_high": 0.190579681093124,
+     "ci_low": 0.18703630281809044,
+     "confidence": 0.95,
+     "ebn0_db": 10,
+     "errors": 35495,
+     "rate": 0.1888031914893617,
+     "trials": 188000
+    },
+    {
+     "ci_high": 0.20155922553164415,
+     "ci_low": 0.19793939915053332,
+     "confidence": 0.95,
+     "ebn0_db": 12,
+     "errors": 37552,
+     "rate": 0.19974468085106384,
+     "trials": 188000
+    },
+    {
+     "ci_high": 0.21765378049871553,
+     "ci_low": 0.21392945516864095,
+     "confidence": 0.95,
+     "ebn0_db": 14,
+     "errors": 40568,
+     "rate": 0.21578723404255318,
+     "trials": 188000
+    }
+   ]
+  },
+  "exponential_profile": {
+   "bc50_theory": 0.27566444771089604,
+   "bc50_times_rms": 0.27566570814650143,
+   "bc90_theory": 0.07708225703361539,
+   "bc90_times_rms": 0.07708239702980028
+  },
+  "ls_estimation": [
+   {
+    "bound": 0.05000000000000001,
+    "pilots": 8,
+    "simulated": 0.07555012458353932,
+    "theory": 0.07595055555555509
+   },
+   {
+    "bound": 0.030000000000000006,
+    "pilots": 12,
+    "simulated": 0.03921697714952727,
+    "theory": 0.03974529287233231
+   },
+   {
+    "bound": 0.021428571428571432,
+    "pilots": 16,
+    "simulated": 0.026189932600459636,
+    "theory": 0.02605616590514379
+   },
+   {
+    "bound": 0.01363636363636364,
+    "pilots": 24,
+    "simulated": 0.014744021147614672,
+    "theory": 0.015078531071004765
+   },
+   {
+    "bound": 0.010000000000000002,
+    "pilots": 32,
+    "simulated": 0.010990951315322496,
+    "theory": 0.01076728130022897
+   },
+   {
+    "bound": 0.004838709677419356,
+    "pilots": 64,
+    "simulated": 0.004997405001499326,
+    "theory": 0.005009232472291133
+   },
+   {
+    "bound": 0.002380952380952381,
+    "pilots": 128,
+    "simulated": 0.002450393117744181,
+    "theory": 0.0024216448984417777
+   }
+  ],
+  "profiles": [
+   {
+    "bc50_hz": Infinity,
+    "bc90_hz": 2406686.0449097054,
+    "mean_delay_s": 1.2081270804670122e-08,
+    "name": "Open track",
+    "product_bc50_rms": Infinity,
+    "rms_delay_s": 4.815134297406915e-08
+   },
+   {
+    "bc50_hz": 2497991.1034419923,
+    "bc90_hz": 555046.0731984746,
+    "mean_delay_s": 9.032860401866863e-08,
+    "name": "Deep cutting",
+    "product_bc50_rms": 0.3597973743196102,
+    "rms_delay_s": 1.4403469004507017e-07
+   },
+   {
+    "bc50_hz": 433285.9894530606,
+    "bc90_hz": 99710.247908577,
+    "mean_delay_s": 6.442601423009298e-07,
+    "name": "Dense urban",
+    "product_bc50_rms": 0.33654993909747366,
+    "rms_delay_s": 7.767385682659681e-07
+   },
+   {
+    "bc50_hz": 704408.9218891361,
+    "bc90_hz": 19074.22996089519,
+    "mean_delay_s": 1.615265067033583e-06,
+    "name": "Distant hillside",
+    "product_bc50_rms": 2.8090218326271406,
+    "rms_delay_s": 3.987771513588581e-06
+   }
+  ]
+ }
+}

@@ -15,15 +15,15 @@
 | Handover execution, voice | < 350 ms (95 %), < 500 ms (99 %) | M | [EIRENE-SRS, 3.3.4] |
 | Handover success | ≥ 99.5 % | O | [EIRENE-SRS, 3.3.1] |
 | Synchronised handover | About 150 ms | I | [EIRENE-SRS, 3.3.5] |
-| Speech loss when a listener reselects | < 8 s (95 %), < 12 s (99 %) | M | [EIRENE-SRS, 3.3.7] |
+| Speech loss when a listener reselects, in a call area **of adjacent cells only** | < 8 s (95 %), < 12 s (99 %) | M | [EIRENE-SRS, 3.3.7] |
 | Same, with neighbour information sent in the group channel (SI 10bis/ter) | < 300 ms (95 %), < 450 ms (99 %) | M if both sides support it; support is O | [EIRENE-SRS, 3.3.10] |
 | Packet mode, discontinuation of the data flow (cause not named; cell change is the obvious one) | < 1.5 s (95 %), < 2 s (99 %) | M | [EIRENE-SRS, 16.3.3vi] |
-| ETCS transmission interference, circuit mode | < 0.8 s (95 %), < 1 s (99 %) | v2.3.0 | [SUBSET-093-V2, 6.3.6.3] |
+| ETCS, circuit mode: late movement authorities (limit 12 s) | ≤ 0.01 per hour | See [data chapter](../01-architecture/04-data-and-etcs-architecture.md) | [SUBSET-093-V4, 6.6.5.4] |
 
 Two points deserve attention:
 
 - **Listeners may lose several seconds of an emergency call** at a cell border under the basic requirement: up to 5 % of the cell changes may even take longer than 8 s. System information 10, which tells listeners about neighbour cells, is required for interoperability [TS-103169, 4]; its optional extensions 10bis and 10ter bring the limit down to 300 ms.
-- Public GSM has no comparable end-to-end limits; the time values are railway requirements on top of a GSM mechanism.
+- GSM itself limits only the mobile's own part of a handover: an interruption of at most 20 ms to a synchronised cell and 120 ms to one that is not [TS-100912, 6.8]. The railway limits cover the whole execution. EIRENE proposes to measure it at the mobile, from the handover command to the handover complete message [EIRENE-SRS, 3.3.3], class I.
 
 ## Handover and the ETCS budget
 
@@ -31,9 +31,18 @@ At 350 km/h with 2 km cells there is a handover about every 20 s:
 
 $$T_{HO} = \frac{d_{cell}}{v} = \frac{2000}{97.2} = 20.6\ \text{s}$$
 
-SUBSET-093 uses the same order of magnitude in its annex (360 km/h, 2 km, 20 s) and counts about 300 ms for a handover and 600 ms for pre-emption. Now compare with the required error-free period of more than 20 s in 95 % of cases. If each handover causes an interference period, 2 km cells at 350 km/h sit **at the edge** of the requirement before any other error occurs. `DERIVED`, with the v2.3.0 figures.
+Is that too often for ETCS? The answer depends on the version of SUBSET-093.
 
-Hence longer cells suit faster lines, which conflicts with capacity and with the higher field strength needed at speed.
+- **v2.3.0** required an error-free period of more than 20 s in 95 % of cases [SUBSET-093-V2, 6.3.6.5]. With one disturbance per handover, 2 km cells at 350 km/h sat at the edge of that requirement.
+- **v4.0.0** dropped it. A movement authority must arrive within 12 s, and its justification assumes that a disturbance of up to 5 s followed by 7 clean seconds is harmless [SUBSET-093-V4, 10.6.1.5].
+
+A handover that disturbs the channel for up to 1.5 s [SUBSET-093-V4, 10.6.1.3] every 20.6 s leaves 19 s clean. So the handover rate alone no longer reaches the limit. It would do so only if handovers followed each other within 8.5 s, which means cells shorter than
+
+$$d_{min} = v\,(t_{disturb} + t_{recover}) = 97.2 \times (1.5 + 7) = 826\ \text{m}$$
+
+at 350 km/h. `DERIVED`, from the assumptions of that annex. An earlier edition of this chapter drew the opposite conclusion from the superseded figures; see the [correction log](../00-foundation/correction-log.md).
+
+What remains true: every handover is an opportunity for a failure, repeated attempts lengthen the disturbance, and longer cells reduce their number. That conflicts with capacity and with the higher field strength needed at speed.
 
 ## Overlap length
 

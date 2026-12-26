@@ -1,0 +1,3 @@
+{"seed": 20260109, "symbol_rate_hz": 100000.0, "cfo_hz": 30, "sps": 8, "clock_symbols": 6000, "clock_window": 100, "clock_ppm": [10, 30, 80],
+ "adc_samples": 400000, "linewidths_hz": [0.1, 1, 10], "agc_rate_hz": 20000.0, "agc_duration_s": 0.4, "agc_doppler_hz": 60,
+ "agc_time_constants_s": [0.0005, 0.02]}

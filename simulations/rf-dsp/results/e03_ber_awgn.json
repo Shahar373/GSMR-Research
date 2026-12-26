@@ -1,0 +1,697 @@
+{
+ "config": {
+  "cpm_ebn0_db": [
+   0,
+   2,
+   4,
+   6,
+   7,
+   8,
+   9
+  ],
+  "cpm_max_bits": 800000,
+  "cpm_sps": 4,
+  "ebn0_db": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12
+  ],
+  "max_bits": 4000000,
+  "min_errors": 400,
+  "min_theory_ber": 2e-05,
+  "rrc_rolloff": 0.35,
+  "seed": 20260103
+ },
+ "experiment": "e03_ber_awgn",
+ "figures": [
+  {
+   "assumptions": "White Gaussian noise, ideal timing and phase, Gray labels, uncoded. Each point runs to 400 errors or 4e+06 bits; bars are 95 % Clopper-Pearson intervals (30 of 31 contain theory).",
+   "experiment": "e03_ber_awgn",
+   "shows": "Bit error rate against Eb/N0. Coherent antipodal signalling is best. At an error rate of 10\u207b\u00b3, differential detection of QPSK costs 2.4 dB and 16-QAM pays 3.7 dB for twice the spectral efficiency of QPSK.",
+   "slug": "fig09_ber_awgn",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Simulated error rates follow theory across five modulation families"
+  },
+  {
+   "assumptions": "Coherent detector with perfect timing and phase and the full trellis; 4 samples/symbol; independent bits without precoding; up to 8e+05 bits per point. Intervals treat bit errors as independent and are therefore optimistic.",
+   "experiment": "e03_ber_awgn",
+   "shows": "Left: Viterbi detection of MSK and GMSK against the union bound. Right: loss of minimum distance caused by Gaussian filtering: 0.49 dB at BT = 0.3 and 0.74 dB at BT = 0.25. Murota & Hirade state about 0.7 dB for the latter.",
+   "slug": "fig10_gmsk_sequence_detection",
+   "status": "SIMULATION_VERIFIED",
+   "title": "Narrower GMSK costs a fraction of a decibel under ideal detection"
+  },
+  {
+   "assumptions": "Bandwidth: (1 + 0.35)/Ts for RRC signals, 99 % power for MSK/GMSK, and tone spacing 1/Ts for non-coherent FSK. These definitions differ, so vertical positions are indicative. MSK/GMSK abscissae use the union bound.",
+   "experiment": "e03_ber_awgn",
+   "shows": "Power efficiency against spectral efficiency for the modulation families compared. Among constant-envelope schemes GMSK gives the best combination; linear schemes go further right or up but need a linear amplifier.",
+   "slug": "fig11_efficiency_plane",
+   "status": "ANALYTICALLY_VERIFIED",
+   "title": "GMSK sits between robust FSK and spectrally efficient linear modulation"
+  }
+ ],
+ "results": {
+  "awgn": {
+   "16qam": [
+    {
+     "ci_high": 0.14309044317969924,
+     "ci_low": 0.1400299537528669,
+     "confidence": 0.95,
+     "ebn0_db": 0,
+     "errors": 28311,
+     "rate": 0.141555,
+     "theory": 0.14098163506684164,
+     "trials": 200000
+    },
+    {
+     "ci_high": 0.09889389038859178,
+     "ci_low": 0.09628778633306581,
+     "confidence": 0.95,
+     "ebn0_db": 2,
+     "errors": 19517,
+     "rate": 0.097585,
+     "theory": 0.09774185373748694,
+     "trials": 200000
+    },
+    {
+     "ci_high": 0.059930658486183806,
+     "ci_low": 0.05786214949921922,
+     "confidence": 0.95,
+     "ebn0_db": 4,
+     "errors": 11778,
+     "rate": 0.05889,
+     "theory": 0.058623737283404406,
+     "trials": 200000
+    },
+    {
+     "ci_high": 0.028767826325762257,
+     "ci_low": 0.027315896219409667,
+     "confidence": 0.95,
+     "ebn0_db": 6,
+     "errors": 5607,
+     "rate": 0.028035,
+     "theory": 0.027871327845150284,
+     "trials": 200000
+    },
+    {
+     "ci_high": 0.009546314502453496,
+     "ci_low": 0.008708005737875396,
+     "confidence": 0.95,
+     "ebn0_db": 8,
+     "errors": 1824,
+     "rate": 0.00912,
+     "theory": 0.009247213741474417,
+     "trials": 200000
+    },
+    {
+     "ci_high": 0.00187667938999369,
+     "ci_low": 0.0016156231786819796,
+     "confidence": 0.95,
+     "ebn0_db": 10,
+     "errors": 697,
+     "rate": 0.0017425,
+     "theory": 0.0017541506178927301,
+     "trials": 400000
+    },
+    {
+     "ci_high": 0.00014540428072229772,
+     "ci_low": 0.0001198897312082834,
+     "confidence": 0.95,
+     "ebn0_db": 12,
+     "errors": 423,
+     "rate": 0.0001321875,
+     "theory": 0.00013865868881261898,
+     "trials": 3200000
+    }
+   ],
+   "2fsk": [
+    {
+     "ci_high": 0.3076918201915737,
+     "ci_low": 0.29961098695023125,
+     "confidence": 0.95,
+     "ebn0_db": 0,
+     "errors": 15182,
+     "rate": 0.30364,
+     "theory": 0.3032653298563167,
+     "trials": 50000
+    },
+    {
+     "ci_high": 0.2332115203339501,
+     "ci_low": 0.2258199077556401,
+     "confidence": 0.95,
+     "ebn0_db": 2,
+     "errors": 11475,
+     "rate": 0.2295,
+     "theory": 0.2263678887647433,
+     "trials": 50000
+    },
+    {
+     "ci_high": 0.14553420731904468,
+     "ci_low": 0.13938736603577664,
+     "confidence": 0.95,
+     "ebn0_db": 4,
+     "errors": 7122,
+     "rate": 0.14244,
+     "theory": 0.1424035434814758,
+     "trials": 50000
+    },
+    {
+     "ci_high": 0.07147997115620493,
+     "ci_low": 0.06701019654389058,
+     "confidence": 0.95,
+     "ebn0_db": 6,
+     "errors": 3461,
+     "rate": 0.06922,
+     "theory": 0.06831109822261483,
+     "trials": 50000
+    },
+    {
+     "ci_high": 0.02285063007174774,
+     "ci_low": 0.020285335902313035,
+     "confidence": 0.95,
+     "ebn0_db": 8,
+     "errors": 1077,
+     "rate": 0.02154,
+     "theory": 0.021323747889132938,
+     "trials": 50000
+    },
+    {
+     "ci_high": 0.0036242578322058286,
+     "ci_low": 0.003035198621409971,
+     "confidence": 0.95,
+     "ebn0_db": 10,
+     "errors": 498,
+     "rate": 0.00332,
+     "theory": 0.0033689734995427335,
+     "trials": 150000
+    },
+    {
+     "ci_high": 0.00019081590248646563,
+     "ci_low": 0.0001570761766252694,
+     "confidence": 0.95,
+     "ebn0_db": 12,
+     "errors": 416,
+     "rate": 0.00017333333333333334,
+     "theory": 0.00018089150200558809,
+     "trials": 2400000
+    }
+   ],
+   "4fsk": [
+    {
+     "ci_high": 0.23293233129246255,
+     "ci_low": 0.2277033194498928,
+     "confidence": 0.95,
+     "ebn0_db": 0,
+     "errors": 23031,
+     "rate": 0.23031,
+     "theory": 0.22933637578569613,
+     "trials": 100000
+    },
+    {
+     "ci_high": 0.1419848959049781,
+     "ci_low": 0.13767601750625025,
+     "confidence": 0.95,
+     "ebn0_db": 2,
+     "errors": 13982,
+     "rate": 0.13982,
+     "theory": 0.13986805451732262,
+     "trials": 100000
+    },
+    {
+     "ci_high": 0.06179316928544687,
+     "ci_low": 0.05883239714598588,
+     "confidence": 0.95,
+     "ebn0_db": 4,
+     "errors": 6030,
+     "rate": 0.0603,
+     "theory": 0.061556722872183924,
+     "trials": 100000
+    },
+    {
+     "ci_high": 0.01679688130191139,
+     "ci_low": 0.015231373388535604,
+     "confidence": 0.95,
+     "ebn0_db": 6,
+     "errors": 1600,
+     "rate": 0.016,
+     "theory": 0.015789749630047194,
+     "trials": 100000
+    },
+    {
+     "ci_high": 0.0018331397174268457,
+     "ci_low": 0.0015366196994247515,
+     "confidence": 0.95,
+     "ebn0_db": 8,
+     "errors": 504,
+     "rate": 0.00168,
+     "theory": 0.001683726686308485,
+     "trials": 300000
+    },
+    {
+     "ci_high": 6.0367904635729336e-05,
+     "ci_low": 4.58722858574191e-05,
+     "confidence": 0.95,
+     "ebn0_db": 10,
+     "errors": 211,
+     "rate": 5.275e-05,
+     "theory": 4.437118228769341e-05,
+     "trials": 4000000
+    }
+   ],
+   "dqpsk": [
+    {
+     "ci_high": 0.16553536958743342,
+     "ci_low": 0.16094418085105552,
+     "confidence": 0.95,
+     "ebn0_db": 0,
+     "errors": 16323,
+     "rate": 0.16323,
+     "theory": 0.16390753039958475,
+     "trials": 100000
+    },
+    {
+     "ci_high": 0.10126096852679639,
+     "ci_low": 0.0975423037655527,
+     "confidence": 0.95,
+     "ebn0_db": 2,
+     "errors": 9939,
+     "rate": 0.09939,
+     "theory": 0.09933242521334004,
+     "trials": 100000
+    },
+    {
+     "ci_high": 0.04920125014861036,
+     "ci_low": 0.046545053105206714,
+     "confidence": 0.95,
+     "ebn0_db": 4,
+     "errors": 4786,
+     "rate": 0.04786,
+     "theory": 0.04874886223803075,
+     "trials": 100000
+    },
+    {
+     "ci_high": 0.01802498310322366,
+     "ci_low": 0.016403193265035605,
+     "confidence": 0.95,
+     "ebn0_db": 6,
+     "errors": 1720,
+     "rate": 0.0172,
+     "theory": 0.017235900604692805,
+     "trials": 100000
+    },
+    {
+     "ci_high": 0.0037893942620916294,
+     "ci_low": 0.003265157973055042,
+     "confidence": 0.95,
+     "ebn0_db": 8,
+     "errors": 704,
+     "rate": 0.00352,
+     "theory": 0.0036429431289647218,
+     "trials": 200000
+    },
+    {
+     "ci_high": 0.00038075513351076964,
+     "ci_low": 0.00031336156162785215,
+     "confidence": 0.95,
+     "ebn0_db": 10,
+     "errors": 415,
+     "rate": 0.00034583333333333335,
+     "theory": 0.00034318459603345226,
+     "trials": 1200000
+    }
+   ],
+   "qpsk": [
+    {
+     "ci_high": 0.08001258748431461,
+     "ci_low": 0.0766719181110727,
+     "confidence": 0.95,
+     "ebn0_db": 0,
+     "errors": 7833,
+     "rate": 0.07833,
+     "theory": 0.07864960352514258,
+     "trials": 100000
+    },
+    {
+     "ci_high": 0.0393760389320576,
+     "ci_low": 0.036990843269376544,
+     "confidence": 0.95,
+     "ebn0_db": 2,
+     "errors": 3817,
+     "rate": 0.03817,
+     "theory": 0.03750612835892598,
+     "trials": 100000
+    },
+    {
+     "ci_high": 0.012817527460134792,
+     "ci_low": 0.01145098881214215,
+     "confidence": 0.95,
+     "ebn0_db": 4,
+     "errors": 1212,
+     "rate": 0.01212,
+     "theory": 0.012500818040737566,
+     "trials": 100000
+    },
+    {
+     "ci_high": 0.0028278377916389572,
+     "ci_low": 0.002376771394310752,
+     "confidence": 0.95,
+     "ebn0_db": 6,
+     "errors": 519,
+     "rate": 0.002595,
+     "theory": 0.002388290780932807,
+     "trials": 200000
+    },
+    {
+     "ci_high": 0.00020149102955356656,
+     "ci_low": 0.00016530067569107517,
+     "confidence": 0.95,
+     "ebn0_db": 8,
+     "errors": 402,
+     "rate": 0.00018272727272727272,
+     "theory": 0.00019090777407599314,
+     "trials": 2200000
+    }
+   ]
+  },
+  "awgn_points_inside_95ci": "30/31",
+  "cpm": {
+   "GMSK, BT = 0.2": [
+    {
+     "ci_high": 0.15846339078715227,
+     "ci_low": 0.15326531770259474,
+     "confidence": 0.95,
+     "ebn0_db": 0,
+     "errors": 11720,
+     "rate": 0.15585106382978722,
+     "trials": 75200,
+     "union_bound": 0.321651807079218
+    },
+    {
+     "ci_high": 0.08301051889573761,
+     "ci_low": 0.07909634438522241,
+     "confidence": 0.95,
+     "ebn0_db": 2,
+     "errors": 6094,
+     "rate": 0.0810372340425532,
+     "trials": 75200,
+     "union_bound": 0.1247659159331596
+    },
+    {
+     "ci_high": 0.03231513742744553,
+     "ci_low": 0.02982227985704184,
+     "confidence": 0.95,
+     "ebn0_db": 4,
+     "errors": 2335,
+     "rate": 0.03105053191489362,
+     "trials": 75200,
+     "union_bound": 0.03722420297026107
+    },
+    {
+     "ci_high": 0.008128841809551443,
+     "ci_low": 0.006883013207566821,
+     "confidence": 0.95,
+     "ebn0_db": 6,
+     "errors": 563,
+     "rate": 0.007486702127659574,
+     "trials": 75200,
+     "union_bound": 0.007913967896661852
+    },
+    {
+     "ci_high": 0.002960908583131682,
+     "ci_low": 0.002430892828815645,
+     "confidence": 0.95,
+     "ebn0_db": 7,
+     "errors": 404,
+     "rate": 0.0026861702127659575,
+     "trials": 150400,
+     "union_bound": 0.0030254821068987385
+    },
+    {
+     "ci_high": 0.0011262821855619067,
+     "ci_low": 0.0009369568636374727,
+     "confidence": 0.95,
+     "ebn0_db": 8,
+     "errors": 464,
+     "rate": 0.001028368794326241,
+     "trials": 451200,
+     "union_bound": 0.0009647476271222805
+    },
+    {
+     "ci_high": 0.00022972679615016002,
+     "ci_low": 0.00016796298191397682,
+     "confidence": 0.95,
+     "ebn0_db": 9,
+     "errors": 163,
+     "rate": 0.00019705029013539652,
+     "trials": 827200,
+     "union_bound": 0.00024193953414130306
+    }
+   ],
+   "GMSK, BT = 0.3": [
+    {
+     "ci_high": 0.15219728861713344,
+     "ci_low": 0.1470850935772857,
+     "confidence": 0.95,
+     "ebn0_db": 0,
+     "errors": 11252,
+     "rate": 0.14962765957446808,
+     "trials": 75200,
+     "union_bound": 0.3102815742093392
+    },
+    {
+     "ci_high": 0.07424203548690278,
+     "ci_low": 0.07052508056377499,
+     "confidence": 0.95,
+     "ebn0_db": 2,
+     "errors": 5442,
+     "rate": 0.07236702127659575,
+     "trials": 75200,
+     "union_bound": 0.1144451070966927
+    },
+    {
+     "ci_high": 0.028245951042100412,
+     "ci_low": 0.02591306986043529,
+     "confidence": 0.95,
+     "ebn0_db": 4,
+     "errors": 2035,
+     "rate": 0.027061170212765957,
+     "trials": 75200,
+     "union_bound": 0.030876015277608686
+    },
+    {
+     "ci_high": 0.005948878968437181,
+     "ci_low": 0.0048877019624416485,
+     "confidence": 0.95,
+     "ebn0_db": 6,
+     "errors": 406,
+     "rate": 0.005398936170212766,
+     "trials": 75200,
+     "union_bound": 0.005442541439139637
+    },
+    {
+     "ci_high": 0.0019703803102336472,
+     "ci_low": 0.001663015320398996,
+     "confidence": 0.95,
+     "ebn0_db": 7,
+     "errors": 545,
+     "rate": 0.0018118351063829787,
+     "trials": 300800,
+     "union_bound": 0.0017993344745740026
+    },
+    {
+     "ci_high": 0.0005333361503079846,
+     "ci_low": 0.0004373361237649156,
+     "confidence": 0.95,
+     "ebn0_db": 8,
+     "errors": 400,
+     "rate": 0.00048355899419729207,
+     "trials": 827200,
+     "union_bound": 0.0004736674159432681
+    },
+    {
+     "ci_high": 0.00011499544641152574,
+     "ci_low": 7.238866437301153e-05,
+     "confidence": 0.95,
+     "ebn0_db": 9,
+     "errors": 76,
+     "rate": 9.187620889748549e-05,
+     "trials": 827200,
+     "union_bound": 9.296630750365797e-05
+    }
+   ],
+   "MSK": [
+    {
+     "ci_high": 0.14888956925098512,
+     "ci_low": 0.14382391857605492,
+     "confidence": 0.95,
+     "ebn0_db": 0,
+     "errors": 11005,
+     "rate": 0.14634308510638297,
+     "trials": 75200,
+     "union_bound": 0.3081058771747904
+    },
+    {
+     "ci_high": 0.07134895262668477,
+     "ci_low": 0.06770030239360018,
+     "confidence": 0.95,
+     "ebn0_db": 2,
+     "errors": 5227,
+     "rate": 0.06950797872340425,
+     "trials": 75200,
+     "union_bound": 0.11247851736313165
+    },
+    {
+     "ci_high": 0.023721243110485655,
+     "ci_low": 0.021581763523013636,
+     "confidence": 0.95,
+     "ebn0_db": 4,
+     "errors": 1702,
+     "rate": 0.022632978723404255,
+     "trials": 75200,
+     "union_bound": 0.029681691746409035
+    },
+    {
+     "ci_high": 0.005025078037600223,
+     "ci_low": 0.004329335430024124,
+     "confidence": 0.95,
+     "ebn0_db": 6,
+     "errors": 702,
+     "rate": 0.004667553191489361,
+     "trials": 150400,
+     "union_bound": 0.00497538536337937
+    },
+    {
+     "ci_high": 0.0016233231138679373,
+     "ci_low": 0.0013452000187829476,
+     "confidence": 0.95,
+     "ebn0_db": 7,
+     "errors": 445,
+     "rate": 0.0014793882978723404,
+     "trials": 300800,
+     "union_bound": 0.001568054070225043
+    },
+    {
+     "ci_high": 0.000389496647248524,
+     "ci_low": 0.0003079762757681728,
+     "confidence": 0.95,
+     "ebn0_db": 8,
+     "errors": 287,
+     "rate": 0.0003469535783365571,
+     "trials": 827200,
+     "union_bound": 0.00038333629386114724
+    },
+    {
+     "ci_high": 7.140644136560155e-05,
+     "ci_low": 3.8649275268773774e-05,
+     "confidence": 0.95,
+     "ebn0_db": 9,
+     "errors": 44,
+     "rate": 5.319148936170213e-05,
+     "trials": 827200,
+     "union_bound": 6.730644394210767e-05
+    }
+   ]
+  },
+  "efficiency_plane": [
+   {
+    "bit_per_s_hz": 0.7407407407407407,
+    "ebn0_db_at_1e-3": 6.789522612404245,
+    "envelope": "linear",
+    "scheme": "BPSK, RRC"
+   },
+   {
+    "bit_per_s_hz": 1.4814814814814814,
+    "ebn0_db_at_1e-3": 6.789522612404245,
+    "envelope": "linear",
+    "scheme": "QPSK, RRC"
+   },
+   {
+    "bit_per_s_hz": 1.4814814814814814,
+    "ebn0_db_at_1e-3": 9.197822982008026,
+    "envelope": "linear",
+    "scheme": "\u03c0/4-DQPSK, RRC"
+   },
+   {
+    "bit_per_s_hz": 2.222222222222222,
+    "ebn0_db_at_1e-3": 10.010205217967565,
+    "envelope": "linear",
+    "scheme": "8-PSK, RRC"
+   },
+   {
+    "bit_per_s_hz": 2.962962962962963,
+    "ebn0_db_at_1e-3": 10.522401171855982,
+    "envelope": "linear",
+    "scheme": "16-QAM, RRC"
+   },
+   {
+    "bit_per_s_hz": 0.5,
+    "ebn0_db_at_1e-3": 10.94443742308721,
+    "envelope": "constant",
+    "scheme": "2-FSK, non-coherent"
+   },
+   {
+    "bit_per_s_hz": 0.5,
+    "ebn0_db_at_1e-3": 8.352483231232142,
+    "envelope": "constant",
+    "scheme": "4-FSK, non-coherent"
+   },
+   {
+    "bit_per_s_hz": 0.8460236886632826,
+    "ebn0_db_at_1e-3": 7.342182422541969,
+    "envelope": "constant",
+    "scheme": "MSK"
+   },
+   {
+    "bit_per_s_hz": 1.1001100110011002,
+    "ebn0_db_at_1e-3": 7.4702996790392575,
+    "envelope": "constant",
+    "scheme": "GMSK, BT = 0.3"
+   }
+  ],
+  "gmsk_distance": [
+   {
+    "bt": 0.15,
+    "d2_over_2eb": 1.2960372531122055,
+    "loss_db": 1.8841251065059383
+   },
+   {
+    "bt": 0.2,
+    "d2_over_2eb": 1.5322160925739934,
+    "loss_db": 1.1570997632408717
+   },
+   {
+    "bt": 0.25,
+    "d2_over_2eb": 1.6874986671480205,
+    "loss_db": 0.7378655718343032
+   },
+   {
+    "bt": 0.3,
+    "d2_over_2eb": 1.7872350911535348,
+    "loss_db": 0.48848312729997523
+   },
+   {
+    "bt": 0.4,
+    "d2_over_2eb": 1.89338815957931,
+    "loss_db": 0.2379033876170163
+   },
+   {
+    "bt": 0.5,
+    "d2_over_2eb": 1.940836117870555,
+    "loss_db": 0.1304113008978964
+   },
+   {
+    "bt": 0.7,
+    "d2_over_2eb": 1.9769660828141498,
+    "loss_db": 0.050307771206737566
+   },
+   {
+    "bt": 1.0,
+    "d2_over_2eb": 1.9919043156670442,
+    "loss_db": 0.017615231103756714
+   }
+  ]
+ }
+}

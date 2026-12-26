@@ -1,0 +1,277 @@
+{
+ "environment": {
+  "application": "0.5.0",
+  "last_commit_of_production_code": "88c38680db7c0e9d963a059e91a76ec6501f8c50",
+  "python": "3.12.3",
+  "system": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "processor": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "logical_processors": 4,
+  "qt_platform": "offscreen",
+  "packages": {
+   "PySide6-Essentials": "6.12.1",
+   "numpy": "2.5.5",
+   "pyqtgraph": "0.14.0"
+  },
+  "utc": "2026-12-26T10:51:02Z"
+ },
+ "schedule_rows": 10000,
+ "file_bytes": 467383,
+ "reader_only": [
+  {
+   "events": 10000,
+   "same_order_and_content": true,
+   "lost": 0,
+   "wall_s": 0.1025,
+   "events_per_s": 97536.7627,
+   "cpu_share_of_one_processor": 1.0,
+   "memory_growth_mb": 0.2171,
+   "poll_us": {
+    "n": 10002,
+    "mean": 10.0299,
+    "p50": 9.794,
+    "p95": 12.216,
+    "p99": 32.327,
+    "max": 191.089
+   }
+  },
+  {
+   "events": 10000,
+   "same_order_and_content": true,
+   "lost": 0,
+   "wall_s": 0.0822,
+   "events_per_s": 121631.3957,
+   "cpu_share_of_one_processor": 1.0,
+   "memory_growth_mb": 0.0,
+   "poll_us": {
+    "n": 10002,
+    "mean": 8.0645,
+    "p50": 7.734,
+    "p95": 8.667,
+    "p99": 22.905,
+    "max": 56.441
+   }
+  },
+  {
+   "events": 10000,
+   "same_order_and_content": true,
+   "lost": 0,
+   "wall_s": 0.0817,
+   "events_per_s": 122463.7212,
+   "cpu_share_of_one_processor": 1.0,
+   "memory_growth_mb": 0.0,
+   "poll_us": {
+    "n": 10002,
+    "mean": 8.0168,
+    "p50": 7.73,
+    "p95": 8.486,
+    "p99": 19.087,
+    "max": 46.484
+   }
+  },
+  {
+   "events": 10000,
+   "same_order_and_content": true,
+   "lost": 0,
+   "wall_s": 0.0898,
+   "events_per_s": 111393.1437,
+   "cpu_share_of_one_processor": 1.0001,
+   "memory_growth_mb": 0.0,
+   "poll_us": {
+    "n": 10002,
+    "mean": 8.8058,
+    "p50": 7.735,
+    "p95": 10.453,
+    "p99": 40.091,
+    "max": 139.062
+   }
+  },
+  {
+   "events": 10000,
+   "same_order_and_content": true,
+   "lost": 0,
+   "wall_s": 0.0838,
+   "events_per_s": 119289.9424,
+   "cpu_share_of_one_processor": 0.9978,
+   "memory_growth_mb": 0.0,
+   "poll_us": {
+    "n": 10002,
+    "mean": 8.2273,
+    "p50": 7.811,
+    "p95": 9.664,
+    "p99": 22.919,
+    "max": 144.65
+   }
+  }
+ ],
+ "reader_and_decoder": [
+  {
+   "events": 10000,
+   "same_order_and_content": true,
+   "lost": 0,
+   "wall_s": 0.7744,
+   "events_per_s": 12913.2052,
+   "cpu_share_of_one_processor": 0.9993,
+   "memory_growth_mb": 0.0942,
+   "poll_us": {
+    "n": 10002,
+    "mean": 13.9507,
+    "p50": 13.125,
+    "p95": 17.64,
+    "p99": 33.297,
+    "max": 147.587
+   },
+   "decode_us": {
+    "n": 10000,
+    "mean": 62.9425,
+    "p50": 52.477,
+    "p95": 133.828,
+    "p99": 222.169,
+    "max": 661.623
+   }
+  },
+  {
+   "events": 10000,
+   "same_order_and_content": true,
+   "lost": 0,
+   "wall_s": 0.7444,
+   "events_per_s": 13433.9191,
+   "cpu_share_of_one_processor": 0.9987,
+   "memory_growth_mb": 0.1434,
+   "poll_us": {
+    "n": 10002,
+    "mean": 13.5249,
+    "p50": 12.926,
+    "p95": 16.013,
+    "p99": 31.995,
+    "max": 510.713
+   },
+   "decode_us": {
+    "n": 10000,
+    "mean": 60.3698,
+    "p50": 50.918,
+    "p95": 126.747,
+    "p99": 216.516,
+    "max": 526.679
+   }
+  },
+  {
+   "events": 10000,
+   "same_order_and_content": true,
+   "lost": 0,
+   "wall_s": 0.7565,
+   "events_per_s": 13219.3758,
+   "cpu_share_of_one_processor": 0.9983,
+   "memory_growth_mb": 0.0,
+   "poll_us": {
+    "n": 10002,
+    "mean": 13.7595,
+    "p50": 13.03,
+    "p95": 16.72,
+    "p99": 33.672,
+    "max": 68.557
+   },
+   "decode_us": {
+    "n": 10000,
+    "mean": 61.3512,
+    "p50": 51.348,
+    "p95": 129.375,
+    "p99": 224.102,
+    "max": 694.531
+   }
+  },
+  {
+   "events": 10000,
+   "same_order_and_content": true,
+   "lost": 0,
+   "wall_s": 0.7434,
+   "events_per_s": 13451.0708,
+   "cpu_share_of_one_processor": 0.9987,
+   "memory_growth_mb": 0.0,
+   "poll_us": {
+    "n": 10002,
+    "mean": 13.5061,
+    "p50": 12.844,
+    "p95": 15.99,
+    "p99": 32.364,
+    "max": 887.083
+   },
+   "decode_us": {
+    "n": 10000,
+    "mean": 60.3195,
+    "p50": 50.889,
+    "p95": 127.892,
+    "p99": 220.71,
+    "max": 461.025
+   }
+  },
+  {
+   "events": 10000,
+   "same_order_and_content": true,
+   "lost": 0,
+   "wall_s": 0.7665,
+   "events_per_s": 13046.6021,
+   "cpu_share_of_one_processor": 0.9997,
+   "memory_growth_mb": 0.0,
+   "poll_us": {
+    "n": 10002,
+    "mean": 13.802,
+    "p50": 13.1,
+    "p95": 16.78,
+    "p99": 32.081,
+    "max": 72.275
+   },
+   "decode_us": {
+    "n": 10000,
+    "mean": 62.3091,
+    "p50": 52.008,
+    "p95": 130.805,
+    "p99": 227.777,
+    "max": 581.993
+   }
+  }
+ ],
+ "idle_poll_us": {
+  "n": 5000,
+  "mean": 5.0511,
+  "p50": 4.846,
+  "p95": 5.362,
+  "p99": 8.874,
+  "max": 43.739
+ },
+ "lab_feed_burst": {
+  "events": 10000,
+  "rate_requested": "burst",
+  "events_per_s": 16881.5821,
+  "same_frames_in_order": true,
+  "dropped": 0,
+  "missing": 0,
+  "rejected": 0,
+  "cpu_share_of_one_processor": 0.6014,
+  "age_on_delivery_ms": {
+   "n": 10000,
+   "mean": 283.0064,
+   "p50": 304.921,
+   "p95": 504.244,
+   "p99": 505.38,
+   "max": 505.654
+  }
+ },
+ "lab_feed_1000_per_s": {
+  "events": 10000,
+  "rate_requested": 1000,
+  "events_per_s": 997.7558,
+  "same_frames_in_order": true,
+  "dropped": 0,
+  "missing": 0,
+  "rejected": 0,
+  "cpu_share_of_one_processor": 0.0624,
+  "age_on_delivery_ms": {
+   "n": 10000,
+   "mean": 23.842,
+   "p50": 25.936,
+   "p95": 42.051,
+   "p99": 42.441,
+   "max": 43.449
+  }
+ }
+}

@@ -12,9 +12,9 @@ Never develop, even as an example:
 - acquisition instructions for real networks, site reconnaissance or live capture procedures;
 - cryptanalysis, key recovery, security circumvention or attack workflows;
 - transmission into public or railway networks;
-- a production receiver, an operational traffic decoder or a live SDR interface.
+- a production receiver, an operational traffic decoder or a live SDR interface outside the isolated lab scope below.
 
-No external radio hardware in the current phase. All executable work uses isolated synthetic input unless the owner has reviewed an exception separately. See [ADR-0002](docs/decisions/ADR-0002-synthetic-only.md).
+The owner approved receive-only RSP1B measurements and public broadcast information from an authorized laboratory source only. See [ADR-0007](docs/decisions/ADR-0007-receive-only-rf-measurement.md) and [ADR-0008](docs/decisions/ADR-0008-lab-broadcast.md). All executable work uses isolated synthetic input unless the owner has reviewed an exception separately. See [ADR-0002](docs/decisions/ADR-0002-synthetic-only.md).
 
 Never commit recordings, network captures, personal data, credentials, keys, standards documents or build artefacts.
 

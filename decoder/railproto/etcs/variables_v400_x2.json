@@ -1,0 +1,8 @@
+{
+  "specification": "SUBSET-026-V400, chapter 6: differences for 2.2 and 2.3",
+  "variables": {
+    "M_LEVEL": {"clause": "6.5.1.5.27.3", "values": {"0": "Level 0", "1": "Level NTC", "2": "Level 1", "3": "Level 2", "4": "Level 2 with train position and integrity used for track occupancy (formerly Level 3)"}, "spare": [[5, 7]]},
+    "M_LEVELTEXTDISPLAY": {"clause": "6.5.1.5.27.4", "values": {"0": "Level 0", "1": "Level NTC", "2": "Level 1", "3": "Level 2", "4": "Level 2 with train position and integrity used for track occupancy (formerly Level 3)", "5": "not limited by level"}, "spare": [[6, 7]]},
+    "M_LEVELTR": {"clause": "6.5.1.5.27.5", "values": {"0": "Level 0", "1": "Level NTC", "2": "Level 1", "3": "Level 2", "4": "Level 2 with train position and integrity used for track occupancy (formerly Level 3)"}, "spare": [[5, 7]]}
+  }
+}
