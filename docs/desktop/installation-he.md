@@ -1,4 +1,4 @@
-# התקנת GSMR Analyzer 0.7.0 ב-Windows
+# התקנת GSMR Analyzer 0.7.1 ב-Windows
 
 גרסת תצוגה מקדימה עם דוגמאות ETCS מקומיות ומדידות רדיו עצמאיות. התוכנה אינה מפענחת הודעות מהאנטנה.
 
@@ -12,8 +12,8 @@
 
 1. היכנסו לחשבון GitHub ופתחו את עמוד ההרצה (Actions run) שהקישור אליו מופיע ב-Pull Request.
 2. גללו אל Artifacts והורידו אחד מהקבצים:
-   - `GSMR-Analyzer-Setup-0.7.0-win64.exe` – תוכנית התקנה (מומלץ).
-   - `GSMR-Analyzer-0.7.0-win64-portable.zip` – גרסה ניידת, ללא התקנה.
+   - `GSMR-Analyzer-Setup-0.7.1-win64.exe` – תוכנית התקנה (מומלץ).
+   - `GSMR-Analyzer-0.7.1-win64-portable.zip` – גרסה ניידת, ללא התקנה.
 3. הקבצים נשמרים ב-GitHub למשך 90 יום.
 
 ## בדיקת הקובץ (מומלץ)
@@ -21,7 +21,7 @@
 הקובץ `SHA256SUMS.txt` מופיע באותו עמוד. פתחו PowerShell בתיקיית ההורדות והריצו:
 
 ```powershell
-Get-FileHash .\GSMR-Analyzer-Setup-0.7.0-win64.exe -Algorithm SHA256
+Get-FileHash .\GSMR-Analyzer-Setup-0.7.1-win64.exe -Algorithm SHA256
 ```
 
 הערך שמתקבל צריך להיות זהה לערך שבקובץ. אם הוא שונה, מחקו את הקובץ והורידו שוב.

@@ -5,6 +5,17 @@ from __future__ import annotations
 from PySide6.QtCore import QObject, Signal
 
 TEXTS = {
+    "stability": ("30-second stream check", "בדיקת יציבות ל־30 שניות"),
+    "stability.save": ("Save JSON", "שמירת דוח JSON"),
+    "stability.start": ("Start LIVE RF or SIMULATION first.", "יש להפעיל מדידה חיה או הדמיה תחילה."),
+    "stability.RUNNING": ("Measuring…", "הבדיקה מתבצעת…"),
+    "stability.NO_FLAGS": ("No monitored warnings", "לא נרשמו אזהרות במדדים שנבדקו"),
+    "stability.WARNINGS": ("Check losses and flags", "נרשמו אזהרות במהלך הבדיקה"),
+    "stability.INTERRUPTED": ("Interrupted or settings changed", "הריצה נקטעה או שההגדרות השתנו"),
+    "stability.NO_DATA": ("Insufficient data", "אין מספיק נתונים"),
+    "stability.counts": ("Samples / frames", "דגימות / מסגרות"),
+    "stability.loss": ("Driver loss / buffer loss / analysis skips", "אובדן בדרייבר / במאגר / דילוגי עיבוד"),
+    "stability.flags": ("Clipped / overloaded / incomplete frames", "קטימה / עומס יתר / מסגרות חלקיות"),
     "app.title": ("GSMR RF Measurement", "GSMR מדידת RF"),
     "source": ("Source", "מקור"),
     "source.LIVE RF": ("LIVE RF (SDRplay)", "LIVE RF: מדידה חיה (SDRplay)"),
