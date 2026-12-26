@@ -1,6 +1,6 @@
 # Desktop 0.7 integration
 
-This preview combines #13 with research snapshots #14, #15 and #16. Historical reports and examples describe the source revisions. ADR-0007 remains proposed. No physical receiver or operational data was used.
+This preview combines #13 with research snapshots #14, #15 and #16. Historical reports and examples describe the source revisions. ADR-0007 was proposed at the time of this preview. No physical receiver or operational data was used.
 
 ## S17
 
