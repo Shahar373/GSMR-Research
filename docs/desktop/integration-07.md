@@ -21,3 +21,7 @@ New exports include fx1 content IDs and a SHA-256 digest of ordered decoded leav
 E08 now chooses the latest delay within 1e-12 of the maximum. This resolves the symmetric tie while retaining the committed experiment. Default OpenBLAS and the Sandybridge, Haswell and Nehalem kernel selections on one Linux host reproduced 12911 and 9152 errors at 10 and 12 dB. Other floating-point quantities matched the existing tolerances. These are not tests on separate CPUs.
 
 The desktop spectrum helper now uses FFT bin spacing, estimates background from mean linear power below a median-relative cutoff and guards the width estimate against isolated noise peaks. This heuristic assumes a noise-dominated spectrum. Broad signals and nonuniform noise require separate validation. This helper is distinct from the RSP1B measurement panel. Tunnel roughness remains open in [S15](../../research/s15/discrepancies.md).
+
+## Table benchmark
+
+In an offscreen Linux test with 10000 bundled events, the S17 benchmark with production row heights measured 9.9999, 10.0008 and 10.0011 events/s in eight-second windows starting near 100, 5100 and 9800 rows. All indices matched. Between checkpoints the table was filled without real-time pacing. This was not a 17-minute soak. Clearing the current selection before resetting the table, with signals and updates blocked during the reset, reduced reset time from 24564 ms to 81 ms on this host. The original S17 benchmark explicitly turned off uniform heights for its first pass. The integrated benchmark now retains the application default.

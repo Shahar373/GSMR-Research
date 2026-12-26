@@ -185,3 +185,14 @@ def test_replay_relocates_and_compares_fields(window, tmp_path, monkeypatch, qtb
     qtbot.waitUntil(lambda: run.finished)
     assert run.rows[0]["sample"] == 0
     assert run.rows[0]["comparison"] == "CHANGED"
+
+
+def test_reset_clears_selection_without_seeking(window, qtbot):
+    run = window.open_lab("etcs").run
+    run.advance()
+    run.advance()
+    with qtbot.assertNotEmitted(run.events.currentItemChanged):
+        run.reset()
+    assert run.events.updatesEnabled() and not run.events.signalsBlocked()
+    run.advance()
+    assert run.events.currentItem() is run.events.topLevelItem(0)

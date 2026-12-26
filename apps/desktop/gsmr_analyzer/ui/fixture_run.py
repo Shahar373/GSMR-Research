@@ -137,7 +137,14 @@ class FixtureRun(QWidget):
         self.status = "ready"
         self.quality = Counter()
         self.kind.setEnabled(True)
-        self.events.clear()
+        self.events.setUpdatesEnabled(False)
+        self.events.blockSignals(True)
+        try:
+            self.events.setCurrentItem(None)
+            self.events.clear()
+        finally:
+            self.events.blockSignals(False)
+            self.events.setUpdatesEnabled(True)
         self.saved_count = 0
         self.rows = []
         self.counts = Counter()

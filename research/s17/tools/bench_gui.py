@@ -5,7 +5,7 @@ Usage: python research/s17/tools/bench_gui.py [--rows 10000] [--seconds 12]
 
 "cadence": the application's own timer at 1, 2, 5 and 10 events per second, with an almost empty table.
 "delivered": cost of one row, and cadence at 10 events per second, while the table grows to all rows.
-"with_uniform_row_heights": the same with one Qt property changed by this script, to test the proposed correction.
+"with_uniform_row_heights": a second pass explicitly enabling the property now used by default.
 """
 
 import argparse
@@ -28,7 +28,8 @@ def by_table_size(app, window, path: Path, wanted: list[int], uniform: bool, sec
     because painting all of them takes about half an hour."""
     run = window.run
     run.reset()
-    run.events.setUniformRowHeights(uniform)  # False is the delivered state; True is the proposed correction
+    if uniform:
+        run.events.setUniformRowHeights(True)  # first pass uses the production default
     run.rate.setCurrentIndex(3)
     lib.attach(run, path)
     run.timer.stop()
@@ -59,7 +60,7 @@ def by_table_size(app, window, path: Path, wanted: list[int], uniform: bool, sec
             add_ms.append((time.perf_counter() - t) * 1000)
     begin = time.perf_counter()
     app.processEvents()
-    return {"uniform_row_heights": uniform, "events": len(run.rows), "same_order_and_content": [r["sample"] for r in run.rows] == wanted,
+    return {"uniform_row_heights": run.events.uniformRowHeights(), "events": len(run.rows), "same_order_and_content": [r["sample"] for r in run.rows] == wanted,
             "table_rows": run.events.topLevelItemCount(), "memory_growth_mb": lib.rss_mb() - memory, "row_without_painting_ms": lib.percentiles(add_ms),
             "rows_without_painting_per_s": 1000 * len(add_ms) / sum(add_ms), "final_paint_ms": (time.perf_counter() - begin) * 1000, "by_rows": points, "played_at_10_per_s": played}  # fmt: skip
 
