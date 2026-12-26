@@ -21,6 +21,7 @@ from ..recording import SUFFIX
 from . import theme
 from .lang import tr
 from .session import RfSession
+from .stability import start_check
 from .widget import RfMeasurementWidget
 
 log = logging.getLogger("gsmr_rf.app")
@@ -82,6 +83,7 @@ class MainWindow(QMainWindow):
         action(file, "quit", self.close, "Ctrl+Q")
         action(view, "language", lambda: tr.set("en" if tr.language == "he" else "he"), "Ctrl+L")
         action(view, "auto.level", self.panel.fit_levels, "Ctrl+F")
+        action(info, "stability", lambda: start_check(self))
         action(info, "export.report", self._report)
         action(info, "about", self._about)
         self._title(self.panel.badge.text(), "")
