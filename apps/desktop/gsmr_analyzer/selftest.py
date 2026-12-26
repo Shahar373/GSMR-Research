@@ -189,6 +189,13 @@ class Tour:
         self.picture("15-live-rf")
 
     def laboratory(self):
+        engines = self.w.open_lab("engines")
+        assert "ACCEPTED" in engines.summary.text()
+        for i in range(engines.choice.count()):
+            engines.choice.setCurrentIndex(i)
+            assert engines.tree.topLevelItemCount() >= 2
+        engines.close()
+        self.wait()
         panel = self.w.open_lab("etcs")
         panel.run.advance()
         assert panel.run.rows[0]["fixture"] == panel.samples[panel.combo.currentIndex()].id

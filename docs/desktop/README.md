@@ -1,6 +1,6 @@
 # GSMR Analyzer: desktop application
 
-Version 0.7.1, **Laboratory Preview**. Use Laboratory → ETCS fixture inspector to inspect the bundled examples, select fields or click bits. Use Laboratory → RF measurements for the RSP1B (vendor API 3.15 required). The LIVE RF selector opens the same separate measurement window. The main event table continues to show its original data source. No signal is passed into the offline decoder.
+Version 0.7.2, **Laboratory Preview**. Use Laboratory → ETCS fixture inspector to inspect the bundled examples, select fields or click bits. Use Laboratory → RF measurements for the RSP1B (vendor API 3.15 required). The LIVE RF selector opens the same separate measurement window. The main event table continues to show its original data source. No signal is passed into the offline decoder.
 
 **עברית** — בתפריט מעבדה פותחים את מפענח דוגמאות ETCS או את חלון מדידות הרדיו. בחירת שדה מדגישה את הביטים שלו. המדידות אינן מפוענחות כהודעות רכבת. נדרש אימות עם מקלט פיזי.
 
@@ -90,3 +90,18 @@ Open Laboratory → RF measurements. Start SIMULATION or your existing authorize
 **עברית** — פתחו מעבדה ← מדידות RF. הפעילו הדמיה או את מקור הבדיקה במעבדה. בחלון המדידות בחרו עזרה ← בדיקת יציבות ל־30 שניות. אל תשנו הגדרות במהלך הבדיקה. בסיום שמרו את הדוח לפני סגירת החלון.
 
 The interval starts with the first performance update. Counts are differences between engine reports. Clipping, overload and incomplete counts cover only frames delivered to the display. Frames replaced in the display queue are separate from lost samples. NO_FLAGS means no monitored flags in this interval. This is not calibration or proof of hardware identity. The source field records the selected input, even for a driver stand-in. REPLAY is excluded. A stop, source or configuration change, counter reset or telemetry gap over three seconds interrupts the check. JSON omits device serial, local paths, tuned frequency, IQ and spectrum data. Keep diagnostic exports outside the repository.
+
+## 0.7.2 • S19 lab engine integration
+
+Open Laboratory → GSM-R test engines. Choose a bundled example. Switching examples invokes its own parser or model. The ETCS, RF and DSP buttons reopen the full tools. This preview does not receive or decode BCCH, identify live cells or derive ETCS or voice from RF.
+
+| Selection | Source and result |
+|---|---|
+| UUIE · EIRENE | TS 102 610 functional-number example and nested EIRENE digit interpretation |
+| GSM Full Rate | TS 100 961 homing parameter packing and unpacking only |
+| Named scenarios | Synthetic event sequences, service priorities and parsed example numbers |
+| ETCS | One packaged example per RADIO, LOOP and BALISE container. Open ETCS for all fixtures |
+| DEMO-TLV | Fictional desktop frame |
+| libgsm · PCM | Generated vowels encoded and decoded locally if libgsm is installed. Unavailable is a supported result. The Windows bundle does not ship libgsm |
+
+**עברית** — בתפריט מעבדה בחרו מנועי בדיקה GSM-R. החלפת דוגמה מפעילה את המנוע המתאים. דוגמאות האיתות, הקול וה־ETCS עצמאיות. המסך אינו מזהה תאים מהאנטנה. בדיקת השמע דורשת ספריית libgsm מקומית.

@@ -1,4 +1,4 @@
-# Installing GSMR Analyzer 0.7.1 on Windows
+# Installing GSMR Analyzer 0.7.2 on Windows
 
 Desktop Preview. Offline ETCS examples and optional independent RF measurements. No radio payloads are decoded.
 
@@ -12,8 +12,8 @@ Desktop Preview. Offline ETCS examples and optional independent RF measurements.
 
 1. Sign in to GitHub and open the Actions run that the pull request links to.
 2. Scroll to Artifacts and download one of these files:
-   - `GSMR-Analyzer-Setup-0.7.1-win64.exe`, the installer (recommended).
-   - `GSMR-Analyzer-0.7.1-win64-portable.zip`, the portable version.
+   - `GSMR-Analyzer-Setup-0.7.2-win64.exe`, the installer (recommended).
+   - `GSMR-Analyzer-0.7.2-win64-portable.zip`, the portable version.
 3. GitHub keeps the files for 90 days.
 
 ## Check the file (recommended)
@@ -21,7 +21,7 @@ Desktop Preview. Offline ETCS examples and optional independent RF measurements.
 `SHA256SUMS.txt` is on the same page. Open PowerShell in the download folder and run:
 
 ```powershell
-Get-FileHash .\GSMR-Analyzer-Setup-0.7.1-win64.exe -Algorithm SHA256
+Get-FileHash .\GSMR-Analyzer-Setup-0.7.2-win64.exe -Algorithm SHA256
 ```
 
 The value must be the same as in the file. If it differs, delete the download and try again.
