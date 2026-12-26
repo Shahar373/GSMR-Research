@@ -507,6 +507,8 @@ class MainWindow(QMainWindow):
                 win = ResultsLab()
             elif key == "etcs":
                 win = FixtureWindow(self.lab_windows)
+                win.run.rf.clicked.connect(lambda: self.open_lab("rf"))
+                win.run.results.clicked.connect(lambda: self.open_lab("s2"))
             else:
                 win = rf_window(self.folder)
             win.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
