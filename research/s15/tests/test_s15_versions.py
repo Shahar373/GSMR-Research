@@ -3,6 +3,7 @@
 import math
 
 import pytest
+from s15ref.fading import finite_sum_outage
 from s15ref.multipath import equalised_error_rate, exact_fit, stable_argmax
 
 np = pytest.importorskip("numpy")
@@ -59,3 +60,14 @@ def test_labels_of_the_laboratory_can_collide():
     assert stream("ab") == stream("ab\0")
     assert stream("abc", "e") != stream("abce")  # only whole 32-bit words lose their border
     assert stream(0) != stream(0.0)  # equal numbers, different streams
+
+
+def test_a_finite_sum_of_waves_fades_less_deeply():
+    """S15-D-12, on eight waves, where the effect is large enough to count."""
+    n = 1_000_000
+    phases = np.random.default_rng(15).uniform(0, 2 * np.pi, (8, n))
+    share = float((np.abs(np.exp(1j * phases).sum(axis=0)) ** 2 / 8 < 0.1).mean())
+    rayleigh, predicted = -math.expm1(-0.1), finite_sum_outage(0.1, 8)
+    sigma = math.sqrt(predicted * (1 - predicted) / n)
+    assert abs(share - predicted) < 5 * sigma < 0.3 * (rayleigh - predicted)
+    assert finite_sum_outage(0.1, 10**9) == pytest.approx(rayleigh)

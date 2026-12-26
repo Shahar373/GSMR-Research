@@ -89,3 +89,12 @@ def rician_k_from_moments(mean_square: float, mean_fourth: float) -> float:
     """K from E r^2 and E r^4. With s = K / (K + 1) the moments give 2 - m4 / m2^2 = s^2."""
     s = math.sqrt(max(0.0, 2 - mean_fourth / mean_square**2))
     return s / (1 - s)
+
+
+def finite_sum_outage(x: float, waves: int) -> float:
+    """P(|h|^2 < x) for the sum h of ``waves`` equal waves with random phases and unit mean power, to first order in 1 / waves.
+
+    E|h|^4 = 2 - 1/N instead of 2 gives the density exp(-u) (1 - L2(u) / 2N) with the Laguerre polynomial L2 = 1 - 2u + u^2/2.
+    """
+    u = non_negative("x", x)
+    return -math.expm1(-u) - math.exp(-u) * (u - u * u / 2) / (2 * waves)
