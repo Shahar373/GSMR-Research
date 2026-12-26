@@ -1,0 +1,896 @@
+{
+ "environment": {
+  "application": "0.5.0",
+  "last_commit_of_production_code": "88c38680db7c0e9d963a059e91a76ec6501f8c50",
+  "python": "3.12.3",
+  "system": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "processor": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "logical_processors": 4,
+  "qt_platform": "offscreen",
+  "packages": {
+   "PySide6-Essentials": "6.12.1",
+   "numpy": "2.5.5",
+   "pyqtgraph": "0.14.0"
+  },
+  "utc": "2026-12-26T11:32:06Z"
+ },
+ "asked": {
+  "minutes": 17,
+  "rows": 10000
+ },
+ "duration_s": 1020.0245,
+ "schedule": {
+  "rows_played": 6413,
+  "finished": false,
+  "prefix_of_the_input": true,
+  "repeated_indices": 0,
+  "rf_values": 6413,
+  "warnings": []
+ },
+ "main_simulation": {
+  "events": 7784,
+  "dropped": 0,
+  "state": "RUNNING"
+ },
+ "unhandled_errors": [],
+ "points": [
+  {
+   "s": 30.0035,
+   "rows": 299,
+   "memory_mb": 188.2194,
+   "memory_of_rf_process_mb": 85.717,
+   "cpu_share_of_one_processor": 0.7609,
+   "events_per_s": 9.9322,
+   "interval_ms": {
+    "n": 298,
+    "mean": 99.9768,
+    "p50": 99.793,
+    "p95": 114.6807,
+    "p99": 123.1478,
+    "max": 130.5041
+   },
+   "event_loop_gap_ms": {
+    "n": 2906,
+    "mean": 10.3219,
+    "p50": 7.0757,
+    "p95": 23.6584,
+    "p99": 30.8853,
+    "max": 58.8267
+   },
+   "simulation_events": 243,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 60.0054,
+   "rows": 599,
+   "memory_mb": 189.4646,
+   "memory_of_rf_process_mb": 85.889,
+   "cpu_share_of_one_processor": 0.8449,
+   "events_per_s": 9.9994,
+   "interval_ms": {
+    "n": 300,
+    "mean": 100.0061,
+    "p50": 99.7835,
+    "p95": 113.7671,
+    "p99": 118.9018,
+    "max": 123.6657
+   },
+   "event_loop_gap_ms": {
+    "n": 2237,
+    "mean": 13.4087,
+    "p50": 8.6795,
+    "p95": 34.9584,
+    "p99": 44.8827,
+    "max": 73.2497
+   },
+   "simulation_events": 470,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 90.0059,
+   "rows": 899,
+   "memory_mb": 190.4476,
+   "memory_of_rf_process_mb": 86.7615,
+   "cpu_share_of_one_processor": 0.916,
+   "events_per_s": 9.9998,
+   "interval_ms": {
+    "n": 300,
+    "mean": 100.0018,
+    "p50": 100.2131,
+    "p95": 111.8721,
+    "p99": 120.3371,
+    "max": 141.724
+   },
+   "event_loop_gap_ms": {
+    "n": 1575,
+    "mean": 19.0443,
+    "p50": 15.3863,
+    "p95": 52.3958,
+    "p99": 61.0317,
+    "max": 83.8468
+   },
+   "simulation_events": 696,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 120.0478,
+   "rows": 1199,
+   "memory_mb": 191.6518,
+   "memory_of_rf_process_mb": 86.782,
+   "cpu_share_of_one_processor": 0.956,
+   "events_per_s": 9.9861,
+   "interval_ms": {
+    "n": 300,
+    "mean": 99.9928,
+    "p50": 100.0042,
+    "p95": 114.5754,
+    "p99": 120.7982,
+    "max": 128.1412
+   },
+   "event_loop_gap_ms": {
+    "n": 1172,
+    "mean": 25.6285,
+    "p50": 20.3278,
+    "p95": 69.5934,
+    "p99": 90.586,
+    "max": 118.757
+   },
+   "simulation_events": 933,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 150.1265,
+   "rows": 1499,
+   "memory_mb": 192.9257,
+   "memory_of_rf_process_mb": 86.782,
+   "cpu_share_of_one_processor": 0.9974,
+   "events_per_s": 9.9738,
+   "interval_ms": {
+    "n": 300,
+    "mean": 100.4093,
+    "p50": 100.6354,
+    "p95": 118.0827,
+    "p99": 121.4338,
+    "max": 132.0097
+   },
+   "event_loop_gap_ms": {
+    "n": 659,
+    "mean": 45.63,
+    "p50": 32.7381,
+    "p95": 107.0668,
+    "p99": 118.705,
+    "max": 126.9085
+   },
+   "simulation_events": 1165,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 180.2445,
+   "rows": 1779,
+   "memory_mb": 193.7695,
+   "memory_of_rf_process_mb": 86.782,
+   "cpu_share_of_one_processor": 1.0067,
+   "events_per_s": 9.2968,
+   "interval_ms": {
+    "n": 280,
+    "mean": 107.5641,
+    "p50": 107.1681,
+    "p95": 133.703,
+    "p99": 149.1829,
+    "max": 189.4693
+   },
+   "event_loop_gap_ms": {
+    "n": 435,
+    "mean": 69.2086,
+    "p50": 72.9147,
+    "p95": 130.2277,
+    "p99": 140.8156,
+    "max": 188.6111
+   },
+   "simulation_events": 1406,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 210.2513,
+   "rows": 2035,
+   "memory_mb": 194.8426,
+   "memory_of_rf_process_mb": 86.782,
+   "cpu_share_of_one_processor": 1.0181,
+   "events_per_s": 8.5314,
+   "interval_ms": {
+    "n": 256,
+    "mean": 117.2139,
+    "p50": 113.9525,
+    "p95": 148.3705,
+    "p99": 158.4926,
+    "max": 185.201
+   },
+   "event_loop_gap_ms": {
+    "n": 296,
+    "mean": 101.34,
+    "p50": 104.9026,
+    "p95": 147.8637,
+    "p99": 155.4854,
+    "max": 184.2672
+   },
+   "simulation_events": 1626,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 240.255,
+   "rows": 2287,
+   "memory_mb": 195.7069,
+   "memory_of_rf_process_mb": 86.786,
+   "cpu_share_of_one_processor": 1.0185,
+   "events_per_s": 8.3989,
+   "interval_ms": {
+    "n": 252,
+    "mean": 119.0627,
+    "p50": 109.362,
+    "p95": 157.7387,
+    "p99": 174.0464,
+    "max": 197.2741
+   },
+   "event_loop_gap_ms": {
+    "n": 273,
+    "mean": 109.8651,
+    "p50": 106.2451,
+    "p95": 155.9553,
+    "p99": 171.2589,
+    "max": 199.1469
+   },
+   "simulation_events": 1856,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 270.2744,
+   "rows": 2511,
+   "memory_mb": 196.5179,
+   "memory_of_rf_process_mb": 86.786,
+   "cpu_share_of_one_processor": 1.02,
+   "events_per_s": 7.4619,
+   "interval_ms": {
+    "n": 224,
+    "mean": 134.015,
+    "p50": 129.6353,
+    "p95": 167.4925,
+    "p99": 170.849,
+    "max": 175.2586
+   },
+   "event_loop_gap_ms": {
+    "n": 224,
+    "mean": 133.9575,
+    "p50": 130.7749,
+    "p95": 167.3999,
+    "p99": 171.4854,
+    "max": 172.5659
+   },
+   "simulation_events": 2092,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 300.3299,
+   "rows": 2717,
+   "memory_mb": 196.8538,
+   "memory_of_rf_process_mb": 86.786,
+   "cpu_share_of_one_processor": 1.0191,
+   "events_per_s": 6.854,
+   "interval_ms": {
+    "n": 206,
+    "mean": 145.9003,
+    "p50": 142.37,
+    "p95": 179.0396,
+    "p99": 208.2579,
+    "max": 218.0389
+   },
+   "event_loop_gap_ms": {
+    "n": 206,
+    "mean": 145.8574,
+    "p50": 140.7171,
+    "p95": 178.2538,
+    "p99": 200.4874,
+    "max": 216.9084
+   },
+   "simulation_events": 2312,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 330.4287,
+   "rows": 2923,
+   "memory_mb": 198.0989,
+   "memory_of_rf_process_mb": 86.786,
+   "cpu_share_of_one_processor": 1.019,
+   "events_per_s": 6.8441,
+   "interval_ms": {
+    "n": 206,
+    "mean": 146.1107,
+    "p50": 136.7001,
+    "p95": 185.9721,
+    "p99": 198.2523,
+    "max": 201.3155
+   },
+   "event_loop_gap_ms": {
+    "n": 206,
+    "mean": 146.0605,
+    "p50": 137.054,
+    "p95": 185.8529,
+    "p99": 194.6688,
+    "max": 198.0212
+   },
+   "simulation_events": 2529,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 360.5124,
+   "rows": 3118,
+   "memory_mb": 198.443,
+   "memory_of_rf_process_mb": 86.7901,
+   "cpu_share_of_one_processor": 1.0182,
+   "events_per_s": 6.4819,
+   "interval_ms": {
+    "n": 195,
+    "mean": 154.2754,
+    "p50": 143.1967,
+    "p95": 199.9038,
+    "p99": 203.6942,
+    "max": 215.6146
+   },
+   "event_loop_gap_ms": {
+    "n": 195,
+    "mean": 154.2296,
+    "p50": 144.5574,
+    "p95": 199.8751,
+    "p99": 202.7893,
+    "max": 212.3298
+   },
+   "simulation_events": 2766,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 390.6127,
+   "rows": 3311,
+   "memory_mb": 199.7455,
+   "memory_of_rf_process_mb": 86.7901,
+   "cpu_share_of_one_processor": 1.0183,
+   "events_per_s": 6.4119,
+   "interval_ms": {
+    "n": 193,
+    "mean": 155.96,
+    "p50": 147.1886,
+    "p95": 203.331,
+    "p99": 239.7941,
+    "max": 257.1834
+   },
+   "event_loop_gap_ms": {
+    "n": 193,
+    "mean": 155.8939,
+    "p50": 148.0027,
+    "p95": 201.5484,
+    "p99": 235.9732,
+    "max": 252.0604
+   },
+   "simulation_events": 2988,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 420.7549,
+   "rows": 3480,
+   "memory_mb": 200.4091,
+   "memory_of_rf_process_mb": 86.7901,
+   "cpu_share_of_one_processor": 1.0198,
+   "events_per_s": 5.6067,
+   "interval_ms": {
+    "n": 169,
+    "mean": 178.3566,
+    "p50": 173.6495,
+    "p95": 219.9501,
+    "p99": 232.9934,
+    "max": 239.205
+   },
+   "event_loop_gap_ms": {
+    "n": 169,
+    "mean": 178.2763,
+    "p50": 174.8932,
+    "p95": 222.2789,
+    "p99": 231.1036,
+    "max": 232.109
+   },
+   "simulation_events": 3227,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 450.9711,
+   "rows": 3646,
+   "memory_mb": 201.0522,
+   "memory_of_rf_process_mb": 86.7901,
+   "cpu_share_of_one_processor": 1.0197,
+   "events_per_s": 5.4937,
+   "interval_ms": {
+    "n": 166,
+    "mean": 182.0252,
+    "p50": 179.808,
+    "p95": 229.5242,
+    "p99": 236.2008,
+    "max": 243.9458
+   },
+   "event_loop_gap_ms": {
+    "n": 166,
+    "mean": 181.9532,
+    "p50": 180.0518,
+    "p95": 230.1107,
+    "p99": 235.7368,
+    "max": 242.6329
+   },
+   "simulation_events": 3452,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 480.988,
+   "rows": 3815,
+   "memory_mb": 201.7116,
+   "memory_of_rf_process_mb": 86.7901,
+   "cpu_share_of_one_processor": 1.0181,
+   "events_per_s": 5.6302,
+   "interval_ms": {
+    "n": 169,
+    "mean": 177.6145,
+    "p50": 165.2575,
+    "p95": 231.5649,
+    "p99": 267.999,
+    "max": 303.697
+   },
+   "event_loop_gap_ms": {
+    "n": 169,
+    "mean": 177.5477,
+    "p50": 166.2149,
+    "p95": 230.196,
+    "p99": 267.8103,
+    "max": 298.3374
+   },
+   "simulation_events": 3686,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 511.0748,
+   "rows": 3969,
+   "memory_mb": 202.1827,
+   "memory_of_rf_process_mb": 86.7942,
+   "cpu_share_of_one_processor": 1.0197,
+   "events_per_s": 5.1185,
+   "interval_ms": {
+    "n": 154,
+    "mean": 195.3693,
+    "p50": 188.0992,
+    "p95": 242.5998,
+    "p99": 271.885,
+    "max": 289.6553
+   },
+   "event_loop_gap_ms": {
+    "n": 154,
+    "mean": 195.296,
+    "p50": 184.8772,
+    "p95": 240.5519,
+    "p99": 265.9342,
+    "max": 289.5392
+   },
+   "simulation_events": 3914,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 541.0836,
+   "rows": 4124,
+   "memory_mb": 203.0879,
+   "memory_of_rf_process_mb": 86.7942,
+   "cpu_share_of_one_processor": 1.019,
+   "events_per_s": 5.1652,
+   "interval_ms": {
+    "n": 155,
+    "mean": 193.6049,
+    "p50": 178.706,
+    "p95": 248.4488,
+    "p99": 257.3487,
+    "max": 264.8858
+   },
+   "event_loop_gap_ms": {
+    "n": 155,
+    "mean": 193.5362,
+    "p50": 180.5498,
+    "p95": 248.2647,
+    "p99": 256.9094,
+    "max": 259.191
+   },
+   "simulation_events": 4146,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 571.0856,
+   "rows": 4282,
+   "memory_mb": 203.5548,
+   "memory_of_rf_process_mb": 86.7942,
+   "cpu_share_of_one_processor": 1.0186,
+   "events_per_s": 5.2663,
+   "interval_ms": {
+    "n": 158,
+    "mean": 189.8861,
+    "p50": 176.8256,
+    "p95": 248.4695,
+    "p99": 266.4585,
+    "max": 306.8324
+   },
+   "event_loop_gap_ms": {
+    "n": 158,
+    "mean": 189.8295,
+    "p50": 177.5233,
+    "p95": 247.9208,
+    "p99": 265.4938,
+    "max": 300.228
+   },
+   "simulation_events": 4362,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 601.2186,
+   "rows": 4436,
+   "memory_mb": 204.3208,
+   "memory_of_rf_process_mb": 86.7942,
+   "cpu_share_of_one_processor": 1.0188,
+   "events_per_s": 5.1107,
+   "interval_ms": {
+    "n": 154,
+    "mean": 195.6688,
+    "p50": 176.4321,
+    "p95": 278.0258,
+    "p99": 326.1926,
+    "max": 328.3314
+   },
+   "event_loop_gap_ms": {
+    "n": 154,
+    "mean": 195.5879,
+    "p50": 176.8091,
+    "p95": 273.33,
+    "p99": 326.4141,
+    "max": 326.7096
+   },
+   "simulation_events": 4597,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 631.4003,
+   "rows": 4589,
+   "memory_mb": 204.759,
+   "memory_of_rf_process_mb": 86.7942,
+   "cpu_share_of_one_processor": 1.0188,
+   "events_per_s": 5.0693,
+   "interval_ms": {
+    "n": 153,
+    "mean": 197.2663,
+    "p50": 185.075,
+    "p95": 259.2597,
+    "p99": 277.0245,
+    "max": 278.8875
+   },
+   "event_loop_gap_ms": {
+    "n": 153,
+    "mean": 197.1977,
+    "p50": 185.5612,
+    "p95": 258.3905,
+    "p99": 276.9863,
+    "max": 283.6042
+   },
+   "simulation_events": 4825,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 661.4801,
+   "rows": 4749,
+   "memory_mb": 205.6356,
+   "memory_of_rf_process_mb": 86.7942,
+   "cpu_share_of_one_processor": 1.0173,
+   "events_per_s": 5.3192,
+   "interval_ms": {
+    "n": 160,
+    "mean": 187.9984,
+    "p50": 183.2102,
+    "p95": 240.1308,
+    "p99": 269.7667,
+    "max": 271.3133
+   },
+   "event_loop_gap_ms": {
+    "n": 160,
+    "mean": 187.9291,
+    "p50": 183.2505,
+    "p95": 239.5105,
+    "p99": 266.2321,
+    "max": 272.682
+   },
+   "simulation_events": 5060,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 691.6061,
+   "rows": 4903,
+   "memory_mb": 206.0411,
+   "memory_of_rf_process_mb": 86.7942,
+   "cpu_share_of_one_processor": 1.0191,
+   "events_per_s": 5.1119,
+   "interval_ms": {
+    "n": 154,
+    "mean": 195.6235,
+    "p50": 189.4885,
+    "p95": 274.927,
+    "p99": 292.9904,
+    "max": 342.7454
+   },
+   "event_loop_gap_ms": {
+    "n": 154,
+    "mean": 195.5858,
+    "p50": 189.6152,
+    "p95": 273.1506,
+    "p99": 297.4637,
+    "max": 340.4137
+   },
+   "simulation_events": 5290,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 721.767,
+   "rows": 5062,
+   "memory_mb": 206.6227,
+   "memory_of_rf_process_mb": 86.7942,
+   "cpu_share_of_one_processor": 1.0179,
+   "events_per_s": 5.2717,
+   "interval_ms": {
+    "n": 159,
+    "mean": 189.6915,
+    "p50": 187.1955,
+    "p95": 202.7458,
+    "p99": 293.7784,
+    "max": 295.949
+   },
+   "event_loop_gap_ms": {
+    "n": 159,
+    "mean": 189.6233,
+    "p50": 186.9856,
+    "p95": 202.6259,
+    "p99": 290.0446,
+    "max": 291.6127
+   },
+   "simulation_events": 5514,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 751.8878,
+   "rows": 5213,
+   "memory_mb": 206.9176,
+   "memory_of_rf_process_mb": 86.7942,
+   "cpu_share_of_one_processor": 1.0182,
+   "events_per_s": 5.0131,
+   "interval_ms": {
+    "n": 151,
+    "mean": 199.4757,
+    "p50": 196.5997,
+    "p95": 211.7831,
+    "p99": 297.6546,
+    "max": 301.2443
+   },
+   "event_loop_gap_ms": {
+    "n": 151,
+    "mean": 199.4356,
+    "p50": 196.4788,
+    "p95": 210.6576,
+    "p99": 293.4626,
+    "max": 304.744
+   },
+   "simulation_events": 5751,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 782.0868,
+   "rows": 5356,
+   "memory_mb": 207.5279,
+   "memory_of_rf_process_mb": 86.7942,
+   "cpu_share_of_one_processor": 1.0176,
+   "events_per_s": 4.7353,
+   "interval_ms": {
+    "n": 143,
+    "mean": 211.1816,
+    "p50": 205.156,
+    "p95": 275.1738,
+    "p99": 309.3,
+    "max": 317.6425
+   },
+   "event_loop_gap_ms": {
+    "n": 143,
+    "mean": 211.1099,
+    "p50": 205.2744,
+    "p95": 271.9782,
+    "p99": 305.156,
+    "max": 314.5926
+   },
+   "simulation_events": 5974,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 812.0954,
+   "rows": 5491,
+   "memory_mb": 208.6625,
+   "memory_of_rf_process_mb": 86.7942,
+   "cpu_share_of_one_processor": 1.0184,
+   "events_per_s": 4.4987,
+   "interval_ms": {
+    "n": 135,
+    "mean": 222.2856,
+    "p50": 212.8336,
+    "p95": 310.3337,
+    "p99": 313.9258,
+    "max": 320.6859
+   },
+   "event_loop_gap_ms": {
+    "n": 135,
+    "mean": 222.2072,
+    "p50": 212.0295,
+    "p95": 307.7931,
+    "p99": 315.5658,
+    "max": 317.1015
+   },
+   "simulation_events": 6210,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 842.3092,
+   "rows": 5629,
+   "memory_mb": 208.8428,
+   "memory_of_rf_process_mb": 86.7983,
+   "cpu_share_of_one_processor": 1.0181,
+   "events_per_s": 4.5674,
+   "interval_ms": {
+    "n": 138,
+    "mean": 218.9409,
+    "p50": 210.5106,
+    "p95": 312.8395,
+    "p99": 326.3914,
+    "max": 329.7975
+   },
+   "event_loop_gap_ms": {
+    "n": 138,
+    "mean": 218.8545,
+    "p50": 211.2421,
+    "p95": 310.284,
+    "p99": 326.1098,
+    "max": 326.5691
+   },
+   "simulation_events": 6427,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 872.4406,
+   "rows": 5767,
+   "memory_mb": 209.8545,
+   "memory_of_rf_process_mb": 86.7983,
+   "cpu_share_of_one_processor": 1.0172,
+   "events_per_s": 4.5799,
+   "interval_ms": {
+    "n": 138,
+    "mean": 218.3432,
+    "p50": 212.9354,
+    "p95": 236.1356,
+    "p99": 349.1987,
+    "max": 377.779
+   },
+   "event_loop_gap_ms": {
+    "n": 138,
+    "mean": 218.2663,
+    "p50": 213.3278,
+    "p95": 235.1287,
+    "p99": 342.7431,
+    "max": 380.7834
+   },
+   "simulation_events": 6661,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 902.6493,
+   "rows": 5909,
+   "memory_mb": 210.5098,
+   "memory_of_rf_process_mb": 86.7983,
+   "cpu_share_of_one_processor": 1.0163,
+   "events_per_s": 4.7006,
+   "interval_ms": {
+    "n": 142,
+    "mean": 212.7374,
+    "p50": 210.1996,
+    "p95": 220.9904,
+    "p99": 316.6496,
+    "max": 317.4193
+   },
+   "event_loop_gap_ms": {
+    "n": 142,
+    "mean": 212.674,
+    "p50": 210.0983,
+    "p95": 220.1916,
+    "p99": 314.6702,
+    "max": 316.4002
+   },
+   "simulation_events": 6891,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 932.6668,
+   "rows": 6044,
+   "memory_mb": 210.903,
+   "memory_of_rf_process_mb": 86.7983,
+   "cpu_share_of_one_processor": 1.0177,
+   "events_per_s": 4.4974,
+   "interval_ms": {
+    "n": 135,
+    "mean": 222.3519,
+    "p50": 218.996,
+    "p95": 231.5582,
+    "p99": 337.4556,
+    "max": 352.4021
+   },
+   "event_loop_gap_ms": {
+    "n": 135,
+    "mean": 222.2785,
+    "p50": 218.9905,
+    "p95": 232.3537,
+    "p99": 332.7427,
+    "max": 347.5095
+   },
+   "simulation_events": 7117,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 962.7264,
+   "rows": 6173,
+   "memory_mb": 211.2635,
+   "memory_of_rf_process_mb": 86.7983,
+   "cpu_share_of_one_processor": 1.0176,
+   "events_per_s": 4.2915,
+   "interval_ms": {
+    "n": 129,
+    "mean": 233.0201,
+    "p50": 225.9446,
+    "p95": 324.8246,
+    "p99": 350.2502,
+    "max": 412.3747
+   },
+   "event_loop_gap_ms": {
+    "n": 129,
+    "mean": 232.9289,
+    "p50": 226.2372,
+    "p95": 321.9792,
+    "p99": 345.3177,
+    "max": 405.6107
+   },
+   "simulation_events": 7336,
+   "rf_state": "STREAMING"
+  },
+  {
+   "s": 992.8319,
+   "rows": 6304,
+   "memory_mb": 211.5584,
+   "memory_of_rf_process_mb": 86.7983,
+   "cpu_share_of_one_processor": 1.0171,
+   "events_per_s": 4.3514,
+   "interval_ms": {
+    "n": 131,
+    "mean": 229.8127,
+    "p50": 226.4234,
+    "p95": 239.0306,
+    "p99": 329.3437,
+    "max": 372.9212
+   },
+   "event_loop_gap_ms": {
+    "n": 131,
+    "mean": 229.7308,
+    "p50": 226.3724,
+    "p95": 237.9401,
+    "p99": 325.0806,
+    "max": 373.2099
+   },
+   "simulation_events": 7571,
+   "rf_state": "STREAMING"
+  }
+ ]
+}

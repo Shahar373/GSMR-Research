@@ -1,0 +1,68 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "s16-run-comparison/1",
+ "type": "object",
+ "properties": {
+  "schema": {
+   "const": "s16-run-comparison/1"
+  },
+  "compared": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "summary": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer",
+    "minimum": 0
+   }
+  },
+  "changes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "occurrence_id": {
+      "type": "string"
+     },
+     "change": {
+      "enum": [
+       "ADDED",
+       "REMOVED",
+       "INPUT_CHANGED",
+       "EXPECTATION_CHANGED",
+       "DIFFERENT_VERDICT",
+       "SAME_VERDICT_DIFFERENT_FIELDS",
+       "SAME_VERDICT_DIFFERENT_ISSUES"
+      ]
+     },
+     "levels": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "verdict",
+        "issues",
+        "structure",
+        "raw",
+        "semantics"
+       ]
+      }
+     }
+    },
+    "required": [
+     "occurrence_id",
+     "change",
+     "levels"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "schema",
+  "compared",
+  "summary",
+  "changes"
+ ],
+ "additionalProperties": false
+}

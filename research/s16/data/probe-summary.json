@@ -1,0 +1,135 @@
+{
+ "outcomes": {
+  "DIFFERENT_VERDICT": 5,
+  "IDENTICAL": 60873,
+  "SAME_VERDICT_DIFFERENT_FIELDS": 2
+ },
+ "findings": [
+  {
+   "name": "value/1.0/T45/NID_MN=9443737",
+   "outcome": "SAME_VERDICT_DIFFERENT_FIELDS",
+   "differences": [
+    {
+     "level": "semantics",
+     "path": "p1/NID_MN",
+     "aspect": "label",
+     "expected": "frmcs",
+     "actual": ""
+    }
+   ]
+  },
+  {
+   "name": "value/1.1/T45/NID_MN=9443737",
+   "outcome": "SAME_VERDICT_DIFFERENT_FIELDS",
+   "differences": [
+    {
+     "level": "semantics",
+     "path": "p1/NID_MN",
+     "aspect": "label",
+     "expected": "frmcs",
+     "actual": ""
+    }
+   ]
+  },
+  {
+   "name": "value/2.0/R5/NID_OPERATIONAL=4294967295",
+   "outcome": "DIFFERENT_VERDICT",
+   "differences": [
+    {
+     "level": "verdict",
+     "path": "",
+     "aspect": "verdict",
+     "expected": "REJECTED",
+     "actual": "ACCEPTED"
+    },
+    {
+     "level": "semantics",
+     "path": "p2/NID_OPERATIONAL",
+     "aspect": "valid",
+     "expected": false,
+     "actual": true
+    }
+   ]
+  },
+  {
+   "name": "value/2.1/R5/NID_OPERATIONAL=4294967295",
+   "outcome": "DIFFERENT_VERDICT",
+   "differences": [
+    {
+     "level": "verdict",
+     "path": "",
+     "aspect": "verdict",
+     "expected": "REJECTED",
+     "actual": "ACCEPTED"
+    },
+    {
+     "level": "semantics",
+     "path": "p2/NID_OPERATIONAL",
+     "aspect": "valid",
+     "expected": false,
+     "actual": true
+    }
+   ]
+  },
+  {
+   "name": "value/2.2/R5/NID_OPERATIONAL=4294967295",
+   "outcome": "DIFFERENT_VERDICT",
+   "differences": [
+    {
+     "level": "verdict",
+     "path": "",
+     "aspect": "verdict",
+     "expected": "REJECTED",
+     "actual": "ACCEPTED"
+    },
+    {
+     "level": "semantics",
+     "path": "p2/NID_OPERATIONAL",
+     "aspect": "valid",
+     "expected": false,
+     "actual": true
+    }
+   ]
+  },
+  {
+   "name": "value/2.3/R5/NID_OPERATIONAL=4294967295",
+   "outcome": "DIFFERENT_VERDICT",
+   "differences": [
+    {
+     "level": "verdict",
+     "path": "",
+     "aspect": "verdict",
+     "expected": "REJECTED",
+     "actual": "ACCEPTED"
+    },
+    {
+     "level": "semantics",
+     "path": "p2/NID_OPERATIONAL",
+     "aspect": "valid",
+     "expected": false,
+     "actual": true
+    }
+   ]
+  },
+  {
+   "name": "value/3.0/R5/NID_OPERATIONAL=4294967295",
+   "outcome": "DIFFERENT_VERDICT",
+   "differences": [
+    {
+     "level": "verdict",
+     "path": "",
+     "aspect": "verdict",
+     "expected": "REJECTED",
+     "actual": "ACCEPTED"
+    },
+    {
+     "level": "semantics",
+     "path": "p2/NID_OPERATIONAL",
+     "aspect": "valid",
+     "expected": false,
+     "actual": true
+    }
+   ]
+  }
+ ]
+}

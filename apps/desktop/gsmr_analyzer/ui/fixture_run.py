@@ -1,6 +1,8 @@
 """Paced, local fixture playback. The display clock is independent of RF."""
 import csv
 import io
+import hashlib
+import json
 import time
 from collections import Counter
 from datetime import datetime, timezone
@@ -10,7 +12,7 @@ from PySide6.QtWidgets import (QComboBox, QFileDialog, QHBoxLayout, QLabel,
                                QMessageBox, QPushButton, QTreeWidget, QTreeWidgetItem,
                                QVBoxLayout, QWidget)
 from .lang import tr
-from .schedule import RecordedRun, Schedule
+from .schedule import RecordedRun, Schedule, content_id
 
 
 def rf_snapshot(window, now):
@@ -26,12 +28,15 @@ def rf_snapshot(window, now):
         return {}
     return dict(rf_source=str(m.source), rf_age_ms=round(age*1000, 2),
                 band_dbfs=round(frame.measurements.total_power_db, 2),
-                rf_incomplete=m.incomplete, rf_clipping=m.clipping, rf_overload=m.overload)
+                rf_incomplete=m.incomplete, rf_clipping=m.clipping, rf_overload=m.overload,
+                rf_sequence=getattr(m, "sequence", ""), rf_center_hz=getattr(m, "center_hz", ""),
+                rf_sample_rate=getattr(m, "sample_rate", ""))
 
 
 class FixtureRun(QWidget):
     columns = ("index", "sample", "scheduled_ms", "host_utc", "direction", "fixture", "origin", "verdict",
-               "decode_ms", "rf_source", "rf_age_ms", "band_dbfs", "rf_incomplete", "rf_clipping", "rf_overload", "comparison")
+               "decode_ms", "rf_source", "rf_age_ms", "band_dbfs", "rf_incomplete", "rf_clipping", "rf_overload", "comparison",
+               "rf_sequence", "rf_center_hz", "rf_sample_rate", "content_id", "field_digest")
 
     def __init__(self, inspector, windows):
         super().__init__()
@@ -75,6 +80,7 @@ class FixtureRun(QWidget):
         controls.addStretch()
         self.events = QTreeWidget()
         self.events.setRootIsDecorated(False)
+        self.events.setUniformRowHeights(True)
         self.events.setHeaderLabels(["t (lab)", "Dir", "Fixture", "Verdict", "Parse ms", "RF source", "Band dBFS", "Age ms", "Replay"])
         for i, width in enumerate((74, 48, 280, 118, 88, 108, 96, 80)):
             self.events.setColumnWidth(i, width)
@@ -106,8 +112,14 @@ class FixtureRun(QWidget):
             try:
                 source = (RecordedRun if timed else Schedule)(path, self.records)
             except (OSError, ValueError, csv.Error, OverflowError) as exc:
-                QMessageBox.warning(self, "CSV", str(exc))
+                QMessageBox.warning(self, "CSV", ("שגיאת קובץ · " if tr.rtl else "") + str(exc))
                 return
+            if len(self.rows) > self.saved_count:
+                answer = QMessageBox.question(self, "CSV",
+                    "להחליף תוצאות שלא נשמרו?" if tr.rtl else "Replace unsaved results?",
+                    QMessageBox.Discard | QMessageBox.Cancel, QMessageBox.Cancel)
+                if answer != QMessageBox.Discard:
+                    return
             self.reset()
             self.source = source
             if timed:
@@ -125,7 +137,15 @@ class FixtureRun(QWidget):
         self.status = "ready"
         self.quality = Counter()
         self.kind.setEnabled(True)
-        self.events.clear()
+        self.events.setUpdatesEnabled(False)
+        self.events.blockSignals(True)
+        try:
+            self.events.setCurrentItem(None)
+            self.events.clear()
+        finally:
+            self.events.blockSignals(False)
+            self.events.setUpdatesEnabled(True)
+        self.saved_count = 0
         self.rows = []
         self.counts = Counter()
         self.queue = [r for r in self.records if self.kind.currentText() in ("ALL", r.container)]
@@ -154,6 +174,10 @@ class FixtureRun(QWidget):
         if isinstance(self.source, RecordedRun):
             self.note.setText(("מרווחי זמן מקוריים · מדידות חדשות · " if tr.rtl else
                                "Recorded intervals · fresh measurements · ") + self.source.path.name)
+        if getattr(self.source, "partial", False):
+            self.note.setText(self.note.text() + (" · שורה חלקית" if tr.rtl else " · the last row has no line end yet"))
+        self.events.setHeaderLabels(["זמן", "כיוון", "דוגמה", "החלטה", "משך (ms)", "מקור RF", "עוצמה", "גיל (ms)", "השוואה"]
+                                    if tr.rtl else ["t (lab)", "Dir", "Fixture", "Verdict", "Parse ms", "RF source", "Band dBFS", "Age ms", "Replay"])
         self.rf.setText("מדידות RF" if tr.rtl else "RF measurements")
         self.results.setText("ניסויים" if tr.rtl else "Experiments")
         labels = {"ready": "מוכן", "waiting": "ממתין", "error": "שגיאה", "done": "הסתיים",
@@ -200,7 +224,7 @@ class FixtureRun(QWidget):
                 self.timer.stop()
                 self.refresh()
                 if not isinstance(exc, StopIteration):
-                    QMessageBox.warning(self, "CSV", str(exc))
+                    QMessageBox.warning(self, "CSV", ("שגיאת קובץ · " if tr.rtl else "") + str(exc))
                 return
             if r is None:
                 self.status = "waiting"
@@ -218,12 +242,17 @@ class FixtureRun(QWidget):
         scheduled = i * 1000
         if isinstance(self.source, RecordedRun):
             scheduled = (self.rows[-1]["scheduled_ms"] if i else 0) + self.source.events[i][2]
-        row = dict(index=i, sample=r.no, scheduled_ms=scheduled, host_utc=datetime.fromtimestamp(now, timezone.utc).isoformat(),
+        row = dict(index=i, sample=r.no, scheduled_ms=scheduled, host_utc=datetime.fromtimestamp(now, timezone.utc).isoformat(timespec="microseconds"),
                    direction=r.direction if r.container == "RADIO" else "—", fixture=r.fixture_id,
                    origin=r.origin, verdict=str(result.verdict), decode_ms=elapsed, **snapshot)
         self.status = "running"
         expected = self.source.expected if self.source else None
         row["comparison"] = ("MATCH" if expected == row["verdict"] else "CHANGED") if expected else ""
+        row["content_id"] = content_id(r)
+        fields = json.dumps([f.to_dict() for f in result.leaves()], sort_keys=True, ensure_ascii=False)
+        row["field_digest"] = hashlib.sha256(fields.encode()).hexdigest()
+        if expected and self.source.fingerprint and self.source.fingerprint != row["field_digest"]:
+            row["comparison"] = "CHANGED"
         self.quality["checked"] += int(bool(expected))
         self.quality["changed"] += int(row["comparison"] == "CHANGED")
         self.quality["rf"] += int(bool(snapshot))
@@ -235,6 +264,9 @@ class FixtureRun(QWidget):
         item.setData(0, Qt.UserRole, r.no)
         item.setToolTip(2, row["host_utc"]+" • "+r.origin)
         self.events.addTopLevelItem(item)
+        self.events.blockSignals(True)
+        self.events.setCurrentItem(item)
+        self.events.blockSignals(False)
         self.events.scrollToBottom()
         self.viewer.combo.setCurrentIndex(r.no)
         if isinstance(self.source, RecordedRun) and not self.source.last:
@@ -259,15 +291,18 @@ class FixtureRun(QWidget):
                 if self.source and Path(path).exists() and self.source.path.samefile(path):
                     raise ValueError("Choose a different output file")
                 with io.StringIO(newline="") as f:
-                    writer = csv.DictWriter(f, fieldnames=self.columns + ("last",))
+                    complete = self.finished if self.source else len(self.rows) == len(self.queue)
+                    state = "error" if self.status == "error" else "complete" if complete else "partial"
+                    writer = csv.DictWriter(f, fieldnames=self.columns + ("run_state", "last"))
                     writer.writeheader()
-                    writer.writerows(dict(row, last=int(i == len(self.rows)-1)) for i, row in enumerate(self.rows))
+                    writer.writerows(dict(row, run_state=state, last=int(i == len(self.rows)-1)) for i, row in enumerate(self.rows))
                     payload = f.getvalue().encode("utf-8-sig")
                 target = QSaveFile(path)
                 if not target.open(QIODevice.OpenModeFlag.WriteOnly):
                     raise OSError(target.errorString())
                 if target.write(payload) != len(payload) or not target.commit():
                     raise OSError(target.errorString())
+                self.saved_count = len(self.rows)
 
             except (OSError, ValueError, csv.Error, OverflowError) as exc:
-                QMessageBox.warning(self, "CSV", str(exc))
+                QMessageBox.warning(self, "CSV", ("שגיאת קובץ · " if tr.rtl else "") + str(exc))

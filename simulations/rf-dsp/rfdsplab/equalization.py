@@ -43,7 +43,8 @@ def linear_equalizer(channel, n_taps, noise_var=0.0, delay=None):
     gram_inv = np.linalg.pinv(gram)
     if delay is None:
         proj = np.einsum("ij,jk,ik->i", conv, gram_inv, conv.conj()).real
-        delay = int(np.argmax(proj))
+        # Prefer the latest numerically tied optimum, independent of BLAS rounding.
+        delay = int(np.flatnonzero(proj >= proj.max() - 1e-12)[-1])
     w = gram_inv @ conv[delay].conj()
     mmse = float(1 - (conv[delay] @ w).real)
     return w, delay, mmse

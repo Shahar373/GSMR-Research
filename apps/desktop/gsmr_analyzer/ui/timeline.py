@@ -165,7 +165,7 @@ class ReplayBar(QWidget):
         self._icons = theme.icon("play"), theme.icon("pause")
         self.slider = QSlider(Qt.Orientation.Horizontal)
         self.slider.setMinimumWidth(60)
-        self.slider.valueChanged.connect(lambda v: self._quiet or session.seek(v))
+        self.slider.valueChanged.connect(lambda v: self._quiet or session.seek(session.span[0] + v * self._unit))
         row.addWidget(self.slider, 1)
         self.time = QLineEdit()
         self.time.setFont(theme.mono_font())
@@ -180,6 +180,7 @@ class ReplayBar(QWidget):
         for w in (self.time, self.total, self.speed):
             row.addWidget(w)
         self._quiet = False
+        self._unit = 1  # ms per step of the slider, which has 31 bits
         session.state_changed.connect(self.load)
         session.time_changed.connect(self._time)
         tr.changed.connect(self.retranslate)
@@ -197,8 +198,10 @@ class ReplayBar(QWidget):
     def load(self):
         self._quiet = True
         first, last = self.session.span
-        self.slider.setRange(first, max(last, first))
-        self.slider.setPageStep(max(1, (last - first) // 20))
+        length = max(last - first, 0)
+        self._unit = length // 1_000_000_000 + 1
+        self.slider.setRange(0, length // self._unit)
+        self.slider.setPageStep(max(1, length // self._unit // 20))
         self.total.setText(f"/ {format_time(last)}")
         self.speed.setCurrentIndex(SPEEDS.index(self.session.speed))
         self.buttons["play"].setIcon(self._icons[self.session.state == RUNNING])
@@ -209,7 +212,7 @@ class ReplayBar(QWidget):
         if self.session.live:
             return
         self._quiet = True
-        self.slider.setValue(int(t))
+        self.slider.setValue(int(t - self.session.span[0]) // self._unit)
         if not self.time.hasFocus() or self.session.state == RUNNING:
             self.time.setText(format_time(t))
         self._quiet = False
