@@ -71,7 +71,7 @@ class FixtureWindow(QMainWindow):
         self.run = FixtureRun(self, windows if windows is not None else {})
         self.split.insertWidget(0, self.run)
         self.split.setSizes([180, 260, 95, 65])
-        self.combo.activated.connect(lambda: self.run.timer.stop())
+        self.combo.activated.connect(lambda: self.run.pause())
         self.combo.activated.connect(lambda: self.run.refresh())
         for w in (self.combo, self.summary, self.split):
             layout.addWidget(w)
