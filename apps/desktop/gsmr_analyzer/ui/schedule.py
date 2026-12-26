@@ -12,6 +12,7 @@ class Schedule:
         self.offset = self.sequence = 0
         self.header = None
         self.last = False
+        self.expected = None
         self.identity = None
 
     def poll(self):
@@ -44,6 +45,7 @@ class Schedule:
         n = int(row["sample"])
         if not 0 <= n < len(self.records) or self.records[n].fixture_id != row["fixture"]:
             raise ValueError("Fixture mismatch")
+        self.expected = row.get("verdict") or None
         self.sequence += 1
         self.last = row.get("last") == "1"
         return self.records[n]

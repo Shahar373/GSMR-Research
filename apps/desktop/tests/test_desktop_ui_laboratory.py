@@ -114,3 +114,29 @@ def test_schedule_rejects_mismatch(tmp_path):
         source.poll()
         with pytest.raises(ValueError):
             source.poll()
+
+
+def test_roundtrip_comparison(window, tmp_path, monkeypatch, qtbot):
+    from PySide6.QtWidgets import QFileDialog
+    path = tmp_path / "roundtrip.csv"
+    run = window.open_lab("etcs").run
+    run.results.click()
+    assert window.lab_windows["s2"].isVisible()
+    run.rf.click()
+    assert window.lab_windows["rf"].isVisible()
+    run.step.click()
+    first = run.rows[0]["verdict"]
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *args: (str(path), ""))
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *args: (str(path), ""))
+    run.save()
+    run.rate.setCurrentIndex(3)
+    for expected in ("MATCH", "CHANGED"):
+        run.feed.click()
+        qtbot.waitUntil(lambda: run.finished)
+        assert run.rows[0]["comparison"] == expected
+        assert run.rows[0]["verdict"] == first
+        assert run.quality["checked"] == 1
+        assert run.quality["changed"] == int(expected == "CHANGED")
+        path.write_text(path.read_text(encoding="utf-8-sig").replace(first, "OTHER"))
+    window.set_language("he")
+    assert "שינויים" in run.metrics.text()

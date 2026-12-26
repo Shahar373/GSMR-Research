@@ -1,6 +1,6 @@
 # GSMR Analyzer: desktop application
 
-Version 0.4.0, **Laboratory Preview**. Use Laboratory → ETCS fixture inspector to inspect the bundled examples, select fields or click bits. Use Laboratory → RF measurements for the RSP1B (vendor API 3.15 required). The LIVE RF selector opens the same separate measurement window. The main event table continues to show its original data source. No signal is passed into the offline decoder.
+Version 0.5.0, **Laboratory Preview**. Use Laboratory → ETCS fixture inspector to inspect the bundled examples, select fields or click bits. Use Laboratory → RF measurements for the RSP1B (vendor API 3.15 required). The LIVE RF selector opens the same separate measurement window. The main event table continues to show its original data source. No signal is passed into the offline decoder.
 
 **עברית** — בתפריט מעבדה פותחים את מפענח דוגמאות ETCS או את חלון מדידות הרדיו. בחירת שדה מדגישה את הביטים שלו. המדידות אינן מפוענחות כהודעות רכבת. נדרש אימות עם מקלט פיזי.
 
@@ -58,3 +58,13 @@ For a live demo from the repository run `python apps/desktop/tools/schedule_demo
 A simulator can append UTF-8 CSV lines under the header `index,sample,fixture`. Use consecutive zero-based indices and copy sample number and matching ID from a 0.4 export. Flush each newline. Finish with END on its own line or last=1 in an optional last column. Without an end marker the reader waits for more rows. Limit 10,000 events and 4096 bytes per row. The timer polls one line per tick, so faster producers build backlog. This input selects bundled cases only. It cannot import new telegrams.
 
 **עברית** — בחרו מהירות 10× ולחצו על CSV → ETCS כדי לפתוח קובץ שהופק בגרסה 0.4. סדר הדוגמאות נשמר. הזמנים ומדידות הרדיו נמדדים מחדש. איפוס מחזיר למצב הרגיל.
+
+## 0.5 S14 laboratory controls
+
+Open the ETCS inspector. RF measurements and Experiments reopen the existing companion windows. RF samples counts events with an eligible independent snapshot. Flagged counts such events with any of incomplete, clipping or overload set. Several events may share a frame. No device starts automatically.
+
+Export a run and choose the file under CSV → ETCS. Compared counts rows with an earlier verdict. CHANGED means that the current verdict differs from the CSV text. MATCH covers verdict only. Neither authenticates the file nor compares field values. Missing verdicts leave comparison blank. Waiting indicates that the next full row is pending. ERROR stops the schedule.
+
+**עברית** — בחלון הפענוח מופיעים מוני מדידות ואזהרות. בטעינת קובץ קודם, העמודה Replay משווה רק את החלטת המפענח לכל דוגמה. המדידות נלקחות מחדש.
+
+[Independent work briefs](s14-handoff.md)

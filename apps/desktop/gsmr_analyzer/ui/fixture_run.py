@@ -30,7 +30,7 @@ def rf_snapshot(window, now):
 
 class FixtureRun(QWidget):
     columns = ("index", "sample", "scheduled_ms", "host_utc", "direction", "fixture", "origin", "verdict",
-               "decode_ms", "rf_source", "rf_age_ms", "band_dbfs", "rf_incomplete", "rf_clipping", "rf_overload")
+               "decode_ms", "rf_source", "rf_age_ms", "band_dbfs", "rf_incomplete", "rf_clipping", "rf_overload", "comparison")
 
     def __init__(self, inspector, windows):
         super().__init__()
@@ -60,7 +60,11 @@ class FixtureRun(QWidget):
         self.kind.addItems(["RADIO", "BALISE", "LOOP", "ALL"])
         self.kind.currentIndexChanged.connect(self.reset)
         self.stats = QLabel()
+        self.rf = QPushButton()
+        self.results = QPushButton()
+        self.metrics = QLabel()
         self.note = QLabel()
+        self.note.setTextFormat(Qt.PlainText)
         self.note.setWordWrap(True)
         controls = QHBoxLayout()
         for w in (self.kind, self.rate, self.play, self.step, self.clear, self.feed, self.export, self.stats):
@@ -68,7 +72,7 @@ class FixtureRun(QWidget):
         controls.addStretch()
         self.events = QTreeWidget()
         self.events.setRootIsDecorated(False)
-        self.events.setHeaderLabels(["t (lab)", "Dir", "Fixture", "Verdict", "Parse ms", "RF source", "Band dBFS", "Age ms"])
+        self.events.setHeaderLabels(["t (lab)", "Dir", "Fixture", "Verdict", "Parse ms", "RF source", "Band dBFS", "Age ms", "Replay"])
         for i, width in enumerate((74, 48, 280, 118, 88, 108, 96, 80)):
             self.events.setColumnWidth(i, width)
         self.events.currentItemChanged.connect(self.seek)
@@ -76,6 +80,11 @@ class FixtureRun(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addLayout(controls)
+        tools = QHBoxLayout()
+        for widget in (self.rf, self.results, self.metrics):
+            tools.addWidget(widget)
+        tools.addStretch()
+        layout.addLayout(tools)
         layout.addWidget(self.note)
         layout.addWidget(self.events)
         tr.changed.connect(self.refresh)
@@ -98,6 +107,8 @@ class FixtureRun(QWidget):
         self.timer.stop()
         self.source = None
         self.finished = False
+        self.status = "ready"
+        self.quality = Counter()
         self.kind.setEnabled(True)
         self.events.clear()
         self.rows = []
@@ -124,6 +135,25 @@ class FixtureRun(QWidget):
             self.note.setText(("בחירת דוגמאות מקובץ. מדידת הרדיו נפרדת." if tr.rtl else
                                "CSV selects bundled examples. RF is independent.") + " " + self.source.path.name)
 
+        self.rf.setText("מדידות RF" if tr.rtl else "RF measurements")
+        self.results.setText("ניסויים" if tr.rtl else "Experiments")
+        labels = {"ready": "מוכן", "waiting": "ממתין", "error": "שגיאה", "done": "הסתיים",
+                  "running": "פעיל", "paused": "מושהה"}
+        state = self.status
+        if state != "error":
+            if done:
+                state = "done"
+            elif active:
+                state = "waiting" if state == "waiting" else "running"
+            else:
+                state = "paused" if self.rows or self.source else "ready"
+        q = self.quality
+        summary = (f"מדידות RF {q['rf']} · אזהרות {q['flag']} · נבדקו {q['checked']} · שינויים {q['changed']}"
+                   if tr.rtl else f"RF samples {q['rf']} · flagged {q['flag']} · compared {q['checked']} · changed {q['changed']}")
+        self.metrics.setText((labels[state] if tr.rtl else state.upper()) + "   " + summary)
+        if self.source and state == "error":
+            self.stats.setText(f"CSV · {len(self.rows)} · ERROR")
+
     def toggle(self):
         if self.timer.isActive():
             self.timer.stop()
@@ -143,6 +173,7 @@ class FixtureRun(QWidget):
             try:
                 r = self.source.poll()
             except (StopIteration, OSError, ValueError, csv.Error) as exc:
+                self.status = "done" if isinstance(exc, StopIteration) else "error"
                 self.finished = True
                 self.timer.stop()
                 self.refresh()
@@ -150,6 +181,8 @@ class FixtureRun(QWidget):
                     QMessageBox.warning(self, "CSV", str(exc))
                 return
             if r is None:
+                self.status = "waiting"
+                self.refresh()
                 return
         else:
             if i >= len(self.queue):
@@ -163,15 +196,25 @@ class FixtureRun(QWidget):
         row = dict(index=i, sample=r.no, scheduled_ms=i*1000, host_utc=datetime.fromtimestamp(now, timezone.utc).isoformat(),
                    direction=r.direction if r.container == "RADIO" else "—", fixture=r.fixture_id,
                    origin=r.origin, verdict=str(result.verdict), decode_ms=elapsed, **snapshot)
+        self.status = "running"
+        expected = self.source.expected if self.source else None
+        row["comparison"] = ("MATCH" if expected == row["verdict"] else "CHANGED") if expected else ""
+        self.quality["checked"] += int(bool(expected))
+        self.quality["changed"] += int(row["comparison"] == "CHANGED")
+        self.quality["rf"] += int(bool(snapshot))
+        self.quality["flag"] += int(any(snapshot.get(k) for k in ("rf_incomplete", "rf_clipping", "rf_overload")))
         self.rows.append(row)
         self.counts[row["verdict"]] += 1
         item = QTreeWidgetItem([f"{i} s", row["direction"], r.fixture_id, row["verdict"], str(elapsed),
-                                *[str(row.get(k, "—")) for k in ("rf_source", "band_dbfs", "rf_age_ms")]])
+                                *[str(row.get(k, "—")) for k in ("rf_source", "band_dbfs", "rf_age_ms", "comparison")]])
         item.setData(0, Qt.UserRole, r.no)
         item.setToolTip(2, row["host_utc"]+" • "+r.origin)
         self.events.addTopLevelItem(item)
         self.events.scrollToBottom()
         self.viewer.combo.setCurrentIndex(r.no)
+        if self.source and self.source.last:
+            self.finished = True
+            self.timer.stop()
         if not self.source and len(self.rows) == len(self.queue):
             self.timer.stop()
         self.refresh()
