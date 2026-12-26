@@ -4,7 +4,11 @@ Research on GSM-R, the digital radio system of European railways, and on its suc
 
 [עברית](README_HE.md)
 
-**State:** Phases 0–3 are documented. See [research status](RESEARCH_STATUS.md). The desktop includes separate RF measurement and offline ETCS inspection tools. There is no RF-to-ETCS decoder.
+The consolidated branch is `main`. [Desktop Analyzer 0.7.2](docs/desktop/README.md) provides RF measurements and separate offline ETCS inspection. It does not decode ETCS from live radio.
+
+- [Research status](RESEARCH_STATUS.md) and [standards](standards/)
+- [Desktop source](apps/desktop/), [RF tools](apps/rf/) and [decoder](decoder/)
+- [Simulations](simulations/), [DSP review](research/s15/), [decoder audit](research/s16/), [replay QA](research/s17/) and [S19 lab](research/s19/)
 
 ## GSM-R in one minute
 
