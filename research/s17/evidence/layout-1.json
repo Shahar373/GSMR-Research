@@ -1,0 +1,72 @@
+{
+ "scale": "1",
+ "device_pixel_ratio": 1.0,
+ "en": {
+  "size": [
+   1040,
+   720
+  ],
+  "minimum_size": [
+   640,
+   464
+  ],
+  "cut_buttons": [],
+  "outside_parent": [],
+  "labels_narrower_than_their_text": [],
+  "hebrew_labels_laid_out_left_to_right": [],
+  "table_headers": [
+   "t (lab)",
+   "Dir",
+   "Fixture",
+   "Verdict",
+   "Parse ms",
+   "RF source",
+   "Band dBFS",
+   "Age ms",
+   "Replay",
+   "Field",
+   "Bits [start, end)",
+   "Value",
+   "Description",
+   "Reference"
+  ],
+  "table_headers_in_hebrew": 0,
+  "window_title": "ETCS • Offline"
+ },
+ "he": {
+  "size": [
+   1040,
+   720
+  ],
+  "minimum_size": [
+   547,
+   464
+  ],
+  "cut_buttons": [],
+  "outside_parent": [],
+  "labels_narrower_than_their_text": [],
+  "hebrew_labels_laid_out_left_to_right": [
+   "ACCEPTED  •  LAB_GENERATED  •  2.1  •  נתוני בדיקה בלבד. ההודעה לא נקלטה ולא אומתה.\n",
+   "מושהה   מדידות RF 0 · אזהרות 0 · נבדקו 12 · שינויים 0",
+   "בחירת דוגמאות מקובץ. מדידת הרדיו נפרדת. schedule.csv"
+  ],
+  "table_headers": [
+   "t (lab)",
+   "Dir",
+   "Fixture",
+   "Verdict",
+   "Parse ms",
+   "RF source",
+   "Band dBFS",
+   "Age ms",
+   "Replay",
+   "Field",
+   "Bits [start, end)",
+   "Value",
+   "Description",
+   "Reference"
+  ],
+  "table_headers_in_hebrew": 0,
+  "window_title": "ETCS • Offline"
+ }
+}
